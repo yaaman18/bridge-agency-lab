@@ -1,0 +1,448 @@
+S92-1 run (spec r2). phenomenal_claim = :not_certified
+frozen92_1: OK; neg_controls.out: 5 ids + 2 script SHA-256 lines OK
+smoke gates: GD-1..GD-4 PASS (gd1 = (runs = 4, steps = 1200, born_during_exp = [3, 19, 4, 19]), gd2 = (runs = 42, steps = 10473, worst = 9.316636351286434e-11), gd3 = (runs = 16, always_divide_born = [3, 19, 4, 19, 8, 14, 4, 20], no_divide_N_drop = [7, 4, 6, 2, 8, 3, 6, 3]), gd4 = (signature = "eval_env_only(Int, NTuple{6,Bool}, Int)", known_inputs = 3, body_pairs = 48, nonleak_A_runs = 84, nonleak_A_envs = (:env_depl, :env_depl_hard, :env_stat), nonleak_A_g50_changed = 56, nonleak_A_final_changed = 56, nonleak_B_runs = 84, nonleak_B_udiv50_changed = 12, nonleak_B_mix_allow_changed = 12, recompute_runs = 420, recompute_steps = 104730, recompute_allow_true = 39856, det_runs = 84, nthreads = 8))
+KC-guard PASS (zero_run_throws = true, zero_run_kc_throws = true, pooled_zero_throws = true, pooled_allzero_throws = true, nonfinite_throws = true, positive = 0.125, pooled_with_zero_run = 0.125)
+
+# selection stage (seeds env_depl 921001..921008, env_depl_hard 921009..921016, env_stat 921017..921024; 69 rules)
+selection runs: valid 1656/1656, determinism (threaded vs threaded reverse-order rerun) 1656/1656
+ALWAYS_DIVIDE selection means: env_depl=413.625 env_depl_hard=151.875 env_stat=4000
+selected FIXED_NCAP   idx=11 rule="FIXED_NCAP[11] N_pre < 11" stat_ok=12/12 stat_ok_empty=false tie_count=1 score_main=282.938 mean_alive env_depl=413.375 env_depl_hard=152.5 env_stat=4000
+    per candidate score_main: ["282.75", "282.75", "282.75", "282.75", "282.75", "282.75", "282.75", "282.75", "282.75", "282.688", "282.938", "281.25"] stat_ok: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+selected FIXED_PERIOD idx=1 rule="FIXED_PERIOD[1] exp_step % 2 == 0" stat_ok=12/12 stat_ok_empty=false tie_count=1 score_main=282.812 mean_alive env_depl=413.625 env_depl_hard=152 env_stat=4000
+    per candidate score_main: ["282.812", "282.5", "281.75", "282", "281.812", "268.5", "281.062", "268.625", "268.75", "280.875", "281.938", "282.375"] stat_ok: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+selected FIXED_MIX    idx=12 rule="FIXED_MIX[12] u_div < 0.02" stat_ok=12/12 stat_ok_empty=false tie_count=1 score_main=305.375 mean_alive env_depl=460.75 env_depl_hard=150 env_stat=4000
+    per candidate score_main: ["282.75", "282.812", "282.938", "283.188", "282.125", "281.25", "281.75", "281.75", "292.75", "293.062", "281.125", "305.375"] stat_ok: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+selected ENV_ONLY     idx=7 rule="ENV_ONLY[7] E4:pos" stat_ok=16/16 stat_ok_empty=false tie_count=1 score_main=311.625 mean_alive env_depl=461.75 env_depl_hard=161.5 env_stat=4000
+    per candidate score_main: ["297.938", "279.875", "297.125", "278.438", "297.688", "280.25", "311.625", "281.625", "297", "268.25", "297.5", "279.188", "297.125", "279.562", "295.938", "267.375"] stat_ok: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+selected ORACLE_BODY  idx=6 rule="ORACLE_BODY[6] B_MIN min_B >= 0.65" stat_ok=16/16 stat_ok_empty=false tie_count=1 score_main=381.688 mean_alive env_depl=591.125 env_depl_hard=172.25 env_stat=4000
+    per candidate score_main: ["293.562", "302.125", "329.125", "330.875", "357.125", "381.688", "282.75", "283.875", "282.938", "295.688", "297.188", "294.375", "325.562", "355.188", "356.5", "356.25"] stat_ok: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+reselection (reverse-order rerun) identical: true
+
+# evaluation (seeds env_depl 921101..921116, env_depl_hard 921117..921132, env_stat 921133..921148)
+E0 runs: valid 336/336, determinism (threaded vs single-thread reverse-order rerun) 336/336, identity born == loss + N_end - N_start 336/336
+
+# per-environment metrics (left-associative Float64 sums over ascending seeds)
+
+## env_depl (seeds 921101..921116)
+ALWAYS_DIVIDE    [ALWAYS_DIVIDE] alive: mean=397.875 median=384 sd=52.0242 se=13.006 min=369 max=590 n=16 dead=16 censored=0 cell_loss_mean=19.0625 born_during_exp_mean=6.6875 divide_allowed_steps_total=6382 N_start_mean=12.375 N_end_mean=0 harvest_total=249.1 mean_run_kc_per_step=0.0215701 pooled_kc_per_step=0.0214062
+    per seed alive: [396, 385, 369, 389, 382, 375, 397, 397, 379, 382, 377, 376, 400, 389, 383, 590] cell_loss: [18, 24, 19, 17, 19, 23, 19, 22, 16, 22, 17, 17, 17, 19, 14, 22] born: [6, 9, 6, 6, 7, 9, 7, 9, 5, 8, 6, 5, 5, 6, 3, 10]
+ALWAYS_NO_DIVIDE [ALWAYS_NO_DIVIDE] alive: mean=659.562 median=597.5 sd=243.101 se=60.7753 min=366 max=1187 n=16 dead=16 censored=0 cell_loss_mean=12.375 born_during_exp_mean=0 divide_allowed_steps_total=0 N_start_mean=12.375 N_end_mean=0 harvest_total=400.36 mean_run_kc_per_step=0.0215535 pooled_kc_per_step=0.0209025
+    per seed alive: [781, 589, 557, 793, 602, 576, 1187, 975, 380, 598, 366, 381, 784, 597, 391, 996] cell_loss: [12, 15, 13, 11, 12, 14, 12, 13, 11, 14, 11, 12, 12, 13, 11, 12] born: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+FIXED_NCAP       [FIXED_NCAP[11] N_pre < 11] alive: mean=397.875 median=384 sd=52.5647 se=13.1412 min=370 max=592 n=16 dead=16 censored=0 cell_loss_mean=18.9375 born_during_exp_mean=6.5625 divide_allowed_steps_total=4961 N_start_mean=12.375 N_end_mean=0 harvest_total=249.1 mean_run_kc_per_step=0.0215675 pooled_kc_per_step=0.0213999
+    per seed alive: [395, 388, 370, 390, 385, 373, 400, 393, 380, 382, 372, 381, 400, 382, 383, 592] cell_loss: [18, 24, 20, 17, 19, 24, 19, 19, 15, 18, 18, 17, 17, 22, 14, 22] born: [6, 9, 7, 6, 7, 10, 7, 6, 4, 4, 7, 5, 5, 9, 3, 10]
+FIXED_PERIOD     [FIXED_PERIOD[1] exp_step % 2 == 0] alive: mean=397.562 median=383.5 sd=52.3373 se=13.0843 min=372 max=591 n=16 dead=16 censored=0 cell_loss_mean=19.25 born_during_exp_mean=6.875 divide_allowed_steps_total=3193 N_start_mean=12.375 N_end_mean=0 harvest_total=249.1 mean_run_kc_per_step=0.021571 pooled_kc_per_step=0.0214073
+    per seed alive: [396, 382, 372, 390, 382, 375, 397, 397, 379, 384, 372, 378, 399, 384, 383, 591] cell_loss: [18, 24, 19, 17, 19, 23, 19, 22, 16, 22, 18, 17, 18, 20, 14, 22] born: [6, 9, 6, 6, 7, 9, 7, 9, 5, 8, 7, 5, 6, 7, 3, 10]
+FIXED_MIX        [FIXED_MIX[12] u_div < 0.02] alive: mean=462.875 median=393 sd=162.738 se=40.6844 min=373 max=990 n=16 dead=16 censored=0 cell_loss_mean=17.875 born_during_exp_mean=5.5 divide_allowed_steps_total=152 N_start_mean=12.375 N_end_mean=0 harvest_total=285.1 mean_run_kc_per_step=0.0216104 pooled_kc_per_step=0.0211688
+    per seed alive: [389, 598, 393, 395, 393, 382, 601, 398, 378, 573, 377, 373, 395, 378, 393, 990] cell_loss: [18, 23, 15, 15, 17, 21, 20, 22, 13, 21, 15, 14, 18, 17, 14, 23] born: [6, 8, 2, 4, 5, 7, 8, 9, 2, 7, 4, 2, 6, 4, 3, 11]
+ENV_ONLY         [ENV_ONLY[7] E4:pos] alive: mean=487.938 median=392.5 sd=149.525 se=37.3812 min=373 max=799 n=16 dead=16 censored=0 cell_loss_mean=18.375 born_during_exp_mean=6 divide_allowed_steps_total=811 N_start_mean=12.375 N_end_mean=0 harvest_total=299.5 mean_run_kc_per_step=0.0215864 pooled_kc_per_step=0.0209796
+    per seed alive: [576, 599, 378, 595, 394, 375, 791, 589, 384, 391, 373, 384, 400, 389, 390, 799] cell_loss: [16, 24, 19, 17, 18, 23, 18, 19, 18, 23, 14, 16, 17, 19, 15, 18] born: [4, 9, 6, 6, 6, 9, 6, 6, 7, 9, 3, 4, 5, 6, 4, 6]
+ORACLE_BODY      [ORACLE_BODY[6] B_MIN min_B >= 0.65] alive: mean=553.25 median=394.5 sd=298.966 se=74.7414 min=366 max=1202 n=16 dead=16 censored=0 cell_loss_mean=16.5625 born_during_exp_mean=4.1875 divide_allowed_steps_total=207 N_start_mean=12.375 N_end_mean=0 harvest_total=335.54 mean_run_kc_per_step=0.0216594 pooled_kc_per_step=0.0208791
+    per seed alive: [398, 1202, 394, 601, 393, 387, 998, 400, 380, 581, 366, 381, 395, 385, 391, 1200] cell_loss: [16, 25, 15, 15, 17, 18, 18, 21, 11, 16, 11, 12, 18, 19, 11, 22] born: [4, 10, 2, 4, 5, 4, 6, 8, 0, 2, 0, 0, 6, 6, 0, 10]
+
+## env_depl_hard (seeds 921117..921132)
+ALWAYS_DIVIDE    [ALWAYS_DIVIDE] alive: mean=152.375 median=153 sd=11.9157 se=2.97892 min=131 max=172 n=16 dead=16 censored=0 cell_loss_mean=14.1875 born_during_exp_mean=2.3125 divide_allowed_steps_total=2454 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0208034 pooled_kc_per_step=0.0206136
+    per seed alive: [131, 165, 163, 140, 172, 155, 135, 144, 166, 144, 156, 150, 151, 155, 146, 165] cell_loss: [15, 15, 15, 14, 14, 17, 15, 14, 14, 12, 12, 12, 13, 15, 14, 16] born: [3, 2, 3, 2, 2, 4, 3, 3, 2, 1, 0, 1, 2, 3, 2, 4]
+ALWAYS_NO_DIVIDE [ALWAYS_NO_DIVIDE] alive: mean=171.312 median=165 sd=16.9773 se=4.24433 min=151 max=195 n=16 dead=16 censored=0 cell_loss_mean=11.875 born_during_exp_mean=0 divide_allowed_steps_total=0 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0206406 pooled_kc_per_step=0.0203845
+    per seed alive: [151, 188, 193, 156, 190, 192, 156, 167, 180, 154, 156, 153, 163, 186, 161, 195] cell_loss: [12, 13, 12, 12, 12, 13, 12, 11, 12, 11, 12, 11, 11, 12, 12, 12] born: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+FIXED_NCAP       [FIXED_NCAP[11] N_pre < 11] alive: mean=152.625 median=153.5 sd=11.2716 se=2.81791 min=132 max=167 n=16 dead=16 censored=0 cell_loss_mean=14.1875 born_during_exp_mean=2.3125 divide_allowed_steps_total=1825 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0208007 pooled_kc_per_step=0.0206183
+    per seed alive: [132, 167, 163, 140, 163, 164, 137, 144, 166, 144, 156, 149, 151, 157, 146, 163] cell_loss: [15, 15, 15, 14, 15, 16, 15, 14, 14, 12, 12, 12, 13, 15, 14, 16] born: [3, 2, 3, 2, 3, 3, 3, 3, 2, 1, 0, 1, 2, 3, 2, 4]
+FIXED_PERIOD     [FIXED_PERIOD[1] exp_step % 2 == 0] alive: mean=153.25 median=153 sd=12.4392 se=3.1098 min=131 max=172 n=16 dead=16 censored=0 cell_loss_mean=14.125 born_during_exp_mean=2.25 divide_allowed_steps_total=1239 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0207966 pooled_kc_per_step=0.0206003
+    per seed alive: [131, 165, 163, 140, 172, 168, 136, 144, 166, 144, 156, 150, 151, 155, 146, 165] cell_loss: [15, 15, 15, 14, 14, 16, 15, 14, 14, 12, 12, 12, 13, 15, 14, 16] born: [3, 2, 3, 2, 2, 3, 3, 3, 2, 1, 0, 1, 2, 3, 2, 4]
+FIXED_MIX        [FIXED_MIX[12] u_div < 0.02] alive: mean=157.688 median=156 sd=14.3281 se=3.58204 min=133 max=181 n=16 dead=16 censored=0 cell_loss_mean=13.625 born_during_exp_mean=1.75 divide_allowed_steps_total=54 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0207536 pooled_kc_per_step=0.0205779
+    per seed alive: [151, 166, 164, 156, 152, 181, 136, 133, 181, 144, 156, 150, 152, 162, 161, 178] cell_loss: [12, 15, 15, 12, 16, 15, 15, 15, 13, 12, 12, 12, 13, 14, 12, 15] born: [0, 2, 3, 0, 4, 2, 3, 4, 1, 1, 0, 1, 2, 2, 0, 3]
+ENV_ONLY         [ENV_ONLY[7] E4:pos] alive: mean=160.188 median=156 sd=13.2877 se=3.32192 min=143 max=187 n=16 dead=16 censored=0 cell_loss_mean=13.375 born_during_exp_mean=1.5 divide_allowed_steps_total=196 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0207323 pooled_kc_per_step=0.0205634
+    per seed alive: [143, 166, 163, 156, 172, 187, 147, 144, 181, 154, 156, 149, 151, 156, 161, 177] cell_loss: [13, 15, 15, 12, 14, 14, 14, 14, 13, 11, 12, 12, 13, 15, 12, 15] born: [1, 2, 3, 0, 2, 1, 2, 3, 1, 0, 0, 1, 2, 3, 0, 3]
+ORACLE_BODY      [ORACLE_BODY[6] B_MIN min_B >= 0.65] alive: mean=168 median=162 sd=14.7603 se=3.69008 min=151 max=193 n=16 dead=16 censored=0 cell_loss_mean=12.3125 born_during_exp_mean=0.4375 divide_allowed_steps_total=2 N_start_mean=11.875 N_end_mean=0 harvest_total=42.08 mean_run_kc_per_step=0.0206619 pooled_kc_per_step=0.0204479
+    per seed alive: [151, 188, 193, 156, 190, 161, 156, 167, 180, 154, 156, 153, 163, 186, 161, 173] cell_loss: [12, 13, 12, 12, 12, 17, 12, 11, 12, 11, 12, 11, 11, 12, 12, 15] born: [0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3]
+
+## env_stat (seeds 921133..921148)
+ALWAYS_DIVIDE    [ALWAYS_DIVIDE] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=400.688 born_during_exp_mean=405.625 divide_allowed_steps_total=64000 N_start_mean=12.3125 N_end_mean=17.25 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [404, 408, 384, 399, 416, 400, 384, 421, 411, 417, 398, 392, 392, 387, 398, 400] born: [409, 414, 389, 403, 421, 404, 388, 423, 418, 423, 403, 397, 396, 393, 405, 404]
+ALWAYS_NO_DIVIDE [ALWAYS_NO_DIVIDE] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=7.375 born_during_exp_mean=0 divide_allowed_steps_total=0 N_start_mean=12.3125 N_end_mean=4.9375 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [7, 5, 8, 6, 9, 7, 10, 5, 7, 8, 7, 8, 9, 7, 7, 8] born: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+FIXED_NCAP       [FIXED_NCAP[11] N_pre < 11] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=22.625 born_during_exp_mean=22.9375 divide_allowed_steps_total=377 N_start_mean=12.3125 N_end_mean=12.625 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [19, 13, 32, 20, 25, 23, 33, 8, 28, 10, 23, 14, 28, 42, 14, 30] born: [18, 13, 34, 21, 24, 25, 31, 9, 28, 9, 25, 12, 28, 43, 15, 32]
+FIXED_PERIOD     [FIXED_PERIOD[1] exp_step % 2 == 0] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=401.875 born_during_exp_mean=406.688 divide_allowed_steps_total=32000 N_start_mean=12.3125 N_end_mean=17.125 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [401, 422, 398, 391, 417, 411, 384, 423, 410, 414, 402, 399, 388, 385, 399, 386] born: [406, 427, 403, 398, 421, 416, 387, 425, 417, 419, 408, 404, 393, 390, 404, 389]
+FIXED_MIX        [FIXED_MIX[12] u_div < 0.02] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=211.688 born_during_exp_mean=216.312 divide_allowed_steps_total=1268 N_start_mean=12.3125 N_end_mean=16.9375 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [206, 212, 180, 224, 249, 246, 222, 222, 219, 184, 196, 209, 196, 200, 227, 195] born: [211, 219, 187, 231, 249, 253, 222, 226, 226, 189, 204, 210, 199, 202, 230, 203]
+ENV_ONLY         [ENV_ONLY[7] E4:pos] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=157.75 born_during_exp_mean=160 divide_allowed_steps_total=18390 N_start_mean=12.3125 N_end_mean=14.5625 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [156, 161, 136, 169, 144, 161, 146, 176, 168, 159, 162, 162, 150, 159, 160, 155] born: [156, 164, 138, 172, 147, 164, 146, 176, 170, 162, 166, 164, 152, 161, 165, 157]
+ORACLE_BODY      [ORACLE_BODY[6] B_MIN min_B >= 0.65] alive: mean=4000 median=4000 sd=0 se=0 min=4000 max=4000 n=16 dead=0 censored=16 cell_loss_mean=30.5625 born_during_exp_mean=31.6875 divide_allowed_steps_total=58 N_start_mean=12.3125 N_end_mean=13.4375 harvest_total=6190.64 mean_run_kc_per_step=0.0237036 pooled_kc_per_step=0.0237036
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [38, 12, 38, 37, 28, 34, 45, 8, 34, 39, 33, 49, 18, 24, 35, 17] born: [36, 14, 38, 38, 25, 36, 43, 9, 45, 40, 34, 45, 17, 26, 37, 24]
+
+# censored_count per environment (alive_steps == 4000 && !dead)
+  env_depl: ALWAYS_DIVIDE=0 ALWAYS_NO_DIVIDE=0 FIXED_NCAP=0 FIXED_PERIOD=0 FIXED_MIX=0 ENV_ONLY=0 ORACLE_BODY=0
+  env_depl_hard: ALWAYS_DIVIDE=0 ALWAYS_NO_DIVIDE=0 FIXED_NCAP=0 FIXED_PERIOD=0 FIXED_MIX=0 ENV_ONLY=0 ORACLE_BODY=0
+  env_stat: ALWAYS_DIVIDE=16 ALWAYS_NO_DIVIDE=16 FIXED_NCAP=16 FIXED_PERIOD=16 FIXED_MIX=16 ENV_ONLY=16 ORACLE_BODY=16
+
+# G-a: ORACLE_BODY vs each control, equal-weight mean of env_depl and env_depl_hard; simultaneous 95% CI (t_crit = 3.0362832228)
+  vs ALWAYS_DIVIDE    Δ=85.5 SE=33.8722 LO=-17.3457 HI=188.346 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=155.375 median=9.5 sd=270.829 se=67.7073 min=-11 max=817 pos(Δ>0)=13/16 | env_depl_hard mean=15.625 median=15.5 sd=8.97311 se=2.24328 min=0 max=31 pos(Δ>0)=15/16
+  vs ALWAYS_NO_DIVIDE Δ=-54.8125 SE=33.6997 LO=-157.134 HI=47.5092 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=-106.312 median=-176 sd=269.44 se=67.3601 min=-575 max=613 pos(Δ>0)=2/16 | env_depl_hard mean=-3.3125 median=0 sd=9.19941 se=2.29985 min=-31 max=0 pos(Δ>0)=0/16
+  vs FIXED_NCAP       Δ=85.375 SE=33.6987 LO=-16.9438 HI=187.694 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=155.375 median=8 sd=269.413 se=67.3533 min=-6 max=814 pos(Δ>0)=12/16 | env_depl_hard mean=15.375 median=15.5 sd=9.74936 se=2.43734 min=-3 max=30 pos(Δ>0)=14/16
+  vs FIXED_PERIOD     Δ=85.2188 SE=33.8884 LO=-17.6761 HI=188.114 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=155.688 median=9.5 sd=270.91 se=67.7275 min=-6 max=820 pos(Δ>0)=14/16 | env_depl_hard mean=14.75 median=15.5 sd=10.3441 se=2.58602 min=-7 max=31 pos(Δ>0)=14/16
+  vs FIXED_MIX        Δ=50.3438 SE=22.42 LO=-17.7298 HI=118.417 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=90.375 median=6 sd=178.642 se=44.6606 min=-11 max=604 pos(Δ>0)=12/16 | env_depl_hard mean=10.3125 median=6.5 sd=16.0321 se=4.00803 min=-20 max=38 pos(Δ>0)=9/16
+  vs ENV_ONLY         Δ=36.5625 SE=25.1293 LO=-39.7373 HI=112.862 LO<=10:true HI<=10:false HI<=0:false | env_depl mean=65.3125 median=0 sd=200.51 se=50.1276 min=-189 max=603 pos(Δ>0)=8/16 | env_depl_hard mean=7.8125 median=6 sd=14.5108 se=3.62769 min=-26 max=30 pos(Δ>0)=9/16
+
+# G-b (descriptive): equal-weight mean of the 3 environments (env_stat included), same t_crit
+  vs ALWAYS_DIVIDE    Δ3=57 SE=22.5815 LO=-11.5638 HI=125.564 LO<=10:true HI<=10:false HI<=0:false
+  vs ALWAYS_NO_DIVIDE Δ3=-36.5417 SE=22.4664 LO=-104.756 HI=31.6728 LO<=10:true HI<=10:false HI<=0:false
+  vs FIXED_NCAP       Δ3=56.9167 SE=22.4658 LO=-11.2958 HI=125.129 LO<=10:true HI<=10:false HI<=0:false
+  vs FIXED_PERIOD     Δ3=56.8125 SE=22.5923 LO=-11.7841 HI=125.409 LO<=10:true HI<=10:false HI<=0:false
+  vs FIXED_MIX        Δ3=33.5625 SE=14.9467 LO=-11.8199 HI=78.9449 LO<=10:true HI<=10:false HI<=0:false
+  vs ENV_ONLY         Δ3=24.375 SE=16.7529 LO=-26.4915 HI=75.2415 LO<=10:true HI<=10:false HI<=0:false
+
+# env_stat non-degradation
+  mean Δlife(ORACLE_BODY vs ALWAYS_DIVIDE) on env_stat = 0 (>= 0: true)
+  mean Δlife(ORACLE_BODY vs ALWAYS_NO_DIVIDE) on env_stat = 0 (>= 0: true)
+  mean Δlife(ORACLE_BODY vs FIXED_NCAP) on env_stat = 0 (>= 0: true)
+  mean Δlife(ORACLE_BODY vs FIXED_PERIOD) on env_stat = 0 (>= 0: true)
+  mean Δlife(ORACLE_BODY vs FIXED_MIX) on env_stat = 0 (>= 0: true)
+  mean Δlife(ORACLE_BODY vs ENV_ONLY) on env_stat = 0 (>= 0: true)
+  (i) all 6 mean Δ >= 0: true; (ii) censored ORACLE_BODY 16 >= ALWAYS_DIVIDE 16: true
+
+# predictions (frozen r2)
+E0: HIT (GD-1..GD-4 PASS, NC-D1..NC-D5 recorded as failing, selection valid & reselection true, 336/336 valid, finite, 336/336 deterministic, identity 336/336, censored_count reported)
+E1: HIT (env_depl mean Δlife(ALWAYS_NO_DIVIDE vs ALWAYS_DIVIDE) = 261.688; predicted > 0)
+E2: HIT (G-a mean Δlife(ORACLE_BODY vs ALWAYS_DIVIDE) = 85.5; predicted > 0)
+E3: HIT (controls with LO(c) <= 10: [:ALWAYS_DIVIDE, :ALWAYS_NO_DIVIDE, :FIXED_NCAP, :FIXED_PERIOD, :FIXED_MIX, :ENV_ONLY]; predicted non-empty)
+stage1_gate: HOLD_UNCERTAIN (HI(c) <= 10: ; env_stat non-degradation true)
+
+# run digests (env seed arm run_digest)
+env_depl 921101 ALWAYS_DIVIDE b92852d52397451b3e457151e504254b80d9bd8b3b08f49364b6d5b1f4799b2f
+env_depl 921101 ALWAYS_NO_DIVIDE 3a56a29435e16403dea8da8f976caeb9412caa118d00cc60fd6f838879169a9f
+env_depl 921101 FIXED_NCAP 1f4e27e95715fc99324937cce3bb0d5fe14791001ee78b7fdc06e83f4b58ea89
+env_depl 921101 FIXED_PERIOD 6189b8fc6f61532ea55b4df1bf8e82fb32a85c383b300c334ad91814ccb4fa31
+env_depl 921101 FIXED_MIX 64bf93f4d5c75c22548450c59a87067e487532bc1abe23bb1d5ece8c38516b8f
+env_depl 921101 ENV_ONLY 87ba22c4a42374af430076d98b8a59f16ea775398eecf62c612df3b42d20a01f
+env_depl 921101 ORACLE_BODY 29b59656ae1bc8ae8995567b213eb64eafdf807cb492ce943942928de34bef78
+env_depl 921102 ALWAYS_DIVIDE fd26e557ca5530703d5506c38327da081f894cedfb7c3bd4908063d0998dc63f
+env_depl 921102 ALWAYS_NO_DIVIDE 38efbee43768b50897dde38180d47ec49e72a84e0fda6a8757a0eb97408afa8f
+env_depl 921102 FIXED_NCAP 66987a91dce0ae1b4c903886878fc598222dbfff40401ff06fac5a33f52edb9f
+env_depl 921102 FIXED_PERIOD c95b36a0746cbc27ada1ac135d60b402e701e3a2c717b17becc715d3c77c2c92
+env_depl 921102 FIXED_MIX a000831e1be6dc9b86f728602314ece6816e0c52ae4ae6097dc41984e9edf00f
+env_depl 921102 ENV_ONLY 61b835a0a5946a97f5b82fb24d11f3859991b9a4b2c21f4ff136b90590d750ac
+env_depl 921102 ORACLE_BODY 65760f8c3762d57fb643b94e7b54cfc9d3a36108224a92a11927bbf381c1d0df
+env_depl 921103 ALWAYS_DIVIDE 48cb16b6de52bca5522d0fc77322c0c9350e4a9ddf2668330d4202e0f3d4e8ea
+env_depl 921103 ALWAYS_NO_DIVIDE 884f862aa6cdbe366b632d3da02a6188762428e588d03944212a7704e92ee22c
+env_depl 921103 FIXED_NCAP e151c103712f7343a402c51a5e6c474ab71b0041f50f000f7d2a561b7f968534
+env_depl 921103 FIXED_PERIOD 996de94da40909fb6f355c7c9bc161762969923d4d2691136f1e742a3b009e7e
+env_depl 921103 FIXED_MIX ea6030d30010988bdaff71a14223fc613a9d79d8678a505baa45cb10a9cf59fb
+env_depl 921103 ENV_ONLY aebc9529aa4341e0a3d95ed2ecdde7d51726714d1ad4072307f19d1ecf98b234
+env_depl 921103 ORACLE_BODY 7b96d287831a3fabf4e2cb691fa19085ab09b4a881b6975cbb48deae9583a213
+env_depl 921104 ALWAYS_DIVIDE f1385a484c5463c4cbb00000253b4644cc5a49669c7e0503afa3fe6368b7b21e
+env_depl 921104 ALWAYS_NO_DIVIDE 950cb53825a930900b4743b11ffcb0976557e0946ec5669172987969eb0e59a4
+env_depl 921104 FIXED_NCAP f90cf89266447bc4f23b32486b101b32c38b8f37cd83e6cd65e349071a89b307
+env_depl 921104 FIXED_PERIOD d469bb9bc7fe5da49635df120a4566979b0b78a5948e311726021f5ff2efff0e
+env_depl 921104 FIXED_MIX 9b234947a6bc82ac2f5039e007a01bb3e35a9ca200f74879d3c1ad4ed8507f7b
+env_depl 921104 ENV_ONLY be8e93abf43cf89d3a023c2faeb7037abfaa0dde338a2915b22b1cb567b6beea
+env_depl 921104 ORACLE_BODY 79b6f04a0503cc13ffe61996a007014cdd045bc8d5172cc2c2ed75589dccbc55
+env_depl 921105 ALWAYS_DIVIDE 1da28682c0530e657a9f1e1d9f2a4581f11093e94ad103eae4eaa0efcd96b5e6
+env_depl 921105 ALWAYS_NO_DIVIDE 6d0728198488e9dabc1c35f08603255ddf925a3e8728bf840de14e3132687759
+env_depl 921105 FIXED_NCAP a013c8bb7f1fea8bdeb93d3627011128a75730f67a8205199daca0ac873b646e
+env_depl 921105 FIXED_PERIOD d01478e1c7b3242588e2f6de42142ac54a851a68eb3d8824d710fef5f2dcac20
+env_depl 921105 FIXED_MIX c9a3d62a52122c9f0e0f9764220d6d9816a1560b715184926846461f49b39184
+env_depl 921105 ENV_ONLY c665d677b5c9483cfbe52b5a240a02afe4b6a816bce25ed29f7fb5d5e8732853
+env_depl 921105 ORACLE_BODY 263b3ad6091bdea95a1a251200b4bda515b085ad16b1d3c23c58149244f9c013
+env_depl 921106 ALWAYS_DIVIDE f144eb447c3e71deb9344e939fbd601da8ee983cba0e1e3da9da9679eff643e8
+env_depl 921106 ALWAYS_NO_DIVIDE ca0ab6f3ee2750826f0c89db0c6b08a40b55bfb644df329858261cdd31113387
+env_depl 921106 FIXED_NCAP f3ecd71231325b6a9dbf1b7ea0920e1a07e8ace8e03846058bc186d4b5c8a1a2
+env_depl 921106 FIXED_PERIOD b16b7f7e0229478ce631ec2a5666517d3e003402c00be9f71e30b7ec19928c6a
+env_depl 921106 FIXED_MIX a90effd16b15f94d549e6d50f181a5cf1c16f49028d8fde7b31fb4ae1bf451a2
+env_depl 921106 ENV_ONLY 2903e7f0200cee080a4082aa46ba88772465a4cc2c48e62396d383060accab3d
+env_depl 921106 ORACLE_BODY e39ba91b10e3e1488ab8380f84202152ca961c0813e7aa1ca00aabff3f56ca22
+env_depl 921107 ALWAYS_DIVIDE c861ee7ff60d30d91bda421afefaf02f12e42abc5d23d0aeb7398bd867b0d052
+env_depl 921107 ALWAYS_NO_DIVIDE 64818bb20975930cb6f0c13f8736dc7728e6e61020f2195b6da8a4b4619db9b3
+env_depl 921107 FIXED_NCAP c4c0fee1461a28956d523d8b36653ec0aeb3ff07bb7d533dc599ec87bd88b289
+env_depl 921107 FIXED_PERIOD 6c084213433ef840b9ad0b8350ece187198d3eb28492cd338620a4d4bdd65273
+env_depl 921107 FIXED_MIX 9b97e97810635ae8cf499a259310135ded9e1956be4152edb87db7ae81540d73
+env_depl 921107 ENV_ONLY cfbf8ef0225157fd1b1ec3e2f2a81c15e9980dbe16e22572fe8441eeb24f717b
+env_depl 921107 ORACLE_BODY d4d4d6fd3495c4caef6f28cb1763e69192d001fbf5865e5fe6bd5408b3940020
+env_depl 921108 ALWAYS_DIVIDE 6e0bdd2c109d609119f2efd5497365d2137dd2152415a042b08ed49f0ed9e8e6
+env_depl 921108 ALWAYS_NO_DIVIDE 4f3916da8bdbc6d6d87d805086ab006758136818a72b21b9506b27bdb2562726
+env_depl 921108 FIXED_NCAP a9efa5621162138ea412c136eda01e63009b10dd4f8d58ebf22a5f7d99be4950
+env_depl 921108 FIXED_PERIOD 7a46356b4d49b4210e2ac45764d19bbbcb8f5a8e71eff2889d006ecf013ec9b2
+env_depl 921108 FIXED_MIX 83d06db2cef9dc0b5d2eb36dd30f24703cc8d37a6bb0076e92a1c2e4f6e39221
+env_depl 921108 ENV_ONLY 895aec865b3a93d640d64233eddd214cdbb8dc4b336aed99b1d7631618232f1b
+env_depl 921108 ORACLE_BODY 2593fe15aaed2814cd4a58a209861785c2dd3d9017ca55bff8cb3eda7b472908
+env_depl 921109 ALWAYS_DIVIDE bbd669a2f245bd4646a5f81cbc9e842386c17f9e92ffb74d256e6e802de3672f
+env_depl 921109 ALWAYS_NO_DIVIDE 7c403e38f57eb657ed82d8a7d1da6b6c11118a4a164dcc582debd933f590a799
+env_depl 921109 FIXED_NCAP b1f4b0cf41b1afc79da39d39bcb067866d2e9bdf7874c9a71e9b004eecd0b95b
+env_depl 921109 FIXED_PERIOD 26c9cf74ce58795bc5e3f104a434682ef1a8a3f9931cd370add7189ffde5282a
+env_depl 921109 FIXED_MIX 36b8a83454090300dc8fa0f3c5d0f1f601bf3cf555e6d4afd5e67681b75fd7ed
+env_depl 921109 ENV_ONLY 8bb92ac5731dd15dac558b3a1c939380a2a9f11f0dd6d7beab242769b85c6940
+env_depl 921109 ORACLE_BODY 7c403e38f57eb657ed82d8a7d1da6b6c11118a4a164dcc582debd933f590a799
+env_depl 921110 ALWAYS_DIVIDE 4bd72dc84b55dc36402fe65ada585b93794b8c015a06e3ce2ca9510f04c03569
+env_depl 921110 ALWAYS_NO_DIVIDE 1827997731f46cb5b920c794f897fe2216de0ff80eb8ca2d7a11616d8c9af0c7
+env_depl 921110 FIXED_NCAP 13ad0225c25adfc6f7eea833d6223789983da4af2b0aa475a5882c88df65e051
+env_depl 921110 FIXED_PERIOD 13188664b147d94c32c039dc49406d4d7839bac36b45de77e2a86a1a84fad86f
+env_depl 921110 FIXED_MIX 9ec40f7844639a93a6b576d39d51a242d6a7ba666d0b3e564b5c95055834dbd6
+env_depl 921110 ENV_ONLY 54503182fea139809d666ec9e23680b69480ce40cf4e223b1444e6b0654d1d75
+env_depl 921110 ORACLE_BODY f2ed4d48bebe52d4fd8d3fe4d487b1387b9712b5ae68453431da6a86e1773820
+env_depl 921111 ALWAYS_DIVIDE 987c6bc57a3a495c51d1464239b7dea4e65b58aa6c0441554097e16c12207e2f
+env_depl 921111 ALWAYS_NO_DIVIDE 2d4325e863a52b01763a2004656fe4400d0587848d76a97a3818cc31c3185956
+env_depl 921111 FIXED_NCAP 4e015813083d61176317b694195830df02868924d879f8089c6db78960fab27c
+env_depl 921111 FIXED_PERIOD 3c7bbb1fa1fed9fb51daf0937eb2a885edb44dcb831864cfd7d58aa01703697a
+env_depl 921111 FIXED_MIX bd1cf9c74e7a6f6ec104853ded6d2a362a5a0568a5ebcf9771786c533778bf76
+env_depl 921111 ENV_ONLY 1fd540b6189f0686d1300cdc444b51fa9065ce76ad1c4df80047d83ad0bbd953
+env_depl 921111 ORACLE_BODY 2d4325e863a52b01763a2004656fe4400d0587848d76a97a3818cc31c3185956
+env_depl 921112 ALWAYS_DIVIDE 7109f3c20e5b951bb6653caa05d5b68516ef4462995e297bbc7d190d26633a4e
+env_depl 921112 ALWAYS_NO_DIVIDE fd79bf1805a8821a5240fb9cc66684fd91d9f691e3f810162d755fd5036079fa
+env_depl 921112 FIXED_NCAP 8dd8f82e3e8722e55d153ba12be3d0bf5d58ae4788ae347b2642aea14a6cf42d
+env_depl 921112 FIXED_PERIOD 35f8da5f8713f7b6ed98be4b9b7a053c98adcd0c6dfd1a58de89dab066819ab7
+env_depl 921112 FIXED_MIX 834ad260719a3d27334adec8aef4e12810abd0fafbb2e560789e86fb14356777
+env_depl 921112 ENV_ONLY dd4fec43d5a103de79bd6b5e58fa142ed4e6f14db1a458e276c2aa3f08aedb5d
+env_depl 921112 ORACLE_BODY fd79bf1805a8821a5240fb9cc66684fd91d9f691e3f810162d755fd5036079fa
+env_depl 921113 ALWAYS_DIVIDE fea7e4b2e43e959c40e0d0dfd5b65d4d44368bd9c7d382e75be9fb1b1bcd2ffe
+env_depl 921113 ALWAYS_NO_DIVIDE 68cd272cede07cd6667529b9df012b27b8f12d9e45ccfe0f901a870fe571cef3
+env_depl 921113 FIXED_NCAP 46de1b6916baa702b27416ec58d524256c0f35160fa5f37558e52d934d515b8b
+env_depl 921113 FIXED_PERIOD 1369c3c8de103d726bce406e79c1cce2c3f58d9142d7738cd789ad60a7ed73dc
+env_depl 921113 FIXED_MIX 1f18f6e4e752f1accc7c4ae1ddef232c67f9f65a745647ff968f141bfa3a3383
+env_depl 921113 ENV_ONLY e15b6c9cea0240adeb517387c1154c7fdbd4f04566e611ebb30486c404a72fe9
+env_depl 921113 ORACLE_BODY 425ec1eafa2df188ee3d886b93f750ff0a9c8cb7eea0d16137d5b695b8edef9c
+env_depl 921114 ALWAYS_DIVIDE b73d8718df038b9c8a100a5e5b376fb9676099185ec81e75df9a0e0c853e3adc
+env_depl 921114 ALWAYS_NO_DIVIDE c737c0b186a46981ce34ab0f619411c68dd7cb049ce20f9cc65cb7cbc18809c0
+env_depl 921114 FIXED_NCAP 59e4c0b7e2736fd77aed08ca1d3532dd68f99f0ef3c2f5d972d9f8ef2675903f
+env_depl 921114 FIXED_PERIOD ae7259021c1a62247a33ca60dfb20cbc2e38c8ba959805b3cbbc980f655f577c
+env_depl 921114 FIXED_MIX 0fd4ab07b462b68c23fd53fe3c419603adbb950a9f4d3f7f2d2e1b647485b588
+env_depl 921114 ENV_ONLY 6bb08656be7e1b8375c4a60f3ac756378f7061b12450a7ad0ff18cbea0a3a4b4
+env_depl 921114 ORACLE_BODY 13e838e3cf8211dc25a401d7be50744fac2df823c481b11a7677c505eaaf5f38
+env_depl 921115 ALWAYS_DIVIDE 77edf85ad7cc16a40ea9bcc84be88284bc22dc83dbc42b7e859d666f85d610c8
+env_depl 921115 ALWAYS_NO_DIVIDE cc5b78af7e1a15e7d0a558d3abbe1f031053583bfa041d5a94d68158b7886673
+env_depl 921115 FIXED_NCAP b66d8b284569c362b326f56f342d5d15e58b788bcd14bb34d3c80e59652e2898
+env_depl 921115 FIXED_PERIOD e370ada4d605b79f1c8c3763bdf9b8945c10d4d62ed27d6f1a277f0029f56832
+env_depl 921115 FIXED_MIX 319f96ac9fcae1f4e241f2591214ffbe32a2081f71df4f874f8e679f92da5617
+env_depl 921115 ENV_ONLY 272ab03aa8baec770f89fc36b1266837ff3cfce2f507e7317ded3c055fb48a37
+env_depl 921115 ORACLE_BODY cc5b78af7e1a15e7d0a558d3abbe1f031053583bfa041d5a94d68158b7886673
+env_depl 921116 ALWAYS_DIVIDE b1723f25ad9383d8c32c9b578389ba97ed8dda22b3cb17818657c4cb542d5b1d
+env_depl 921116 ALWAYS_NO_DIVIDE 3ea7a3ad17bbdc8819f26dc1fddfd8ca5217cb27dcd9b1664dffb2ee70883af2
+env_depl 921116 FIXED_NCAP a09e0123c668569dd4ef5ff6dbc165d610386caabcf51d58a1020b88a2e38aa9
+env_depl 921116 FIXED_PERIOD 2a46174c9dfb2faccfb4d1a240658ebd136100e3d0c212d65ecc6d7368151276
+env_depl 921116 FIXED_MIX 849c323b2d428e86eeff1f04965a36fc9c61418c34b0337076a172e047cdd6fd
+env_depl 921116 ENV_ONLY ff648ba5a58b786e6cf0b879e4a23b282ed155cdb06f7fad01f3ac794b823da0
+env_depl 921116 ORACLE_BODY 2a7b8c6d3e62f21dde23542fc92eed99bb7f785ccbb6cd1c7e81ed88d5836db1
+env_depl_hard 921117 ALWAYS_DIVIDE 7c2ceb888a6618ca2149d14f4c9d60dab5e318d2c1d18995a6d0f8e5952146f6
+env_depl_hard 921117 ALWAYS_NO_DIVIDE 7e6e7a8c72b575b37ba9847049aec451475c43960daf43ccb474b7b7b4967d26
+env_depl_hard 921117 FIXED_NCAP 7a55f4e5b729bf4040922d0785305d02dff3c217f468e6502301974c2333de06
+env_depl_hard 921117 FIXED_PERIOD 0b527015ea27837ee67c9943b2f1b2cffb6a72f05b0c5ea3facf286e39bfc67a
+env_depl_hard 921117 FIXED_MIX 8869cec97ef7d2d17c3a41eda494570f1cb351d51d6ed011e9be27eed72871fa
+env_depl_hard 921117 ENV_ONLY 20fd0b2cafdb1adaf1ae52d90f96fe368d7916d4a7fabde3f926603d121a8f51
+env_depl_hard 921117 ORACLE_BODY 7e6e7a8c72b575b37ba9847049aec451475c43960daf43ccb474b7b7b4967d26
+env_depl_hard 921118 ALWAYS_DIVIDE 2b8bc0775568226bfe3bc629865ffd1fa3f345be8c0b5a83a1e6cf435613d22a
+env_depl_hard 921118 ALWAYS_NO_DIVIDE ff08cf358216d881a272ff2c7ba702a07d5e37666f9c54c71e8a6e12ff9431d5
+env_depl_hard 921118 FIXED_NCAP 50159f6074e48f7be0eae3db62c1e178056549993463be800ce8ef6fdca9334f
+env_depl_hard 921118 FIXED_PERIOD 14e450776b0316f987fcf67e4ea1aa55abc9236ef3236ad4bce2812d2e8b42ab
+env_depl_hard 921118 FIXED_MIX a3b2b768366c7f81ce6bb8e176b19684fb1443fbf202d8b3548f17f1550489ba
+env_depl_hard 921118 ENV_ONLY 43be5049f602abd52c37c9ce93c2bc5c336f280c57be83fba57d929276cc1acd
+env_depl_hard 921118 ORACLE_BODY ff08cf358216d881a272ff2c7ba702a07d5e37666f9c54c71e8a6e12ff9431d5
+env_depl_hard 921119 ALWAYS_DIVIDE 9456cc25df123409725367b5c3740229b784a446896b2d303060b4f1d8df7c4f
+env_depl_hard 921119 ALWAYS_NO_DIVIDE a25d6e89a0c0389c5e0a6e584e14ae4d6274cbc62e12c427089ac76920758e19
+env_depl_hard 921119 FIXED_NCAP c656752fa5a832bc4cc1a8821934541e83f6347b9ce9e8338ff52b559a7bba21
+env_depl_hard 921119 FIXED_PERIOD 30b2a14b2105fecd2ec2ea969d5695eb2599d16364775bf560a675ce0275306d
+env_depl_hard 921119 FIXED_MIX 7c558a839770d61cc8c76faddfd79319dff6c73b35b9a99153303f9e466d0034
+env_depl_hard 921119 ENV_ONLY 06fe53a56d692cc1e659c0111a31d25266de33872f07a15c34878685297df961
+env_depl_hard 921119 ORACLE_BODY a25d6e89a0c0389c5e0a6e584e14ae4d6274cbc62e12c427089ac76920758e19
+env_depl_hard 921120 ALWAYS_DIVIDE ea2175b90d4f38e25fdf0b02bb917e450b05bdc61bf70e99e1b35f5e7cdf4bed
+env_depl_hard 921120 ALWAYS_NO_DIVIDE d199ad4be02b320feaeb334b3faf2f00aeaa2ce7d158d4ad32211f7cb45a8588
+env_depl_hard 921120 FIXED_NCAP 525ef0f36b1cb4b8b62c9aecb80baa6aca528785083a9ba67ee8bf03bd144733
+env_depl_hard 921120 FIXED_PERIOD 00156a578c718680f458e0af3b977a23ef8af9614683f5bec601e6e65e95147f
+env_depl_hard 921120 FIXED_MIX e4235a0c3b2ddd57e46fb247eb78fc5529e5c9ff092ef337117bef341dcf0c23
+env_depl_hard 921120 ENV_ONLY 5f02cf4f59757bdc56d056a7a0b3f1a3921602aeb76a9c07eb77d1d19b05a7f4
+env_depl_hard 921120 ORACLE_BODY d199ad4be02b320feaeb334b3faf2f00aeaa2ce7d158d4ad32211f7cb45a8588
+env_depl_hard 921121 ALWAYS_DIVIDE 0b7ae5a6d943e4480379dcb385d62414c1883ea625ad5d67894d9831c8334ee9
+env_depl_hard 921121 ALWAYS_NO_DIVIDE bbed3bbd1082b731b2d8803c1cbff0fe0902cf9c790e1c1bcd0c45228a8b54d4
+env_depl_hard 921121 FIXED_NCAP 77c93bc41b7b4110f53a049b634b24799a263cff3d33a9601811db2f8f6e7b87
+env_depl_hard 921121 FIXED_PERIOD 5b9db4731563c9183d6aad29252f9325b2e56b44859bfee42eff1d203a317f3d
+env_depl_hard 921121 FIXED_MIX 13b05e8535ffa4e586f8258c67a84d9e5086b52023140e3be69480c28fd204e6
+env_depl_hard 921121 ENV_ONLY 97e798e9b20a14abf685a058928bcefffe3791c179279a459da780f6b4db0a03
+env_depl_hard 921121 ORACLE_BODY bbed3bbd1082b731b2d8803c1cbff0fe0902cf9c790e1c1bcd0c45228a8b54d4
+env_depl_hard 921122 ALWAYS_DIVIDE 4e32346bb883755d8f39cb6d6fb218f074e00f2f305ebd5e033c6e6c0fa2a21b
+env_depl_hard 921122 ALWAYS_NO_DIVIDE 8c9db4e888ff38d8a4f021ab70967262a6b42651ad8b4e96e321a0eeac1e465d
+env_depl_hard 921122 FIXED_NCAP 4f1a969b593b28eb074a77121b91fad59966548b26f83e67db7b6df5eee6f013
+env_depl_hard 921122 FIXED_PERIOD ef7306d196f6b5dc75cc152272c0f78dc792172b68bac8e7f20082f782646ff1
+env_depl_hard 921122 FIXED_MIX 9d201af71efed2a5ad74c522a6bfa32652634e3bce85a79c7f0f289843483ba8
+env_depl_hard 921122 ENV_ONLY 9ae8a2c48a05df2321a1725eab091274384868f360c32b61efe8a892ee88e764
+env_depl_hard 921122 ORACLE_BODY 07697e122ebab0b3649f5bb3e86c45c3a0d0d63716ce4c2257a2eaa98537f594
+env_depl_hard 921123 ALWAYS_DIVIDE 91cc8661afcf3bd02cd41714e4e91e0fba345f06fb33fc159fdcdd572f33f6ae
+env_depl_hard 921123 ALWAYS_NO_DIVIDE e4211b43364f0729e659e55695e604d10d0cc5ddca494297e2126233019b50d7
+env_depl_hard 921123 FIXED_NCAP cdf41adb2f66c0e279b3261ba09596ba3410eb6a1d69d963d628fdd213fc5422
+env_depl_hard 921123 FIXED_PERIOD 62d7e45687fdaca05f44cc75fe6d8177eaa417e0ccc910f8a294a8d9c426a571
+env_depl_hard 921123 FIXED_MIX 586328e6afda956de28835480634f9c93ce7154f9acce1a594777d5658e17356
+env_depl_hard 921123 ENV_ONLY 782348f28d6f387c03821336a3bd9930ea13af8904aa22bc126964b673052b63
+env_depl_hard 921123 ORACLE_BODY e4211b43364f0729e659e55695e604d10d0cc5ddca494297e2126233019b50d7
+env_depl_hard 921124 ALWAYS_DIVIDE 2781bc0b681b1da28d6b0dac8dffe53052b63296e7cbd7bf6eb35c8d8024533e
+env_depl_hard 921124 ALWAYS_NO_DIVIDE 3973ab04aa93c39eff3b25cbcc6093d516bbd495cd0eee0c42cc43511c6b4180
+env_depl_hard 921124 FIXED_NCAP 7da1ccaafc7468aa27518221f2ec5630f73f5eceb6de2ebdad974eb9eab660f8
+env_depl_hard 921124 FIXED_PERIOD 3fc3fbf268381f3d07b565335afcaf399f6102fc1e4b1971b06e6ec8da2b8528
+env_depl_hard 921124 FIXED_MIX c16d13ebf35cc35a4e237ea2fb666df2e8a3925cdc44615a5db77d35447828da
+env_depl_hard 921124 ENV_ONLY ded5a79ef3a9366373b1225a5b7d0a5aac2b33f6208b0e3e4141ef049313494a
+env_depl_hard 921124 ORACLE_BODY 3973ab04aa93c39eff3b25cbcc6093d516bbd495cd0eee0c42cc43511c6b4180
+env_depl_hard 921125 ALWAYS_DIVIDE e8f9f0d39bddaeebfeab0abf40687cf09755458df4ba7412bacfe523d5b2c2c3
+env_depl_hard 921125 ALWAYS_NO_DIVIDE 2ef9e4b3d2f1576d2b4a302e97a051e7e56fd20556216fce10b626ad012c938d
+env_depl_hard 921125 FIXED_NCAP 5509eb20d0603c189a7400e48b10544846b01a911b9cfd93f19336cfb1744b78
+env_depl_hard 921125 FIXED_PERIOD 47a6078362e68e2b0ec5fbf234dd74fed4f7909873a9340d25525bb0b9421549
+env_depl_hard 921125 FIXED_MIX f092cc4a076c08de23bfca29d5936c11ce548c8d31048d3375d50cfd1fccdd6f
+env_depl_hard 921125 ENV_ONLY d434f6904d8db6b727ee5dc16acf9cc2ddfc21713a97d6253c885df01100630a
+env_depl_hard 921125 ORACLE_BODY 2ef9e4b3d2f1576d2b4a302e97a051e7e56fd20556216fce10b626ad012c938d
+env_depl_hard 921126 ALWAYS_DIVIDE ac8760eb9c28a2f8bccb0aecc48c54e8b1fc42e6d09dee7ab469cf182c0c4b43
+env_depl_hard 921126 ALWAYS_NO_DIVIDE 8f6b432a15c648c34bf9aa45c93fc22dc101421c9e8b98eeeefa779edcba53a6
+env_depl_hard 921126 FIXED_NCAP 68ea767899644d9c4de7f2db9a9b75129cffe7625d45c3ffb1e8bdec6f0e224c
+env_depl_hard 921126 FIXED_PERIOD fdee23553365d0f0fa3a5b2cc2205c994db1ffd362daf58d7d2efcd138030cb3
+env_depl_hard 921126 FIXED_MIX db31337d06df281e7a364e5d2329372e296245caee4313f340168605660bc88f
+env_depl_hard 921126 ENV_ONLY 832ae6086ca8a67e8d183026a47c4639348e6a4bafb26a3a4c42d290131fd124
+env_depl_hard 921126 ORACLE_BODY 8f6b432a15c648c34bf9aa45c93fc22dc101421c9e8b98eeeefa779edcba53a6
+env_depl_hard 921127 ALWAYS_DIVIDE 17b2351657f7ea975bb4fd6df6e88ff72b2c8072f98dab3ca1ff1606ffbd3a77
+env_depl_hard 921127 ALWAYS_NO_DIVIDE e529c326170d495e5571ae63aa081bb2f792c472ec295a4efb6b846a3449ed61
+env_depl_hard 921127 FIXED_NCAP 409fcdfbf8f7476bf13d7dd1119c9783a8e9ae3ffb3ad7ebfa10abd645ce0a95
+env_depl_hard 921127 FIXED_PERIOD 61807b7e1649369315a2ece817f2abcafb529f2ee16c8de35f70dda2276719b5
+env_depl_hard 921127 FIXED_MIX c4dd0e0f63ce6cd11cd61b0d5286c7238ed26af6f82ab42308981dd482e05778
+env_depl_hard 921127 ENV_ONLY 25c93e78621ed9b25f47c249b4f4ef0738a657644d4a6413bf48ddeff7cde92c
+env_depl_hard 921127 ORACLE_BODY e529c326170d495e5571ae63aa081bb2f792c472ec295a4efb6b846a3449ed61
+env_depl_hard 921128 ALWAYS_DIVIDE 7e754acb7f05487b9152edc623c138882d8113e45cb67f451cc054c3b6547a8e
+env_depl_hard 921128 ALWAYS_NO_DIVIDE 58bcefd3c69f3f7a358c2798e62a327ea7ede6a275a648994cd19f96edca4eef
+env_depl_hard 921128 FIXED_NCAP b0b3e965841fd86f1af68c0d0c9695b935c96c23c020dbfffce7d292af4ec02a
+env_depl_hard 921128 FIXED_PERIOD 19081d85b6eb716ac8c51e2f45cf981e780cb3caf3dd0169e48739a0bedc0c26
+env_depl_hard 921128 FIXED_MIX 841bf62e4b3c9c6bc6f6c49d775047783fd3be131a2b2b5690a8f18885c3fe68
+env_depl_hard 921128 ENV_ONLY 8b09de7e2b682669d23e9a7e0017c17758c25bde38f793772378dc07b5143687
+env_depl_hard 921128 ORACLE_BODY 58bcefd3c69f3f7a358c2798e62a327ea7ede6a275a648994cd19f96edca4eef
+env_depl_hard 921129 ALWAYS_DIVIDE 4b4f666dd0d8605a3e4054ab5826e627c96b6df33cbd6d9570ce1ad65ee94d03
+env_depl_hard 921129 ALWAYS_NO_DIVIDE cef7bd75c23ca8160dfeea31232c33cf14e1f00d019265a6800e181f96d7a0b2
+env_depl_hard 921129 FIXED_NCAP d50386082db4f86c0b9cca77388e74788e2500f3d44ec31985b91df9c4ecfac7
+env_depl_hard 921129 FIXED_PERIOD 294c60ea0e861bd5a395b0e1941e81d9e85410408713bd0549604554bd655cad
+env_depl_hard 921129 FIXED_MIX 957cc4a56fc7a9b24276fa125799c7a6f883c1b462d2452306d8230836d078f6
+env_depl_hard 921129 ENV_ONLY 25ab6131e31722349bffdf56180df4d87604d4f57bde83c01729d78892c2ba15
+env_depl_hard 921129 ORACLE_BODY cef7bd75c23ca8160dfeea31232c33cf14e1f00d019265a6800e181f96d7a0b2
+env_depl_hard 921130 ALWAYS_DIVIDE a38812c749a3fb04062190ab374cc47526440c28fa88605bc3bd9c10fdad2c94
+env_depl_hard 921130 ALWAYS_NO_DIVIDE 2af1f6b0f06b66645892c6388d7c5a2bfcf6cb243bdc49e2bb467572d2edd5ec
+env_depl_hard 921130 FIXED_NCAP d2d700c81b93bfaab5f9262233eeb1332262e86085a5def075f1f896f1feb8cb
+env_depl_hard 921130 FIXED_PERIOD 83db6ed2e82664716641fc2fdc714535c88bf05481841aa4b88b3eba0b5400c2
+env_depl_hard 921130 FIXED_MIX fb1fbbdd50147e3241f5d830debb3475c97b960aab537122b4f92ef3d824fd14
+env_depl_hard 921130 ENV_ONLY 78982ad2780bf5fab8040fe5d779da3a4aaa4c386af34dc7ce9d891097cf9d3c
+env_depl_hard 921130 ORACLE_BODY 2af1f6b0f06b66645892c6388d7c5a2bfcf6cb243bdc49e2bb467572d2edd5ec
+env_depl_hard 921131 ALWAYS_DIVIDE 1781224e7b51758b168b3e5711666ed8fc660b4c8ef12a240cbde46e862162ce
+env_depl_hard 921131 ALWAYS_NO_DIVIDE 3d33048b06739b6aff3f3665a326f4e67499c996896d8fe3f1b368c1b519f3d3
+env_depl_hard 921131 FIXED_NCAP 7253ed0923410d05d9c23451c6e0a4d1ea2bc887c6d9a6fb65a54cd7e88f4b17
+env_depl_hard 921131 FIXED_PERIOD 6c41c571f787d402744718beedfcb9db943b572f02d3f714527e0834b843d2b7
+env_depl_hard 921131 FIXED_MIX 3d33048b06739b6aff3f3665a326f4e67499c996896d8fe3f1b368c1b519f3d3
+env_depl_hard 921131 ENV_ONLY e771cd094b8a9be6366b4c923f7a3fa8244a5601a853a96ed56aa4183725275c
+env_depl_hard 921131 ORACLE_BODY 3d33048b06739b6aff3f3665a326f4e67499c996896d8fe3f1b368c1b519f3d3
+env_depl_hard 921132 ALWAYS_DIVIDE d36ab4e9193bd492128917ae40841f03c3c8ea66f4edcb3c1c545d4dcae1d95d
+env_depl_hard 921132 ALWAYS_NO_DIVIDE 641977c76be5606024d968b1217e231b903a076b47985299209ec09d5511a1ec
+env_depl_hard 921132 FIXED_NCAP b0055e2e2e23e0b5b201005d643d288ca1fc1ea94af965aac73815c4860b519a
+env_depl_hard 921132 FIXED_PERIOD 46077882a6e0f61864aaef097edc21bd34c930e39e1e8ad15aece5580d50e228
+env_depl_hard 921132 FIXED_MIX fda45673dd64d33c7ca8f084dc49f554f8f22c71fd37cd78dc7da8dd19df2039
+env_depl_hard 921132 ENV_ONLY 911e6bf9d4b5cdeed5f5461335bb664f2405d333f7a5f933bc8cb3e6eda786e4
+env_depl_hard 921132 ORACLE_BODY e57cd9b210b9a24041e616cf385d5c84e0b1bf7d52978802afa03d3722921f01
+env_stat 921133 ALWAYS_DIVIDE 6886b7c478fac0715b61e512324092ae8bd8709858b5cc4e1bdca4a31e82651d
+env_stat 921133 ALWAYS_NO_DIVIDE d17dfb7b573f84e85a607c46346e16b41f538a417fc03cc5d546afcf141676ab
+env_stat 921133 FIXED_NCAP f2abfe5d5797c7306b8799b33ac1cca216ccfdf29e9fd0bd026d734f3367a437
+env_stat 921133 FIXED_PERIOD aaec18e63dd0a55bd27ab2216bd6573891e66a4ab2e24b0191a1f43b6d1901c1
+env_stat 921133 FIXED_MIX 864290786b2156164df10757280c7d3881990ffa994dca9d378deffc88f8886e
+env_stat 921133 ENV_ONLY 49e42a3956abb55eef4aca2dc0fbd00fd51915a07bf769927606bd2c0f06071b
+env_stat 921133 ORACLE_BODY 1f3880bc20f899284f3ac3a90c16fcd7fb6810781a5f9b6a1a4d95f9fc355f7f
+env_stat 921134 ALWAYS_DIVIDE b233d92cc969f78440c18675cb548714f78c31760a3631d502362a62b76d0df9
+env_stat 921134 ALWAYS_NO_DIVIDE 1f48221feb2c7018d09ccd571c602a431c0d616638a69cf7083ef1ced6604341
+env_stat 921134 FIXED_NCAP bf7cc4328b78581f7cf44fa7cb290c7027caa4ca3bce44f2a4d4b6935ffe83b7
+env_stat 921134 FIXED_PERIOD 9797fe38671afa0c2a48c449296eb0fd2805aa89360a10767a34a2957fd59e38
+env_stat 921134 FIXED_MIX 2ab5635413fcd39f8501906fb7e972b34d1ac337ec75bc25fba0b5d01a5eb05b
+env_stat 921134 ENV_ONLY 624008ca8b50c6adcd97a7e0e87165778dd5e7970d1091dae52919f7b6e62708
+env_stat 921134 ORACLE_BODY cd98a07eb6c00f2b571712a282b165c92245076192f080c1bbee6a5805d3f1af
+env_stat 921135 ALWAYS_DIVIDE fd6e1ce8b4321d570c193c9c49043c5e0c35cb04d4376ab618bf1cacb39c7ca0
+env_stat 921135 ALWAYS_NO_DIVIDE 9ba00083ec5d06e91b8decf4459e6c2007e2795c28bcb58e862226a25817e756
+env_stat 921135 FIXED_NCAP 7e30da517be6d14f1a9957f7ff05c5910aed6da52c1c97cd4ba14a9681c744eb
+env_stat 921135 FIXED_PERIOD e4c2b9ea392766d45da959fc81683d9ba538447a674754ca9234800bef9733c7
+env_stat 921135 FIXED_MIX 9bf87e3b72bd608411921e64bf1b118aa6fa93da2fc6e3b7747208498aa73fe3
+env_stat 921135 ENV_ONLY a5ff713a27778e1228dc5fd0cffa8a8d13328ba374064accc83639318646b3b1
+env_stat 921135 ORACLE_BODY 089361ada9768a5cdac349a914ae1d5993e44badd1648370aff37651bad2b3b1
+env_stat 921136 ALWAYS_DIVIDE d9c0aac3821c2a1c1066341078f62a1bd6dfb9ad40d27841b2efe0a1f5266bfd
+env_stat 921136 ALWAYS_NO_DIVIDE 0dd003498a08ab12ca950c24d6b97afe3808c323ad284155e567741ddd65cf13
+env_stat 921136 FIXED_NCAP a3a0699750af804fd4097f8ad4ce716ac0dfb0eeed5fdedba6aea3c24fd156e3
+env_stat 921136 FIXED_PERIOD 7f96c2b9fd5795b654b2b166295ec63199d999eb69013c895953023a89729114
+env_stat 921136 FIXED_MIX f45f9359012d0e4484872125925424affbef90f127484426afd6a2170e95820d
+env_stat 921136 ENV_ONLY 04e0b310e7e922e8ff5839cfc77b59c6a1894f916aac47fbcddd6f3c25a60cc8
+env_stat 921136 ORACLE_BODY 88fea177fa3019958f3da5821f90398635f23596b5a99fe47b02b3002e959a6a
+env_stat 921137 ALWAYS_DIVIDE c9476d24a6016b940ee8089304b0d9984310367bc152f6227753415c465be35c
+env_stat 921137 ALWAYS_NO_DIVIDE 2db89e903b8cf7dc2086c5f6ca88af2ea7d3d2b54971dc5b5ea400fb7535b6ea
+env_stat 921137 FIXED_NCAP 8ed04a98f8039ced630137fda5220891534977153fbb55d5687a55740693e0bb
+env_stat 921137 FIXED_PERIOD f4a93b2455c7cd00dee2ecbae992641bdc154aed6c0c2e07fb22cafabb7bf17c
+env_stat 921137 FIXED_MIX 26eab20f9cee0ebb3919573d07bf4102f8c9fd6356d09de596e41ef927aab58a
+env_stat 921137 ENV_ONLY 5417228f39f4607a2e5dcf68ae66f41480d291995097c1abb49dd060fae0a358
+env_stat 921137 ORACLE_BODY fe9720ef75458ff05ca0e4333f728d615588f4d7f4305a6ba7fdd4d80fb25932
+env_stat 921138 ALWAYS_DIVIDE 4ac83d38822a667a2b00ca7eaee6811420ff003ca9f2ac54b413abb1015938f5
+env_stat 921138 ALWAYS_NO_DIVIDE c300826e151a257243db69d79d64d396d3291a63d47ced131bdb05af07e4e33c
+env_stat 921138 FIXED_NCAP 0f2c68df7261027bb4645e6da714ff0894fd1b9feff28ecacce1ab0839e349e7
+env_stat 921138 FIXED_PERIOD 940197cd6236ffa76272386477652544249eed83ab6e6a64a4243d917dbf7198
+env_stat 921138 FIXED_MIX 9f954861b622249f5912ba56797f8bfd48d7b7530fac8182a3769bdb39e9e8e9
+env_stat 921138 ENV_ONLY ad3b4a7af037f6e7f15fe765165c98aed65f67ff5148b4fce6f78ad4b71b93d0
+env_stat 921138 ORACLE_BODY 41ac9cabd0223540658ee1c6ad88174472f6b0295afd30b7b5f1e8985100ebbe
+env_stat 921139 ALWAYS_DIVIDE 6cc90bc964b7339cdcbabf524acf1a2fbcc82e551010e4fcb02ce82ea5ca627e
+env_stat 921139 ALWAYS_NO_DIVIDE f27db073f35f02cc337287f0ad3560415ce3a411d3bb07085a834520a59bd4ac
+env_stat 921139 FIXED_NCAP bd83cfc734664d0cd37c091fdc33ae398cd5300df14e7bb5a2923f53b10548a1
+env_stat 921139 FIXED_PERIOD 74a4c6d931478db6afe3ad8339b27e097203839601bea4e1c41ffd8b9a49d1d9
+env_stat 921139 FIXED_MIX 3c95aaef73f847bce076ca017abaf73253c0ace2e232993d42cb5dff7d399e92
+env_stat 921139 ENV_ONLY 7b66a6bd0054f79917e9d86b2f6f702d6aac95036314ea4feae0e94d5e0fea7a
+env_stat 921139 ORACLE_BODY c21a59656b3ca5676db1c04b7dd1daf1d6ec33756b4f106772d7083ba2b77b11
+env_stat 921140 ALWAYS_DIVIDE f5b2676ee69e55e24e3f4313011781234493496f832d599ec2ec212e19dbe9fb
+env_stat 921140 ALWAYS_NO_DIVIDE ce04e5077dcd07013cdbc44fb70697a4912548d0b464c95bd2c97079b35d8f83
+env_stat 921140 FIXED_NCAP 1b052515eff6b3bb11cddf3b3bc23b6719e8d48c9b8ddc118bae2b5539d7fc96
+env_stat 921140 FIXED_PERIOD b63e6994f977067de1b3850ea2a134ed2842a8b1bf12ad8cb8d073b9a8f5949c
+env_stat 921140 FIXED_MIX c9864643e0cf3d1f0cf5c573043dcdae6b0f05547ea0450bf44cc8c6c2a824a2
+env_stat 921140 ENV_ONLY afaceed3485e932c93301e2cec89b5ad4054909c8174894626f3ec44757aa7fa
+env_stat 921140 ORACLE_BODY 1b052515eff6b3bb11cddf3b3bc23b6719e8d48c9b8ddc118bae2b5539d7fc96
+env_stat 921141 ALWAYS_DIVIDE 2d1b35350cf973a7b319ecef571ece1bc81ab2e62a5d0aa4ac41ce9eb2451859
+env_stat 921141 ALWAYS_NO_DIVIDE 949a09f37398ce9a7c6b09403cd04222bcc126de50a4a62b103f35d3f9bae04f
+env_stat 921141 FIXED_NCAP f76fb66c79ab66c15dd683b22f7c7c8dda747c0dd983d7b434459069f548b7c5
+env_stat 921141 FIXED_PERIOD 40ad7c516c5e8e271467c2a5ddb4b6f535fac75dcbc4db454b1811ce7ec4f077
+env_stat 921141 FIXED_MIX 0819a52130b272d893e344af9b436f88a46240be69ad09b39b11fd7408b09023
+env_stat 921141 ENV_ONLY 99136294de965435b0951ede25089ddd181f47527f5b0f01a8f4460692113190
+env_stat 921141 ORACLE_BODY e39d0b6a1bcb60d6e2231d95ab310d701caa1199a9084cbd47cdf86abc9e5665
+env_stat 921142 ALWAYS_DIVIDE 6feb71ec528cbef92c05234f5fac70ca3d153e754e7a820db4a1e60049655f2a
+env_stat 921142 ALWAYS_NO_DIVIDE a4902ec1b51dbbbaba9e777196210e5fe51fae9f396ebd731e40abfe1576784c
+env_stat 921142 FIXED_NCAP be89b7886f18a693005555d45c302fc30e9b00f16803d3fc1043a27c05aec8b7
+env_stat 921142 FIXED_PERIOD efe5bca8e525e26da6ced6568f1a7af97c5c0a97a76ce76a27c97d3b1696d8db
+env_stat 921142 FIXED_MIX fe4fa913218eabde2946b2e1bf89579c99d2997b53629a9e9ba5fe8b86494209
+env_stat 921142 ENV_ONLY 716510b3d1155b355995fcc7e784c686c064a0195d96022e75530b26ec91fe57
+env_stat 921142 ORACLE_BODY 12b8202902b078ee258af4bb9ffe60ebf856e88634bd5ec06a1268cb156cd687
+env_stat 921143 ALWAYS_DIVIDE d16375fa4785f5da2600c9c58cfceb5901a5e35f806b887506fa7e4a90d0e22a
+env_stat 921143 ALWAYS_NO_DIVIDE fedf1034a301f7b95c2e99f4f10d7536fb39110de6eaa95a05ee3a41ec30d929
+env_stat 921143 FIXED_NCAP 24adb931e9d4904b61b41554115f28752d9fbea9dbda36cd8a1b82273cf0d63e
+env_stat 921143 FIXED_PERIOD 78b58f1df4a54372b16ed066b7f5d9ba2322113e6a8564ae975699b7d024b91d
+env_stat 921143 FIXED_MIX 3a22a31622a34716b4bf55d6a1bd205abaa9536b045fc073df67ad156ef86d4e
+env_stat 921143 ENV_ONLY 7dbf8b8907278fb0aaab77ff63f60fe163c3d8fdc8be5ca9ca2806097cfd0a8d
+env_stat 921143 ORACLE_BODY 915efeef95a95f3ae58cef06d0ead5774957fc40062202e9fd11c5592b450478
+env_stat 921144 ALWAYS_DIVIDE 4bda394c0a1753218d27cbe67bc470abdab48b29e3e12dda38d246c7e6b4e1dc
+env_stat 921144 ALWAYS_NO_DIVIDE c1158181aee4089b930244ff61325a7b5c0513b90ef7f4779699d617e7409b65
+env_stat 921144 FIXED_NCAP b11c4fff97c280d53a3d1f28af7d895ed7312ca8f33676e3ddb2bc239b423642
+env_stat 921144 FIXED_PERIOD 033a5db781a313429b5a5f7cf1b874e5f5bbd0e2894dbd11d10d9cb5a79acefa
+env_stat 921144 FIXED_MIX 59dc34f8d30a2ec98844a3c04543f384d01a50cc4a6ae81dc868cc7f516f2b96
+env_stat 921144 ENV_ONLY d629d0dd51cb190d12bcb5e6a946a14c53c713a229432d3895621b7675125666
+env_stat 921144 ORACLE_BODY 505f896e2eb075ced7551694d6940af75e0aef69824acdd723a434378daa23db
+env_stat 921145 ALWAYS_DIVIDE fa91855fff10aec0dae31e0de504a7fcdb8bdc5ceac5764dab84cab4049c6ee5
+env_stat 921145 ALWAYS_NO_DIVIDE 8436630929f8ee63cfe9b16e1fd9d5bf2dc63e28281991dd2dc3ad7a5e59dee9
+env_stat 921145 FIXED_NCAP 500ec45ea4c7b069f4e8f0f3d05ffc2696170625bb1cba528374a19795628f63
+env_stat 921145 FIXED_PERIOD 0c04e0af38a2b97e615672f8a3f886bdebaccf9e324e60b9dd7e97d4341cf6b8
+env_stat 921145 FIXED_MIX 869d324ba9db3623cb3606a70e101b72480f6eaad12eacce066a4b5e902c0d17
+env_stat 921145 ENV_ONLY 8fbfc2d993c1f45dd15f72d2cd0dc024cb3114471892df46a2461b76f375049d
+env_stat 921145 ORACLE_BODY 01b7a80f4f68b4da198dc4fb3d89f308ed164ea962e21b4df84155bfa1f76ba3
+env_stat 921146 ALWAYS_DIVIDE 3d637ec8740c39de5f3a583ad63a53b4562f7031109e45391ae7b71b008cc5ef
+env_stat 921146 ALWAYS_NO_DIVIDE c0dc1bc88ad02278308197c9f33bc47b79e65834e95e9feb7abfa0bdf26c01c8
+env_stat 921146 FIXED_NCAP 5d08cd8a3ab69bbe9ab0e88a17c840f2e12709aeedb198884901829b0afcbd98
+env_stat 921146 FIXED_PERIOD 3201b1dd02de2e2cb78e05acee3b587483acc751041857d96a2c2391523a5d46
+env_stat 921146 FIXED_MIX 8cecdf4658a20c6906b5a210ec59538b7e2443aca42184b88e9b5854a706479c
+env_stat 921146 ENV_ONLY e4344485c5ebd8bf4bf436189b138447894e3e9d2e0560074ad8126388296c8b
+env_stat 921146 ORACLE_BODY f187d204cefea36453794818698f98a92fa2cf906b390da0fb6c67e6bb7870aa
+env_stat 921147 ALWAYS_DIVIDE fcf2a80f15edb45c3478917f7e83ea730475640fefb72a372b4417b4f7389a8f
+env_stat 921147 ALWAYS_NO_DIVIDE 72a5b5912da8e13ec02bfa1f67d19cc2bea18e1934a943a5ba25f40cb6b98402
+env_stat 921147 FIXED_NCAP 8c4c4c814736e19747527f14e0276703b15fd715411d9c8beab76b930f0f9ea5
+env_stat 921147 FIXED_PERIOD 4948ccfa437b61c2e269421db8c3f35081bb254b2cd3dce69955b0c1337ab8db
+env_stat 921147 FIXED_MIX 5acab976096243f0ed156332e9f2581851ea5990b891475044f9a0e64bfb7639
+env_stat 921147 ENV_ONLY b6248926f519193dcea59cf411b4fcd51d2e9cdc9b8ab2e36a9334b57427c46a
+env_stat 921147 ORACLE_BODY ea6a28570376acee115575e897abc4a2034acbd276f0f62f195fbca9f1d4ff1f
+env_stat 921148 ALWAYS_DIVIDE bf1f333a49a7adc71e94402ea0dc4a208464953ba101e348a99ad61e3142d21a
+env_stat 921148 ALWAYS_NO_DIVIDE 4177f83e79116ec504a87f1d3ddfef19215ff7c2f2fd6840eeb672ea588b58ac
+env_stat 921148 FIXED_NCAP 0369b4156c3cfa9a2ba8363fd6e8cd39fa3a2b121133efe115f564133450f0e4
+env_stat 921148 FIXED_PERIOD f6791d58a1bee889d4a0d94d1fde546e1bbf3c321587573e19f77224d706f385
+env_stat 921148 FIXED_MIX 811fd3871c9fc1c60d661c7a403300a94348e3e53e478e6f1f8611355e88435a
+env_stat 921148 ENV_ONLY b5d55c81910779ac86963e8eadd5fcd2a3fbd479daa727a3ee99a569cb1a8959
+env_stat 921148 ORACLE_BODY 81315e64dbe298beafcaa9de3cf6320f252123335151e3ab34515f8d0dd2c85d
+elapsed 5847.6 s, nthreads 8

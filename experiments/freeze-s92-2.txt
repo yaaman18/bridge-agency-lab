@@ -1,0 +1,2 @@
+755329acb8d2128ce9769c9bf139ec004e6f7efc9617a27140907e4560f705e1  experiments/s92_2_structural_spore/predictions.toml
+36ee58c538cfed5a15defff32cb35bcaa67794927f083bdb58c56039eb0e287f  discussion/specs/S92-2-draft-structural-spore.md

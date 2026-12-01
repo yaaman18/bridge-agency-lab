@@ -1,0 +1,68 @@
+# S92-1 predictions (r2, 3-party S-R converged & frozen before implementation)
+# Spec: discussion/specs/S92-1-draft-divide-headroom.md (r2)
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-1"
+stage = "stage0b_divide_headroom"
+status = "frozen_r2"
+horizon_steps = 4000
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Selection seeds 921001..921024 and evaluation seeds 921101..921148 are consumed by S92-1 and MUST NOT be reused in Stage 1 or any later experiment."
+t_crit_df15_bonf6_95 = 3.0362832228
+min_practical_gain_delta = 10.0
+streak_update_order = "update_from_old_at_step_head_then_decide"
+rand_div_index_rule = "1-based rand_div_u64[exp_step + 1] (seed + 200_000)"
+
+[seeds.selection]
+env_depl = [921001, 921008]       # inclusive, 8 seeds
+env_depl_hard = [921009, 921016]  # inclusive, 8 seeds
+env_stat = [921017, 921024]       # inclusive, 8 seeds
+
+[seeds.evaluation]
+env_depl = [921101, 921116]       # inclusive, 16 seeds
+env_depl_hard = [921117, 921132]  # inclusive, 16 seeds
+env_stat = [921133, 921148]       # inclusive, 16 seeds
+
+[seeds.test_fixtures]
+smoke_nc = [929101, 929104]       # inclusive, 4 seeds (smoke / NC only)
+existing_repo_intersection = 0    # verified across 1,105 repo files
+
+[arms]
+controls = ["ALWAYS_DIVIDE", "ALWAYS_NO_DIVIDE", "FIXED_NCAP", "FIXED_PERIOD", "FIXED_MIX", "ENV_ONLY"]
+diagnostic = "ORACLE_BODY"
+candidate_budget = { ALWAYS_DIVIDE = 1, ALWAYS_NO_DIVIDE = 1, FIXED_NCAP = 12, FIXED_PERIOD = 12, FIXED_MIX = 12, ENV_ONLY = 16, ORACLE_BODY = 16 }
+candidate_order = "permissive_to_restrictive_fixed_index"
+selection_tiebreak = "first_candidate_index"
+
+[predictions.E0]
+description = "GD-1..GD-4 PASS (incl. b.perm==1:17, split non-leakage A/B, ENV_ONLY signature & B/N invariance, GD-1 born>=1), NC-D1..NC-D5 all 5 fail as expected, selection (24 seeds) deterministic, 336/336 evaluation runs valid, finite, deterministic on full 336-run reverse-order single-thread rerun, born_during_exp == cell_loss + N_end - N_start on all runs, censored_count reported per env"
+required_eval_runs = 336
+required_nc_count = 5
+determinism_check = "full_336_rerun_digest_match"
+
+[predictions.E1]
+description = "In env_depl evaluation seeds (16 seeds), ALWAYS_NO_DIVIDE outperforms ALWAYS_DIVIDE in mean survival steps (overcrowding and 0.8->0.4 halving cost dominates)"
+env = "env_depl"
+arm = "ALWAYS_NO_DIVIDE"
+baseline = "ALWAYS_DIVIDE"
+mean_delta_life_gt = 0.0
+
+[predictions.E2]
+description = "Under G-a (equal-weight mean of env_depl and env_depl_hard evaluation seeds), ORACLE_BODY achieves positive mean survival gain over ALWAYS_DIVIDE"
+metric = "G_a_two_env_mean"
+arm = "ORACLE_BODY"
+baseline = "ALWAYS_DIVIDE"
+mean_delta_life_gt = 0.0
+
+[predictions.E3]
+description = "Under G-a simultaneous 95% CI (Bonferroni over 6 controls, df=15, t_crit=3.0362832228), at least one control c in the 6 controls has LO(c) <= 10.0 (exact per-control breakdown reported descriptively)"
+metric = "G_a_simultaneous_95ci"
+exists_control_lo_le = 10.0
+
+[stage1_gate]
+description = "3-way Stage 1 progression gate (INVALID if E0 fails) on G-a (equal-weight mean of env_depl and env_depl_hard, 16 eval seeds each) with 6-control Bonferroni simultaneous 95% CI (df=15, t_crit=3.0362832228), delta=10.0, plus env_stat non-degradation"
+invalid_rule = "E0 fails"
+proceed_rule = "E0 passes AND for ALL 6 controls c, LO(c) > 10.0 AND env_stat non-degradation (mean_delta_life(ORACLE_BODY vs c) >= 0.0 for all 6 c AND censored_count(ORACLE_BODY) >= censored_count(ALWAYS_DIVIDE))"
+stop_redesign_rule = "E0 passes AND for AT LEAST ONE control c, HI(c) <= 10.0 (report explicitly whether HI(c) <= 0.0 or 0 < HI(c) <= 10.0)"
+hold_uncertain_rule = "E0 passes AND all other outcomes"

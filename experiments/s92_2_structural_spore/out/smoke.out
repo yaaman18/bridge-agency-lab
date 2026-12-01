@@ -1,0 +1,25 @@
+S92-2 smoke (spec r2, test seeds 929201..929204 only). phenomenal_claim = :not_certified
+frozen92_2: OK (freeze-s92-2.txt 2 lines, 2 frozen + 7 unchanged SHA-256, predictions.toml constants)
+GS-1 PASS (bridge_candidates = 2, bridge_rejected = "the remainder is disconnected (a bridge cell would be cut)", test_seed_settlements_checked = 16) (17.5 s)
+GS-2 PASS (settlements_ok = 3, q_095 = 95, boundary = :port_boundary_deferred, boundary_plus_cellB = "SETTLE-4:") (0.7 s)
+GS-3 PASS (empty0_runs = Tuple{Int64, Int64, Bool}[(929201, 1, 1), (929202, 1, 1), (929203, 1, 1), (929204, 1, 1)], no_forage = Any[(tag = "EMPTY_0 wires, env_stat drive", max_cells = 6, living_steps = 85, died_at = 84), (tag = "STD_22 wires, (0,0) drive", max_cells = 6, living_steps = 54, died_at = 53)], shuf22 = Tuple{Int64, @NamedTuple{n::Int64, CC::Int64, CM::Int64, RM::Int64, RC::Int64, MC::Int64, MM::Int64, to_R::Int64}}[(929201, (n = 22, CC = 4, CM = 1, RM = 7, RC = 7, MC = 2, MM = 1, to_R = 0)), (929202, (n = 22, CC = 4, CM = 1, RM = 7, RC = 6, MC = 2, MM = 2, to_R = 0)), (929203, (n = 22, CC = 4, CM = 0, RM = 7, RC = 9, MC = 1, MM = 1, to_R = 0)), (929204, (n = 22, CC = 4, CM = 1, RM = 5, RC = 7, MC = 3, MM = 2, to_R = 0))]) (1.4 s)
+GS-4 PASS (death_a = (detect = 0, live = 0, cut = 0), death_b = (detect = 1, live = 0, cut = 0), div_born = 187, nodiv_born = 0, std22_parent_emitted = [(929201, 1), (929202, 1), (929203, 1), (929204, 1)], engine_identity_steps = 50) (2.6 s)
+GS-5 PASS (pairs = 12, nthreads = 12) (5.9 s)
+GS-6 PASS (invalid_cases = 17, stop_redesign_cases = 3, gate_cases = 9) (8.7 s)
+smoke pairs (arm seed parent_emitted parent_emit_step germinated child_reproduced reach child_dead deferred digest):
+  STD_22 929201 1 0 true true 64 false 0 a6a167c7128b91e5f2bf879f2e4443c04f4294f37ee2ffabc0a2e652000f549b
+  STD_22 929202 1 0 true true 52 false 0 c3ee2ad6d5928e528a58bf88b87c8e1d6f3580fa32aba73bd2880d6695663581
+  STD_22 929203 1 0 true true 79 false 0 89147670e9b22f92f8fc37df37b68b505b7c5f6106b8dd1442247fdf3465a724
+  STD_22 929204 1 0 true true 106 false 0 41b0ccfbe1b1dc90726993f9b3d6402b194b4c848cd474d572602376d3e04f3d
+  EMPTY_0 929201 1 0 true false -1 true 0 02af9b2c7bd83be452e92ab9d93bec40c23a0cdec80fb4c245e0406326ddda09
+  EMPTY_0 929202 1 0 true false -1 true 0 c96f3d7732398c16a3087262f53af326b05291dbebd3e5850b20307bc71a380e
+  EMPTY_0 929203 1 0 true false -1 true 0 8ca7b287132c4dddeb933a4ae33ad781c6c06652e97c94d5ee460965bbcdf78d
+  EMPTY_0 929204 1 0 true false -1 true 0 30929056308d207f19ea6b3394abdcd01763746341cd4ea8ab8080132a8cbb20
+  SHUF_22 929201 1 0 true false -1 true 0 c1c1f58ff5e5c85bfe7ea428fd0612342580c4efc3ce4ef78b5cf38ab1306ef7
+  SHUF_22 929202 1 0 true false -1 true 0 45b7492e54997b78f04337103fe6e87b16622626a37404288a4f49fd9b31a078
+  SHUF_22 929203 1 0 true false -1 true 0 0bbaad967efff3cacf71aea9dbb05b77e0dd142898ff5b2434c52e2b4fb12cf0
+  SHUF_22 929204 1 0 true false -1 true 0 a82cc174bec2cf6677798fe23a66ea0bf359ab3a2b313b684d5051b3aa81b12a
+BO_CUR states computed: 4 (cache key (seed, b3533741b51ec92d...))
+script_sha256 run=f395258981c8b06808b33d0fbbbadcda9ae383e644dfddbda00fe114091b91c3 nc=5e407f846cd4af3fd1e19da2eca182a78a1c80a5dacc9196ff5222207c7883d1
+elapsed 38.2 s, nthreads 12
+smoke: GS-1..GS-6 PASS

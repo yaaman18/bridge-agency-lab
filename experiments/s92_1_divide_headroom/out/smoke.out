@@ -1,0 +1,13 @@
+S92-1 smoke (spec r2, test seeds 929101..929104 only). phenomenal_claim = :not_certified
+frozen92_1: OK
+SMOKE_REP: ALWAYS_DIVIDE; ALWAYS_NO_DIVIDE; FIXED_NCAP[6] N_pre < 16; FIXED_PERIOD[4] exp_step % 5 == 0; FIXED_MIX[5] u_div < 0.5; ENV_ONLY[3] E2:pos; ORACLE_BODY[3] B_MIN min_B >= 0.5
+GD-1 PASS (runs = 4, steps = 1200, born_during_exp = [3, 19, 4, 19])
+GD-2 PASS (runs = 42, steps = 10473, worst = 9.316636351286434e-11)
+GD-3 PASS (runs = 16, always_divide_born = [3, 19, 4, 19, 8, 14, 4, 20], no_divide_N_drop = [7, 4, 6, 2, 8, 3, 6, 3])
+GD-4 PASS (signature = "eval_env_only(Int, NTuple{6,Bool}, Int)", known_inputs = 3, body_pairs = 48, nonleak_A_runs = 84, nonleak_A_envs = (:env_depl, :env_depl_hard, :env_stat), nonleak_A_g50_changed = 56, nonleak_A_final_changed = 56, nonleak_B_runs = 84, nonleak_B_udiv50_changed = 12, nonleak_B_mix_allow_changed = 12, recompute_runs = 420, recompute_steps = 104730, recompute_allow_true = 39856, det_runs = 84, nthreads = 4)
+KC-guard PASS (synthetic records, alive_steps == 0 throws in kc_per_step_checked and pooled_kc_per_step_checked) (zero_run_throws = true, zero_run_kc_throws = true, pooled_zero_throws = true, pooled_allzero_throws = true, nonfinite_throws = true, positive = 0.125, pooled_with_zero_run = 0.125)
+DEATH-path PASS (I-R P2: (a) dead / (b) empty at exp_step 0, (c) env_depl_hard 929101 200 steps; SMOKE_REP) (dead_runs = 7, empty_runs = 7, dying_runs = 7, dying_alive_steps = [148, 152, 148, 148, 148, 148, 152], decide_and_live_calls_on_detection = 0, always_divide_vs_s91b_bed = "identical (env_depl_hard 929101, 200 steps)")
+PRECHECK PASS (I-R P1/P3: in-memory NC logs, temporary record file, gates stubbed) (missing_nc_d5 = "E0: MISS + stage1_gate: INVALID recorded, stopped", missing_file = "recorded", read_io_error = "recorded", gate_failure = "recorded", sha_rejected = ["extra duplicate line", "extra wrong line", "one line missing", "swapped order", "wrong SHA replacing"])
+script_sha256 2f204306a51b1c1491d9867db71a40225151253c12e0c0be29947e20df5a8ca1  experiments/s92_1_divide_headroom/s92_1_run.jl
+script_sha256 bc9719054e9f5d22462ac3e3ad656347d0123da94a16557de323dc8c05818fbd  experiments/s92_1_divide_headroom/neg_controls.jl
+elapsed 263.6 s, nthreads 4

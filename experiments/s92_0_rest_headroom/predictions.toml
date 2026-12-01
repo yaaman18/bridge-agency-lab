@@ -1,0 +1,66 @@
+# S92-0 predictions (r3, 3-party S-R converged & frozen before implementation)
+# Spec: discussion/specs/S92-0-draft-rest-headroom.md (r3)
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-0"
+stage = "stage0_rest_headroom"
+status = "frozen_r3"
+horizon_steps = 4000
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Evaluation seeds 920001..920024 are consumed by S92-0 and MUST NOT be reused in Stage 1 or any later experiment."
+positive_seed_rule = "strict_gt_zero (delta > 0; delta == 0 is NOT counted as positive)"
+env_stat_drive_fn = "AdapterAUEATabLMem.env_drive(:env_stat, s)"
+gh4_future_nonleak_seeds = "test_fixtures_only (929001..929004)"
+
+[seeds]
+env_depl = [920001, 920008]       # inclusive, 8 seeds
+env_depl_hard = [920009, 920016]  # inclusive, 8 seeds
+env_stat = [920017, 920024]       # inclusive, 8 seeds
+test_fixtures = [929001, 929004]  # inclusive, 4 seeds (smoke / NC only)
+existing_repo_intersection = 0    # verified across README.md, discussion/**/*.md, experiments/**/*.{jl,toml,txt}
+
+[arms]
+fixed = ["ALWAYS_FORAGE", "ALWAYS_REST"]
+oracle_thr = ["ORACLE_THR_1", "ORACLE_THR_2", "ORACLE_THR_3", "ORACLE_THR_4", "ORACLE_THR_5"]
+reference = ["ZERO_MCOST_REF"]
+oracle_best_tiebreak = "smallest_k"
+oracle_best_bias_note = "ORACLE_BEST and ORACLE_SEED_MAX are post-hoc descriptive summaries; all k in 1..5 are reported."
+
+[predictions.E0]
+description = "GH-1..GH-4 PASS, NC-H1..NC-H5 all 5 fail as expected, 192/192 runs valid, finite, deterministic on full 192-run rerun, and censored_count reported for every environment (including env_stat)"
+required_valid_runs = 192
+required_nc_count = 5
+determinism_check = "full_192_rerun_digest_match"
+report_censored_count = true
+
+[predictions.E1]
+description = "In env_depl, ORACLE_THR_1 gives a small positive mean survival gain over ALWAYS_FORAGE"
+env = "env_depl"
+arm = "ORACLE_THR_1"
+baseline = "ALWAYS_FORAGE"
+mean_delta_life_gt = 0.0
+mean_delta_life_lt = 30.0
+
+[predictions.E2]
+description = "In env_depl, at least one single k in 1..5 simultaneously achieves mean_delta_life(ORACLE_THR_k vs BEST_FIXED) >= 10.0 AND positive delta on >= 6/8 seeds"
+env = "env_depl"
+candidate_arms = ["ORACLE_THR_1", "ORACLE_THR_2", "ORACLE_THR_3", "ORACLE_THR_4", "ORACLE_THR_5"]
+baseline = "BEST_FIXED"
+same_k_required = true
+mean_delta_life_ge = 10.0
+positive_seeds_ge = 6
+
+[predictions.E3]
+description = "In env_depl, ZERO_MCOST_REF gives mean_delta_life > 0.0 over ALWAYS_FORAGE; kc_paid_total, kc_paid_per_step, and forget_resets are reported across all 8 arms (cumulative KC difference across unequal-lifetime runs does not by itself identify KC-induced life gain)"
+env = "env_depl"
+arm = "ZERO_MCOST_REF"
+baseline = "ALWAYS_FORAGE"
+mean_delta_life_gt = 0.0
+report_kc_and_forget_breakdown = true
+
+[stage1_gate]
+description = "3-way Stage 1 progression gate using achievable ORACLE_THR_1..5 vs BEST_FIXED (ZERO_MCOST_REF is a modified-cost reference arm only)"
+proceed_rule = "env_depl has a single k in 1..5 with mean_delta_life >= 10.0 AND positive_seeds (delta > 0) >= 6/8"
+stop_redesign_rule = "in BOTH env_depl and env_depl_hard, every k in 1..5 has mean_delta_life <= 0.0"
+hold_uncertain_rule = "all intermediate outcomes (report per-k SE, BEST_FIXED choice, ZERO_MCOST_REF, kc_paid_per_step, censored_count for user decision)"

@@ -1,0 +1,24 @@
+frozen91b: OK (experiments/freeze-s91b.txt 2 entries; bed_mem.jl, mem_core.jl, core/one_life.jl unchanged)
+sha256 adapter_aue_a_tabl_mem.jl a35f87830c4ca41330e9276cfc3bd9bc5b2fc4fea1339225b89efb16eda576f5
+sha256 s91b_run.jl edc41cffeda00bf88971271bb9cc9b9236eaf6d75535e9e36da961a77b2a214a
+sha256 neg_controls.jl 828c6d42a4ae60351c8c3f06788bc994de72e9f89f3746a38a7a77899b94e6a4
+sha256 species_aue_a_tabl_mem.toml 17bc6d9965c0c4185da6e8610cb8a46f109abcf1f655c52d7cdd696b25962a55
+sha256 ../s91_aue_memory/bed_mem.jl ea1655664630d955f1616055d4eadb7ee8b0c4e552722832008986606c32451a
+sha256 ../s90_l2l_trm/mem_core.jl e09341e7dfd0e8c93d935c754f169b061c5a592ecf9886b9000a8d75f4d07a08
+sha256 ../../core/one_life.jl c61c5a2152e47c9bb8555e4ed91e815255ebbf2560bf456d6faa1f9943fb6044
+NC-M1a gate=GB-M1 expected=MemoryAccountingViolation containing "memory surplus bytes not zero" got: MemoryAccountingViolation: memory surplus bytes not zero => ok (34 s)
+NC-M1b gate=GB-M1 expected=ErrorException containing "memory read on C_spec = 0" got: GB-M1 C0_B8: memory read on C_spec = 0 at step 0 (ops 16) => ok (14 s)
+NC-M1c gate=4-seam expected=ErrorException containing "AUE-B per-step digests differ from direct NestingCPCC" got: 4-seam: AUE-B per-step digests differ from direct NestingCPCC => ok (9 s)
+NC-M2a gate=bed_mem (GB-M5 run) expected=MemoryAccountingViolation containing "(fictitious payment)" got: MemoryAccountingViolation: paid 0.004000000000000115 > body decrease 0.0 (fictitious payment) => ok (1 s)
+NC-M2b gate=bed_mem (GB-M5 run) expected=MemoryAccountingViolation containing "reported port delta" got: MemoryAccountingViolation: reported port delta 0.0039999999999054126 != measured 0.0 => ok (1 s)
+NC-M2c gate=bed_mem (P2Only, kept 0) expected=MemoryAccountingViolation containing "memory_upkeep_paid 1.0 !== verified 0.0" got: MemoryAccountingViolation: memory_upkeep_paid 1.0 !== verified 0.0 => ok (1 s)
+NC-M3 gate=GB-M4 expected=ErrorException containing "!= S90 definition" got: GB-M4 perm: ctx_key 3 != S90 definition 19 at step 1 => ok (8 s)
+NC-M4 gate=bed_mem (GB-M5) expected=MemoryAccountingViolation containing "(unpaid holding)" got: MemoryAccountingViolation: slot_paid_lo length 0 != kept 2 (unpaid holding) => ok (3 s)
+NC-M5 gate=GB-M6 expected=ErrorException containing "GB-M6: executed patch" got: GB-M6: executed patch C130 2 (acts [2]), C0_B8 2 (acts [2]); expected 2 / 1 => ok (6 s)
+NC-M6 gate=bed_mem is_alive (GB-M5 run) expected=MemoryAccountingViolation containing "alive judgement false disagrees with body cells" got: MemoryAccountingViolation: alive judgement false disagrees with body cells (9) at step 0 => ok (1 s)
+NC-M7a gate=bed_mem digest_excl_settle (GB-M5 run; TabL array, after the circuit sub-case) expected=MemoryAccountingViolation containing "Phase 2 wrote outside {body balances, port, memory}" got: MemoryAccountingViolation: Phase 2 wrote outside {body balances, port, memory} at step 0 => ok (1 s)
+NC-M7b gate=bed_mem digest_excl_settle (GB-M5 run) expected=MemoryAccountingViolation containing "Phase 2 wrote outside {body balances, port, memory}" got: MemoryAccountingViolation: Phase 2 wrote outside {body balances, port, memory} at step 0 => ok (1 s)
+NC-M8 gate=bed_mem mem_pre == mem_init (GB-M6 run) expected=MemoryAccountingViolation containing "Phase 1 wrote the memory bytes (early write)" got: MemoryAccountingViolation: Phase 1 wrote the memory bytes (early write) at step 0 => ok (1 s)
+NC-M9 gate=GB-M6 (production Phase 1 M -> K, trajectory reconstruction) expected=ErrorException containing "GB-M6: M -> K" got: GB-M6: M -> K: TabL at step 320 != the reconstruction from the recorded (k, a_t, Y_t) (memory kept 1) => ok (5 s)
+time: 86 s, threads 1
+negative controls: all 14 failed at their intended gates

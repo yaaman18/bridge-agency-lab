@@ -853,3 +853,15 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - **L5B-5**: 独立種子区画 `910101..`（未使用主列 `1600–1617`, `2860–2899` 非接触）、3 環境（定常・季節反転・枯渇ストレス、全 5 容量同一種子ペア比較）。
 - 元に戻す方法: `experiments/s91_aue_memory/`・`specs/S91a-draft-aue-memory.md`・`freeze-s91a.txt`・本項を削る（既存コード・凍結資産へ影響なし）。
 - ユーザー: 承認済み（2026-11-28）。commit はしていない。
+
+## #92 L5 `(β)` 第 2 段（S91b: オンライン学習器 `TabL(FGT)`＋`[memory]` 閉ループ統合、`D-S91B-ONLINE-LEARNER-MEM.md` r3、承認票 S91B-1〜S91B-5）（2026-11-29、ユーザー「承認するからやって」）
+- 種別: 新規隔離実験系（`experiments/s91b_online_memory/`）の仕様設計・資源予算・4 環境・独立種子区画の承認（`~/bridge-protocol`・`core/`・`rust/`・`formal/`・`experiments/aue_seam/`・`experiments/onestep/`・`experiments/s90_l2l_trm/`・`experiments/s91_aue_memory/`・S64〜S69 凍結資産は一切非変更）。
+- 経緯: S90・S91a 成果の commit & push（`65c67b2`）後、3 者並列 D-round 3 往復（Round 1 `.codex-turns/20261128-231233-medium.jsonl` / `.claude-turns/20261129-080528-medium.json` → Round 2 `080948` → Round 3 `081125`/`081126`、両者 `ALL ACC`・`BLOCK 0`）を経て `D-S91B-ONLINE-LEARNER-MEM.md` r3 を確定 → ユーザー承認票 S91B-1〜S91B-5 全承認。
+- 決めたこと:
+  - **S91B-1**: 技能層 $K$ = 既存 `TabL(FGT)`（`λ = 1 - 1/2000`, `α = 1.0`, `clip [1/200, 199/200]`, 130 鍵）＋無変更 `mem_core.jl`（`R-MID`/R1/`K-UNIQ-CLEAR`/D1）。主張射程は「時間スケール補完」に限定し、負対照 `NC-M9`（`M → K` リークゼロ）を追加。
+  - **S91B-2**: 案 2a（`TabL` は `λ` 減衰のみ・`K_win` リセットなし・追加実引落なし、全容量共通、`C0_B8 ≡ FGT` ビット一致）。#89・r7 §1.1.2 に基づき U-SP1a 実維持費検証の射程を `[memory]` 増分 $M$ のみに厳密限定。
+  - **S91B-3**: `ctx_key(old, exp_step)` を `ops_pred` に計上、`C0` のメモリ演算は厳密 `0`。毎選択歩 `ops_pred <= 1024` 関門（S91a 同一 `ops_per_step = 6_000_000`・無変更 `bed_mem.jl`）。死亡歩の選択歩も Phase 1 末尾で `TabL` 1 回更新し最終ダイジェストへ含める。
+  - **S91B-4**: 4 環境構成（`STEPS = 4000`）：駆動式 S91a 同一 3 環境（`env_stat`, `env_rev`［準ヌル対照］, `env_depl`）＋新規 `env_dwell`（`T_SHIFT = 2000`, `(5,0)/(0,5)` 両半共通, `L_LONG = 200 → L_SHORT = 5`、両半 `(5,0)` 開始）。環境レベル事前凍結ガード（`C0_B8` 12 種子プール `min_n >= 20`, `Σw|Δp|/Σw >= 0.10`、切替後 `over > 0` `< 2/12` 種子）。E3 主判定は `env_dwell (s >= 2000)` `C130` ヒット歩の `seed-equal ΔBrier < 0`（`pooled`・`|R_hit| >= 5` 感度行・全 20 セル表併記）。
+  - **S91B-5**: 新規隔離 `experiments/s91b_online_memory/`、完全新規独立種子 `910201..910248`（48 種子・240 ラン）、5 容量 `{C0_B8, C0_B9, C1, C2, C130}`（最良 $C$ 採択禁止 #89）。
+- 元に戻す方法: `experiments/s91b_online_memory/`・`specs/S91b-draft-online-memory.md`・`freeze-s91b.txt`・本項を削る（既存コード・凍結資産へ影響なし）。
+- ユーザー: 承認済み（2026-11-29）。commit はしていない。

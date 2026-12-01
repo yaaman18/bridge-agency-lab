@@ -1,0 +1,218 @@
+PASS NC-M1..NC-M9: 14 negative controls failed at their intended gates (out/neg_controls.out; SHA-256 of adapter_aue_a_tabl_mem.jl / s91b_run.jl / neg_controls.jl / species_aue_a_tabl_mem.toml / ../s91_aue_memory/bed_mem.jl / ../s90_l2l_trm/mem_core.jl / ../../core/one_life.jl = files on disk)
+PASS 4-seam static: bed_mem.jl contains 0 of the 16 species tokens (incl. TabL, FGT)
+PASS 4-seam regression: unchanged adapter_aue_b.jl 120 steps = direct NestingCPCC at every step (full theta), deterministic, replay_from_audit equal, 1-character tamper rejected
+PASS 4-seam ports / species boundary: undeclared input (both paths) / output ports and disallowed organs (both paths) rejected; allowed variants pass
+PASS 4-seam budget / dormancy: per-step, instantaneous-rate and rolling-3600 s-window (low-window spec: 3 steps pass, step 4 rejected) overruns rejected; free dormancy rejected (run and load); paid dormancy passes
+PASS 4-seam absorbing death: Runaway (seed 919201) dies at step 37, 0 commits after death, replay equal; post-death and death-step spores rejected; pre-death spore -> lineage child
+PASS 4-seam shared medium: valid split passes, double spend (3 + 3 > 5) rejected, stripped event_ref breaks the chain
+PASS 4-seam [memory] schema: 8 invalid tables rejected at load, the 5 capacity texts parse (B, C_spec), species id / organ / mapping_spec_hash = SHA-256(MAPPING_SPEC) (206034ba557f), a wrong hash rejected at adapter load, [memory] on a single-phase adapter rejected
+  (4-seam 24 s)
+PASS GB-M0 frozen91b: freeze-s91b.txt = exactly the 2 entries (predictions.toml, S91b-draft-online-memory.md), SHA-256 match; unchanged includes bed_mem.jl (ea1655664630), mem_core.jl (e09341e7dfd0), core/one_life.jl (c61c5a2152e4)
+PASS GB-M0 seeds: 910201..910248 (48 = 4 x 12) disjoint from S91a 910101..910136, 1600:1617, 2860:2899, S91a test 919001..919099 and the S91b test block 919201..919210; textual scan of 392 experiment sources outside s91b_online_memory/ (197 seed-like literals / ranges): none meets either block
+PASS GB-M0 BO_CUR: all 48 seeds alive after the 800 BO_CUR steps (t = 800); no environment drive and no other quantity of these seeds is computed in smoke
+PASS GB-M0 rand_u64: (910201, s=0) = 0x8aa4f6764874f088 = independent mulberry32 (all 4000 steps equal); u lag-1 acf1 = -0.00819709 (|acf1| < 0.1)
+  (GB-M0 4 s)
+PASS GB-M1 C0_B8 / C0_B9 = memoryless reference (onestep.jl _live_aue + independent S72-text TabL(FGT) + U4) at every step of 1000 (seed 919201 env_stat): life + TabL bytes (rng state, balances, pools, 264 + lam), ctx_key, p_f32, 359 draws and patches, death step nothing, final digest; memory bytes 8 / 9 x 0x00, memory read / write / settle ops 0; ops (16, 24, 8, 5, 272) = 325 on every drawn step
+PASS GB-M1 death on a drawn step (seed 919201, body B = 0.21, A = 0): dying live step 1 (drawn, body empty after it), TabL updated once there (= reference), 2 updates = 2 drawn steps (no duplicate, none missing), life + TabL bytes = reference at every step, C0_B8 = C0_B9; the next step head detects the death without update or draw
+PASS GB-M1 boundary at 7 drawn steps (pi1 in 0.458318..0.553571): u == Float64(pi1) -> patch 2, u = Float64(pi1) - 2^-53 -> 1 (rand_u64 through Phase 1), hook u = prevfloat -> 1 / nextfloat -> 2; pi_u4(0, 0) = (0.5, 0.5)
+PASS GB-M1 ops by component (codex P2): ctx_key 16, predict_c 24 (3 keys, = reference p_base64, Float32 p_f32), pi_u4_c normal 8 / zero 2, draw 5, update_c 272 (3 keys x 4 (a, Y), = reference, input unchanged); hook + update totals 325 (normal) / 319 (zero branch fixture) <= OPS_PRED_WORST = 1024; every drawn step of both runs (16, 24, 8, 5, 272); no FMA / contract / fast flags in the LLVM IR of predict_c, update_c, pi_u4_c
+PASS GB-M1 pred_bytes (codex P2): TabL with lam and 264 distinct finite values: 2121 bytes = tag 0x02 + LE lam + LE n, n1, rn, rn1, equal to the independent shift-built bytes at all 2121 positions
+  (GB-M1 22 s)
+PASS GB-M2 BigFloat precision (P1): Julia 1.11.6: the do-block precision setter is process-global (another task sees 64); precision setter calls: bed_mem.jl 1 (load-time global 2400), adapter 0; guard rejects a lowered default (256: "precision downgraded"); 512 concurrent verify_memory_settlement + total_matter calls on 8 threads (8 used; N = 576, kept = 130) equal the single-threaded result bit for bit, every bound / loss at precision 2400, default unchanged
+PASS GB-M2 depletion (seed 919202, C130 x 130 slots, one body cell B = 1.0): upkeep_evicted = 23 over 6 alive steps (death at 6); every step passed the bed's two-phase checks (min bound - loss = 1.022e-12)
+PASS GB-M2 positive control (N = 576, B_i in [10, 100], kept = 130, port 300.0): passes verify_memory_settlement; bound 7.585e-12, loss 6.466e-12 (cell side exact_E - paid 0.000e+00, port side paid - port_delta 6.466e-12), bound - loss 1.119e-12; every cell's decrement B_pre - B_post exact in Float64 (Sterbenz) 576 / 576
+PASS GB-M2 leak rejected: kept = 1, port_pre = 1099511627775.998, port_post = 1099511627776, leak = 0.001: bound 2.441e-04, clean loss 4.688e-05, margin = leak - bound = 7.559e-04
+PASS GB-M2 leak rejected: kept = 130, port_pre = 1099511627775.7461, port_post = 1099511627776, leak = 0.05: bound 3.174e-02, clean loss 6.094e-03, margin = leak - bound = 1.826e-02
+PASS GB-M2 leak rejected: kept = 130, port_pre = 300, port_post = 300.25999999999385, leak = 1.0e-10: bound 7.394e-12, clean loss 6.150e-12, margin = leak - bound = 9.261e-11
+PASS GB-M2 port 2^40: (a) ends at prevfloat(2^40) and (b) ends at 2^40 pass; (c) nextfloat(2^40) and (d) prevfloat(2^40) + paid -> InvalidResourceError -> RunInvalidError (run invalid), pre-Phase-2 state bit-identical (mid_intact), input state unchanged
+  (GB-M2 6 s)
+PASS GB-M3 famine death (seed 919203, C2, 2 slots, B = 0.22, A = 0, drive (0, 0)): death at step 2 with kept = 2; paid === 0.0, port_delta === 0.0, settle / write ops 0, B_post == B_pre, port_post === port_pre, outflow_post === outflow_pre, mem_post == mem_pre, TabL bytes unchanged by Phase 2 (independent Phase 1 snapshot, full state digest equal); 0 steps and 0 commits after death
+PASS GB-M3 port outflow (P2): 2 settling steps outflow_post === outflow_pre + memory_port_delta; outflow + 1.0 on the death step rejected ("MemoryAccountingViolation: dead step: port outflow changed (93.6706849..."); outflow + 2^-20 on a settling step rejected at step 0
+  (GB-M3 1 s)
+PASS GB-M4 ctx_key = S90 definition (old = receptors after step s-1, R1IDX (1,2,3,4,7,8), s = 0 -> 64) on every drawn step (seed 919203, the first test seed with old != nw steps on both traces; 2 earlier test seeds checked, ctx_key equal there too): b.perm 9 steps (8 with old != nw on the packed bits), cross!(b.perm) 10 steps (5)
+PASS GB-M4 no future leak: 36 drawn Phase 1 variants with rewritten pools (33 with another current y) at 6 hit steps and 4 current-y vectors on the hook: ctx_key, TabL p_base64 / p_f32, p_pre, pi, drawn patch and the pending (p_pre, p_OFF) bit-identical
+PASS GB-M4 Y_t boundary: natural y[a_t] > 0 & take == 0 steps: 0 (unreachable with executed = drawn); fixture step 13 (pools: DET patch 2 y = 0, drawn patch 1 y = 5; executed = DET): Y_t == true and take == 0.0 recorded separately; production adapter on the same state: executed = drawn, take 0.1 > 0; Y_t == (y[a_t] > 0) on every drawn step
+PASS GB-M4 harvest on every alive step: 16 non-drawn steps with take > 0; 8 of them rerun with drive (0, 0): pool_post === pool_pre - take per patch (life's own pools); take_all = take1 + take2 on every step; total take 28.4 over all steps vs 27.28 over drawn steps only
+PASS GB-M4 p_OFF === p_f32[a_t] before Y_t: on 319 drawn steps p_base64 / p_f32 = the independent reference prediction from the state before the step, the pending write carries the same Float32 bits (C130), TabL updated = reference; on 20 non-drawn live steps TabL bytes bit-identical (no update, no decay); saturation replay pools === the life's pools on every live step
+PASS GB-M4 sequential port saturation (claude P3 / codex P4): unit (i) port 0.05 < g1 U: over_1 = 0.05 returned and taken by k = 2 (pool_2 0.05 vs parallel form 0); unit (ii) pool == 50 U -> over === 0.0, sat false, nextfloat -> over > 0, sat true; real Phase 1 (seed 919204): step 1 port 0, pools [50 U, 0], g (5, 5): sat1, over_1 = 3.000e-02 < g2 U -> nl.pool[2] = 3.000e-02 === over_1 (k = 1 exhausted the port, k = 2 took exactly the returned over_1; the production core's pools equal the sequential replay); step 1 pool_1 = 50 U - g1 U: over === 0.0 / nextfloat over = 2.220e-16 > 0, nl.pool[1] === 50 U in both, replayed pools === nl.pool
+  (GB-M4 9 s)
+PASS GB-M5 (seed 919201, C2, 2 kept slots never read): one prepaid settlement per step on all 450 steps; 113 non-drawn and 337 drawn alive steps with kept >= 1 each paid >= kept * K_mem and moved the port outflow by exactly the port delta (commit rows with mem_paid > 0: 450); replay_from_audit equal (state incl. TabL, cumulative memory upkeep 1.8, ops); 1-character input / commit tampers rejected
+  (GB-M5 8 s)
+PASS GB-M6 M -> K independence (claude P5 / codex P7): (ii) the C130 run's TabL (seed 919204, 600 steps, 280 with kept >= 1) = the independent reconstruction from its 327 recorded drawn (k, a_t, Y_t) at every prefix and the last step; (i) production Phase 1 at 6 drawn steps x u in {0, 1 - 2^-53}: empty / run's own / full 130-slot memory (12 with a hit) -> identical TabL bytes = reference update
+PASS GB-M6 (seed 919204, C130 from empty memory): TabL strict misprediction -> R1 write at step 325 (key 38, patch 1, Y_t false, p_pre 0.98592), R-MID hit at step 457 (same key and patch); u = 0.273066 in [min, max) of pi_ON 0.273066 / pi_OFF 0.372309: executed patch C130 2, C0_B8 1 (same prefix state incl. TabL), both acted on the body; first-divergence cause R-MID (a_ON != a_OFF on the C run's own pi_OFF); cause units: (pi_ON 0.625, pi_OFF 0.5, pi_C0 0.75, u 0.6875) -> economic, u 0.5625 -> R-MID, no hit -> economic
+  (GB-M6 5 s)
+PASS units: P1 nc_log_check accepts the complete synthetic log and rejects each of the 14 single-row deletions, 0 rows, a duplicate, an extra id, a wrong gate, a FAIL row, a row without its fragment, no footer (on-disk out/neg_controls.out: accepted); P2 famine_obs NaN / Inf abort with seed=919205 cap=C130 step=119, missing skipped by ismissing; P3 raw readlines: trailing / middle blank line and swapped order rejected; P4 occfmt 0/0 (undef) vs 0/10 (0.0000); P6 919205 env_depl 400 steps x (C0_B8, C130) x 2, 8 threads, 2 passes bit-identical: C0_B8 paid 0.000e+00 |R_hit| 0 dBrier sum 0.000e+00 digest 3ceeb09c4900, C130 paid 1.554e+00 |R_hit| 2 dBrier sum -3.509e-01 digest c9eae2a7c1b8
+  (units 16 s)
+
+runs: 240 (4 environments x 12 seeds x 5 capacities, 4000 steps each), 2325 s, threads 8
+== invalid runs (port > 2^40 -> run invalid, excluded with all prefixes): C0_B8 0, C0_B9 0, C1 0, C2 0, C130 0
+== all 20 cells (descriptive; no capacity is selected, #89). Pairs are (C, C0_B8) on the same seed, both valid. Sums ascending seed / step.
+env_stat C0_B8 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14679  non-drawn live 33321  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4661.12
+    saturated live steps 2565 / 48000 (patch 1 2290/48000 (0.0477), patch 2 275/48000 (0.0057))  surv mean 4000  completion 1  final_B mean 7.7547  replay match 1
+env_stat C0_B9 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14679  non-drawn live 33321  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4661.12
+    saturated live steps 2565 / 48000 (patch 1 2290/48000 (0.0477), patch 2 275/48000 (0.0057))  surv mean 4000  completion 1  final_B mean 7.7547  replay match 1
+env_stat C1 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14691  non-drawn live 33309  |R_hit| 56  zero-hit seeds 0  R1 writes 70  K-UNIQ-CLEAR 16  D1 43  upkeep_evicted 0  paid 73.88
+    vs C0_B8: seeds with a_t divergence 7 / 12  first cause R-MID 7 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.00799121 (seeds 12)  pooled -0.0135367  |R_hit| >= 5 seed-equal -0.0365009 (seeds 7)  all-drawn dBrier -5.15998e-05  acc_ON - acc_OFF -0.285714  take 4661.72
+    saturated live steps 2558 / 48000 (patch 1 2287/48000 (0.0476), patch 2 271/48000 (0.0056))  surv mean 4000  completion 1  final_B mean 7.55801  replay match 1
+env_stat C2 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14699  non-drawn live 33301  |R_hit| 90  zero-hit seeds 0  R1 writes 71  K-UNIQ-CLEAR 26  D1 24  upkeep_evicted 0  paid 143.338
+    vs C0_B8: seeds with a_t divergence 9 / 12  first cause R-MID 9 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.0170424 (seeds 12)  pooled 0.00811792  |R_hit| >= 5 seed-equal 0.0266257 (seeds 10)  all-drawn dBrier 4.97049e-05  acc_ON - acc_OFF -0.288889  take 4661.92
+    saturated live steps 2555 / 48000 (patch 1 2284/48000 (0.0476), patch 2 271/48000 (0.0056))  surv mean 4000  completion 1  final_B mean 7.27784  replay match 1
+env_stat C130 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14728  non-drawn live 33272  |R_hit| 133  zero-hit seeds 0  R1 writes 69  K-UNIQ-CLEAR 28  D1 0  upkeep_evicted 0  paid 246.394
+    vs C0_B8: seeds with a_t divergence 12 / 12  first cause R-MID 12 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.00436312 (seeds 12)  pooled -0.00796399  |R_hit| >= 5 seed-equal 0.00436312 (seeds 12)  all-drawn dBrier -7.19182e-05  acc_ON - acc_OFF -0.195489  take 4662.12
+    saturated live steps 2553 / 48000 (patch 1 2285/48000 (0.0476), patch 2 268/48000 (0.0056))  surv mean 4000  completion 1  final_B mean 7.09337  replay match 1
+env_rev C0_B8 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14556  non-drawn live 33444  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4653.88
+    saturated live steps 2820 / 48000 (patch 1 1957/48000 (0.0408), patch 2 863/48000 (0.0180))  surv mean 4000  completion 1  final_B mean 7.73909  replay match 1
+env_rev C0_B9 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14556  non-drawn live 33444  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4653.88
+    saturated live steps 2820 / 48000 (patch 1 1957/48000 (0.0408), patch 2 863/48000 (0.0180))  surv mean 4000  completion 1  final_B mean 7.73909  replay match 1
+env_rev C1 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14685  non-drawn live 33315  |R_hit| 69  zero-hit seeds 0  R1 writes 63  K-UNIQ-CLEAR 13  D1 42  upkeep_evicted 0  paid 71.502
+    vs C0_B8: seeds with a_t divergence 8 / 12  first cause R-MID 8 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal -0.0338996 (seeds 12)  pooled -0.0282574  |R_hit| >= 5 seed-equal -0.0090602 (seeds 6)  all-drawn dBrier -0.000132772  acc_ON - acc_OFF -0.188406  take 4653.08
+    saturated live steps 2834 / 48000 (patch 1 1974/48000 (0.0411), patch 2 860/48000 (0.0179))  surv mean 4000  completion 1  final_B mean 7.5555  replay match 1
+env_rev C2 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14707  non-drawn live 33293  |R_hit| 105  zero-hit seeds 0  R1 writes 59  K-UNIQ-CLEAR 19  D1 20  upkeep_evicted 0  paid 147.588
+    vs C0_B8: seeds with a_t divergence 10 / 12  first cause R-MID 10 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal -0.0279005 (seeds 12)  pooled -0.0213076  |R_hit| >= 5 seed-equal -0.0296853 (seeds 11)  all-drawn dBrier -0.000152124  acc_ON - acc_OFF -0.142857  take 4653.38
+    saturated live steps 2829 / 48000 (patch 1 1972/48000 (0.0411), patch 2 857/48000 (0.0179))  surv mean 4000  completion 1  final_B mean 7.23481  replay match 1
+env_rev C130 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 14724  non-drawn live 33276  |R_hit| 135  zero-hit seeds 0  R1 writes 59  K-UNIQ-CLEAR 23  D1 0  upkeep_evicted 0  paid 216.68
+    vs C0_B8: seeds with a_t divergence 10 / 12  first cause R-MID 10 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal -0.0282829 (seeds 12)  pooled -0.0199064  |R_hit| >= 5 seed-equal -0.0282829 (seeds 12)  all-drawn dBrier -0.000182516  acc_ON - acc_OFF -0.140741  take 4653.58
+    saturated live steps 2827 / 48000 (patch 1 1972/48000 (0.0411), patch 2 855/48000 (0.0178))  surv mean 4000  completion 1  final_B mean 7.00112  replay match 1
+env_depl C0_B8 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 2395  non-drawn live 2207  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 180.8
+    saturated live steps 163 / 4602 (patch 1 140/4602 (0.0304), patch 2 23/4602 (0.0050))  surv mean 382.5  completion 0  final_B mean 0  famine-entry sum B mean 5.28336  first famine passed 1  replay match 1
+env_depl C0_B9 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 2395  non-drawn live 2207  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 180.8
+    saturated live steps 163 / 4602 (patch 1 140/4602 (0.0304), patch 2 23/4602 (0.0050))  surv mean 382.5  completion 0  final_B mean 0  famine-entry sum B mean 5.28336  first famine passed 1  replay match 1
+env_depl C1 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 2343  non-drawn live 2224  |R_hit| 5  zero-hit seeds 10  R1 writes 57  K-UNIQ-CLEAR 0  D1 45  upkeep_evicted 0  paid 6.17
+    vs C0_B8: seeds with a_t divergence 3 / 12  first cause R-MID 3 economic 0  unequal survival without divergence 9
+    hit dBrier seed-equal -0.127788 (seeds 2)  pooled -0.128952  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier -0.000275187  acc_ON - acc_OFF 0  take 180.8
+    saturated live steps 163 / 4567 (patch 1 140/4567 (0.0307), patch 2 23/4567 (0.0050))  surv mean 379.583  completion 0  final_B mean 0  famine-entry sum B mean 5.28336  first famine passed 1  replay match 1
+env_depl C2 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 2242  non-drawn live 2050  |R_hit| 9  zero-hit seeds 7  R1 writes 54  K-UNIQ-CLEAR 0  D1 30  upkeep_evicted 0  paid 11.196
+    vs C0_B8: seeds with a_t divergence 2 / 12  first cause R-MID 2 economic 0  unequal survival without divergence 10
+    hit dBrier seed-equal -0.156002 (seeds 5)  pooled -0.137005  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier -0.000549977  acc_ON - acc_OFF 0.111111  take 173.6
+    saturated live steps 163 / 4292 (patch 1 140/4292 (0.0326), patch 2 23/4292 (0.0054))  surv mean 356.667  completion 0  final_B mean 0  famine-entry sum B mean 5.28336  first famine passed 1  replay match 1
+env_depl C130 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 2138  non-drawn live 1873  |R_hit| 17  zero-hit seeds 3  R1 writes 54  K-UNIQ-CLEAR 6  D1 0  upkeep_evicted 0  paid 14.808
+    vs C0_B8: seeds with a_t divergence 4 / 12  first cause R-MID 4 economic 0  unequal survival without divergence 8
+    hit dBrier seed-equal 0.0253834 (seeds 9)  pooled 0.00240533  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 1.91257e-05  acc_ON - acc_OFF -0.235294  take 165.9
+    saturated live steps 177 / 4011 (patch 1 154/4011 (0.0384), patch 2 23/4011 (0.0057))  surv mean 333.25  completion 0  final_B mean 0  famine-entry sum B mean 5.28336  first famine passed 0.916667  replay match 1
+env_dwell C0_B8 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 25734  non-drawn live 22266  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4732.8
+    saturated live steps 685 / 48000 (patch 1 369/48000 (0.0077), patch 2 316/48000 (0.0066))  surv mean 4000  completion 1  final_B mean 7.65835  alive at s = 2000 12  replay match 1
+env_dwell C0_B8 [pre]: valid 12 / invalid 0 (invalid steps )
+    drawn 2316  non-drawn live 21684  |R_hit| 0  zero-hit seeds 12
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 2368.3
+    saturated live steps 333 / 24000 (patch 1 170/24000 (0.0071), patch 2 163/24000 (0.0068))
+env_dwell C0_B8 [post]: valid 12 / invalid 0 (invalid steps )
+    drawn 23418  non-drawn live 582  |R_hit| 0  zero-hit seeds 12
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 2364.5
+    saturated live steps 352 / 24000 (patch 1 199/24000 (0.0083), patch 2 153/24000 (0.0064))
+env_dwell C0_B9 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 25734  non-drawn live 22266  |R_hit| 0  zero-hit seeds 12  R1 writes 0  K-UNIQ-CLEAR 0  D1 0  upkeep_evicted 0  paid 0
+    vs C0_B8: seeds with a_t divergence 0 / 12  first cause R-MID 0 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 4732.8
+    saturated live steps 685 / 48000 (patch 1 369/48000 (0.0077), patch 2 316/48000 (0.0066))  surv mean 4000  completion 1  final_B mean 7.65835  alive at s = 2000 12  replay match 1
+env_dwell C0_B9 [pre]: valid 12 / invalid 0 (invalid steps )
+    drawn 2316  non-drawn live 21684  |R_hit| 0  zero-hit seeds 12
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 2368.3
+    saturated live steps 333 / 24000 (patch 1 170/24000 (0.0071), patch 2 163/24000 (0.0068))
+env_dwell C0_B9 [post]: valid 12 / invalid 0 (invalid steps )
+    drawn 23418  non-drawn live 582  |R_hit| 0  zero-hit seeds 12
+    hit dBrier seed-equal NaN (seeds 0)  pooled NaN  |R_hit| >= 5 seed-equal NaN (seeds 0)  all-drawn dBrier 0  acc_ON - acc_OFF NaN  take 2364.5
+    saturated live steps 352 / 24000 (patch 1 199/24000 (0.0083), patch 2 153/24000 (0.0064))
+env_dwell C1 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 25764  non-drawn live 22236  |R_hit| 381  zero-hit seeds 0  R1 writes 417  K-UNIQ-CLEAR 283  D1 129  upkeep_evicted 0  paid 43.938
+    vs C0_B8: seeds with a_t divergence 12 / 12  first cause R-MID 12 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.190017 (seeds 12)  pooled 0.185975  |R_hit| >= 5 seed-equal 0.190017 (seeds 12)  all-drawn dBrier 0.00275022  acc_ON - acc_OFF -0.727034  take 4734
+    saturated live steps 674 / 48000 (patch 1 360/48000 (0.0075), patch 2 314/48000 (0.0065))  surv mean 4000  completion 1  final_B mean 7.50165  alive at s = 2000 12  replay match 1
+env_dwell C1 [pre]: valid 12 / invalid 0 (invalid steps )
+    drawn 2317  non-drawn live 21683  |R_hit| 126  zero-hit seeds 0
+    hit dBrier seed-equal 0.0775368 (seeds 12)  pooled 0.0614787  |R_hit| >= 5 seed-equal 0.0775368 (seeds 12)  all-drawn dBrier 0.00334325  acc_ON - acc_OFF -0.31746  take 2368.3
+    saturated live steps 333 / 24000 (patch 1 168/24000 (0.0070), patch 2 165/24000 (0.0069))
+env_dwell C1 [post]: valid 12 / invalid 0 (invalid steps )
+    drawn 23447  non-drawn live 553  |R_hit| 255  zero-hit seeds 0
+    hit dBrier seed-equal 0.2476 (seeds 12)  pooled 0.247491  |R_hit| >= 5 seed-equal 0.2476 (seeds 12)  all-drawn dBrier 0.00269162  acc_ON - acc_OFF -0.929412  take 2365.7
+    saturated live steps 341 / 24000 (patch 1 192/24000 (0.0080), patch 2 149/24000 (0.0062))
+env_dwell C2 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 25796  non-drawn live 22204  |R_hit| 628  zero-hit seeds 0  R1 writes 401  K-UNIQ-CLEAR 338  D1 36  upkeep_evicted 0  paid 112.95
+    vs C0_B8: seeds with a_t divergence 12 / 12  first cause R-MID 12 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.13758 (seeds 12)  pooled 0.130198  |R_hit| >= 5 seed-equal 0.13758 (seeds 12)  all-drawn dBrier 0.00316965  acc_ON - acc_OFF -0.504777  take 4734.2
+    saturated live steps 670 / 48000 (patch 1 356/48000 (0.0074), patch 2 314/48000 (0.0065))  surv mean 4000  completion 1  final_B mean 7.42058  alive at s = 2000 12  replay match 1
+env_dwell C2 [pre]: valid 12 / invalid 0 (invalid steps )
+    drawn 2334  non-drawn live 21666  |R_hit| 285  zero-hit seeds 0
+    hit dBrier seed-equal 0.0422431 (seeds 12)  pooled 0.0290673  |R_hit| >= 5 seed-equal 0.0422431 (seeds 12)  all-drawn dBrier 0.00354935  acc_ON - acc_OFF -0.161404  take 2368.7
+    saturated live steps 329 / 24000 (patch 1 169/24000 (0.0070), patch 2 160/24000 (0.0067))
+env_dwell C2 [post]: valid 12 / invalid 0 (invalid steps )
+    drawn 23462  non-drawn live 538  |R_hit| 343  zero-hit seeds 0
+    hit dBrier seed-equal 0.215205 (seeds 12)  pooled 0.214228  |R_hit| >= 5 seed-equal 0.215205 (seeds 12)  all-drawn dBrier 0.00313188  acc_ON - acc_OFF -0.790087  take 2365.5
+    saturated live steps 341 / 24000 (patch 1 187/24000 (0.0078), patch 2 154/24000 (0.0064))
+env_dwell C130 [all]: valid 12 / invalid 0 (invalid steps )
+    drawn 25811  non-drawn live 22189  |R_hit| 828  zero-hit seeds 0  R1 writes 391  K-UNIQ-CLEAR 342  D1 0  upkeep_evicted 0  paid 210.794
+    vs C0_B8: seeds with a_t divergence 12 / 12  first cause R-MID 12 economic 0  unequal survival without divergence 0
+    hit dBrier seed-equal 0.103189 (seeds 12)  pooled 0.0975717  |R_hit| >= 5 seed-equal 0.103189 (seeds 12)  all-drawn dBrier 0.00313004  acc_ON - acc_OFF -0.384058  take 4734.8
+    saturated live steps 664 / 48000 (patch 1 355/48000 (0.0074), patch 2 309/48000 (0.0064))  surv mean 4000  completion 1  final_B mean 7.24478  alive at s = 2000 12  replay match 1
+env_dwell C130 [pre]: valid 12 / invalid 0 (invalid steps )
+    drawn 2343  non-drawn live 21657  |R_hit| 462  zero-hit seeds 0
+    hit dBrier seed-equal 0.0179775 (seeds 12)  pooled 0.0151693  |R_hit| >= 5 seed-equal 0.0179775 (seeds 12)  all-drawn dBrier 0.00299113  acc_ON - acc_OFF -0.0974026  take 2368.8
+    saturated live steps 328 / 24000 (patch 1 169/24000 (0.0070), patch 2 159/24000 (0.0066))
+env_dwell C130 [post]: valid 12 / invalid 0 (invalid steps )
+    drawn 23468  non-drawn live 532  |R_hit| 366  zero-hit seeds 0
+    hit dBrier seed-equal 0.204662 (seeds 12)  pooled 0.201588  |R_hit| >= 5 seed-equal 0.204662 (seeds 12)  all-drawn dBrier 0.0031439  acc_ON - acc_OFF -0.745902  take 2366
+    saturated live steps 336 / 24000 (patch 1 186/24000 (0.0077), patch 2 150/24000 (0.0063))
+E1 env_stat C1: valid pairs 12  R1 writes 70  verified paid 73.88  seeds with a_t divergence 7
+E1 env_stat C2: valid pairs 12  R1 writes 71  verified paid 143.338  seeds with a_t divergence 9
+E1 env_stat C130: valid pairs 12  R1 writes 69  verified paid 246.394  seeds with a_t divergence 12
+E1 env_stat: (a) each of C1 / C2 / C130 individually R1 writes >= 1 and paid > 0: true  (b) a_t divergence on >= 1 valid paired seed: true
+E1 env_rev C1: valid pairs 12  R1 writes 63  verified paid 71.502  seeds with a_t divergence 8
+E1 env_rev C2: valid pairs 12  R1 writes 59  verified paid 147.588  seeds with a_t divergence 10
+E1 env_rev C130: valid pairs 12  R1 writes 59  verified paid 216.68  seeds with a_t divergence 10
+E1 env_rev: (a) each of C1 / C2 / C130 individually R1 writes >= 1 and paid > 0: true  (b) a_t divergence on >= 1 valid paired seed: true
+E1 env_depl C1: valid pairs 12  R1 writes 57  verified paid 6.17  seeds with a_t divergence 3
+E1 env_depl C2: valid pairs 12  R1 writes 54  verified paid 11.196  seeds with a_t divergence 2
+E1 env_depl C130: valid pairs 12  R1 writes 54  verified paid 14.808  seeds with a_t divergence 4
+E1 env_depl: (a) each of C1 / C2 / C130 individually R1 writes >= 1 and paid > 0: true  (b) a_t divergence on >= 1 valid paired seed: true
+E1 env_dwell C1: valid pairs 12  R1 writes 417  verified paid 43.938  seeds with a_t divergence 12
+E1 env_dwell C2: valid pairs 12  R1 writes 401  verified paid 112.95  seeds with a_t divergence 12
+E1 env_dwell C130: valid pairs 12  R1 writes 391  verified paid 210.794  seeds with a_t divergence 12
+E1 env_dwell: (a) each of C1 / C2 / C130 individually R1 writes >= 1 and paid > 0: true  (b) a_t divergence on >= 1 valid paired seed: true
+E2 env_depl (C130, C0_B8): valid pairs 12  mean surv diff -49.25  per seed -24,-16,1,-34,-32,-19,-24,-183,-35,-17,-176,-32
+    descriptive: final_B mean C130 0 / C0_B8 0  right-censored C130 0 / C0_B8 0  famine-entry sum B C130 5.28336 / C0_B8 5.28336  first famine passed C130 11 / C0_B8 12  upkeep_evicted C130 0
+E3 guard (1) shift: n_valid_c0 12  shared keys with min(n_pre, n_post) >= 20: 6  sum w 2270  shift score 0.0436519 (>= 0.1 required)
+    per-seed shift (descriptive): 910237:0.00889141 910238:0.0274221 910239:0.0129703 910240:0.00821151 910241:0.0225265 910242:0.0230902 910243:0.0151184 910244:0.0427802 910245:0.0261278 910246:0.0145123 910247:0.0193613 910248:0.0134726
+    patch saturation occupancy C0_B8 (descriptive): pre patch 1 170/24000 (0.0071) patch 2 163/24000 (0.0068)  post patch 1 199/24000 (0.0083) patch 2 153/24000 (0.0064)
+    C130 alive at s = 2000 (descriptive): 12 / 12 valid
+E3 env_dwell post-shift C130 R_hit_post: eligible seeds 12  zero-hit seeds 0  seed-equal dBrier 0.204662  pooled 0.201588  |R_hit_post| >= 5 seed-equal 0.204662 (seeds 12)
+    per seed (seed, mean dBrier, |R_hit_post|): (910237, 0.225972, 34) (910238, 0.186268, 28) (910239, 0.255882, 23) (910240, 0.145547, 32) (910241, 0.190394, 37) (910242, 0.257346, 33) (910243, 0.245701, 21) (910244, 0.226482, 31) (910245, 0.192929, 26) (910246, 0.180729, 30) (910247, 0.19597, 31) (910248, 0.152726, 40)
+S91b-E1: hit
+S91b-E2: hit
+S91b-E3: undecidable(shift_unverified)
+note: capacities are all reported, none is adopted (#89). E1 is a wiring check, not efficacy; E3 is a time-scale complement on the shared 130 (k, a) keys, not abstract episodic memory; U-SP1a covers only the [memory] increment M. phenomenal_claim = :not_certified.
+time: 2336 s, threads 8

@@ -1,0 +1,9 @@
+# S92-0 negative controls (spec r3 §3.5); test seeds 929001..929004 only
+script_sha256 6f69c8007ec513d6a0a611dd8d8dfc289c020e0f7f8fb8c9d31aff77fb3f72d4  experiments/s92_0_rest_headroom/s92_0_run.jl
+script_sha256 e23f5fa2d1d2135d9cb67a958e6c402e98d900270e8f9da87381837865281bea  experiments/s92_0_rest_headroom/neg_controls.jl
+NC-H1 FAILED_AS_EXPECTED GH-1 :: GH-1: env_depl 929001 step 0 life_digest differs from S91b
+NC-H2 FAILED_AS_EXPECTED GH-3 :: GH-3: env_depl 929001 ALWAYS_REST step 0 harvest 0.04 != 0 (cand class 2)
+NC-H3 FAILED_AS_EXPECTED GH-2 :: GH-2: env_depl 929001 ALWAYS_FORAGE step 0 matter drift 0.01999999999964075 > 1e-9
+NC-H4 FAILED_AS_EXPECTED GH-2 :: GH-2: env_depl 929001 ZERO_MCOST_REF step 0 matter drift 0.0039999999996211955 > 1e-9
+NC-H5 FAILED_AS_EXPECTED GH-3 :: GH-3: env_depl 929001 ALWAYS_REST step 1 mcost_paid 0.004000000000000001 != 0 (cand class 1)
+clean gates: Dict{String, Any}("GH-3" => (runs = 12, empty = 3, single = 480, multi = 813), "GH-1" => (runs = 4, thr1_forage_steps = 809, thr1_forage_drawn = 487), "GH-2" => (runs = 48, steps = 11296, worst = 6.644995664828457e-11))

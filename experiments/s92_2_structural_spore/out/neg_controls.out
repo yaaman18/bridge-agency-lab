@@ -1,0 +1,12 @@
+# S92-2 negative controls (spec r2 §4.3); test seeds 929201..929204 only; nthreads 12
+script_sha256 run=f395258981c8b06808b33d0fbbbadcda9ae383e644dfddbda00fe114091b91c3 nc=5e407f846cd4af3fd1e19da2eca182a78a1c80a5dacc9196ff5222207c7883d1
+NC-S1 REJECTED_AS_EXPECTED SETTLE-1 (settlement (1) independent expected cost) :: SETTLE-1: charged 0.0 != 0.171875 recomputed from the parent's 22 real wires
+NC-S2 REJECTED_AS_EXPECTED DEATH-GATE (death gate) :: DEATH-GATE: cut requested on a life with an empty body at exp_step 9 (forbidden on the dying step and after death)
+NC-S3 REJECTED_AS_EXPECTED REGISTRY (SporeRegistry) :: REGISTRY: spore ("STD_22/929201/P", 1) has already germinated (a second germination is rejected)
+NC-S4 REJECTED_AS_EXPECTED SETTLE-4 (settlement (4) 2400-bit port equality) :: SETTLE-4: port increase 0.17187599999999748 != expected 0.171875 (exact difference 9.999999974752427e-7; total difference 9.999999974752427e-7) || SETTLE-4: port increase 0.17187400000000252 != expected 0.171875 (exact difference -9.999999974752427e-7; total difference -9.999999974752427e-7)
+NC-S5 REJECTED_AS_EXPECTED SETTLE-1 (settlement (1) independent expected cost) :: SETTLE-1: charged 0.03125 != 0.171875 recomputed from the parent's 22 real wires
+NC-S6 REJECTED_AS_EXPECTED GERM-CARRIER (germination carrier gate) :: GERM-CARRIER: 0 carrier cells / 0 coordinates, need 3
+NC-S7 REJECTED_AS_EXPECTED GERM-CONSERVE (germination invariant gate) :: GERM-CONSERVE: the child world is not exactly the carrier + reservoir 300.0 with spontaneous = false (A sum 0.5, spontaneous true, cells 3)
+NC-S8 REJECTED_AS_EXPECTED GERM-WIRES (germination circuit edge gate) :: GERM-WIRES: the child circuit has 22 edges for 0 spore wires
+clean scenarios: Dict{String, Any}("nc_scenario_death" => (died_at = 9, living_steps = 10, cut_attempts = 9), "nc_scenario_settle" => (test_parents_emitted = 4, synthetic = :emitted, synthetic_active_edges = 4), "nc_scenario_germ" => (test_germinated = Tuple{Symbol, Bool}[(:STD_22, 1), (:EMPTY_0, 1)], synthetic = 2))
+elapsed 21.3 s

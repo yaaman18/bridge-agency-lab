@@ -1,0 +1,318 @@
+S92-0 run (spec r3). phenomenal_claim = :not_certified
+frozen92_0: OK; neg_controls.out: 5 ids + script SHA-256 OK
+smoke gates: GH-1..GH-4 PASS (gh1 = (runs = 4, thr1_forage_steps = 809, thr1_forage_drawn = 487), gh2 = (runs = 48, steps = 11296, worst = 6.644995664828457e-11), gh3 = (runs = 12, empty = 3, single = 480, multi = 813), gh4 = (recompute_runs = 30, forage = 3976, rest = 3617, nonleak_runs = 96, nonleak_changed = 92, det_runs = 96, nthreads = 8))
+E0 runs: valid 192/192, determinism (threaded vs single-thread reverse-order rerun) 192/192
+
+# per-environment metrics (left-associative Float64 sums over ascending seeds)
+# rest_steps = executed steps with no patch act (gate :rest or empty candidate); gate_rest = steps the gate returned :rest
+
+## env_depl (seeds 920001..920008)
+ALWAYS_FORAGE   alive_mean=364.375 dead=8 censored=0 cell_loss_mean=18.5 rest_steps=1008 gate_rest=0 forage_steps=1915 tabl_updates=1652 forget_resets=0 harvest_total=117.46 mcost_paid_total=7.66 kc_paid_total=68.284 mean_run_kc_per_step=0.0234046 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.023425 (= kc_paid_total / sum alive_steps 2915)
+    per seed alive: [255, 371, 384, 373, 384, 393, 384, 371] cell_loss: [23, 14, 17, 21, 18, 17, 18, 20] kc_paid_per_step: ["0.0228235", "0.0252668", "0.0241615", "0.0231046", "0.0229271", "0.0230941", "0.023099", "0.0227601"]
+ALWAYS_REST     alive_mean=101.25 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=818 gate_rest=818 forage_steps=0 tabl_updates=0 forget_resets=13 harvest_total=0 mcost_paid_total=0 kc_paid_total=21.214 mean_run_kc_per_step=0.0262585 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0261901 (= kc_paid_total / sum alive_steps 810)
+    per seed alive: [103, 100, 97, 118, 94, 96, 100, 102] cell_loss: [17, 12, 11, 15, 13, 12, 13, 14] kc_paid_per_step: ["0.0262524", "0.02626", "0.0282887", "0.0242034", "0.0262766", "0.0282917", "0.02626", "0.0242353"]
+ORACLE_THR_1    alive_mean=345.875 dead=8 censored=0 cell_loss_mean=18.125 rest_steps=987 gate_rest=987 forage_steps=1788 tabl_updates=1699 forget_resets=0 harvest_total=116.16 mcost_paid_total=7.152 kc_paid_total=72.084 mean_run_kc_per_step=0.0260787 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0260513 (= kc_paid_total / sum alive_steps 2767)
+    per seed alive: [372, 372, 357, 377, 365, 358, 195, 371] cell_loss: [24, 13, 16, 23, 16, 15, 18, 20] kc_paid_per_step: ["0.0260699", "0.0260699", "0.0280784", "0.0240637", "0.0260712", "0.0280782", "0.0261333", "0.0240647"]
+ORACLE_THR_2    alive_mean=348 dead=8 censored=0 cell_loss_mean=18.125 rest_steps=1264 gate_rest=1264 forage_steps=1528 tabl_updates=1455 forget_resets=0 harvest_total=116.06 mcost_paid_total=6.112 kc_paid_total=72.528 mean_run_kc_per_step=0.0260782 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0260517 (= kc_paid_total / sum alive_steps 2784)
+    per seed alive: [374, 374, 360, 379, 368, 360, 196, 373] cell_loss: [24, 13, 16, 23, 16, 15, 18, 20] kc_paid_per_step: ["0.0260695", "0.0260695", "0.0280778", "0.0240633", "0.0260707", "0.0280778", "0.0261327", "0.0240643"]
+ORACLE_THR_3    alive_mean=348.625 dead=8 censored=0 cell_loss_mean=18.125 rest_steps=1493 gate_rest=1493 forage_steps=1304 tabl_updates=1256 forget_resets=0 harvest_total=115.98 mcost_paid_total=5.216 kc_paid_total=72.656 mean_run_kc_per_step=0.0260781 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0260509 (= kc_paid_total / sum alive_steps 2789)
+    per seed alive: [371, 372, 362, 380, 371, 361, 196, 376] cell_loss: [23, 14, 16, 23, 16, 15, 18, 20] kc_paid_per_step: ["0.0260701", "0.0260699", "0.0280773", "0.0240632", "0.0260701", "0.0280776", "0.0261327", "0.0240638"]
+ORACLE_THR_4    alive_mean=350.625 dead=8 censored=0 cell_loss_mean=18.25 rest_steps=1590 gate_rest=1590 forage_steps=1223 tabl_updates=1191 forget_resets=0 harvest_total=116.06 mcost_paid_total=4.892 kc_paid_total=73.066 mean_run_kc_per_step=0.0260777 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0260485 (= kc_paid_total / sum alive_steps 2805)
+    per seed alive: [376, 374, 363, 384, 371, 363, 196, 378] cell_loss: [24, 14, 16, 23, 16, 15, 18, 20] kc_paid_per_step: ["0.0260691", "0.0260695", "0.0280771", "0.0240625", "0.0260701", "0.0280771", "0.0261327", "0.0240635"]
+ORACLE_THR_5    alive_mean=350.25 dead=8 censored=0 cell_loss_mean=18.625 rest_steps=1652 gate_rest=1652 forage_steps=1158 tabl_updates=1141 forget_resets=0 harvest_total=115.8 mcost_paid_total=4.632 kc_paid_total=72.988 mean_run_kc_per_step=0.0260778 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0260485 (= kc_paid_total / sum alive_steps 2802)
+    per seed alive: [374, 373, 363, 382, 373, 362, 196, 379] cell_loss: [24, 14, 16, 23, 16, 18, 18, 20] kc_paid_per_step: ["0.0260695", "0.0260697", "0.0280771", "0.0240628", "0.0260697", "0.0280773", "0.0261327", "0.0240633"]
+ZERO_MCOST_REF  alive_mean=383 dead=8 censored=0 cell_loss_mean=18.25 rest_steps=1081 gate_rest=0 forage_steps=1991 tabl_updates=1677 forget_resets=1 harvest_total=121.24 mcost_paid_total=0 kc_paid_total=71.81 mean_run_kc_per_step=0.0234437 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0234367 (= kc_paid_total / sum alive_steps 3064)
+    per seed alive: [358, 377, 381, 378, 389, 397, 396, 388] cell_loss: [23, 13, 15, 22, 18, 18, 17, 20] kc_paid_per_step: ["0.0231788", "0.0252785", "0.0241785", "0.0231164", "0.0229152", "0.023063", "0.0230051", "0.0228144"]
+BEST_FIXED = ALWAYS_FORAGE (mean alive ALWAYS_FORAGE 364.375, ALWAYS_REST 101.25; tie -> ALWAYS_FORAGE)
+  Δlife(ALWAYS_REST vs ALWAYS_FORAGE): mean=-263.125 median=-277.5 sd=46.8842 se=16.5761 min=-297 max=-152 pos(Δ>0)=0/8; per seed [-152.0, -271.0, -287.0, -255.0, -290.0, -297.0, -284.0, -269.0]; Δcell_loss mean=-5.125
+  Δlife(ORACLE_THR_1 vs ALWAYS_FORAGE): mean=-18.5 median=-9.5 sd=83.6694 se=29.5816 min=-189 max=117 pos(Δ>0)=3/8; per seed [117.0, 1.0, -27.0, 4.0, -19.0, -35.0, -189.0, 0.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_2 vs ALWAYS_FORAGE): mean=-16.375 median=-7 sd=83.9472 se=29.6798 min=-188 max=119 pos(Δ>0)=4/8; per seed [119.0, 3.0, -24.0, 6.0, -16.0, -33.0, -188.0, 2.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_3 vs ALWAYS_FORAGE): mean=-15.75 median=-6 sd=83.2959 se=29.4496 min=-188 max=116 pos(Δ>0)=4/8; per seed [116.0, 1.0, -22.0, 7.0, -13.0, -32.0, -188.0, 5.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_4 vs ALWAYS_FORAGE): mean=-13.75 median=-5 sd=84.6518 se=29.9289 min=-188 max=121 pos(Δ>0)=4/8; per seed [121.0, 3.0, -21.0, 11.0, -13.0, -30.0, -188.0, 7.0]; Δcell_loss mean=-0.25
+  Δlife(ORACLE_THR_5 vs ALWAYS_FORAGE): mean=-14.125 median=-4.5 sd=84.1605 se=29.7552 min=-188 max=119 pos(Δ>0)=4/8; per seed [119.0, 2.0, -21.0, 9.0, -11.0, -31.0, -188.0, 8.0]; Δcell_loss mean=0.125
+  Δlife(ZERO_MCOST_REF vs ALWAYS_FORAGE): mean=18.625 median=5.5 sd=34.5954 se=12.2313 min=-3 max=103 pos(Δ>0)=7/8; per seed [103.0, 6.0, -3.0, 5.0, 5.0, 4.0, 12.0, 17.0]; Δcell_loss mean=-0.25
+  Δlife(ALWAYS_REST vs BEST_FIXED=ALWAYS_FORAGE): mean=-263.125 median=-277.5 sd=46.8842 se=16.5761 min=-297 max=-152 pos(Δ>0)=0/8; per seed [-152.0, -271.0, -287.0, -255.0, -290.0, -297.0, -284.0, -269.0]; Δcell_loss mean=-5.125
+  Δlife(ORACLE_THR_1 vs BEST_FIXED=ALWAYS_FORAGE): mean=-18.5 median=-9.5 sd=83.6694 se=29.5816 min=-189 max=117 pos(Δ>0)=3/8; per seed [117.0, 1.0, -27.0, 4.0, -19.0, -35.0, -189.0, 0.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_2 vs BEST_FIXED=ALWAYS_FORAGE): mean=-16.375 median=-7 sd=83.9472 se=29.6798 min=-188 max=119 pos(Δ>0)=4/8; per seed [119.0, 3.0, -24.0, 6.0, -16.0, -33.0, -188.0, 2.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_3 vs BEST_FIXED=ALWAYS_FORAGE): mean=-15.75 median=-6 sd=83.2959 se=29.4496 min=-188 max=116 pos(Δ>0)=4/8; per seed [116.0, 1.0, -22.0, 7.0, -13.0, -32.0, -188.0, 5.0]; Δcell_loss mean=-0.375
+  Δlife(ORACLE_THR_4 vs BEST_FIXED=ALWAYS_FORAGE): mean=-13.75 median=-5 sd=84.6518 se=29.9289 min=-188 max=121 pos(Δ>0)=4/8; per seed [121.0, 3.0, -21.0, 11.0, -13.0, -30.0, -188.0, 7.0]; Δcell_loss mean=-0.25
+  Δlife(ORACLE_THR_5 vs BEST_FIXED=ALWAYS_FORAGE): mean=-14.125 median=-4.5 sd=84.1605 se=29.7552 min=-188 max=119 pos(Δ>0)=4/8; per seed [119.0, 2.0, -21.0, 9.0, -11.0, -31.0, -188.0, 8.0]; Δcell_loss mean=0.125
+  Δlife(ZERO_MCOST_REF vs BEST_FIXED=ALWAYS_FORAGE): mean=18.625 median=5.5 sd=34.5954 se=12.2313 min=-3 max=103 pos(Δ>0)=7/8; per seed [103.0, 6.0, -3.0, 5.0, 5.0, 4.0, 12.0, 17.0]; Δcell_loss mean=-0.25
+ORACLE_BEST (post-hoc, max mean Δlife vs BEST_FIXED, tie -> smallest k) = ORACLE_THR_4: mean=-13.75 median=-5 sd=84.6518 se=29.9289 min=-188 max=121 pos(Δ>0)=4/8
+ORACLE_SEED_MAX (post-hoc, per-seed max over k vs BEST_FIXED): mean=-13.375 median=-4 sd=84.6926 se=29.9434 min=-188 max=121 pos(Δ>0)=4/8
+
+## env_depl_hard (seeds 920009..920016)
+ALWAYS_FORAGE   alive_mean=146.75 dead=8 censored=0 cell_loss_mean=13.5 rest_steps=782 gate_rest=0 forage_steps=400 tabl_updates=338 forget_resets=4 harvest_total=20.74 mcost_paid_total=1.6 kc_paid_total=25.882 mean_run_kc_per_step=0.0221626 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.022046 (= kc_paid_total / sum alive_steps 1174)
+    per seed alive: [146, 147, 144, 144, 144, 140, 138, 171] cell_loss: [13, 13, 12, 15, 13, 13, 15, 14] kc_paid_per_step: ["0.0219452", "0.0220816", "0.0234444", "0.0234028", "0.0234167", "0.0221286", "0.0234783", "0.0174035"]
+ALWAYS_REST     alive_mean=101.125 dead=8 censored=0 cell_loss_mean=12.25 rest_steps=817 gate_rest=817 forage_steps=0 tabl_updates=0 forget_resets=12 harvest_total=0 mcost_paid_total=0 kc_paid_total=20.552 mean_run_kc_per_step=0.0255014 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0254042 (= kc_paid_total / sum alive_steps 809)
+    per seed alive: [98, 104, 97, 101, 98, 93, 104, 114] cell_loss: [12, 12, 12, 13, 12, 12, 12, 13] kc_paid_per_step: ["0.0262653", "0.02625", "0.026268", "0.0262574", "0.0262653", "0.0262796", "0.02625", "0.0201754"]
+ORACLE_THR_1    alive_mean=136.875 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=770 gate_rest=770 forage_steps=333 tabl_updates=314 forget_resets=2 harvest_total=20.74 mcost_paid_total=1.332 kc_paid_total=27.712 mean_run_kc_per_step=0.025436 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0253078 (= kc_paid_total / sum alive_steps 1095)
+    per seed alive: [134, 135, 136, 135, 136, 128, 131, 160] cell_loss: [13, 13, 12, 15, 13, 13, 14, 14] kc_paid_per_step: ["0.026194", "0.0261926", "0.0261912", "0.0261926", "0.0261912", "0.0262031", "0.0261985", "0.020125"]
+ORACLE_THR_2    alive_mean=136.75 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=835 gate_rest=835 forage_steps=267 tabl_updates=252 forget_resets=2 harvest_total=20.64 mcost_paid_total=1.068 kc_paid_total=27.686 mean_run_kc_per_step=0.0254362 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0253071 (= kc_paid_total / sum alive_steps 1094)
+    per seed alive: [134, 135, 136, 135, 135, 128, 131, 160] cell_loss: [13, 13, 12, 15, 13, 13, 14, 14] kc_paid_per_step: ["0.026194", "0.0261926", "0.0261912", "0.0261926", "0.0261926", "0.0262031", "0.0261985", "0.020125"]
+ORACLE_THR_3    alive_mean=136.875 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=866 gate_rest=866 forage_steps=237 tabl_updates=223 forget_resets=2 harvest_total=20.7 mcost_paid_total=0.948 kc_paid_total=27.712 mean_run_kc_per_step=0.025436 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0253078 (= kc_paid_total / sum alive_steps 1095)
+    per seed alive: [134, 137, 136, 135, 134, 128, 131, 160] cell_loss: [13, 13, 12, 15, 13, 13, 14, 14] kc_paid_per_step: ["0.026194", "0.0261898", "0.0261912", "0.0261926", "0.026194", "0.0262031", "0.0261985", "0.020125"]
+ORACLE_THR_4    alive_mean=136.75 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=886 gate_rest=886 forage_steps=216 tabl_updates=204 forget_resets=4 harvest_total=20.66 mcost_paid_total=0.864 kc_paid_total=27.734 mean_run_kc_per_step=0.0254356 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.025351 (= kc_paid_total / sum alive_steps 1094)
+    per seed alive: [134, 136, 136, 141, 135, 128, 132, 152] cell_loss: [13, 13, 12, 14, 13, 13, 14, 15] kc_paid_per_step: ["0.026194", "0.0261912", "0.0261912", "0.0261844", "0.0261926", "0.0262031", "0.026197", "0.0201316"]
+ORACLE_THR_5    alive_mean=136.625 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=898 gate_rest=898 forage_steps=203 tabl_updates=194 forget_resets=2 harvest_total=20.3 mcost_paid_total=0.812 kc_paid_total=27.678 mean_run_kc_per_step=0.0254362 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.025323 (= kc_paid_total / sum alive_steps 1093)
+    per seed alive: [133, 137, 136, 135, 137, 128, 130, 157] cell_loss: [13, 13, 12, 15, 13, 13, 14, 14] kc_paid_per_step: ["0.0261955", "0.0261898", "0.0261912", "0.0261926", "0.0261898", "0.0262031", "0.0262", "0.0201274"]
+ZERO_MCOST_REF  alive_mean=148.5 dead=8 censored=0 cell_loss_mean=13.375 rest_steps=793 gate_rest=0 forage_steps=403 tabl_updates=338 forget_resets=8 harvest_total=20.74 mcost_paid_total=0 kc_paid_total=26.208 mean_run_kc_per_step=0.0221398 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0220606 (= kc_paid_total / sum alive_steps 1188)
+    per seed alive: [149, 150, 146, 149, 145, 143, 141, 165] cell_loss: [13, 13, 12, 14, 13, 13, 14, 15] kc_paid_per_step: ["0.021906", "0.02204", "0.0234247", "0.0233557", "0.0234069", "0.0220839", "0.0234468", "0.0174545"]
+BEST_FIXED = ALWAYS_FORAGE (mean alive ALWAYS_FORAGE 146.75, ALWAYS_REST 101.125; tie -> ALWAYS_FORAGE)
+  Δlife(ALWAYS_REST vs ALWAYS_FORAGE): mean=-45.625 median=-46.5 sd=6.41288 se=2.26729 min=-57 max=-34 pos(Δ>0)=0/8; per seed [-48.0, -43.0, -47.0, -43.0, -46.0, -47.0, -34.0, -57.0]; Δcell_loss mean=-1.25
+  Δlife(ORACLE_THR_1 vs ALWAYS_FORAGE): mean=-9.875 median=-10 sd=2.10017 se=0.742522 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -12.0, -8.0, -9.0, -8.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_2 vs ALWAYS_FORAGE): mean=-10 median=-10 sd=2 se=0.707107 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -12.0, -8.0, -9.0, -9.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_3 vs ALWAYS_FORAGE): mean=-9.875 median=-10 sd=1.80772 se=0.639126 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -10.0, -8.0, -9.0, -10.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_4 vs ALWAYS_FORAGE): mean=-10 median=-10 sd=4.78091 se=1.69031 min=-19 max=-3 pos(Δ>0)=0/8; per seed [-12.0, -11.0, -8.0, -3.0, -9.0, -12.0, -6.0, -19.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_5 vs ALWAYS_FORAGE): mean=-10.125 median=-9.5 sd=2.58775 se=0.914906 min=-14 max=-7 pos(Δ>0)=0/8; per seed [-13.0, -10.0, -8.0, -9.0, -7.0, -12.0, -8.0, -14.0]; Δcell_loss mean=-0.125
+  Δlife(ZERO_MCOST_REF vs ALWAYS_FORAGE): mean=1.75 median=3 sd=3.32738 se=1.1764 min=-6 max=5 pos(Δ>0)=7/8; per seed [3.0, 3.0, 2.0, 5.0, 1.0, 3.0, 3.0, -6.0]; Δcell_loss mean=-0.125
+  Δlife(ALWAYS_REST vs BEST_FIXED=ALWAYS_FORAGE): mean=-45.625 median=-46.5 sd=6.41288 se=2.26729 min=-57 max=-34 pos(Δ>0)=0/8; per seed [-48.0, -43.0, -47.0, -43.0, -46.0, -47.0, -34.0, -57.0]; Δcell_loss mean=-1.25
+  Δlife(ORACLE_THR_1 vs BEST_FIXED=ALWAYS_FORAGE): mean=-9.875 median=-10 sd=2.10017 se=0.742522 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -12.0, -8.0, -9.0, -8.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_2 vs BEST_FIXED=ALWAYS_FORAGE): mean=-10 median=-10 sd=2 se=0.707107 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -12.0, -8.0, -9.0, -9.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_3 vs BEST_FIXED=ALWAYS_FORAGE): mean=-9.875 median=-10 sd=1.80772 se=0.639126 min=-12 max=-7 pos(Δ>0)=0/8; per seed [-12.0, -10.0, -8.0, -9.0, -10.0, -12.0, -7.0, -11.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_4 vs BEST_FIXED=ALWAYS_FORAGE): mean=-10 median=-10 sd=4.78091 se=1.69031 min=-19 max=-3 pos(Δ>0)=0/8; per seed [-12.0, -11.0, -8.0, -3.0, -9.0, -12.0, -6.0, -19.0]; Δcell_loss mean=-0.125
+  Δlife(ORACLE_THR_5 vs BEST_FIXED=ALWAYS_FORAGE): mean=-10.125 median=-9.5 sd=2.58775 se=0.914906 min=-14 max=-7 pos(Δ>0)=0/8; per seed [-13.0, -10.0, -8.0, -9.0, -7.0, -12.0, -8.0, -14.0]; Δcell_loss mean=-0.125
+  Δlife(ZERO_MCOST_REF vs BEST_FIXED=ALWAYS_FORAGE): mean=1.75 median=3 sd=3.32738 se=1.1764 min=-6 max=5 pos(Δ>0)=7/8; per seed [3.0, 3.0, 2.0, 5.0, 1.0, 3.0, 3.0, -6.0]; Δcell_loss mean=-0.125
+ORACLE_BEST (post-hoc, max mean Δlife vs BEST_FIXED, tie -> smallest k) = ORACLE_THR_1: mean=-9.875 median=-10 sd=2.10017 se=0.742522 min=-12 max=-7 pos(Δ>0)=0/8
+ORACLE_SEED_MAX (post-hoc, per-seed max over k vs BEST_FIXED): mean=-8.625 median=-9 sd=3.20435 se=1.13291 min=-12 max=-3 pos(Δ>0)=0/8
+
+## env_stat (seeds 920017..920024)
+ALWAYS_FORAGE   alive_mean=4000 dead=0 censored=8 cell_loss_mean=401.875 rest_steps=0 gate_rest=0 forage_steps=32000 tabl_updates=10381 forget_resets=155 harvest_total=3118.56 mcost_paid_total=128 kc_paid_total=775.286 mean_run_kc_per_step=0.0242277 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0242277 (= kc_paid_total / sum alive_steps 32000)
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [395, 397, 409, 403, 395, 404, 409, 403] kc_paid_per_step: ["0.02432", "0.0248205", "0.023339", "0.0242695", "0.0239685", "0.024525", "0.024273", "0.024306"]
+ALWAYS_REST     alive_mean=98.125 dead=8 censored=0 cell_loss_mean=12.125 rest_steps=793 gate_rest=793 forage_steps=0 tabl_updates=0 forget_resets=11 harvest_total=0 mcost_paid_total=0 kc_paid_total=21.374 mean_run_kc_per_step=0.0272766 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.027228 (= kc_paid_total / sum alive_steps 785)
+    per seed alive: [93, 97, 105, 96, 105, 103, 88, 98] cell_loss: [12, 12, 13, 11, 11, 12, 14, 12] kc_paid_per_step: ["0.0283011", "0.0282887", "0.0262476", "0.0282917", "0.0262476", "0.0262524", "0.0283182", "0.0262653"]
+ORACLE_THR_1    alive_mean=495 dead=8 censored=0 cell_loss_mean=35.875 rest_steps=997 gate_rest=997 forage_steps=2971 tabl_updates=2971 forget_resets=8 harvest_total=272.66 mcost_paid_total=11.884 kc_paid_total=107.136 mean_run_kc_per_step=0.0270545 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0270545 (= kc_paid_total / sum alive_steps 3960)
+    per seed alive: [497, 492, 504, 493, 495, 491, 498, 490] cell_loss: [37, 45, 39, 28, 31, 36, 39, 32] kc_paid_per_step: ["0.0280563", "0.0280569", "0.0260516", "0.0280568", "0.0260525", "0.026053", "0.0280562", "0.0260531"]
+ORACLE_THR_2    alive_mean=494.875 dead=8 censored=0 cell_loss_mean=35.875 rest_steps=998 gate_rest=998 forage_steps=2969 tabl_updates=2969 forget_resets=8 harvest_total=272.54 mcost_paid_total=11.876 kc_paid_total=107.108 mean_run_kc_per_step=0.0270546 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0270543 (= kc_paid_total / sum alive_steps 3959)
+    per seed alive: [497, 492, 504, 492, 495, 491, 498, 490] cell_loss: [37, 45, 39, 28, 31, 36, 39, 32] kc_paid_per_step: ["0.0280563", "0.0280569", "0.0260516", "0.0280569", "0.0260525", "0.026053", "0.0280562", "0.0260531"]
+ORACLE_THR_3    alive_mean=497.875 dead=8 censored=0 cell_loss_mean=35 rest_steps=1198 gate_rest=1198 forage_steps=2793 tabl_updates=2793 forget_resets=8 harvest_total=272.56 mcost_paid_total=11.172 kc_paid_total=107.746 mean_run_kc_per_step=0.0270542 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0270515 (= kc_paid_total / sum alive_steps 3983)
+    per seed alive: [494, 496, 515, 494, 502, 491, 502, 489] cell_loss: [37, 44, 38, 26, 30, 36, 39, 30] kc_paid_per_step: ["0.0280567", "0.0280565", "0.0260505", "0.0280567", "0.0260518", "0.026053", "0.0280558", "0.0260532"]
+ORACLE_THR_4    alive_mean=496.25 dead=8 censored=0 cell_loss_mean=35.25 rest_steps=1224 gate_rest=1224 forage_steps=2754 tabl_updates=2754 forget_resets=8 harvest_total=271.88 mcost_paid_total=11.016 kc_paid_total=107.398 mean_run_kc_per_step=0.0270544 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0270524 (= kc_paid_total / sum alive_steps 3970)
+    per seed alive: [494, 496, 515, 494, 498, 490, 497, 486] cell_loss: [37, 43, 38, 26, 31, 36, 39, 32] kc_paid_per_step: ["0.0280567", "0.0280565", "0.0260505", "0.0280567", "0.0260522", "0.0260531", "0.0280563", "0.0260535"]
+ORACLE_THR_5    alive_mean=495.75 dead=8 censored=0 cell_loss_mean=35.375 rest_steps=1257 gate_rest=1257 forage_steps=2717 tabl_updates=2717 forget_resets=8 harvest_total=271.7 mcost_paid_total=10.868 kc_paid_total=107.282 mean_run_kc_per_step=0.0270545 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0270504 (= kc_paid_total / sum alive_steps 3966)
+    per seed alive: [491, 487, 515, 492, 502, 488, 505, 486] cell_loss: [37, 44, 38, 29, 30, 36, 39, 30] kc_paid_per_step: ["0.028057", "0.0280575", "0.0260505", "0.0280569", "0.0260518", "0.0260533", "0.0280554", "0.0260535"]
+ZERO_MCOST_REF  alive_mean=4000 dead=0 censored=8 cell_loss_mean=374.25 rest_steps=0 gate_rest=0 forage_steps=32000 tabl_updates=10381 forget_resets=155 harvest_total=3118.56 mcost_paid_total=0 kc_paid_total=775.286 mean_run_kc_per_step=0.0242277 (= mean over the 8 seeds of kc_paid_total / alive_steps per run) pooled_kc_per_step=0.0242277 (= kc_paid_total / sum alive_steps 32000)
+    per seed alive: [4000, 4000, 4000, 4000, 4000, 4000, 4000, 4000] cell_loss: [363, 398, 371, 371, 372, 378, 374, 367] kc_paid_per_step: ["0.02432", "0.0248205", "0.023339", "0.0242695", "0.0239685", "0.024525", "0.024273", "0.024306"]
+BEST_FIXED = ALWAYS_FORAGE (mean alive ALWAYS_FORAGE 4000, ALWAYS_REST 98.125; tie -> ALWAYS_FORAGE)
+  Δlife(ALWAYS_REST vs ALWAYS_FORAGE): mean=-3901.88 median=-3902.5 sd=6.01041 se=2.125 min=-3912 max=-3895 pos(Δ>0)=0/8; per seed [-3907.0, -3903.0, -3895.0, -3904.0, -3895.0, -3897.0, -3912.0, -3902.0]; Δcell_loss mean=-389.75
+  Δlife(ORACLE_THR_1 vs ALWAYS_FORAGE): mean=-3505 median=-3506 sd=4.59814 se=1.62569 min=-3510 max=-3496 pos(Δ>0)=0/8; per seed [-3503.0, -3508.0, -3496.0, -3507.0, -3505.0, -3509.0, -3502.0, -3510.0]; Δcell_loss mean=-366
+  Δlife(ORACLE_THR_2 vs ALWAYS_FORAGE): mean=-3505.12 median=-3506.5 sd=4.67325 se=1.65224 min=-3510 max=-3496 pos(Δ>0)=0/8; per seed [-3503.0, -3508.0, -3496.0, -3508.0, -3505.0, -3509.0, -3502.0, -3510.0]; Δcell_loss mean=-366
+  Δlife(ORACLE_THR_3 vs ALWAYS_FORAGE): mean=-3502.12 median=-3505 sd=8.33988 se=2.94859 min=-3511 max=-3485 pos(Δ>0)=0/8; per seed [-3506.0, -3504.0, -3485.0, -3506.0, -3498.0, -3509.0, -3498.0, -3511.0]; Δcell_loss mean=-366.875
+  Δlife(ORACLE_THR_4 vs ALWAYS_FORAGE): mean=-3503.75 median=-3505 sd=8.53145 se=3.01632 min=-3514 max=-3485 pos(Δ>0)=0/8; per seed [-3506.0, -3504.0, -3485.0, -3506.0, -3502.0, -3510.0, -3503.0, -3514.0]; Δcell_loss mean=-366.625
+  Δlife(ORACLE_THR_5 vs ALWAYS_FORAGE): mean=-3504.25 median=-3508.5 sd=10.4437 se=3.69242 min=-3514 max=-3485 pos(Δ>0)=0/8; per seed [-3509.0, -3513.0, -3485.0, -3508.0, -3498.0, -3512.0, -3495.0, -3514.0]; Δcell_loss mean=-366.5
+  Δlife(ZERO_MCOST_REF vs ALWAYS_FORAGE): mean=0 median=0 sd=0 se=0 min=0 max=0 pos(Δ>0)=0/8; per seed [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Δcell_loss mean=-27.625
+  Δlife(ALWAYS_REST vs BEST_FIXED=ALWAYS_FORAGE): mean=-3901.88 median=-3902.5 sd=6.01041 se=2.125 min=-3912 max=-3895 pos(Δ>0)=0/8; per seed [-3907.0, -3903.0, -3895.0, -3904.0, -3895.0, -3897.0, -3912.0, -3902.0]; Δcell_loss mean=-389.75
+  Δlife(ORACLE_THR_1 vs BEST_FIXED=ALWAYS_FORAGE): mean=-3505 median=-3506 sd=4.59814 se=1.62569 min=-3510 max=-3496 pos(Δ>0)=0/8; per seed [-3503.0, -3508.0, -3496.0, -3507.0, -3505.0, -3509.0, -3502.0, -3510.0]; Δcell_loss mean=-366
+  Δlife(ORACLE_THR_2 vs BEST_FIXED=ALWAYS_FORAGE): mean=-3505.12 median=-3506.5 sd=4.67325 se=1.65224 min=-3510 max=-3496 pos(Δ>0)=0/8; per seed [-3503.0, -3508.0, -3496.0, -3508.0, -3505.0, -3509.0, -3502.0, -3510.0]; Δcell_loss mean=-366
+  Δlife(ORACLE_THR_3 vs BEST_FIXED=ALWAYS_FORAGE): mean=-3502.12 median=-3505 sd=8.33988 se=2.94859 min=-3511 max=-3485 pos(Δ>0)=0/8; per seed [-3506.0, -3504.0, -3485.0, -3506.0, -3498.0, -3509.0, -3498.0, -3511.0]; Δcell_loss mean=-366.875
+  Δlife(ORACLE_THR_4 vs BEST_FIXED=ALWAYS_FORAGE): mean=-3503.75 median=-3505 sd=8.53145 se=3.01632 min=-3514 max=-3485 pos(Δ>0)=0/8; per seed [-3506.0, -3504.0, -3485.0, -3506.0, -3502.0, -3510.0, -3503.0, -3514.0]; Δcell_loss mean=-366.625
+  Δlife(ORACLE_THR_5 vs BEST_FIXED=ALWAYS_FORAGE): mean=-3504.25 median=-3508.5 sd=10.4437 se=3.69242 min=-3514 max=-3485 pos(Δ>0)=0/8; per seed [-3509.0, -3513.0, -3485.0, -3508.0, -3498.0, -3512.0, -3495.0, -3514.0]; Δcell_loss mean=-366.5
+  Δlife(ZERO_MCOST_REF vs BEST_FIXED=ALWAYS_FORAGE): mean=0 median=0 sd=0 se=0 min=0 max=0 pos(Δ>0)=0/8; per seed [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; Δcell_loss mean=-27.625
+ORACLE_BEST (post-hoc, max mean Δlife vs BEST_FIXED, tie -> smallest k) = ORACLE_THR_3: mean=-3502.12 median=-3505 sd=8.33988 se=2.94859 min=-3511 max=-3485 pos(Δ>0)=0/8
+ORACLE_SEED_MAX (post-hoc, per-seed max over k vs BEST_FIXED): mean=-3501.25 median=-3503.5 sd=8.31092 se=2.93835 min=-3510 max=-3485 pos(Δ>0)=0/8
+
+# censored_count per environment (alive_steps == 4000 && !dead)
+  env_depl: ALWAYS_FORAGE=0 ALWAYS_REST=0 ORACLE_THR_1=0 ORACLE_THR_2=0 ORACLE_THR_3=0 ORACLE_THR_4=0 ORACLE_THR_5=0 ZERO_MCOST_REF=0
+  env_depl_hard: ALWAYS_FORAGE=0 ALWAYS_REST=0 ORACLE_THR_1=0 ORACLE_THR_2=0 ORACLE_THR_3=0 ORACLE_THR_4=0 ORACLE_THR_5=0 ZERO_MCOST_REF=0
+  env_stat: ALWAYS_FORAGE=8 ALWAYS_REST=0 ORACLE_THR_1=0 ORACLE_THR_2=0 ORACLE_THR_3=0 ORACLE_THR_4=0 ORACLE_THR_5=0 ZERO_MCOST_REF=8
+
+# predictions (frozen r3)
+E0: HIT (GH-1..GH-4 PASS, NC-H1..NC-H5 recorded as failing, 192/192 valid, finite, 192/192 deterministic, censored_count reported)
+E1: MISS (env_depl mean Δlife(ORACLE_THR_1 vs ALWAYS_FORAGE) = -18.5; predicted 0 < Δ < 30)
+E2: MISS (env_depl k with mean Δlife vs BEST_FIXED >= 10 and pos >= 6/8: Int64[]; per k: k=1 -18.5 pos=3, k=2 -16.375 pos=4, k=3 -15.75 pos=4, k=4 -13.75 pos=4, k=5 -14.125 pos=4)
+E3: HIT (env_depl mean Δlife(ZERO_MCOST_REF vs ALWAYS_FORAGE) = 18.625; predicted > 0; KC / FORGET breakdown above)
+stage1_gate: STOP_REDESIGN
+
+# run digests (env seed arm run_digest)
+env_depl 920001 ALWAYS_FORAGE 563f5f7134f08986d9749e764eb1cf9ed80619d85aa17a48221607586698d0aa
+env_depl 920001 ALWAYS_REST a749a85d3770a2948733bed2c805c7efaff583377168573f79c1adddac0a3b1a
+env_depl 920001 ORACLE_THR_1 485be20e822943e290f4ec6f60eaea05835b570b98a95fbcda76dfd2e024bcc0
+env_depl 920001 ORACLE_THR_2 50d28b1ae60dadf8f3a25c77d89edca8b2a49a25683f69a7c96e1ff42c85c6b7
+env_depl 920001 ORACLE_THR_3 a7f60c113653751b098c423519b586ce812264a0ffd6d128eee51f82b9a9d9c0
+env_depl 920001 ORACLE_THR_4 4e7f4e1df9a9f6145ca6dcf2588f8f95c0db56f44840d13bfa11e8ed680c274b
+env_depl 920001 ORACLE_THR_5 ec739d0d3cb3d5fff60a2ea5061bc23255f8756491af5c6bb2845af66ffa5a11
+env_depl 920001 ZERO_MCOST_REF bc4db084fb9027785c7dd12fb2458698a6ee215efa69463535a70e02ce084221
+env_depl 920002 ALWAYS_FORAGE 0293c7352460701bed0d8f469ad6789c8fcf937b81b70f484a888130662ffc73
+env_depl 920002 ALWAYS_REST 143047f7b81541b9247bc5cbe1d554c3af309c19eb4468af37267348e7ca0aef
+env_depl 920002 ORACLE_THR_1 60750dc71e966a7d84146580204508d21f01eb56a083df377f658b3cf92aea84
+env_depl 920002 ORACLE_THR_2 9b1420960fa68c1e2cf0c1ed3c6c0a8d8fc83314f6e0f5988bef7da40c2278d9
+env_depl 920002 ORACLE_THR_3 e526e295c5d1ae55d39b64a68056f2d93ee6a03d4cedf076378d700ef1f4e9ed
+env_depl 920002 ORACLE_THR_4 a7df6f9a68984dc9e3dc939cb913676be9e6b7053b4a5de992cac3401614de63
+env_depl 920002 ORACLE_THR_5 d27525abb22bcdea4d2c303138cf52ec29f875d499a7e4a5fa705fc4695d3ce6
+env_depl 920002 ZERO_MCOST_REF e579a0e8605123ca4faaa3268531c86a18428b094d1e1c68a96a6da817a9a158
+env_depl 920003 ALWAYS_FORAGE 77eb309db53d2e0c9695db6a30871b1d1f8b10e34bfacff61035f1e33d4482a5
+env_depl 920003 ALWAYS_REST 0a4f26873a024877a64a9d4c6621ac7655abbebe54d8eff84ce134dfeb180e9d
+env_depl 920003 ORACLE_THR_1 d639572706c74ead7fbc37dda33b202add36f916a4f45a40ca03084702b7f604
+env_depl 920003 ORACLE_THR_2 29ac2bbe62f099c040a6087f79c18fed1971813ae5049417a2917515f5d1d441
+env_depl 920003 ORACLE_THR_3 be8b3063dd41d80f4df4b5a19dd8ad80788c82470e97f82a96db55d2f12693ea
+env_depl 920003 ORACLE_THR_4 9928ae17af337c4f90e46757febddccd46ea57889519ab9342c599294667cad8
+env_depl 920003 ORACLE_THR_5 b0a69f740f5911300c4fb9d823b062d9945e91627d3eb39a4fd7c2b0c320f18f
+env_depl 920003 ZERO_MCOST_REF 78044cf8df154775043547cf8b9fa7030d0c37ccaa8761192a2c111da8d0afd4
+env_depl 920004 ALWAYS_FORAGE 374f857b6dbd1fec1be73eb266ffccc7de1ac4e94ff8089c20331e6ba21b694f
+env_depl 920004 ALWAYS_REST 5d3040a4fa351bfce57dcccde248c38bbae23ecb851894d0eca7fcba3e2a215d
+env_depl 920004 ORACLE_THR_1 d91475df3d0e343c865b6be2adc621bf080bfc2c2a4a18cbc7a5657b039300eb
+env_depl 920004 ORACLE_THR_2 e1857b491051fb2ea41201af56d7754285ff1dad43c2d1d19b21fd635bfb654c
+env_depl 920004 ORACLE_THR_3 9952fbd8eb1637931b0272dc71363da9f28326ab8e5dbef716c5f758fffcc9b3
+env_depl 920004 ORACLE_THR_4 7cb6bad821622e89b23f28a4e639005ae2656122c42565b2200b3353f709d285
+env_depl 920004 ORACLE_THR_5 ee0a84ff71ec280b438de04e09a0b141896ec5b0beb777c8b3e6c4163470ca82
+env_depl 920004 ZERO_MCOST_REF 8027863c9264dea811d3bcd3f701ac78081a378aabdb6af0876a5eeb64602a81
+env_depl 920005 ALWAYS_FORAGE 99fc8ad28207574f361ee4fb32bc9973b5a4c2ea7f6aa9a86f00bf28febe5b58
+env_depl 920005 ALWAYS_REST f5f214390d732146e7938c2665ec11a0e9e40b8f48fb4c62db484a6a730aa39e
+env_depl 920005 ORACLE_THR_1 8d20edd388dcd3308701a351ae2b77c190895ffdb8a9535240803c665aa4dbe8
+env_depl 920005 ORACLE_THR_2 dffc956c4608d716540271b77db515baadd4f99a632af575b1fcdbc7fcc3d05d
+env_depl 920005 ORACLE_THR_3 83e029fe7dca4c4c3eec9a99e0c47d8550b3e5729f182675e3dc43901787f7fd
+env_depl 920005 ORACLE_THR_4 e5b134fa28f8c4f48a2f73779ab3569a09e714fba179465765af39dbcfd93730
+env_depl 920005 ORACLE_THR_5 50c4cbf94e600527ef7363f4fc6027a821df9a41ed0a2734b3ad1af2fbdbdbd6
+env_depl 920005 ZERO_MCOST_REF 5e7b765ff66927ba651eede213f69dd8df2bc02e38dbde3f4c1d93f9387745a3
+env_depl 920006 ALWAYS_FORAGE 372343902f9195038bcab99f87770e3373598b6c4b645ce3d33c650e80b781e9
+env_depl 920006 ALWAYS_REST e3fea3d6e788154da0cca27ffd5a6e1906e18238beef289cb738668b35d706a8
+env_depl 920006 ORACLE_THR_1 273584b7828752da830ec5a57c415c3b220903fddbc9e9e57362844ab0daa57e
+env_depl 920006 ORACLE_THR_2 d42c85002f5c72480fe1cec6d027f02d889ed9797c176ca10fbf1432d8ea8d55
+env_depl 920006 ORACLE_THR_3 1490f06722adc143b2ade4247ce503d5140fbc10872028657c765713ce01810f
+env_depl 920006 ORACLE_THR_4 5cdb80dc87adc4355274037b2f365619447d78588a8de3dc5093380f7698dd99
+env_depl 920006 ORACLE_THR_5 390b4f2317b11d951277a645857f7d8d716452a2cd07d4e8118d98285040d560
+env_depl 920006 ZERO_MCOST_REF 46a7a9534811d54d8ea1b5268a93d0e29fc7c31c8547ec36cd83e0a1ef8f39c9
+env_depl 920007 ALWAYS_FORAGE 56f958f3e145f3636d21b3e974e4603e7283480dccaa369656871d5682cb35a8
+env_depl 920007 ALWAYS_REST 488656e48a22ab576e5682e9daac701c73e7982168916e63d61a2d72f36b2af8
+env_depl 920007 ORACLE_THR_1 a5e035367ac1b5357511dcd27d637fa4f1a370837ab609cea0a4bffa87962393
+env_depl 920007 ORACLE_THR_2 a69c18b70d724367ed4dfbfc39cb7d2ea8660bbf659e455bc97c39588222ccc1
+env_depl 920007 ORACLE_THR_3 a069d2bd2f5e2f4bd6bb83ad107f62783be2aa6e0a5d7647a598505ba6184c18
+env_depl 920007 ORACLE_THR_4 f67f792b72a818f6a59f8ce800cf01bb55190159bc9ce6f1ed3ebbf15eb943df
+env_depl 920007 ORACLE_THR_5 efe6a86ffa02f17ebf5c5a044eced9450eb887f54138c1c98421d5942190b4ff
+env_depl 920007 ZERO_MCOST_REF f66dcb127baf351090570abd01701280a62dc391128261f5f9e7c1b234386b48
+env_depl 920008 ALWAYS_FORAGE b3a1a0100332e95c49606bf91b58acf4034b51366cf660b93c1074083920fa89
+env_depl 920008 ALWAYS_REST b124759a9e08153862a5a946ea536b3566686f72f694e61133ec09648a416636
+env_depl 920008 ORACLE_THR_1 605007c4f0c40eaaa24629d5a01e0afbaa2882144ff8f3776bcb56b943bd3e77
+env_depl 920008 ORACLE_THR_2 87a326f53dc5180623a97d21a125efacd6e9d4d25e2a79e2194d88a360c9ec3e
+env_depl 920008 ORACLE_THR_3 9b31464da64272df6fe70906e6eb9ec43ebf92863b1f50026e9039da6da32a24
+env_depl 920008 ORACLE_THR_4 f8166dfbb0f5255270889a4ad8113aee850cf9e16c11029a7479a0a9c45ab9e4
+env_depl 920008 ORACLE_THR_5 18d9294b51942a6471653a6c968e555df483e84724bb9954c2f6470585b58b55
+env_depl 920008 ZERO_MCOST_REF f2fb437c1d6b4afde16bcba3eb7ad7aba83a81aa3d2fd2b4313407a2b9e2d6b3
+env_depl_hard 920009 ALWAYS_FORAGE ca6a3f20ddbbc9d7562effe65e386ee2775cad6bc2c9689dd2b77828f2b88eb7
+env_depl_hard 920009 ALWAYS_REST afa76397013314dee381cd30fd2f8ed3f49b2c4501682ae6eb3f8426224b6aa3
+env_depl_hard 920009 ORACLE_THR_1 ab18c4f40bf53a91ab6ea779186051a568490fa83aee933d9d890db39dbe9265
+env_depl_hard 920009 ORACLE_THR_2 ea77dc2966b9f177a94938ced7edd43edae402dbaba8ee54b6cd45d24bffa3f8
+env_depl_hard 920009 ORACLE_THR_3 61387d4e63735f553be2c4e0162a210ec403354d310cd4aea038cdc8c24594e0
+env_depl_hard 920009 ORACLE_THR_4 ef59bafb989006c1311b2f116faa7e5c7cc0bb3939013b1050475cd4a89a031f
+env_depl_hard 920009 ORACLE_THR_5 03cb0fa0f7abbce54e250e2f31c870a552a4dedaa3ac6b6bb7db61d67d2f8c3e
+env_depl_hard 920009 ZERO_MCOST_REF f64519938dd59ee99b32ca33329e25c15fef26513a5cd43e9448a521811dcc38
+env_depl_hard 920010 ALWAYS_FORAGE 0a623e78124acb82baa4ccd44f740fbfced71ad2407721ca7444ea46b5150c27
+env_depl_hard 920010 ALWAYS_REST 594326dd619bc3f11decc938d6c2f04b726b884afb0908bac4b2db423165fc68
+env_depl_hard 920010 ORACLE_THR_1 36b301e537e987afdadeae469627a92dfbcd682c70d19d91e1ce75144c98eb8d
+env_depl_hard 920010 ORACLE_THR_2 dbec5882fc5a4134d04f7b43d835149f8357a946598b3cda01ff68353cd0534a
+env_depl_hard 920010 ORACLE_THR_3 dc4c20b20f38eb99c227097efd18f8448e38d421636983599f2ef0310ad0e9ea
+env_depl_hard 920010 ORACLE_THR_4 ee318e256d35f804f7feaa94bedc40620e2c5b034e06c83248a2bc7b3e034539
+env_depl_hard 920010 ORACLE_THR_5 52d9668398253520563f9f1fa0a9bff87202f1dc99c03ceb9426481fd5e48cbc
+env_depl_hard 920010 ZERO_MCOST_REF 7c84f7851aceb4db8a363d041406b678da9e3b24778f80b503df6a37429e5020
+env_depl_hard 920011 ALWAYS_FORAGE 2e05f816b71fe1a71f9a7b4e03768aaefd7c6c58de8c5464195c79cc1ee66186
+env_depl_hard 920011 ALWAYS_REST 7b07524ae5491d2a82f97f65eb29c1ae2a06d4b3908d9cb0cde1c246817e229d
+env_depl_hard 920011 ORACLE_THR_1 a8af66ebe71b938e23e80a2bf3ffeeb280f27981aba6cf19c922243d74254a5e
+env_depl_hard 920011 ORACLE_THR_2 1fb5e7ea99e0c5eb6d8e2ab8558e1dc78f3ade5ebf0b662728cdd0306ba6640b
+env_depl_hard 920011 ORACLE_THR_3 05fa85f7fbd7ae49c6f2256c20ce7004878d091671cf8a13fed5b8429a979894
+env_depl_hard 920011 ORACLE_THR_4 bd4ab0d785e2b3c51272395b8152b05290c54271868fb23e9d145649f08b7bb5
+env_depl_hard 920011 ORACLE_THR_5 be4bd785f169dd3d4639399a8b985edbac00b43a139307fea1732106dc70233f
+env_depl_hard 920011 ZERO_MCOST_REF 54fa738ea24f5d06d2aff804d6f6facdad035b6c9d3face663b80a64cd264ffe
+env_depl_hard 920012 ALWAYS_FORAGE 0204ab47e28aa469b782aeb3fd59aed74506792bc88cdaab843dbd78ed68286d
+env_depl_hard 920012 ALWAYS_REST 558f8a83356f0a4a764936f3d66394767c0444c4a96ecadb83ca12d008aaed59
+env_depl_hard 920012 ORACLE_THR_1 aa998a3fbe36a0f2d0ddf722e3681925d0bc4bf5f77c389fbac07f6b8a1eb489
+env_depl_hard 920012 ORACLE_THR_2 f500e6afe1ebc4718c02d6272b763591a68c796ee2782dda6bbe15d128c66a0b
+env_depl_hard 920012 ORACLE_THR_3 cf2d15ce6e0b0ddb923d69f88defd46dc14d59360f3e00e7df37e5a8ec3211e7
+env_depl_hard 920012 ORACLE_THR_4 74b7707c6ca48be27927307c7f2be8caca631748980aa5553522e57f9dc3c5a9
+env_depl_hard 920012 ORACLE_THR_5 9ea8defa2b530c6fb3891e33ab5dbaf395946992c5fb2d79cc22dc2222d17bcf
+env_depl_hard 920012 ZERO_MCOST_REF 578a8ab9a80d422fdbbaffb70f6787cb3ec2306d58cf40af29bba1e03c041eae
+env_depl_hard 920013 ALWAYS_FORAGE 3faedc6a8eb51ccff0716b11a851f119bca6b7705a5fb319af3c508418426244
+env_depl_hard 920013 ALWAYS_REST d7b646827e8141added07c47159299c8f30f48c4f6c07c943166fea1b8ae0197
+env_depl_hard 920013 ORACLE_THR_1 3d24e9525d0c7f9602b03d2cfcc0d87abc82b672884ffb354f6424ee55eed189
+env_depl_hard 920013 ORACLE_THR_2 561d56c2aa5d5171c3025e23e3f1d5090e5d831f1070ba8b8622a0e8cf8f3f5c
+env_depl_hard 920013 ORACLE_THR_3 e4a8f675bbcc90734ac61313795129ba98d908485a6f477f4a6630b61ac2e718
+env_depl_hard 920013 ORACLE_THR_4 2ae1eb9437c59ae4d49fe8a082d47463e32761b12e23030cdb26fbe46ce063bf
+env_depl_hard 920013 ORACLE_THR_5 ab3e16e44bcc59e1c775f0eedcfef3288d137fe7ac5bf1fa9b34c8a829d68e2b
+env_depl_hard 920013 ZERO_MCOST_REF 11a3ec19a9dff15cc6eb5aaf71c6ec6965acd8166a0a097e3c0dde568336aedc
+env_depl_hard 920014 ALWAYS_FORAGE 42e54b272945f4b87b944966f7df3fe4378eb6549ddda99428a8544d365f2aff
+env_depl_hard 920014 ALWAYS_REST d9bfbc5a187e981e1415fb00190b7035aec33d29d7121251e92ac7b0bb45d673
+env_depl_hard 920014 ORACLE_THR_1 0e61312dc498deb896f0dabb8c6fb448496654bb970c80dde1584782d457c52d
+env_depl_hard 920014 ORACLE_THR_2 a7981e9853485ccdc5d3272fcc21d6a287d1514576eae4e6d807bf214816b137
+env_depl_hard 920014 ORACLE_THR_3 a2f4911c84868cb6645211efa371d3e4efd989bced35cfd6719e873cf2a6e9c5
+env_depl_hard 920014 ORACLE_THR_4 7326719448ee604f084bf14dc61b18162387d87e96ad8e5a85d6d8f7aea89c6b
+env_depl_hard 920014 ORACLE_THR_5 d113781d594f3c112f630c74687381254efe47bee59f5697dac60c8ceb426b2f
+env_depl_hard 920014 ZERO_MCOST_REF a82ed151b008c978efe617a613adbd4afdeaefb27b5d4c63784c95d788ad90e9
+env_depl_hard 920015 ALWAYS_FORAGE f52b5d040f748ec103b19e7f7406cd637c52096434b966313526850886270305
+env_depl_hard 920015 ALWAYS_REST 57c5d01eeb6d50bebe766f496af451cd732a9c439c687caf03ba2b6064d08d2e
+env_depl_hard 920015 ORACLE_THR_1 990d5737e07ecab7b95d76210a1c2b9380bdd9d62a85b35fcbc5f3bc65a267fe
+env_depl_hard 920015 ORACLE_THR_2 90c72564194657dadf2cabaecb0d7096cf51eb93ec3d1dfa634f3920d68d5686
+env_depl_hard 920015 ORACLE_THR_3 109bd619444d61791d478d4748b31f841daab2361ce490f50372d89046239f7f
+env_depl_hard 920015 ORACLE_THR_4 f2826281a752565cd58f8d4f75c9ead91ee85e22953a7415d4ccb3bd3a0e38ab
+env_depl_hard 920015 ORACLE_THR_5 ec95665dd3e64bcdc3a68d56c8c0c5f5892b0e083c3ba7622ecc9b7eb761669a
+env_depl_hard 920015 ZERO_MCOST_REF 48c1d00b904c1ec799ed2eb3b7d9fad29c1262014ad720a59a007669c8045c85
+env_depl_hard 920016 ALWAYS_FORAGE ae493d23c8755681dbea484cfdd930288beaf1ab8140211f871d19b0a7607cf6
+env_depl_hard 920016 ALWAYS_REST 2b99d4d484e9d1a0b88c266754d198154ea8b311cfac8e61229a4baa9a6c25cc
+env_depl_hard 920016 ORACLE_THR_1 4c8e49c67b2854aa4a8315421af51f6ac5f8f8c0926522413da76afea61d569d
+env_depl_hard 920016 ORACLE_THR_2 9b6a197fe25b28913665f3e25610c4a8a2a67a23f20a5aa85792115d0f20687d
+env_depl_hard 920016 ORACLE_THR_3 9b6a197fe25b28913665f3e25610c4a8a2a67a23f20a5aa85792115d0f20687d
+env_depl_hard 920016 ORACLE_THR_4 3343ae8d1598d60aabe77c871e2f8d10f29d902051dbc6a6cb1a0c573a754e2a
+env_depl_hard 920016 ORACLE_THR_5 1d49090d8a2e27010789b1b6550c3716409ed6150daebac509c6f36eb1350261
+env_depl_hard 920016 ZERO_MCOST_REF b6ca7910efe9166667f33297e191929a274e8933dee75e6ec5bd1c1ca3bdb578
+env_stat 920017 ALWAYS_FORAGE f3e2a521f42d48348787bd4f18891340c68245a1011aa3465835a54c8d498def
+env_stat 920017 ALWAYS_REST 2bd97a198ce8ddf2f1c32fe255db5f7f896ef1c34477c7daf33acba2245999c7
+env_stat 920017 ORACLE_THR_1 6808dc43f646ec3b0609718c0f1cd63257784fe88fd2864ff7c923d1c0b9ea72
+env_stat 920017 ORACLE_THR_2 6808dc43f646ec3b0609718c0f1cd63257784fe88fd2864ff7c923d1c0b9ea72
+env_stat 920017 ORACLE_THR_3 a4e81490d0431ce27a03d62015b0d959ff09f9616809d72c7eb6f4eb98cac90c
+env_stat 920017 ORACLE_THR_4 46dede5a2968c64511882ee082a56f2063cc20fa22770f4f36c4426db304dddd
+env_stat 920017 ORACLE_THR_5 961971b6ade16bdf5448cc944fa5a3cc82dfaa18d26b17945410f9ab87429e6c
+env_stat 920017 ZERO_MCOST_REF f44f0097a76eeb2548ce5e1bc034012e96e211a7cd8f3a798d97cfb76d63dc64
+env_stat 920018 ALWAYS_FORAGE 7ee4666130a9229f25255cfdee4d886bb5bbbd83c540b5f563f38a8415ae137b
+env_stat 920018 ALWAYS_REST 63913cb56e3f69d12e1e14db1a5eed7cc5b6cf49aa5cf8d4ff4ba989fd1db924
+env_stat 920018 ORACLE_THR_1 8b4b58278bd7db4e42b69accfebfce2515c3f6b7368525a654a7d13fe169c4a9
+env_stat 920018 ORACLE_THR_2 8b4b58278bd7db4e42b69accfebfce2515c3f6b7368525a654a7d13fe169c4a9
+env_stat 920018 ORACLE_THR_3 06f4608996034d1f86867cdbc2a63ed86d379aaa0c2e3addcebf88ea65fa6863
+env_stat 920018 ORACLE_THR_4 07fd233b62b4604b2d487d86acad35a3a630ce30e2384b699643769985897141
+env_stat 920018 ORACLE_THR_5 ce65c1ad4c2f3d34f27ec43e5ea1f369b53c8a6fea41c59cb84bdf71fbf72763
+env_stat 920018 ZERO_MCOST_REF 6d2a5fce9d21e89d66d8de6ae035b8f7b339a98ca989b24186a04cd6d2d80a83
+env_stat 920019 ALWAYS_FORAGE 70daf205bc6eab3a53b6fb191b06534c823f9424b0a5b120424848a3fd408750
+env_stat 920019 ALWAYS_REST b31d3aebe57a361b2a8d9470f52404675891912a337b3706c156336fada7298c
+env_stat 920019 ORACLE_THR_1 29f09ed8f34909adf5d14e4899dba238e08a6d11466f15bff1cb255620ae74e7
+env_stat 920019 ORACLE_THR_2 29f09ed8f34909adf5d14e4899dba238e08a6d11466f15bff1cb255620ae74e7
+env_stat 920019 ORACLE_THR_3 0631915a97ff147e63461b195bf843a38b470bfd762900e6e9041bf4c7e44e58
+env_stat 920019 ORACLE_THR_4 ed81bbb1c9f8bb03671c58bd49428abfcef00473af9fe4d473bb4def5b156335
+env_stat 920019 ORACLE_THR_5 c8b63580672070fdd5e81d45173893366ced6785b4406cfa93e0f1b72e9ac845
+env_stat 920019 ZERO_MCOST_REF 7add60d352ebf52d072ad189b7df3f969164ed2860f6913eab5237a09b60778e
+env_stat 920020 ALWAYS_FORAGE 818eb25617e344d294a7cc7244a049e58973655703b17c4d0cf4da6690479522
+env_stat 920020 ALWAYS_REST 7587382c4c7586e955850407bc6de6d5f8036e4c0ee0d237f158d8ba9686a09f
+env_stat 920020 ORACLE_THR_1 503b17241bfd1f166d84080fcef983e2d133d8f722925eb6f85a8b0776057637
+env_stat 920020 ORACLE_THR_2 e8bc20e061c67ef04a9148521c8a6c1458e1318c2c006acdf323804f1f6d0fcf
+env_stat 920020 ORACLE_THR_3 3503334953cb65176dd22ebcf88bfbfd489c0dc4bc69e78fdfa1a54e63877883
+env_stat 920020 ORACLE_THR_4 def2241b49aaffb8465dc5e130b463a07b4a243034984603b855c43566b9e584
+env_stat 920020 ORACLE_THR_5 ef0d697ab2ef2655be16f514ba9dd6453817c051c0690362affab22a442a3ead
+env_stat 920020 ZERO_MCOST_REF 80671ae427ebfabc0c7708088e32b5ac09eff64becabf991c6eab9da0001a837
+env_stat 920021 ALWAYS_FORAGE 14ceb278216e7bb8e4dc9724fc4b8fc8083a8dcf49a1d7967f3acbfe4b9067f5
+env_stat 920021 ALWAYS_REST 05d002395dcb31eb16c4137c0d9b303479f8003c0477bc41d4e96dce00e38420
+env_stat 920021 ORACLE_THR_1 130c3fee68f6c7fbf5049d67d6aa3ea6f8243610fb26aa988a01abdb82a8da93
+env_stat 920021 ORACLE_THR_2 130c3fee68f6c7fbf5049d67d6aa3ea6f8243610fb26aa988a01abdb82a8da93
+env_stat 920021 ORACLE_THR_3 6c3f87765b6c982d4ede388f87a4ba5f2be77af49ea7d9dc536bf33005ddcd81
+env_stat 920021 ORACLE_THR_4 a4c153ba5bbbc505b554064af0074a39e036169226d029e72ff24384cd5ac13b
+env_stat 920021 ORACLE_THR_5 9eeedd18c1ffb8843e273d9dd3035d42eeeedf46290d672d529121a5b9857db6
+env_stat 920021 ZERO_MCOST_REF b0407162f528fad6f6ecf9a88a64ff2beac170035a5fb1e75baa0f8c23ba59b8
+env_stat 920022 ALWAYS_FORAGE a372ff3fc0777b8b65067d288830c6d393d0894393261ac70b02327f6b654cea
+env_stat 920022 ALWAYS_REST 295a5c502fc3a723b87057f08d4124c3d4f908ae9b26cacecfa0adf4b1b63df6
+env_stat 920022 ORACLE_THR_1 f7f5c2e20d3218bc601773aa4937653f0502cbe7702d242de05a3b2d93c79fc0
+env_stat 920022 ORACLE_THR_2 f7f5c2e20d3218bc601773aa4937653f0502cbe7702d242de05a3b2d93c79fc0
+env_stat 920022 ORACLE_THR_3 f318b6a4042fafcc347fe45f2f814ec36e62a7e2b5c88fc41fc96552033d4e92
+env_stat 920022 ORACLE_THR_4 2bf3d13fc15569bb0f9435dfd1b720af10d01e33916bff7d086edfca3c21fde6
+env_stat 920022 ORACLE_THR_5 9dd23bf3304220b319befeca8edac0eedacddef692ed875cb55e0f8e220d08f3
+env_stat 920022 ZERO_MCOST_REF c6c6acac0deb7daf418c4f10fb0b6aa872c366f6aab19d63131fe49043edc85e
+env_stat 920023 ALWAYS_FORAGE 26502d477f638b8f3f2ae65b43e12b06fe0a2cf188e3ae12b5f27fa45bb1a309
+env_stat 920023 ALWAYS_REST 1331cfbb029813d77cccae89364ccce5557f4aa7113c411ba1a82441737d3d4b
+env_stat 920023 ORACLE_THR_1 145579ace61035befc6dce46f55fb9b781a115ef76b3a8eb9c30560cca4cbfa8
+env_stat 920023 ORACLE_THR_2 145579ace61035befc6dce46f55fb9b781a115ef76b3a8eb9c30560cca4cbfa8
+env_stat 920023 ORACLE_THR_3 840a49e81d6d4acfc27db435f29049b5ab9547ab689b1071f19d858ce85dda94
+env_stat 920023 ORACLE_THR_4 084d0bf454a5cad83cb5de038dfc943f4c66712ca327ab342838c7eade0b039b
+env_stat 920023 ORACLE_THR_5 cee4d5d6234dd78a91501b49aea116de1686f82fb5b6e417b221fdec7de3acbe
+env_stat 920023 ZERO_MCOST_REF 2c23607bfa2c7ac491d55b676547a604569288adef09082501d08b58ea3f4d85
+env_stat 920024 ALWAYS_FORAGE 2cc5691ed3508875d43d61135ad1eed4fc870f512c4029074d5a15189fef35e2
+env_stat 920024 ALWAYS_REST c311cfd95a7ecba60797097882486472c2f552688f1c8875e0412da004aec9b1
+env_stat 920024 ORACLE_THR_1 3226ec0747d9470bdf589e517ce31c9e4f2a08bb609cbce2070295c02e5fd313
+env_stat 920024 ORACLE_THR_2 3226ec0747d9470bdf589e517ce31c9e4f2a08bb609cbce2070295c02e5fd313
+env_stat 920024 ORACLE_THR_3 5ecc649aaeb1f778eedb3b3dc3a19f5b27fcffd987e1ba47b8e3a1aec80a035c
+env_stat 920024 ORACLE_THR_4 01604a885dd1fb0af03830e47ac0ef059d6ddf798ff7ba2a6fbeba0ce11aef08
+env_stat 920024 ORACLE_THR_5 bba9c534944d9f776b8764068407f93b52fd3563b884446df147074be5521e4d
+env_stat 920024 ZERO_MCOST_REF 67ae0c4570bdcfb50cbf02936cbcd977fa950b4d547044254c92d1eeb9866c0d

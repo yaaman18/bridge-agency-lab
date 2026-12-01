@@ -1,0 +1,70 @@
+# S92-2 predictions (r2, 3-party S-R converged & frozen before implementation)
+# Spec: discussion/specs/S92-2-draft-structural-spore.md (r2)
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-2"
+stage = "stage2_structural_spore"
+status = "frozen_r2"
+t_parent = 2000
+t_child = 2000
+k_cells = 3
+k_rem_min = 4
+p_edge = 0.0078125            # exact 1/128 mu per edge (2^-7)
+std_edges_count = 22
+std_copy_cost = 0.171875      # exact 22/128 mu
+child_reservoir = 300.0
+child_spontaneous = false
+shuf22_rule = "keep_4_C_to_C_plus_sample_18_from_44_non_CC_dst_CM_zero_R_dst"
+q_i_rule = "BigFloat_2400_exact_floor_with_post_decrement_verify"
+zero_germinated_rate_rule = "NA"
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Evaluation seeds 922001..922024 are consumed by S92-2 and MUST NOT be reused in Stage 3 or any later experiment."
+
+[seeds.evaluation]
+same_env = [922001, 922012]    # inclusive, 12 seeds (env_stat, parent & child same drive)
+indep_env = [922013, 922024]   # inclusive, 12 seeds (env_stat, child shifted phase)
+
+[seeds.test_fixtures]
+smoke_nc = [929201, 929204]    # inclusive, 4 seeds (smoke / NC only)
+existing_repo_intersection = 0
+
+[arms]
+primary = ["STD_22", "EMPTY_0", "SHUF_22"]
+diagnostics = ["STD_22_ALT_PATCH", "PARENT_MULTI_DIV", "PARENT_MULTI_NODIV"]
+patch_order_primary = "lex_min_site_tuple"
+patch_order_alt = "lex_max_site_tuple"
+
+[predictions.E0]
+description = "GS-1..GS-6 PASS, NC-S1..NC-S8 all 8 confirmed rejected, 72/72 primary evaluation pairs + diagnostics (24 alt-patch + 24 parent-multi) valid, finite, deterministic on full 72-pair reverse-order single-thread rerun (parent/child settlement records and final digests bit-identical)"
+required_primary_pairs = 72
+required_diagnostic_runs = 48
+required_nc_count = 8
+determinism_check = "full_72_primary_reverse_single_thread_match"
+
+[predictions.E1]
+description = "Sanity check: empty-wire control (EMPTY_0, 0 edges, copy_cost=0) emits >= 12/24 parents and achieves zero child self-reproduction across all 24 evaluation seeds"
+arm = "EMPTY_0"
+parent_emitted_ge = 12
+child_reproduced_eq = 0
+
+[predictions.E2]
+description = "Standard 22-edge structural spore (STD_22) achieves >= 12/24 self-reproduction overall, with >= 6/12 in same_env and >= 6/12 in indep_env"
+arm = "STD_22"
+child_reproduced_total_ge = 12
+child_reproduced_same_env_ge = 6
+child_reproduced_indep_env_ge = 6
+
+[predictions.E3]
+description = "Primary topology evidence: standard 22-edge topology (STD_22) strictly outperforms equal-edge-count, equal-C-to-C, zero-R-dst shuffled 22-edge control (SHUF_22) in child self-reproduction count across 24 evaluation seeds"
+arm = "STD_22"
+baseline = "SHUF_22"
+child_reproduced_gt_baseline = true
+
+[stage2_gate]
+description = "5-way mutually exclusive Stage 2 progression gate (evaluated in exact priority order, matching spec §4.4)"
+priority_1_stop_redesign = "Confirmed unexpected acceptance of any of NC-S1..NC-S8 (gate invalid)"
+priority_2_invalid = "No NC unexpected acceptance confirmed, but any E0 requirement fails or is undecidable (missing/unreadable NC log, script_sha256 mismatch/duplicate/missing, <8 NC rejected, GS-1..GS-6 failure, non-finite value, determinism failure, diagnostic fatal error)"
+priority_3_hold_no_wire_effect = "E0 passes (all 8 NC rejected confirmed) AND child_reproduced(EMPTY_0) >= 1"
+priority_4_proceed_stage3 = "E0 passes AND parent_emitted(EMPTY_0) >= 12 AND child_reproduced(EMPTY_0) == 0 AND child_reproduced(STD_22) >= 12 AND child_reproduced_same_env(STD_22) >= 6 AND child_reproduced_indep_env(STD_22) >= 6 AND child_reproduced(STD_22) > child_reproduced(SHUF_22)"
+priority_5_hold = "All other E0-passing outcomes (EMPTY_0 == 0, but PROCEED_STAGE3 criteria not met; must report hold_reason)"

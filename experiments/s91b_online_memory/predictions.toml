@@ -1,0 +1,36 @@
+# S91b predictions (discussion/specs/S91b-draft-online-memory.md r2; S91B-1..5 user-approved 2026-11-29, decisions-log #92).
+# Frozen before implementation and running (experiments/freeze-s91b.txt, exact 2-entry check).
+# Isolated directory experiments/s91b_online_memory/ only; core/, rust/, formal/, experiments/aue_seam/, experiments/onestep/,
+# experiments/s90_l2l_trm/, experiments/s91_aue_memory/ (bed_mem.jl & mem_core.jl included unchanged), S64-S69, and ~/bridge-protocol remain strictly unmodified.
+# Base online learner (skill layer K): TabL(FGT) (LAMBDA = 1 - 1/2000, ALPHA_R1 = 1.0, clip [1/200, 199/200], 130 keys = 65 ctx x 2 act;
+# drawn-step half-life ln(0.5)/ln(1999/2000) ~= 1386 drawn steps ~= 4700 env steps at 0.29 draw rate > 2000 post-shift steps by design).
+# Scope limits: (1) E3 tests time-scale complement (not abstract episodic memory); (2) U-SP1a real-upkeep claim covers only the [memory] increment M (#89, K != M).
+# Independent fresh seed block 910201..910248 (env_stat: 910201..910212, env_rev: 910213..910224 [near-null symmetric control],
+# env_depl: 910225..910236, env_dwell: 910237..910248), strictly disjoint from S91a (910101..910136), all past S runs, and unused main seeds (1600-1617, 2860-2899).
+# Zero pre-run peeking, tuning, or env-drive execution on outcome seeds 910201..910248 (only BO_CUR 800-step survival gate in GB-M0; fixture seeds 919201..919210).
+# Capacity set (#89/#92): C0_B8 (B=8, C=0), C0_B9 (B=9, C=0), C1 (B=24, C=1), C2 (B=40, C=2), C130 (B=2088, C=130). Selecting a "best C" is forbidden.
+# Frozen guard labels for env_dwell (C0_B8 valid runs, T_SHIFT = 2000, L_LONG = 200 -> L_SHORT = 5, both halves (5,0)/(0,5) starting with (5,0)):
+#   Order fixed: (1) shift guard (raw n1/n, min_shared_support = 20, min_weighted_shift = 0.10), then (2) saturation guard (exact integer 10 * n_sat <= n_valid_c0 on live_exec post-shift steps including dying live steps).
+# Gate-priority rule: if any 4-seam regression gate, GB-M0..GB-M6, or NC-M1..NC-M9 (14 cases + 7-file SHA check) fails,
+# S91b-E1 = miss, S91b-E2 = undecidable, S91b-E3 = undecidable.
+# Port overflow (> 2^40) => InvalidResourceError => "run invalid" (excluded completely including prefixes, count reported for all 5 capacities; not organism death).
+# Nonfinite value in any prediction or metric aborts immediately with error. Deterministic ascending seed/step left-associative Float64 sums.
+# phenomenal_claim = :not_certified (fixed).
+
+[guards]
+dwell_t_shift = 2000
+dwell_l_long = 200
+dwell_l_short = 5
+dwell_min_shared_support = 20
+dwell_min_weighted_shift = 0.10
+dwell_sat_num_multiplier = 10
+ops_pred_worst = 1024
+
+[E1]
+label = "Closed-loop wiring, real upkeep debit, and executed-action divergence within the same environment (wiring check only, not efficacy proof): after all gates and NC-M1..NC-M9 (7-file SHA) pass, using valid paired (C, C0_B8) runs (both arms valid), if zero eligible valid pairs exist across all 4 environments and finite capacities -> undecidable; otherwise if there exists a single environment e in {env_stat, env_rev, env_depl, env_dwell} where (a) EACH finite capacity C in {1, 2, 130} INDIVIDUALLY records valid-paired total R1 writes >= 1 and total verified real upkeep paid > 0.0, AND (b) at least one finite capacity C in {1, 2, 130} diverges from paired C0_B8 in executed patch a_t on >= 1 jointly alive, jointly drawn step on >= 1 valid paired seed -> hit; otherwise -> miss (first-divergence cause R-MID hit vs economic and unequal-survival counts reported descriptively)"
+
+[E2]
+label = "Closed-loop survival load under depletion stress (env_depl, seeds 910225..910236, valid paired (C130, C0_B8) seeds, deterministic ascending-seed left-associative Float64 sum): mean(surv_steps(C130) - surv_steps(C0_B8)) < 0, where surv_steps = death_step on metabolic death and 4000 (right-censored) on full survival; 0 valid pairs -> undecidable; < 0 -> hit; >= 0 -> miss (final_B, right-censored counts, famine-entry reserves, first-famine survival, and upkeep evictions reported descriptively alongside)"
+
+[E3]
+label = "Time-scale complement on env_dwell post-shift (s >= 2000, seeds 910237..910248) valid C130 hit steps R_hit_post(130): evaluate environment-level C0_B8 valid-run guards in fixed order (1) shift guard on pooled raw rates p = n1/n across shared (k,a) with min(n_pre,n_post) >= 20, w = min(n_pre,n_post), sum(w*|p_post - p_pre|)/sum(w) >= 0.10 (empty support, n_valid_c0 == 0, or < 0.10 -> undecidable(shift_unverified)), then (2) saturation guard requiring exact integer 10 * n_sat <= n_valid_c0 where n_sat counts valid C0_B8 seeds with >= 1 post-shift live_exec step (including dying live steps) having over > 0.0 (violation -> undecidable(saturation)); if both pass, for each valid C130 seed with |R_hit_post(130)| >= 1 compute within-seed ascending-step mean DeltaBrier = mean((Float64(p_ON) - Float64(Y_t))^2 - (Float64(p_OFF) - Float64(Y_t))^2) using pre-Y_t Float32 predictions p_ON = p_pre[a_t] (R-MID) and p_OFF = p_f32[a_t] (TabL) on the same executed patch a_t, then take the ascending-seed equal-weight mean across eligible seeds (nonfinite aborts): 0 eligible seeds -> undecidable; < 0 -> hit; >= 0 (including 0.0) -> miss (report zero-hit seed count, pooled DeltaBrier, |R_hit_post| >= 5 sensitivity row flagging sign flip as fragile, and full 20-cell + pre-shift tables including any steady-state anchoring DeltaBrier > 0)"

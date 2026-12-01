@@ -1,0 +1,35 @@
+S92-3 smoke (spec r2, test seeds 929301..929304 only, G = 3, T_GEN = 1000, N_POP = 12). phenomenal_claim = :not_certified
+frozen92_3: OK (freeze-s92-3.txt 2 lines, 2 frozen + 7 unchanged SHA-256, every predictions.toml field)
+FOUNDER_PATCH: seed 929301 step 0 sites [253, 276, 277] cell_rel [(0, 0), (-1, 1), (0, 1)] cell_B [0.40079335049955794, 0.20001842829119662, 0.4696398850563902] founder_patch_sha256 97131eb6581ac363eb9a24411d89888b38b8ad1ae9f126bbb57e651afaec34db
+smoke batch: 16 lineage runs, 358428 living individual steps, 31.5 s wall (nthreads 12, dynamic queue)
+GS-1 PASS (bridge_candidates = 2, settlements_checked = 5296, fast_vs_full = 2, empty0 = ([0, 0, 0], [12, 0, 0]), isolated7 = :no_patch, line7_theta = :insufficient) (16.8 s)
+GS-2 PASS (settlements_ok = 11, ops = Any[("MUT ADD", :ADD, 23, 2), ("MUT DEL", :DEL, 22, 2), ("MUT NONE", :NONE, 22, 1), ("NOMUT", :NONE, 22, 0), ("MUT DEL n=0", :NONE, 0, 1), ("MUT ADD n=48", :NONE, 48, 1), ("MUT ADD n=0", :ADD, 1, 2), ("MUT DEL n=48", :DEL, 48, 2)], q_095 = 95, boundary = :port_boundary_deferred, test_paid = 5296) (0.6 s)
+GS-3 PASS (pairs_g0 = 8, extinct_smoke = 0, ledger_runs = 17, child_edges = 22) (2.1 s)
+GS-4 PASS (death_a = (0, 0, 0), death_b = (1, 0, 0), founder_sha = "97131eb6581ac363eb9a24411d89888b38b8ad1ae9f126bbb57e651afaec34db", founder_step = 0, noinherit_fixed = 8, smoke_germinations_checked = 384, engine_identity_steps = 50) (2.6 s)
+GS-5 PASS (indep_lineages = 14, seasons = [300, 300, 400]) (0.7 s)
+GS-6 PASS (runs = 16, nthreads = 12, living_steps = 358428, wall_t12 = 31.479753017425537, wall_t1 = 105.53901100158691, rate_t12 = 11385.985137862837, rate_t1 = 3396.1659920672423, per_lineage_gen = 7467.25, est_steps = 5.734848e6, est_main_s = 503.67604827880865, est_rep_s = 281.43736267089844) (134.9 s)
+GS-7 PASS (invalid_cases = 21, stop_redesign_cases = 8, cli_exit = (0, 0, 0, 0), write_fail_cases = 2, gate_cases = 11) (20.9 s)
+smoke lineages (arm seed cum_spores zero_cost spores_g N_g bank_g extinct_at steps digest):
+  INHERIT_MUT 929301 431 0 [92, 165, 174] [12, 12, 12] [92, 165, 174] -1 30376 613b89ad6b0ec010f164295e4b79a55574a9125ce826cc77af5fce4dbee4b04a
+  NO_INHERIT_MUT 929301 232 0 [92, 70, 70] [12, 12, 12] [92, 70, 70] -1 22994 f78d142f722aeb8c3c9fbe2a71fb17e8c75fe80d4fd7e578313fdf5ac6f5fbca
+  INHERIT_NOMUT 929301 447 0 [92, 179, 176] [12, 12, 12] [92, 179, 176] -1 31326 7629687448348a62a31108eace8dfe7c0e9477fd6eac82608bd547548dca12b3
+  NO_INHERIT_NOMUT 929301 213 0 [92, 43, 78] [12, 12, 12] [92, 43, 78] -1 22604 ae64ba77127c23e55864818fae3719a1ce5fc455f057c2ed53310d9ae8a0169d
+  INHERIT_MUT 929302 340 0 [44, 112, 184] [12, 12, 12] [44, 112, 184] -1 24400 3a186061c5390359941d603036a1f168a66b169bbab7f68c9405a48443cac19d
+  NO_INHERIT_MUT 929302 171 0 [44, 28, 99] [12, 12, 12] [44, 28, 99] -1 19150 ae409323c083bc7c70b50d5a65c713bd2e2bbfb231489b27544600c3bc9742cb
+  INHERIT_NOMUT 929302 282 0 [45, 103, 134] [12, 12, 12] [45, 103, 134] -1 22455 1534ac2b545102aaecd1a2bc10a443abff4cbe38487bab4f3a8ed7b361da2473
+  NO_INHERIT_NOMUT 929302 135 0 [45, 53, 37] [12, 12, 12] [45, 53, 37] -1 17737 e57c0f4bf24fdf556bdff4e702f176d8b2a3f2716dba04c9f9631a35734db37a
+  INHERIT_MUT 929303 511 0 [36, 174, 301] [12, 12, 12] [36, 174, 301] -1 22660 ca1da591c4afebe0c0137a37351a1202399c184d1a7f2adcf450028a52cfe0fb
+  NO_INHERIT_MUT 929303 235 0 [36, 92, 107] [12, 12, 12] [36, 92, 107] -1 15680 ee8672bb4b145d025a1ffd1eea7a0c4d97c92942143f11717556b82c3dfaa183
+  INHERIT_NOMUT 929303 569 0 [37, 230, 302] [12, 12, 12] [37, 230, 302] -1 23947 8bff9b2d803fd592b1eabcd6280d3a5e9f5288a6af6cc556142fe4ceb12d850a
+  NO_INHERIT_NOMUT 929303 298 0 [37, 159, 102] [12, 12, 12] [37, 159, 102] -1 18938 ee42be2c7d75720f10605d4f8b1d444de0824cd76e94bca04bae5e776412e8ee
+  INHERIT_MUT 929304 418 0 [104, 125, 189] [12, 12, 12] [104, 125, 189] -1 24120 296b106f36ccb1a1f13522c4b14b02ce08b586b6367c874c29436f3a9f8607af
+  NO_INHERIT_MUT 929304 264 0 [104, 123, 37] [12, 12, 12] [104, 123, 37] -1 17955 a712505ed55dc71ad97beb6a82161bf4bf4f02dcc1e380a3770a98f450f0b747
+  INHERIT_NOMUT 929304 538 0 [102, 251, 185] [12, 12, 12] [102, 251, 185] -1 28015 5658425e0e1f1dcd0db5a04673da6cd645fddb60d42391b2912782cea754980a
+  NO_INHERIT_NOMUT 929304 212 0 [102, 85, 25] [12, 12, 12] [102, 85, 25] -1 16071 eee1dee6464a69ddb21b3607e5597e6a5811ca1235fc57bd7169d99cfcf70086
+speed: -t 12 11386 individual steps/s (31.5 s wall); -t 1 3396 individual steps/s (105.5 s)
+estimate for run: 7467 living individual steps per lineage-generation (smoke G = 3); 96 runs x G = 8 -> 5.73e+06 steps; threaded 504 s + 16 reverse single-thread reruns 281 s = 785 s (13.1 min) + prechecks (this smoke) 218 s
+  (the estimate scales the smoke's steps per lineage-generation; later generations with fuller populations run more steps)
+summary dry run (test seeds, G = 3; code path check only, not an evaluation): OK, 94 lines, all values finite
+script_sha256 run=a07623364eec0724c430bc0825edeaca5bf4e0ad3db9ec0b21e9d9dabc858fce nc=3d83b7fb07c835d41a4aeca134dd508f0528fa972d89d60d26e983b3d2782a32
+elapsed 225.3 s, nthreads 12
+smoke: GS-1..GS-7 PASS

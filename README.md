@@ -2335,6 +2335,15 @@ include("../core/LabCore.jl"); using .LabCore
      - **S91a-E3 `hit`**: `env_stat + env_rev` の `C130`（`|R_hit|=1566`, 24/24 種子適格）で **`pooled ΔBrier = -0.06267`**, **`seed-equal ΔBrier = -0.23124`**（34 種子感度 `-0.06088 / -0.22645`）。全環境・全有限容量で `R_hit` 上の Brier 改善・正答率上昇（`+8.2%`〜`+100%`）。
    - **開示**: Part 1 自己検証時に本番種子 2 件（`910101`, `910125`、`C0_B8` 未実行・調整なし）を誤実行したため、主判定（36 種子）と除外感度分析（`[SENSITIVITY-34]`）を併記開示。規約どおり最良 $C$ は採択しない（#89）。`phenomenal_claim = :not_certified` 固定。
 
+213. S91b L5 `(β)` 第 2 段・オンライン学習器 `TabL(FGT)`＋`[memory]` の実身体 `OneLife` 閉ループ統合（2026-11-29、ユーザー承認 #92 S91B-1〜S91B-5。仕様 `discussion/specs/S91b-draft-online-memory.md` r2・予測 `experiments/s91b_online_memory/predictions.toml` r2〈2 件厳密凍結 `experiments/freeze-s91b.txt`〉、結果 `discussion/notes/S91b-results.md`、`experiments/s91b_online_memory/`。独立新規種子 `910201..910248`＝4 環境 `{env_stat, env_rev, env_depl, env_dwell}`×12 種子×5 容量 `{C0_B8, C0_B9, C1, C2, C130}`×4,000 歩＝240 ラン、未使用主列種子 `1600–1617`/`2860–2899` 非開封、`core/`・`experiments/aue_seam/`・`experiments/s90_l2l_trm/`・`experiments/s91_aue_memory/`〈`bed_mem.jl`/`mem_core.jl` 無変更 `include`〉・`~/bridge-protocol` 無変更）
+   - 3 者独立手順（3 者並列 D-round 3 往復両者 `ALL ACC` → 承認 #92 → 3 者並列 S-R 2 往復収束 → 凍結 → `claude-lab` I 段実装・`smoke`・負対照 14 件 → `codex-lab` 独立 I-R `high` Round 1 `REVISE` P1–P4＋P6 → `claude-lab` 修正・再取得 → Round 2 `ACCEPT` P1–P7 全 `ACC` → 本走り 2,336 秒、`-t 8`、`out/s91b.out` sha `81509f81...`）。本番種子への事前接触・環境駆動は 0 歩。
+   - **全関門・負対照 PASS**: 負対照 14 件（`NC-M1..NC-M9`、`M→K` リーク遮断 `NC-M9` 含む、7 ファイル SHA 一致）、4-seam 回帰（種語彙 0/16、`TabL`/`FGT` 含む）、`GB-M0`〜`GB-M6`（`C0_B8/C0_B9` 基準 1,000 歩バイト一致・5 成分演算 `325 <= 1024`・FMA/fast ゼロ・`pred_bytes` 2,121B LE 一致・逐次ポート飽和・本番 Phase 1 `M→K` 独立性）・`units P1-P4/P6`（8 スレッド並列決定性含む）全通過。本走り 240/240 ラン `valid`（`invalid = 0`）・`replay match = 1.0`・`C0_B9 == C0_B8`・`upkeep_evicted = 0`。
+   - **凍結予測判定（2 件 `hit` / 1 件 `undecidable(shift_unverified)`）**:
+     - **S91b-E1 `hit`**（配線確認のみ、優劣の主張なし）: 全 4 環境で各有限容量 `C1/C2/C130` 個別に `R1 writes >= 1 & paid > 0`、`a_t` 分岐は `env_stat` 7/9/12・`env_rev` 8/10/10・`env_depl` 3/2/4・`env_dwell` 12/12/12（初回原因は全件 `R-MID`、`economic = 0`）。
+     - **S91b-E2 `hit`**: `env_depl (C130 - C0_B8)` 12 対で平均生存差 **`-49.25` 歩**（`C0_B8 382.50 → C1 379.58 → C2 356.67 → C130 333.25`、初回飢饉通過 `C130 11/12` 対 `C0_B8 12/12`）。
+     - **S91b-E3 `undecidable(shift_unverified)`**: 事前凍結ガード ① シフト検証（`env_dwell` 有効 `C0_B8` 12 ラン、`nS = 6`, `sum w = 2270`）で **`shift score = 0.04365 < 0.10`** のため ① で終了。記述値でも `R_hit_post(130)`（12/12 適格、`|R_hit_post|=366`）は `seed-equal ΔBrier = +0.20466`（全 12 種子正）・`acc_ON - acc_OFF = -0.7459` と悪化（`post` で両プール非空化により `drawn` が `2,316 → 23,418` へ 10 倍増し `Y_t=true` 常態下で稀な `false` への 1 歩 R1/R-MID 上書きが過剰反応した推論）。`env_stat` でも `seed-equal ΔBrier = +0.0044..+0.0170` と適応済み `TabL` 上での干渉を観測。
+   - **マイルストーン到達**: S91a＋S91b 完了により `discussion/notes/D-BRANCH-STRATEGY.md` **地点 1（早期分岐チェックポイント）** に到達。最良 $C$ 不採択（#89）、U-SP1a 実課金主張は `[memory]` 増分 $M$ 限定、`phenomenal_claim = :not_certified` 固定。
+
 ## 用語と状態の場（2026-10-31 起草。軸と測り方は案、ユーザー判断待ち）
 
 ### 統合度 Φ（定義のみ。計算しない：ユーザー決定 2026-10-31）

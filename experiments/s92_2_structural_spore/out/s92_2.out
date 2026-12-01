@@ -1,0 +1,259 @@
+S92-2 run (spec r2). phenomenal_claim = :not_certified; nthreads 12
+frozen92_2: OK
+code hash: b3533741b51ec92d... (7 unchanged references)
+neg_controls.out: 8 NC ids REJECTED_AS_EXPECTED, 1 script_sha256 line OK
+smoke gates GS-1..GS-6: PASS (gs1 = (bridge_candidates = 2, bridge_rejected = "the remainder is disconnected (a bridge cell would be cut)", test_seed_settlements_checked = 16), gs2 = (settlements_ok = 3, q_095 = 95, boundary = :port_boundary_deferred, boundary_plus_cellB = "SETTLE-4:"), gs3 = (empty0_runs = Tuple{Int64, Int64, Bool}[(929201, 1, 1), (929202, 1, 1), (929203, 1, 1), (929204, 1, 1)], no_forage = Any[(tag = "EMPTY_0 wires, env_stat drive", max_cells = 6, living_steps = 85, died_at = 84), (tag = "STD_22 wires, (0,0) drive", max_cells = 6, living_steps = 54, died_at = 53)], shuf22 = Tuple{Int64, @NamedTuple{n::Int64, CC::Int64, CM::Int64, RM::Int64, RC::Int64, MC::Int64, MM::Int64, to_R::Int64}}[(929201, (n = 22, CC = 4, CM = 1, RM = 7, RC = 7, MC = 2, MM = 1, to_R = 0)), (929202, (n = 22, CC = 4, CM = 1, RM = 7, RC = 6, MC = 2, MM = 2, to_R = 0)), (929203, (n = 22, CC = 4, CM = 0, RM = 7, RC = 9, MC = 1, MM = 1, to_R = 0)), (929204, (n = 22, CC = 4, CM = 1, RM = 5, RC = 7, MC = 3, MM = 2, to_R = 0))]), gs4 = (death_a = (detect = 0, live = 0, cut = 0), death_b = (detect = 1, live = 0, cut = 0), div_born = 187, nodiv_born = 0, std22_parent_emitted = [(929201, 1), (929202, 1), (929203, 1), (929204, 1)], engine_identity_steps = 50), gs5 = (pairs = 12, nthreads = 12), gs6 = (invalid_cases = 17, stop_redesign_cases = 3, gate_cases = 9))
+threaded runs done (120 jobs, 43.8 s; BO_CUR states computed 28)
+single-thread reverse-order rerun of the 72 primary pairs done (82.1 s)
+
+# E0 checks
+primary pairs valid & finite 72/72; diagnostics valid & finite 48/48; determinism (threaded vs single-thread reverse) 72/72
+
+# per arm and block (spec §4.4)
+STD_22   same_env  parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=12 reach_rate=12/12=1 reach_steps=median=72 mean=78.5 min=53 max=111 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+STD_22   indep_env parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=12 reach_rate=12/12=1 reach_steps=median=74 mean=76.25 min=60 max=112 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+STD_22   all       parent_emitted=24 parent_unemitted=0 germinated=24 child_reproduced=24 reach_rate=24/24=1 reach_steps=median=73.5 mean=77.375 min=53 max=112 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=7200
+EMPTY_0  same_env  parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=0 reach_rate=0/12=0 reach_steps=NA child_dead_unreproduced=12 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+EMPTY_0  indep_env parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=0 reach_rate=0/12=0 reach_steps=NA child_dead_unreproduced=12 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+EMPTY_0  all       parent_emitted=24 parent_unemitted=0 germinated=24 child_reproduced=0 reach_rate=0/24=0 reach_steps=NA child_dead_unreproduced=24 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=7200
+SHUF_22  same_env  parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=9 reach_rate=9/12=0.75 reach_steps=median=308 mean=318.889 min=138 max=689 child_dead_unreproduced=3 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+SHUF_22  indep_env parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=5 reach_rate=5/12=0.416667 reach_steps=median=78 mean=92.4 min=64 max=156 child_dead_unreproduced=7 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+SHUF_22  all       parent_emitted=24 parent_unemitted=0 germinated=24 child_reproduced=14 reach_rate=14/24=0.583333 reach_steps=median=179 mean=238 min=64 max=689 child_dead_unreproduced=10 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=7200
+
+# SHUF_22 composition per seed (C->C, C->M, R->M, R->C, M->C, M->M, ->R)
+  922001 CC=4 CM=1 RM=5 RC=9 MC=2 MM=1 toR=0
+  922002 CC=4 CM=2 RM=6 RC=6 MC=3 MM=1 toR=0
+  922003 CC=4 CM=1 RM=8 RC=6 MC=2 MM=1 toR=0
+  922004 CC=4 CM=1 RM=11 RC=3 MC=1 MM=2 toR=0
+  922005 CC=4 CM=2 RM=5 RC=7 MC=2 MM=2 toR=0
+  922006 CC=4 CM=2 RM=6 RC=6 MC=2 MM=2 toR=0
+  922007 CC=4 CM=2 RM=5 RC=6 MC=1 MM=4 toR=0
+  922008 CC=4 CM=1 RM=6 RC=9 MC=0 MM=2 toR=0
+  922009 CC=4 CM=1 RM=6 RC=6 MC=2 MM=3 toR=0
+  922010 CC=4 CM=1 RM=7 RC=4 MC=3 MM=3 toR=0
+  922011 CC=4 CM=2 RM=4 RC=9 MC=2 MM=1 toR=0
+  922012 CC=4 CM=1 RM=6 RC=8 MC=0 MM=3 toR=0
+  922013 CC=4 CM=1 RM=8 RC=7 MC=0 MM=2 toR=0
+  922014 CC=4 CM=2 RM=6 RC=7 MC=1 MM=2 toR=0
+  922015 CC=4 CM=2 RM=6 RC=7 MC=1 MM=2 toR=0
+  922016 CC=4 CM=2 RM=4 RC=9 MC=2 MM=1 toR=0
+  922017 CC=4 CM=2 RM=5 RC=5 MC=2 MM=4 toR=0
+  922018 CC=4 CM=3 RM=6 RC=4 MC=3 MM=2 toR=0
+  922019 CC=4 CM=1 RM=6 RC=8 MC=0 MM=3 toR=0
+  922020 CC=4 CM=1 RM=7 RC=6 MC=2 MM=2 toR=0
+  922021 CC=4 CM=2 RM=6 RC=5 MC=2 MM=3 toR=0
+  922022 CC=4 CM=1 RM=5 RC=7 MC=3 MM=2 toR=0
+  922023 CC=4 CM=2 RM=7 RC=6 MC=2 MM=1 toR=0
+  922024 CC=4 CM=1 RM=7 RC=5 MC=3 MM=2 toR=0
+
+# per seed (arm seed parent_emitted parent_emit_step germinated child_reproduced reach child_dead)
+  STD_22 922001 1 0 true true 70 false
+  STD_22 922002 1 0 true true 69 false
+  STD_22 922003 1 0 true true 102 false
+  STD_22 922004 1 0 true true 90 false
+  STD_22 922005 1 0 true true 53 false
+  STD_22 922006 1 0 true true 76 false
+  STD_22 922007 1 0 true true 100 false
+  STD_22 922008 1 0 true true 70 false
+  STD_22 922009 1 0 true true 69 false
+  STD_22 922010 1 0 true true 111 false
+  STD_22 922011 1 0 true true 74 false
+  STD_22 922012 1 0 true true 58 false
+  STD_22 922013 1 0 true true 80 false
+  STD_22 922014 1 0 true true 73 false
+  STD_22 922015 1 0 true true 79 false
+  STD_22 922016 1 0 true true 72 false
+  STD_22 922017 1 0 true true 60 false
+  STD_22 922018 1 0 true true 70 false
+  STD_22 922019 1 0 true true 112 false
+  STD_22 922020 1 0 true true 66 false
+  STD_22 922021 1 0 true true 75 false
+  STD_22 922022 1 0 true true 71 false
+  STD_22 922023 1 0 true true 76 false
+  STD_22 922024 1 0 true true 81 false
+  EMPTY_0 922001 1 0 true false -1 true
+  EMPTY_0 922002 1 0 true false -1 true
+  EMPTY_0 922003 1 0 true false -1 true
+  EMPTY_0 922004 1 0 true false -1 true
+  EMPTY_0 922005 1 0 true false -1 true
+  EMPTY_0 922006 1 0 true false -1 true
+  EMPTY_0 922007 1 0 true false -1 true
+  EMPTY_0 922008 1 0 true false -1 true
+  EMPTY_0 922009 1 0 true false -1 true
+  EMPTY_0 922010 1 0 true false -1 true
+  EMPTY_0 922011 1 0 true false -1 true
+  EMPTY_0 922012 1 0 true false -1 true
+  EMPTY_0 922013 1 0 true false -1 true
+  EMPTY_0 922014 1 0 true false -1 true
+  EMPTY_0 922015 1 0 true false -1 true
+  EMPTY_0 922016 1 0 true false -1 true
+  EMPTY_0 922017 1 0 true false -1 true
+  EMPTY_0 922018 1 0 true false -1 true
+  EMPTY_0 922019 1 0 true false -1 true
+  EMPTY_0 922020 1 0 true false -1 true
+  EMPTY_0 922021 1 0 true false -1 true
+  EMPTY_0 922022 1 0 true false -1 true
+  EMPTY_0 922023 1 0 true false -1 true
+  EMPTY_0 922024 1 0 true false -1 true
+  SHUF_22 922001 1 0 true false -1 true
+  SHUF_22 922002 1 0 true true 689 false
+  SHUF_22 922003 1 0 true true 469 false
+  SHUF_22 922004 1 0 true true 138 false
+  SHUF_22 922005 1 0 true true 355 false
+  SHUF_22 922006 1 0 true true 206 false
+  SHUF_22 922007 1 0 true true 308 false
+  SHUF_22 922008 1 0 true false -1 true
+  SHUF_22 922009 1 0 true true 202 false
+  SHUF_22 922010 1 0 true true 142 false
+  SHUF_22 922011 1 0 true true 361 false
+  SHUF_22 922012 1 0 true false -1 true
+  SHUF_22 922013 1 0 true false -1 true
+  SHUF_22 922014 1 0 true true 73 false
+  SHUF_22 922015 1 0 true true 91 false
+  SHUF_22 922016 1 0 true false -1 true
+  SHUF_22 922017 1 0 true true 64 false
+  SHUF_22 922018 1 0 true true 156 false
+  SHUF_22 922019 1 0 true false -1 true
+  SHUF_22 922020 1 0 true false -1 true
+  SHUF_22 922021 1 0 true false -1 true
+  SHUF_22 922022 1 0 true false -1 true
+  SHUF_22 922023 1 0 true true 78 false
+  SHUF_22 922024 1 0 true false -1 true
+
+# diagnostics (not part of the gate)
+STD_22_ALT_PATCH same_env  parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=12 reach_rate=12/12=1 reach_steps=median=79 mean=82.9167 min=63 max=113 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+STD_22_ALT_PATCH indep_env parent_emitted=12 parent_unemitted=0 germinated=12 child_reproduced=12 reach_rate=12/12=1 reach_steps=median=79.5 mean=79.8333 min=60 max=112 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=3600
+STD_22_ALT_PATCH all       parent_emitted=24 parent_unemitted=0 germinated=24 child_reproduced=24 reach_rate=24/24=1 reach_steps=median=79 mean=81.375 min=60 max=113 child_dead_unreproduced=0 child_alive_unreproduced=0 child_first_step_emit=0 port_boundary_deferred=0 max_consecutive_deferred=0 deferred_unreleased_at_end=0 external_reservoir_supplied=7200
+ALT_PATCH vs STD_22: child_reproduced 24 vs 24 (difference 0)
+PARENT_MULTI parent settlements per seed (same_env): DIV [61, 64, 61, 64, 52, 63, 54, 62, 57, 52, 65, 57] NODIV [2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 3, 2]; totals DIV 712 NODIV 27; means DIV 59.3333 NODIV 2.25
+PARENT_MULTI born_during_exp per seed: DIV [178, 186, 178, 182, 149, 182, 155, 179, 164, 148, 186, 164] NODIV [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+# predictions (frozen r2)
+E0: HIT (GS-1..GS-6 PASS, NC-S1..NC-S8 rejected, primary 72/72, diagnostics 48/48 valid & finite, determinism 72/72)
+E1: HIT (EMPTY_0 parent_emitted 24 >= 12 and child_reproduced 0 == 0)
+E2: HIT (STD_22 child_reproduced 24 >= 12, same_env 12 >= 6, indep_env 12 >= 6)
+E3: HIT (STD_22 child_reproduced 24 > SHUF_22 14)
+stage2_gate: PROCEED_STAGE3
+
+# pair digests (arm seed digest records_digest)
+STD_22 922001 031526d63425a28c7aa605dcef681f5b359b06595d407b5cd82917ae0ce90f98 a90d1a2f9bea3f911f513c6f61f5ddfd5813a8f36b5f001f7891bed7d6c173e6
+STD_22 922002 5cab1a0ef845c46feb7e391fe93a596794fd32f817463b040ea74d40671c74ae dc7db1710db1fa31f7dda6ddbae257cdfc2a857a9bd5285ede4892ffd26882fd
+STD_22 922003 69e3e0529c84d64335d88f511d654c6baa0599a72a7309bb3dc3e6d774143aff a9d4e0f3261bca9297732caec3362e4176b88e8a15d2992e2ae4372e5efca92f
+STD_22 922004 f5a946c9d9a9bea835d3665d096c073af09b4874138145185acceab3f2b77e02 be44ec47c1abf2fe5800c9620f089f3d1422c57c8c114a87c043f10176b8a429
+STD_22 922005 2c594b7d6886e15fa4b77e06101d18102c284246c8df8a65d189615379c595b7 2aaa492c0cf0a3cc21b88fe0e62827cc13084420fe6b1a99cb85f4ffe62a2eab
+STD_22 922006 45437984995a5c48009ac0c2a192a0287d19249458ee567984222b395f0c475a 83973625775f90e208592b9aebff7d19009f7549000b34c5715e7dd769a797c0
+STD_22 922007 c0a4df10b37eba0c617e8423a7023d35350f5763bb12c9542214018b2788455e 2b53bd30fddd1579f68e1283a69b129c24bf52621fc25cba25470c13a8689aef
+STD_22 922008 671f67644f81019d25a59bec80c862eb67b0a432a2bf7482594c05460f0c42a3 64edaef06d8b2f75125fb1f2f95ce0e1b72ed189de0f021efee61026feb16301
+STD_22 922009 d110cd426d739dd927d4f8572e8a46be0b91ca3e5b50153788d733ea34c74453 2d44c5c12b1e5cca52b069cb08a80dbc1907bfd8e7d71cdd727cbf8cd0e7bc77
+STD_22 922010 1b2b98983800647ff5b8b6ae4909cd0b76274c3fe95528e7eb45a8f1c6117904 52caf634ed67efca4e1dee313b9f2dcf0bb5ea7d0fb7aff850ac5dd267aea86c
+STD_22 922011 ae281af678449129113aa2e6f48c25c15afe764aa4a6816cd34ff55327326162 ae7dad35b0f0a12473c61c3ee3fbb92660372664bac56dbbd03bbeb8e1e998c6
+STD_22 922012 b3ca5202f1014e9caa88d94343fe85bba0970232396de9958c829064addd26f1 42791c1448f749cc93573e0f6aa2866ea630687988d6b748facb5558c46c4162
+STD_22 922013 8233cf62f870edfb0490a4752495b15e508f5abe27e569f0ea3a2715e9f11145 431768f26acec99c41bfcc594a0bd10cb20dc9c908c86992eb775204daecb389
+STD_22 922014 117ee09fb0ed9ea5ee42530e8df5aa3b04648292029273e1caeb188e45effe98 cfa3a4b9ed68242e5dadb57d2e11b5ff14f8d4d06f2551aae0e5be036ea31e1a
+STD_22 922015 4fa0357412e75873b48357bf95b3298a3da7615e6a5d8cda3aa4d61f7bda0b99 3dffddd202408de01a2c817c88dd6d318e0e97e1772f189789f6bc3a892fe57d
+STD_22 922016 b0094d7a7cb87e35a9edf2d370cd8139a513cd0e2adc69c6828864407c836457 4ff70c21769a458571adfcf45d51861353f8be6495b138cb1a5f36128fc37ddf
+STD_22 922017 696ec0965b622122310bd29ad3296e07ca7e5236febfddcf0d7de4da43fa7db0 428775d3fffbd3d958b72ce0c8a2cb611be120964cbb1a614d5f6d1d9983ca65
+STD_22 922018 c80b2cff1f4bfe8be2652cb8f55ef14134dc1b11c6c1238fe4a58f5705bc1356 fbb88b2b939d88b3474982c0bdfcff07cf52251d65b850444cef89554c492efa
+STD_22 922019 5a6cb8b6d91e0609a8df95a96156185a2ff043f2a942ead9bc22c1f9f7c30143 0b2e3d4c4a2e24b34007bffce12daa0c836efb2530cf76790c253608c6ad2d60
+STD_22 922020 a07bb92cc0b852190337bf1e0086540b2c6d00705c767a4b498710d0ed96030f 124e25bcdb28ba6d7e930c5d0031fcbc13507dddd510efd7067e263a2779ea9e
+STD_22 922021 24e755233f350c63f21f738b609cb073b724baa322250da549aa53438210e950 bc116c2a83b22ad38555823c8576a8136ce2de1144fddda5d754c0eca2a9f2aa
+STD_22 922022 98bb6283a5ed352824d8e38f1f9458782c602cda25c8f98a7531d12d672327f2 292cfce8c2d382b26c6602d5e9963ea75d94fff8a9ac7f98b6af18b8bbec667e
+STD_22 922023 de7a83cd89f7e0d9db8166448bbdb483f6257df20f3a1c434027e4520d0b61b7 275b052771b1dd38bce9e12c9400b8f9bac1baa45a54810f2db731ee98821403
+STD_22 922024 cc173a32464d8f75e13a0ffca63e1b7b196db362e5ac2d35394efb955987a1e8 911d1450b1819f047a4e4e29a5f91d1efe3c97ea80180d6acbd2464e0f0c4bb5
+EMPTY_0 922001 3040c6ed6b1d172110fb0ee349da097cebb45b86833aa014ce203cd1d74b766a b0408870792b26bf9d36f09c5943a4830c5dfcb35c4b7b34ace36e5e933713c8
+EMPTY_0 922002 58913fda852104aae941a6dd0ca1e87dbdac8bff62a1f74e2df2efec7fafe929 03c3fdcbe16b59fe194ecd3cbfa7ebc03dfa8eefff9440584f8ebe93e3d998f8
+EMPTY_0 922003 c157fe1410895bc1247887f2a0aaf300302d23b125a43957130d76e7378e428a fb53af37c8dce813f10835e739568e7874e0d3fb6187c25227f227d54b3193e4
+EMPTY_0 922004 bf017c277bed701c56d411dc2f4a5f9ab098cceff232155c11582c28fd2df509 388f3c23774db2aad40d6af7c942e857205d85bf6a1f0ba55d22cc5710a96e20
+EMPTY_0 922005 50606c7e0d7d5b648269d73a7303e07f1f6b79b1f9fc72cae2a34a9c5151928d 808aad07a091e8e519d218c800ab44bd8ff9dc7527c59745821b184a2f5858dd
+EMPTY_0 922006 ea1eb0c0f393103b44f774154d0c21415621948f8a8d44878e612c67c997b2b6 8075ff0f5525581561cd82986365bf27a40720793f979c73889098e3cc8c613b
+EMPTY_0 922007 34052bca2e8713693415a8ace35cddaa120755d223afa62552610f3ee6633c7b bcfe3e586a5d165eb08302af8ad9926d968f651de1fdaccd4bfda943543afdc5
+EMPTY_0 922008 d87a1f7e4eb5109afa3b274bebb921c94ad33e4433e62fa941ab891fac5ad505 9359b12fb79c60f3993ed67677de2c23e9cbf137f51be386bd478d09d90a36be
+EMPTY_0 922009 5616e0997268acdf9e34fb0b6d19695bd1032566d94736146ccc8767d7258692 924044bc7b7bae7ace8967bb89c4ceacc68ccbeb257e11b4bd0c83e99fd55bd1
+EMPTY_0 922010 eb02d51a836678a6670d46d2de315c2cf5f0237011d780a2222139fd66b7cb4e 86b6acacc3f5cefb625ffa9844130c8d1b0430e75d21c08b269f552cd381fcb7
+EMPTY_0 922011 c019c6bc69ce9cf3b1b8072807497f6fa38130a09e323ad03e033186ab38b773 57ea2391e9345c0063de51dd78d508d58cce725b3ad315ff72d6bff254b13c20
+EMPTY_0 922012 d050d054bfeffb4c9eb02cc9f3893c065bc3d4701a701a2d7768d01afe797982 e69efcaa37062500a0971513ab9746e705ce2c407ccbea15e027315fc173f823
+EMPTY_0 922013 eab084a79b6496a766f9a540788c3f00ac55c82556678afeb9a6c862785f932a 82ba69ab88b4e0a5ad5ca6d4d90e7b3f04f3a5a53f4367896c654c0a180bdba5
+EMPTY_0 922014 5764a0e7bd5255c3f8a9fed4eb75f5301b70a959f8c73e820c3cad89a08f5079 55155cc7eba18c25ba1eb52eeb95acc318a1e7f8dee36bef195f6a5eec95a540
+EMPTY_0 922015 ea95c02d0934ba786b92ef25cc7c92b339b0448ec3f4640da6133b2d8a0e02e9 4b60ad8ebca8a53cde3ed4de14559a6967d7256c1963066eafd93539971f1b50
+EMPTY_0 922016 8e26d0de15c6e9452bcaf115ef12974fb80e710a5ee452f8ed9ff6832c8bf5ad 3a67145667dfac0222001c6062ece6f13c5ee7d0f65810158e07f264fe672b40
+EMPTY_0 922017 8eacfd1480ceafb66b1fdcfaedab8d2aa96162f0950665d6996e619592d4956c 57f91c3b0c0014ed2a5271ce9ab6438b087efb474fd7247df2342ca8be16669d
+EMPTY_0 922018 745e535ab85da8875c163b1625cae4fc12420303f969766ad1c690b168339e6f 26c99a8f0d888eddabbbfb0c8a536ef00241b7717b0819b3cea9a9e00d0450b2
+EMPTY_0 922019 8b2fca3fa2a284c0ad575900c0e71b54a987e08ab8d342c7c7e387c1ffd388f0 0f87877931cd51a6218f9bcb225aaf7e8c8c5ca69992df41c3860a2457b13343
+EMPTY_0 922020 b3933cb0b767498f9442e474eba1d63c2c8163bff676b30d81dad120670ef460 6a858340c8eac7996c9093372277ce56945e99c0b789deaadecd3e7cb08c4cdf
+EMPTY_0 922021 23e4cc1d383306549ad0163c847bbf2bf59836eeecbd591ed2c1bdf563a6ef4f b23d927a9784e3f849b1fc3f11cf1dba18b31fd9010332f74760deb6ed3e877d
+EMPTY_0 922022 5351c9ee1be392d708b5ae982a313525fc7e14c02f45647063dceaf4d63ddcd6 26b3357cb77382f4e581ec0f72bfce417146a757523d604b7d831a6e7218fd8d
+EMPTY_0 922023 84c9722639e7cb505a5c3657632be4d84256feb4972c23fb1f39c215a70f73e4 156d357b5ef2e975726f312600a406edeb93fa3ef6bc99571e22641b06e61781
+EMPTY_0 922024 08555b1988694ae3c3edd2ee04cfc819ad150344e4de23788e6c4a22edec1e37 c4d63861e7b355188799ee26c96295b61d1bc4ad510a122fcecf339e525bdc10
+SHUF_22 922001 c243e94081164d7a204006d8a9132145edba0e8c98c3b1eca8d09a897a2d7498 df72c1ab67e83ba1dac71baec5efd0362d96812a63d454ff7216f54541dea982
+SHUF_22 922002 65bbf7c15d16bbc4d6de8debcb9837be66d6f6d4aea098e1deb60150e30ef637 31edddc63636aae9d6a497b8fce4009f6aea66f46f8d7085e3667e73ed4d0f2d
+SHUF_22 922003 51c74477cb2edc6ea1fd932e06307e29af20497aaef01b803fbe2401e4a165d6 6aca192e43dde7a0bdda343e69f82cd3bb0e2241ec2193ac2489c20a046cf196
+SHUF_22 922004 0d2be628f93b18d44a1a9093aa3f2c0179a0a3f8c88e60752f3bdab190efca81 79348aa16b65acb25bbe6731ee6f1442bd15ba8a3b67f54071afec52ecdbc479
+SHUF_22 922005 a55dfef7000c3f84ec9032a427d00ef73dd59d79459a15cda58c8bd3417202af a1b5fba0e57892d8809ec7f7eea6eaea4ecb27badea6ab95793ac8173968875d
+SHUF_22 922006 6b93bc859227effcda465ff2cb7915da5e752452544ffd30a675f1034a2c92db 2835c3b76e4fc78d5ce8bcad1e212e7a347b39c80911837176d569c1f6156fcb
+SHUF_22 922007 172c3f5add855369c65c8ae4a59a421071b2f07270081fb75206410594c73dcb 79bc3f3311a52daa2d1c6e422c757fa430b5f091ae4aa225395c7765099933d4
+SHUF_22 922008 0ea6ccdb30d15b6a903c16c542c235a567e2106deca00786f68572c47aba2f39 4b34e19b4a773b9e07f599bcdc49770780bf2957cb5f829765abb464ae813d70
+SHUF_22 922009 b288aa1bab2962be5b9336bd204f5fc4c7b5827604dbfc55f6bfcf5cba252d9f c66e6bb3d5ca13a8a479e7a03f515ae92a4b751b86da1e6e7a2fe57f403380bd
+SHUF_22 922010 e2b17b4f0552e065874c2e9d00a991c8ae62f2e33da1285b8fdb7830ba11f4f2 c9b93bba5de951b261f76ec5093a31dff1b315809a8ef7766195cf3b81dbab94
+SHUF_22 922011 764c82a5ecc0bc5fefa9cc8ec7cfe4ff5a55141d77c0295148cba704055958d1 6360fc8c6dc1cb1910b2aa99343d524be671015beeaefbaca1b04a733f67c32c
+SHUF_22 922012 9dd06874fc736840e96aed967b0d7e62962b6e2746ff217b0eea7ed81ac45712 a52f47a6a84230074a2acebcd5f745758271501d47adabe77ca9486646d555a9
+SHUF_22 922013 a06a94da249063e100e51b26d8411d902a7efd622099f8f5f36284f57b94e39f 6733ed3e6de68901284b56bd48e0df413969fc338891da83b23aed08ebdf9431
+SHUF_22 922014 d0df222b4b4c43844d6930bf6344f87cfeb056fb2658ce37e39cbcdd38b1409b 445e029cf49dc8457ecb2261cb02a08c3b7353cdd606794bb0a9a93a3bf54876
+SHUF_22 922015 1ecd1f7465929d6a6a996e54921a23a62546d3d3f394a47edc4c157b568dc571 4b86a994dddd865dbb91fa8d1a439f91017bfa903ec4df4c843a989215917287
+SHUF_22 922016 7a80384bf3e01fac7bc36afa977bb730118e2be8146f496c89f76a254233ec27 d79dfc085fedbc51c7f868d3b6d350c4fd0880bca4f798fe16ed0285819325b4
+SHUF_22 922017 f8e326f2d1309d2ef8a0cdbaa872469e4707d68a6f86002ea5787b6600ccb14a e0b187afef5c8397f569f148fcaaedcf1c3b4b49fe5e78cbfb8b002a9768feed
+SHUF_22 922018 40c0e32b6d548750671b76e71502acc8edcaca42b5cfcd137c2d1867f9d4828f c6f335056ecfda31e1ab95ce7afecdacda72d8e109053ce4f449668eb53882f9
+SHUF_22 922019 91b550ecaefe57c0427f97ac6e63f6ce1fe3776ab2c45fa48300aa17a7459892 78d11fde0e10aefb2d385bb91e1e1f5db52138484937c2306b0af54cfb86cdc2
+SHUF_22 922020 3246e613cf25e0b22d094f62a3d0806a926f00767a0f260aaf207c3878957bb1 e2e49752142bfe9f4cc7e18780f3de40f45d75ce3b202b344a58effc5b638ab8
+SHUF_22 922021 257efd2d21f3b2d386f3cb92ad00e0da790b5eb9310b205ee0bb2bc7d59ca2c5 4af499a050d46358c2f13ea8de22ebad000405cade25b5018cd03e18263f17a6
+SHUF_22 922022 6e8ba31440c0fa80b2891576e4a4c92073b9278134367c9d10940c5de79d2980 1bf902a29a04e445c1774de6e0b6da162f73247c50ad5d596e3887ed9505e0ce
+SHUF_22 922023 57163f2b971c8d6bab0760a5051f722d94d6bfcad214a1870373c60688472f3f 5663c0408f349ae49b843eca2135da1f4a8d12c44d036e7a34e2f9aeb737beb3
+SHUF_22 922024 62483ae5e062b96b4c7181fb2a9ef67e49ae8d8f8a1d34bd5722213615b505b5 46f6004499babd4c939043a51e90f2c3c5d6ff5112ca08640d026920529908fa
+STD_22_ALT_PATCH 922001 5ce85a87ff861a500d0843fc2fa7c5625aa7f8183a2712586ecde0c7e992379b c8fee8e8ebe58222879a2fd7a3cecbd4b8dc3e643a72bc8ab9e0305b5c857ca6
+STD_22_ALT_PATCH 922002 15b227bac7646e2fcd7a60f0fbbee06aba45f9e4c38f41efe54ebce562745a33 d95bafe0f60509268101bd9dcb153ce8a08e6eccdc318b379704b75ba4f7d3a4
+STD_22_ALT_PATCH 922003 23b286134c17b29f0def2c7311973effb3228efa38ab5008439fce923a6d1b92 671eb8576fd61ee20dc14be1dc33e03b70334d14673484924e9a8ed850ed6830
+STD_22_ALT_PATCH 922004 7e18fc8b6b82db8471abd4937acd7347920f56bf5305c133b103213a7204028c dc6b1bbccac21d4650afdbeb786fb0b068c86060df06389aadd42b636259f6a4
+STD_22_ALT_PATCH 922005 b01c848c7703cf27e02d7ca7b5bc7fd0c9b03d440a939ad134bdc2eed0ae94b2 9789cc4e6d217611e38153fb1fde5595ca2a2240a6bcbcb137a769f62a2521e2
+STD_22_ALT_PATCH 922006 7f3b860eb33fd707322f7047e095911812519dd69576d24d9f0c27fd34744544 72df082ae359f574fb59aed028c8a15dc250e9013adeeb1a1785d98c2a6277cf
+STD_22_ALT_PATCH 922007 8f241b1e72a76d7b78f6c2ba2855744505ec42cb1c8416bacdaeb5cb713ed400 07552e0f05f649296c72bd3086368a4e442702ddf2e68641be57baa2211ffe24
+STD_22_ALT_PATCH 922008 b6054198baaca98ba39ace4751dbb17b8720b018a3224e62a362a52dcfb84dbe 885af6865948eb02ca39511e78c9c0b2d5adf06346c976d03c7dc25169c5713f
+STD_22_ALT_PATCH 922009 a969144116ea79eeb4ffff36de71f79fdb7cb01578d948ef39d41af1f25d04e0 f62092de6f8a4febb1fe24307d84fe557f508de398a390eccf0c1a4adb800e47
+STD_22_ALT_PATCH 922010 3ea24e9ea732505a7c9f783dff5c8819d1892aa9d3837dbf88f15fce1013a774 1ea8a177af2bd64cdb1d089a739e71301d429f998c728db2cc38be7131509012
+STD_22_ALT_PATCH 922011 2419ff777384746a62f7a7f4dca22043dc2b015cc486af10dcebdcbf0a5c0981 faa94cc86af9c53a10b6aa15affc4eb83428dcae85d004ad7213dadea6f22b84
+STD_22_ALT_PATCH 922012 522843a358567503abd647cb85cc62cb8c68f7cb21c2c79a352c0495654afff5 1e7ce215d76a8eb042a17965ec427bf60dcc3d28887c21704d60fb3beb7b0c6f
+STD_22_ALT_PATCH 922013 9e6e028c82828fbdec85a9a6b01f161e6ee3bafb713d21ed9ef39ea5553769c5 16ee2edf7193c8de3c67d470c7fa5b0d65fb558fb13ca547974546e4eb6178d8
+STD_22_ALT_PATCH 922014 d1e393abd5bdb49e683bcc3ff23cafb6993b97bf8b9a01a6485b43b747e4c2dc e80c4aca82748f585129ec0d668cafa6e6584739e70ee93444484772d42719fd
+STD_22_ALT_PATCH 922015 7c4d53b3e61efcd49b2d68efbf286dfbc50cfb61ed4c0f941076b64fd0fc3bb2 b7fae05f3913f14933dc3a99c45a34381f0316b7f6f3239fd22f25430b5233e7
+STD_22_ALT_PATCH 922016 839aa527034df9986b51ac85a35897ad1db54bb66b0e1e9950ba495cd5b6e0e1 d445afe546f5961fc3a5d23441a0e236250f0918a9d0d7f534e5e1b66fb39f10
+STD_22_ALT_PATCH 922017 a1056575a89c610967e2ea565edf13f34c470d082cfd45bb3bf98e88cf7292e0 861e5533f761a865492d8f41f1f1e38ef6801955aed135dd44a5c30a0dc2423e
+STD_22_ALT_PATCH 922018 9fc9817e726bbe87c30d2dab3c50ac101f4645bd4e51662aecea365ac4ad859a 218b4f4bddbc543dc1247615f7b7d521ec8c2e36fdf4f65ea62674ddddb7d85a
+STD_22_ALT_PATCH 922019 db7718f7e266568f187235abf520531c26376d1f781d959f0808122f615c1f14 9d8fb8da62349d548d647581aa3bb48a18342a621b0afb219749fa24aaefb009
+STD_22_ALT_PATCH 922020 3990c9d490fb064c974bbdd740f0a4e6e0a34c3388115e202fa927d22ca8097c 92161849016fa20906a8f6ee4b2da01c9d347bf02a8d3b1f503876d0d10f6751
+STD_22_ALT_PATCH 922021 3f470aeb800dd821571d8d7d8380b612460eeeb59ee44fda4584a7dc46f0abfa eb12a686365bd095343122286a92de2336c32581948d709e884d2e2b14f0111c
+STD_22_ALT_PATCH 922022 cc06c5bdb10160166e76bb5b5e4ce7ff1b7acb8d5836d313434e3455ac5f007f 0c681246ee14dec58ac50c5905e3222ab6d1fca22fd39bb86b5c030f29f79735
+STD_22_ALT_PATCH 922023 5a2e8504847242b7c29dc57fd09f1e0287ee159a8cb22a38314e8b169cec6958 f8f730ee095adb275811e42d9d4d4a0eb817a55a4c576c1c08ba24d46f3745b5
+STD_22_ALT_PATCH 922024 0f6980c5925114d9a9bcd190435c7fddb63f4966f0dc9de2fed329bf17042bf4 ea1de94424fe0c15dc218d869c95ef0aa5e7f5cb6a1c4b537e72800b22fa4ace
+PARENT_MULTI_DIV 922001 29379e5997c70c504604b6eb8a8b75f2e0064f14853eb6b2463f71eab510c60e 6783641b0620ea925c1c0fd1fbc5f1fe1509c9fab148d12421a5f08798ab7fa0
+PARENT_MULTI_DIV 922002 1d08dbc7870729541ce9607ed3c669791cbacd4567e52ea350d703a6833551bc f2dca4f2b5c762b2d0e0feb8dc166930275c9c228c187025141be09a6b237c0a
+PARENT_MULTI_DIV 922003 e2e72bbd28b0b87103e3db09fab3e336d0b206d9f643d35cb0559392c92a460d d1c628f66ae71b73d26bc4859b443d6a70736fbfc67c524e8f0432b15ce1748f
+PARENT_MULTI_DIV 922004 28a3f760c6152a498b2c976e81f73e8921e132492aff63bd15d349c05837d023 6012d3861d7934c74b182e9be18fad051db6c31d718829aa214fa4cde077d4c3
+PARENT_MULTI_DIV 922005 7c4d7366fa99547907ac2793eabf6c90699dfc43336c8813203b66beb8266c89 65af5a0d235a46125bed91d9ef5a1ac4ae053d26a233a62c4f543c5bd295e570
+PARENT_MULTI_DIV 922006 1e6e5ffd6a7882ce153d14d314ab0ae3115bbc26b0d133f94a82190b26c0be13 e6225befa23aff01ac539a14f6fd8f886e1f1586381e08de30a2a5af1991a5fc
+PARENT_MULTI_DIV 922007 b155d9db2b80fcca2fd6819c53af761717422a4640e46d5b51e135e1093a9b7e d09c84f2680613e166987b497d1c997c8569595d2d6b933fd3f38f27f5d29013
+PARENT_MULTI_DIV 922008 53dedf337c084178123002dfe35aa233e8665ab572016aad707914ab316cbc01 6fbf9126940445db67304857c3b8d22f83eb903f175ec7e3a40fbae7a96b4f5a
+PARENT_MULTI_DIV 922009 ef5c572ae30ef2236ca9e12932c3761db2187ff03669184f759c2f72bcbc6065 746d353e1ab1e48149e2624bd71954ce28f2936dd000cb9e16b9bbf9f4232337
+PARENT_MULTI_DIV 922010 ea068336632250e7c053d45948af803aff12cc4d220d8492f29a853647a8a5af 1b3f84b963be37506c1ceedfdae236117829bd67466771fe3dc75ac1868cf3fc
+PARENT_MULTI_DIV 922011 5563a6b606c9fe606a8c805a19ee8f7cdb3f743e436d8a0d1d5a9ff6e28d13dc 7c6f95255bab42aad36e1b31c3268c8491c3540b29b9d4689b3a811ef7c4601c
+PARENT_MULTI_DIV 922012 e1e511a4732e32308b60be03187927c7c9e51c228094075c8b980513ff3955e3 8db79569a222073db566c7fea83af37a635465dd9b31101977dba354f36500f3
+PARENT_MULTI_NODIV 922001 38bc2a22e134e5a1e3d8d6a484fc99ae93c2f041d225ff3440b4a34bf6bc35ec e53267c04e9d24bb13db7aa908a6f5840bf32518e938bafb539aa6d6d8f57cbc
+PARENT_MULTI_NODIV 922002 5821f0392c980913f5c07ada8f161703844724c9fbd19b112006a54c2c9185b3 ee01f2448408388fe7100c69ff4bf58b272509fd3834c0b422e3758be8114f10
+PARENT_MULTI_NODIV 922003 e419d9cb26b4eb0282f94018348623100a2f8b93500c7f53e6508c74ade3263e 969ae21dde31ef04e566bed9c0a8f23a877bd3a14eb99e1212587985c5f830e8
+PARENT_MULTI_NODIV 922004 d97560834da1b8151ce832bafe05930f69fe757c3b56840f684dee5fdc49b274 707ce325661b6acb304edd62d7895476b27003af640695c442842f9ca9d68583
+PARENT_MULTI_NODIV 922005 386e0dc498713e54e69637027e158158a0f11060c3dfcc1de9d768922b99fb92 137c4843280b84618e33df616c2ce3e9d325e0c6e4d8d483ba4a612bbc40d4d7
+PARENT_MULTI_NODIV 922006 0c3ae1b1108eca7a286162967d289afb849d00104fad6320c85ec63cf9612604 1d00af98252f075c4cddf034ac7db6fb80c5c96ca54446dd1f283d3e59171f0e
+PARENT_MULTI_NODIV 922007 a27a555acb4a0ac80dd5bfcfd8a93cc90c2dd3974ea9651105874c82e4be0899 2c31c8ad01784f924646eaea56789d8d764cde70a4e7c52aa91f1f2acc21d381
+PARENT_MULTI_NODIV 922008 8e992db3970037dc16e37f7776412e8ce98e3b5edb00271ec77b4209beea99da ad975ad3c2fab21e673237603c2f5d95d7d7f124706cf4b5aa392f8a7cab781a
+PARENT_MULTI_NODIV 922009 29b2823942454b29aa2f11a27cc7ee264344cc6cb8f21cb1f03579b93043514e 8d81fa6358dbe9f35393bf60cf901e54b7db6fe37c499ca9ed880a490eb0a22a
+PARENT_MULTI_NODIV 922010 fa47c8c7551c52aaf3c7273d40dc2dea1db57a4b2f3ff12a6f29886c873761d0 8b198aa8a1c7c159df3d1feb041805708b5ae71958774e5fec8f0c3a98d992c8
+PARENT_MULTI_NODIV 922011 4cf006afa15bdb8a337e3007033328a4305792da4d3ac2efe3c0ae561d6d22af 41a097508fc746b71ed81b3a172a67396d7c09f6de6aedafadfaa4a63fffc22f
+PARENT_MULTI_NODIV 922012 92e974f723bfef0002f7130c367c7bc9b04e4d68bbe728f3dabf8b7aa803b71d 14e904e8bc274758d0ee9c426531a8c7e322f7ee6ffd2e9ded35173e7b97d187
+elapsed 84.9 s, nthreads 12

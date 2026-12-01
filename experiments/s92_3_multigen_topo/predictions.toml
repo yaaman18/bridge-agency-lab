@@ -1,0 +1,118 @@
+# S92-3 predictions (r2, 3-party S-R converged & frozen before implementation)
+# Spec: discussion/specs/S92-3-draft-multigen-topo.md (r2)
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-3"
+stage = "stage3_multigen_topo"
+status = "frozen_r2"
+g_gens = 8
+smoke_g_gens = 3
+t_gen = 1000
+n_pop = 12
+init_edges = 22
+universe_edges = 48
+universe_rule = "dst_in_CM_only_zero_R_dst_immutable_world_law"
+k_cells = 3
+k_rem_min = 4
+p_edge = 0.0078125            # exact 1/128 mu per edge (2^-7)
+bigprec = 2400
+p_mut = 0.40
+p_del = 0.20
+p_add = 0.20
+p_none = 0.60
+child_reservoir = 300.0
+child_spontaneous = false
+precheck_creq_rule = "unified_all_4_arms_n_and_min_n_plus_1_48_before_mutation_draw"
+billing_rule = "max_parent_child_edges_exact_2400bit_cum_spores_paid_only_ge_1"
+transfer_key_rule = "g0_shared_mut_tag_g1plus_arm_name"
+gen0_match_scope = "founder_patch_plus_slot_1_to_12_wires"
+spore_id_rule = "tuple_emitted_gen_parent_slot_emit_seq_lex_asc"
+registry_scope = "per_seed_arm_independent_owner"
+founder_patch_seed = 929301
+zero_denom_rate_rule = "NA"
+empty_empty_jaccard = 1.0
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Evaluation seeds 923001..923024 and test seeds 929301..929304 are consumed by S92-3 and MUST NOT be reused in any later experiment."
+
+[phase_shift]
+base_seed = 923012
+mul_seed = 173
+mul_gen = 271
+modulo = 999
+offset = 1
+
+[rng_tags]
+founder_tabl = "S92-3:founder_tabl"
+gen0_wires = "S92-3:gen0_wires"
+life_noise = "S92-3:life_noise"
+tabl_draw = "S92-3:tabl_draw"
+mut = "S92-3:mut"
+transfer = "S92-3:transfer"
+noinherit_wires = "S92-3:noinherit_wires"
+
+[seeds.evaluation]
+same_env = [923001, 923012]    # inclusive, 12 lineages (shift = 0)
+indep_env = [923013, 923024]   # inclusive, 12 lineages (deterministic per-lineage-gen non-zero phase shift)
+determinism_rep_same = [923001, 923002]
+determinism_rep_indep = [923013, 923014]
+
+[seeds.test_fixtures]
+smoke_nc = [929301, 929304]    # inclusive, 4 seeds (smoke / NC / founder patch only)
+existing_repo_intersection = 0
+
+[arms]
+all = ["INHERIT_MUT", "NO_INHERIT_MUT", "INHERIT_NOMUT", "NO_INHERIT_NOMUT"]
+primary_pair = ["INHERIT_MUT", "NO_INHERIT_MUT"]
+secondary_pure_selection_pair = ["INHERIT_NOMUT", "NO_INHERIT_NOMUT"]
+secondary_mutation_pair = ["INHERIT_MUT", "INHERIT_NOMUT"]
+
+[negative_controls]
+required_count = 21
+exact_once_per_id = true
+required_ids = [
+  "NC-E1a", "NC-E1b_bal", "NC-E1b_port", "NC-E1c",
+  "NC-E2a", "NC-E2b", "NC-E2c",
+  "NC-E3a", "NC-E3b",
+  "NC-E4a", "NC-E4b", "NC-E4c", "NC-E4d", "NC-E4e",
+  "NC-E5a", "NC-E5b", "NC-E5c",
+  "NC-E6a", "NC-E6b", "NC-E6c", "NC-E6d",
+]
+
+[predictions.E0]
+description = "GS-1..GS-7 PASS, all 21 negative control subcases NC-E1a..NC-E6d confirmed rejected, 96/96 lineage runs valid, finite, external-capital balanced, Gen 0 (founder_patch + slot 1..12 wires) identical across 4 arms, and pre-specified 16/96 representative runs bit-identical on reverse-order single-thread rerun"
+required_lineage_runs = 96
+required_nc_count = 21
+required_det_rep_runs = 16
+determinism_check = "smoke_full_t1_vs_t12_plus_rep_16_of_96_reverse_single_thread_match"
+
+[predictions.E1]
+description = "Gen 0 viability sanity check: INHERIT_MUT has strictly fewer than half (< 6/12) Gen 0 zero-spore immediate extinctions in each block"
+arm = "INHERIT_MUT"
+gen0_zero_spore_same_env_le = 5
+gen0_zero_spore_indep_env_le = 5
+
+[predictions.E2]
+description = "Primary hypothesis: INHERIT_MUT strictly outperforms NO_INHERIT_MUT in cumulative paid (billed_edges >= 1) spore settlements across fixed 8-generation horizon (paired per seed, ties not counted as wins): >= 10/12 wins AND median diff > 0 in same_env, AND >= 10/12 wins AND median diff > 0 in indep_env"
+arm = "INHERIT_MUT"
+baseline = "NO_INHERIT_MUT"
+wins_same_env_ge = 10
+wins_indep_env_ge = 10
+median_diff_same_env_gt = 0.0
+median_diff_indep_env_gt = 0.0
+
+[predictions.E3]
+description = "Secondary hypothesis (recorded independently of stage3_gate): INHERIT_NOMUT strictly outperforms NO_INHERIT_NOMUT in cumulative paid spore settlements across all 24 paired lineages (>= 18/24 wins AND overall median diff > 0)"
+arm = "INHERIT_NOMUT"
+baseline = "NO_INHERIT_NOMUT"
+wins_total_ge = 18
+median_diff_total_gt = 0.0
+
+[stage3_gate]
+description = "5-way mutually exclusive Stage 3 progression gate (evaluated in exact priority order, matching spec §6.3)"
+priority_1_stop_redesign = "Confirmed unexpected acceptance of any of the 21 NC subcases NC-E1a..NC-E6d under valid script_sha256 (gate invalid)"
+priority_2_invalid = "No NC unexpected acceptance confirmed, but any E0 requirement fails or is undecidable (freeze mismatch, missing/unreadable NC log, script_sha256 mismatch/duplicate/missing, not exactly once for each of the 21 required_ids [missing/duplicate/extra ID -> INVALID], GS-1..GS-7 failure, non-finite value, rep 16/96 determinism mismatch, Gen 0 arm mismatch, external capital ledger mismatch)"
+priority_3_hold_gen0_collapse = "E0 passes (all 21 NC subcases rejected confirmed) AND E1 fails (gen0_zero_spore_same_env >= 6 OR gen0_zero_spore_indep_env >= 6 for INHERIT_MUT)"
+priority_4_stage3_pass = "E0 passes AND E1 passes AND E2 passes (INHERIT_MUT > NO_INHERIT_MUT >= 10/12 wins and median diff > 0 in both same_env and indep_env) -> Stage 2 branch milestone reached"
+priority_5_hold_no_selection = "All other E0- and E1-passing outcomes (E2 not met; must report hold_reason)"
+hold_reasons = ["same_env_wins_below_10", "indep_env_wins_below_10", "same_env_median_le_0", "indep_env_median_le_0"]

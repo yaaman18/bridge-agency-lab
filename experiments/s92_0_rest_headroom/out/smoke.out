@@ -1,0 +1,10 @@
+S92-0 smoke (spec r3, test seeds 929001..929004 only). phenomenal_claim = :not_certified
+frozen92_0: OK
+GH-1 PASS (runs = 4, thr1_forage_steps = 809, thr1_forage_drawn = 487)
+GH-2 PASS (runs = 48, steps = 11296, worst = 6.644995664828457e-11)
+GH-3 PASS (runs = 12, empty = 3, single = 480, multi = 813)
+GH-4 PASS (recompute_runs = 30, forage = 3976, rest = 3617, nonleak_runs = 96, nonleak_changed = 92, det_runs = 96, nthreads = 4)
+KC-guard PASS (synthetic records, alive_steps == 0 throws in kc_per_step_checked and pooled_kc_per_step_checked) (zero_run_throws = true, zero_run_kc_throws = true, pooled_zero_throws = true, pooled_allzero_throws = true, nonfinite_throws = true, positive = 0.125, pooled_with_zero_run = 0.125)
+script_sha256 6f69c8007ec513d6a0a611dd8d8dfc289c020e0f7f8fb8c9d31aff77fb3f72d4  experiments/s92_0_rest_headroom/s92_0_run.jl
+script_sha256 e23f5fa2d1d2135d9cb67a958e6c402e98d900270e8f9da87381837865281bea  experiments/s92_0_rest_headroom/neg_controls.jl
+elapsed 101.1 s, nthreads 4
