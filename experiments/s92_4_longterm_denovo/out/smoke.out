@@ -1,0 +1,62 @@
+S92-4 smoke (spec r2, test seeds 929401..929404 only, G = 4, T_GEN = 1000, N_POP = 12, re-evaluation g_final = 3 at shift(seed, 32)). phenomenal_claim = :not_certified
+frozen92_4: OK (freeze-s92-4.txt 2 lines, 2 frozen + 12 unchanged SHA-256, every predictions.toml field)
+FOUNDER_PATCH: seed 929401 step 0 sites [277, 278, 301] cell_rel [(0, 0), (1, 0), (0, 1)] cell_B [0.5865560299442217, 0.4099697289789263, 0.6259974311057045] founder_patch_sha256 851407e570cc07b22b2278eb56510f06463aa6eb52c2e41de2bbeab1d4ad4661 (frozen match)
+smoke batch: 12 lineage runs, 419242 living individual steps, 30.0 s wall; 10 re-evaluations, 99964 steps, 6.9 s (nthreads 12, dynamic queue)
+GS-1 PASS (bridge_candidates = 2, settlements_checked = 7334, fast_vs_full = 2, empty0 = ([0, 0, 0, 0], [12, 0, 0, 0]), isolated7 = :no_patch, line7_theta = :insufficient) (19.1 s)
+GS-2 PASS (settlements_ok = 11, ops = Any[("MUT ADD", :ADD, 23, 2), ("MUT DEL", :DEL, 22, 2), ("MUT NONE", :NONE, 22, 1), ("NOMUT", :NONE, 22, 0), ("MUT DEL n=0", :NONE, 0, 1), ("MUT ADD n=48", :NONE, 48, 1), ("MUT ADD n=0", :ADD, 1, 2), ("MUT DEL n=48", :DEL, 48, 2)], q_095 = 95, boundary = :port_boundary_deferred, test_paid = 7334) (0.6 s)
+GS-3 PASS (pairs_g0 = 4, extinct_smoke = 0, ledger_runs = 13, child_edges = 22, reevals = 10, reeval_paid = [251, 251, 159, 33, 248, 82, 250, 234, 212, 205], reeval_same_digest = true, four_cases = 8) (10.4 s)
+GS-4 PASS (death_a = (0, 0, 0), death_b = (1, 0, 0), founder_sha = "851407e570cc07b22b2278eb56510f06463aa6eb52c2e41de2bbeab1d4ad4661", founder_frozen_match = true, founder_step = 0, gen0_unique = [12, 12, 1, 1], noinherit_fixed = 4, smoke_germinations_checked = 432, engine_identity_steps = 50) (3.1 s)
+GS-5 PASS (lineages = 28, seasons = [300, 300, 400], min_reeval_circ = 16, reeval_circ = [924001 => 16, 924002 => 16, 924003 => 16, 924004 => 16, 924005 => 16, 924006 => 16, 924007 => 16, 924008 => 16, 924009 => 16, 924010 => 16, 924011 => 16, 924012 => 16, 924013 => 16, 924014 => 16, 924015 => 16, 924016 => 16, 924017 => 16, 924018 => 16, 924019 => 16, 924020 => 16, 924021 => 16, 924022 => 16, 924023 => 16, 924024 => 16, 929401 => 17, 929402 => 16, 929403 => 16, 929404 => 16]) (0.9 s)
+GS-6 PASS (lineage_runs = 12, reevals = 10, nthreads = 12, living_steps = 419242, reeval_steps = 99964, wall_t12 = 30.01140022277832, wall_t1 = 122.7468409538269, reeval_wall_t12 = 6.910330057144165, reeval_wall_t1 = 29.698673009872437, rate_t12 = 13969.424848154868, rate_t1 = 3415.5013419669535, per_lineage_gen = 8734.208333333334, per_reeval = 9996.4, est_steps = 2.07234e7, est_main_s = 1483.4826934723244, est_rep_s = 502.6944592008924) (184.0 s)
+GS-7 PASS (invalid_cases = 21, stop_redesign_cases = 8, cli_exit = (0, 0, 0, 0), write_fail_cases = 2, gs6_reuse_refusals = 17, gate_cases = 9) (22.1 s)
+smoke lineages (arm seed block cum_spores zero_cost spores_g N_g bank_g extinct_at steps digest):
+  INHERIT_MUT 929401 standing_22 506 0 [108, 125, 197, 76] [12, 12, 12, 12] [108, 125, 197, 76] -1 31412 4c7ce73034fb739e155c05a02dd42614472666f9d80b05501f5414a7cfa72aa2
+  INHERIT_NOMUT 929401 standing_22 566 0 [106, 147, 223, 90] [12, 12, 12, 12] [106, 147, 223, 90] -1 33319 3718f47befdd57c5443212f28800afee437af149b6bf1ad1e1a6c02752aedd03
+  NO_INHERIT_MUT 929401 standing_22 355 0 [108, 95, 79, 73] [12, 12, 12, 12] [108, 95, 79, 73] -1 22784 bbd655755c9175d66c4ea98d0cad15446051c83b3aa72301911428add7da5e1e
+  INHERIT_MUT 929402 standing_22 637 0 [174, 158, 106, 199] [12, 12, 12, 12] [174, 158, 106, 199] -1 34569 d713031fe6bce249a91304438e0e10c0a40f7316fe2859dbd9671b87116bf1f1
+  INHERIT_NOMUT 929402 standing_22 752 0 [177, 184, 217, 174] [12, 12, 12, 12] [177, 184, 217, 174] -1 39600 60a471b61f6e57c9298c0ea7344a2fc2ed16dcf650b5ae6452f04c42df4bd2eb
+  NO_INHERIT_MUT 929402 standing_22 369 0 [174, 91, 83, 21] [12, 12, 12, 12] [174, 91, 83, 21] -1 26828 84bd76b82412076235f743dd2bd412eaf601df29bcbf43028b66da703430b29f
+  INHERIT_MUT 929403 clonal_22 914 0 [286, 255, 183, 190] [12, 12, 12, 12] [286, 255, 183, 190] -1 42092 d8e95c72e4b8cfc50d786a936697521ff48b54749756d50e466e9d6baf400733
+  INHERIT_NOMUT 929403 clonal_22 1003 0 [285, 286, 216, 216] [12, 12, 12, 12] [285, 286, 216, 216] -1 45878 a95c884636cb1570d68db180f44eeb1ea5e57ad6d65d181d156aa6e79cba1758
+  NO_INHERIT_MUT 929403 clonal_22 456 0 [286, 56, 28, 86] [12, 12, 12, 12] [286, 56, 28, 86] -1 27093 6f7d44808a19c995f7aaa0d36ea66b30018bc9b2f2d11b10cdff418736dc2ce7
+  INHERIT_MUT 929404 clonal_22 650 0 [105, 193, 205, 147] [12, 12, 12, 12] [105, 193, 205, 147] -1 42536 28fa2361db247b0967f45766d031922a540e48ce3b57f4ed08734a36434b1a3e
+  INHERIT_NOMUT 929404 clonal_22 639 0 [104, 192, 199, 144] [12, 12, 12, 12] [104, 192, 199, 144] -1 42443 39a4cc3fc1da605080e6ea796d5df24a1aa92d975b1d85dd576cb9c8f3952fd9
+  NO_INHERIT_MUT 929404 clonal_22 487 0 [105, 102, 149, 131] [12, 12, 12, 12] [105, 102, 149, 131] -1 30688 7d8b79ced55132b950b486d4ce348d7a2945b755d53c6f8170ad3bc7751710b8
+DIG INHERIT_MUT 929401 4c7ce73034fb739e155c05a02dd42614472666f9d80b05501f5414a7cfa72aa2 bfb2f1951f4b7c6269bcaabf77fb1031cdb65a05ea5fbcb926aad1c56666b8e1 11645b55a149542ead1bd41d97f00e559de4d5ad7920eba84d4f82eebcbef8eb
+DIG INHERIT_NOMUT 929401 3718f47befdd57c5443212f28800afee437af149b6bf1ad1e1a6c02752aedd03 2da316aeb787f587f520ee3d229aba84545e8a194ee73e0b17b20013f067bdd3 11645b55a149542ead1bd41d97f00e559de4d5ad7920eba84d4f82eebcbef8eb
+DIG NO_INHERIT_MUT 929401 bbd655755c9175d66c4ea98d0cad15446051c83b3aa72301911428add7da5e1e 85f8d0899117d074f8370f783a95cdcabfac2009e2b32354aca63bb060204cce 11645b55a149542ead1bd41d97f00e559de4d5ad7920eba84d4f82eebcbef8eb
+DIG INHERIT_MUT 929402 d713031fe6bce249a91304438e0e10c0a40f7316fe2859dbd9671b87116bf1f1 59b8d8a07cac6dc32bf3d26008f8e588274f2c5b530125694a437104442cb3e3 d128e4d956181342fd400e7f6d24e1df27f7a0fa7ecb003b6e12f0324fbb30f2
+DIG INHERIT_NOMUT 929402 60a471b61f6e57c9298c0ea7344a2fc2ed16dcf650b5ae6452f04c42df4bd2eb 5af23117eff2ae02b286593d872ac882b359d50982ec7c7c3575c8f54221e2ac d128e4d956181342fd400e7f6d24e1df27f7a0fa7ecb003b6e12f0324fbb30f2
+DIG NO_INHERIT_MUT 929402 84bd76b82412076235f743dd2bd412eaf601df29bcbf43028b66da703430b29f c5c1179dfe861a81d89007f4ba3cf04d449446f41160e6daf6c26cb5ab88850e d128e4d956181342fd400e7f6d24e1df27f7a0fa7ecb003b6e12f0324fbb30f2
+DIG INHERIT_MUT 929403 d8e95c72e4b8cfc50d786a936697521ff48b54749756d50e466e9d6baf400733 04260f045291bb719b5622626ad36f7acb56e6a36b065889ef7885ac7bae6994 0847b52dd45b1aab04825f763aada2b8ed9d9eb987352cc0f59b5ea94ff5a35c
+DIG INHERIT_NOMUT 929403 a95c884636cb1570d68db180f44eeb1ea5e57ad6d65d181d156aa6e79cba1758 5bf27a710649333ccdbff90e5b18a7de5d4d925dec9481ab2973820329394288 0847b52dd45b1aab04825f763aada2b8ed9d9eb987352cc0f59b5ea94ff5a35c
+DIG NO_INHERIT_MUT 929403 6f7d44808a19c995f7aaa0d36ea66b30018bc9b2f2d11b10cdff418736dc2ce7 7f69564cc17df50ca0437e1375445d215991954cf42be0280ba5233b4cc948dd 0847b52dd45b1aab04825f763aada2b8ed9d9eb987352cc0f59b5ea94ff5a35c
+DIG INHERIT_MUT 929404 28fa2361db247b0967f45766d031922a540e48ce3b57f4ed08734a36434b1a3e 4ae3774a462820ff0bfc8cfe49b2651f4beee0b7a741029e0dec1665d19981a6 81b0254d25e666724676129beb6061362851a5bd7804172e4f4c81025592bcfb
+DIG INHERIT_NOMUT 929404 39a4cc3fc1da605080e6ea796d5df24a1aa92d975b1d85dd576cb9c8f3952fd9 305202c5c96a64ef719b4f461665a744ab70029e9b24c0b8fa3c44e4d93b905c 81b0254d25e666724676129beb6061362851a5bd7804172e4f4c81025592bcfb
+DIG NO_INHERIT_MUT 929404 7d8b79ced55132b950b486d4ce348d7a2945b755d53c6f8170ad3bc7751710b8 e0d0d4ccb11151b7dbfc3e2ed34b944c3bc2dbb2f1dec6a545faba576cc54ea9 81b0254d25e666724676129beb6061362851a5bd7804172e4f4c81025592bcfb
+REEVAL 929401 W_mut_final 4c6064627ee756910b766c4c75ad10fb46689f5792cc0077611d3b45c2c27d5c 251 12000 a8469c0bca863a8df7407ee7a178b83405051c7787487333df87792ac1d7b51a
+REEVAL 929401 W_ctrl 4c6064627ee756910b766c4c75ad10fb46689f5792cc0077611d3b45c2c27d5c 251 12000 a8469c0bca863a8df7407ee7a178b83405051c7787487333df87792ac1d7b51a
+REEVAL 929401 W_gen0_best 0e692e7cff0958bf8f71150aa90e8a3fc8e6487359d765e67dd821f4b9260e42 159 8412 d84b3912e0d6bbcfcea0d8e111c42a9505cae9f41a7327ab52bf14bd92a3f39e
+REEVAL 929402 W_mut_final 4183694d2d483208c7b2df7908f851fd67ea284b3e8593f1a59b99b1c3c23f50 33 2818 db8dfb8b221a6f643f14961e74cedce1bdcfb1d14911c4b02f2addb451f8c0a5
+REEVAL 929402 W_ctrl 22c699954d986ffff1191254405e0d1b8ed90acbb9627c2ceedd7e6dd9e42195 248 12000 6c31f6f1365c5bebc9c73142f18d45c41b6a77450169abf68437b259650f5927
+REEVAL 929402 W_gen0_best aa20d5c048e8a43d52c3d4be0ea107cc547c23dec9476cedab97d9b8c862c698 82 5406 54a11aee8d39df5fbf91d728fbc37263b8e2ee5146bdb51fba13f922ebe5d5de
+REEVAL 929403 W_mut_final dff588b79d8392bcf0605b22039c22c1ce07fd071f289d8d215e5a4274e9ffba 250 12000 3afca38a0c19b49d91297283aa1f79c6bd8f2e145a8643b63d94b0225c037acf
+REEVAL 929403 W_ctrl 142b30dc99ca70d76d864805edb97e18286d070b98e92b7d339eb80fbb477e46 234 12000 c154d93b8e395ea029aa84e47487be34d470a34dd9a42f6877646d988f9807d5
+REEVAL 929404 W_mut_final 62d6d15a0659db87c65c12314f37929a4080f47d9c0c19e162d14d8209a07418 212 11662 a96d6c2c7db37b507d13774d95db22107c6797d5bfefd34da2770d46816bad66
+REEVAL 929404 W_ctrl 5dd3a645009ffa51db85d2697c73a377a39a3d5f6424477cdacdf7b541c3b6f9 205 11666 a442f71a593ee3312c99a704c7fabdf7aa3c0c55214cd1f06f9d5cf43fef15d5
+speed: -t 12 13969 individual steps/s (30.0 s wall); -t 1 3416 individual steps/s (122.7 s)
+estimate for run: 8734 living individual steps per lineage-generation (smoke G = 4), 9996 per re-evaluation; 72 runs x G = 32 + 60 re-evaluations -> 2.07e+07 steps; threaded 1483 s + 6 reverse single-thread reruns + 4 re-evaluations 503 s = 1986 s (33.1 min) + prechecks (this smoke) 286 s
+  (the estimate scales the smoke's steps per lineage-generation; later generations with fuller populations run more steps)
+summary dry run (test seeds, G = 4, late window g = 2..3; code path check only, not an evaluation): OK, 117 lines, all values finite
+  dry run: E2_primary INHERIT_MUT - INHERIT_NOMUT standing_22: Δ_late [-40, -86] wins=0/2 ties=0 median=-63; Δ_cum [-60, -115] wins=0/2 median=-87.5
+  dry run: E2_primary INHERIT_MUT - INHERIT_NOMUT clonal_22: Δ_late [-59, 9] wins=1/2 ties=0 median=-25; Δ_cum [-89, 11] wins=1/2 median=-39
+  dry run: E2_primary INHERIT_MUT - INHERIT_NOMUT total: Δ_late [-40, -86, -59, 9] wins=1/4 ties=0 median=-49.5; Δ_cum [-60, -115, -89, 11] wins=1/4 median=-74.5
+  dry run: E3b standing_22: wins=1/2 NA_pairs=0 (seed IM NIM Δ_edges IM-22): 929401 21.6667 22.5833 -0.916667 -0.333333; 929402 22.3333 21.5 0.833333 0.333333
+  dry run: E3b clonal_22: wins=2/2 NA_pairs=0 (seed IM NIM Δ_edges IM-22): 929403 21.6667 22.3333 -0.666667 -0.333333; 929404 21.8333 22.1667 -0.333333 -0.166667
+  dry run: E3b total: wins=3/4 NA_pairs=0 (seed IM NIM Δ_edges IM-22): 929401 21.6667 22.5833 -0.916667 -0.333333; 929402 22.3333 21.5 0.833333 0.333333; 929403 21.6667 22.3333 -0.666667 -0.333333; 929404 21.8333 22.1667 -0.333333 -0.166667
+  dry run: E3c standing_22: wins=0/2 ctrl_extinct_wins=0 median Δ_reeval=-107.5 median Δ_reeval_vs_gen0best=21.5 (reference only)
+  dry run: E3c clonal_22: wins=2/2 ctrl_extinct_wins=0 median Δ_reeval=11.5
+  dry run: E3c total: wins=2/4 ctrl_extinct_wins=0 median Δ_reeval=3.5 median Δ_reeval_vs_gen0best=21.5 (reference only)
+script_sha256 run=a452f6ae5e30445b452dbbdd11c68df0d68e8b19af3e6882e134da1d45e956b2 nc=80ee4a792095e66e3e6d7f5442decc25dc23e176497c5d43cd6f500ffd1ecf7c
+elapsed 294.9 s, nthreads 12
+smoke: GS-1..GS-7: PASS

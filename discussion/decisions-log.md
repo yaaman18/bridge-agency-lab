@@ -865,3 +865,15 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - **S91B-5**: 新規隔離 `experiments/s91b_online_memory/`、完全新規独立種子 `910201..910248`（48 種子・240 ラン）、5 容量 `{C0_B8, C0_B9, C1, C2, C130}`（最良 $C$ 採択禁止 #89）。
 - 元に戻す方法: `experiments/s91b_online_memory/`・`specs/S91b-draft-online-memory.md`・`freeze-s91b.txt`・本項を削る（既存コード・凍結資産へ影響なし）。
 - ユーザー: 承認済み（2026-11-29）。commit はしていない。
+
+## #93 `main` 純粋進化ライン S92-4（段階 4：長期多世代・単一クローン対比下での点変異 de novo 進化とクローン固定突破、`D-S92-4-LONGTERM-DENOVO.md` r2、承認票 `S92-4-1`〜`S92-4-5`）（2026-12-03、ユーザー「承認するからどんどんやってくれ」）
+- 種別: `main` ブランチにおける新規隔離実験系（`experiments/s92_4_longterm_denovo/`）の多世代仕様・2 ブロック構成・主指標・独立再評価・決定性監査・新規種子区画の承認（`~/bridge-protocol/`・`core/`・`rust/`・`formal/`・過去凍結物・過去実験ディレクトリ・未使用主列種子は一切非変更）。
+- 経緯: `AUE-1st` を `697caaf` で commit & push 後、`main`（`fae834f`, S92-3 `STAGE3_PASS`）へ切替。ユーザー選択（案 A）を受け `D-S92-4-LONGTERM-DENOVO.md` r0 を起草し、3 者並列 D-round 2 往復（Round 1 `.claude-turns/20261203-190533-medium.json` / `.codex-turns/20261203-190532-medium.jsonl` → Round 2 `.claude-turns/20261203-190950-low.json` / `.codex-turns/20261203-190949-low.jsonl`、両者 `ALL ACCEPT`・`BLOCK 0`）で r2 を確定 → ユーザー承認票 `S92-4-1`〜`S92-4-5` 全承認。
+- 決めたこと:
+  - **`S92-4-1`**: `G = 32` 世代・`T_GEN = 1000`・`N_POP = 12`・3 腕（`INHERIT_MUT`, `INHERIT_NOMUT`, `NO_INHERIT_MUT`）・S92-3 同一 `p_mut = 0.40`（`DEL 0.20 / ADD 0.20 / NONE 0.60`）・無改変 `_live`（in-place 最適化なし）・S92-3 物理契約および 21 小事例負対照 `NC-E1a..NC-E6d` 完全継承。
+  - **`S92-4-2`**: 新環境定数ゼロ・新初期辺数ゼロ。既存 `env_stat`＋世代確定位相シフト `shift(seed, g) = ((seed - 924000) * 173 + g * 271) % 999 + 1` のもと、Block A **`standing_22`**（多様 12 個体 × 22 辺）と Block B **`clonal_22`**（種子ごと 1 回抽選した単一ランダム 22 辺クローン 12 体・選別引き直し禁止）の計 24 系統（各 12 系統）で対比。
+  - **`S92-4-3`**: 主指標は後期 8 世代 `late_spores (g = 24..31)` の同一種子対比較（絶滅後 `0`・同値非勝）。両ブロック各 `>= 10/12` 勝で `STAGE4_DENOVO_PASS`、片方のみを記述区分 `STAGE4_PARTIAL_PASS`、両者未満を `HOLD_NO_DENOVO_GAIN`（6 区分ゲート）。独立再評価 **`transgressive_gain`**（`N_REEVAL = 12`, NOMUT）、全 32 世代累積 `cum_spores`（`median <= 0` 時「後期逆転」注記）、変異子/非変異子胞子比、`novel_wireset_share`、`Δ_edges` 等を必須併記。
+  - **`S92-4-4`**: 本番後逆順単スレッド決定性監査は代表 `6/72` ラン（`924001, 924013` × 全 3 腕）6/6 完全一致、`GS-6` は完全環境指紋＋`smoke.out` SHA 一致時のみ再利用。承認後・凍結前にテスト種子 `929401..929404` のみで `clonal_22` Gen 0 即絶滅中止条件（`>= 2/4` で D 段差し戻し、腕間差チューニング禁止）を事前 SHA 記録つきで 1 回限り確認。
+  - **`S92-4-5`**: 評価種子 `924001..924024`（消費後再利用禁止）、S92-4 内 dev 種子 `929401..929404`（予備 `929405..929408` 未使用；S92-4 完了後は再利用禁止）。絶対非変更境界および `phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/s92_4_longterm_denovo/`・`discussion/specs/S92-4-*`・`experiments/freeze-s92-4.txt`・本項を戻す（既存凍結資産へ影響なし）。
+- ユーザー: 承認済み（2026-12-03）。commit はしていない。

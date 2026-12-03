@@ -1,0 +1,2 @@
+91d6b4011d88b8d5fbbd2eca7e8aa77d26f1f444f770e6c0425be638c032ad61  experiments/s92_4_longterm_denovo/predictions.toml
+b7a9663e6a608e511e821e44f06e1e2abb5b04d735f62d12f2cd3755ecb2dea4  discussion/specs/S92-4-draft-longterm-denovo.md

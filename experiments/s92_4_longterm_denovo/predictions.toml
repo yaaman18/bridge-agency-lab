@@ -1,0 +1,177 @@
+# S92-4 predictions (r2, 3-party S-R revised before freeze)
+# Spec: discussion/specs/S92-4-draft-longterm-denovo.md (r2)
+# Pre-run prediction summary:
+#   We predict STAGE4_DENOVO_PASS (E0..E3c all HIT): over 32 generations, symmetric point mutation (p_mut = 0.40)
+#   under physical selection should break the clonal-fixation ceiling of INHERIT_NOMUT in both standing_22 and clonal_22
+#   via edge compression and de novo wiring refinement, while maintaining long-term inheritance advantage over NO_INHERIT_MUT.
+#   Any miss will be reported faithfully without post-hoc modification.
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-4"
+stage = "stage4_longterm_denovo"
+status = "frozen_r2"
+g_gens = 32
+late_start_gen = 24
+late_end_gen = 31
+smoke_g_gens = 4
+smoke_reeval_source_gen = 3
+t_gen = 1000
+n_pop = 12
+n_reeval = 12
+init_edges = 22
+universe_edges = 48
+universe_rule = "dst_in_CM_only_zero_R_dst_immutable_world_law"
+k_cells = 3
+k_rem_min = 4
+p_edge = 0.0078125            # exact 1/128 mu per edge (2^-7)
+bigprec = 2400
+p_mut = 0.40
+p_del = 0.20
+p_add = 0.20
+p_none = 0.60
+child_reservoir = 300.0
+child_spontaneous = false
+engine_rule = "unmodified_s92_3_live_copy_no_inplace_optimization"
+precheck_creq_rule = "unified_all_3_arms_n_and_min_n_plus_1_48_before_mutation_draw"
+billing_rule = "max_parent_child_edges_exact_2400bit_paid_only_ge_1"
+transfer_key_rule = "g0_shared_mut_tag_g1plus_arm_name"
+gen0_match_scope = "founder_patch_plus_slot_1_to_12_wires_and_clonal_unique_1"
+spore_id_rule = "tuple_emitted_gen_parent_slot_emit_seq_lex_asc"
+registry_scope = "per_seed_arm_independent_owner"
+founder_patch_seed = 929401
+founder_patch_sha256 = "851407e570cc07b22b2278eb56510f06463aa6eb52c2e41de2bbeab1d4ad4661"
+unchanged_ref_count = 12
+zero_denom_rate_rule = "NA"
+empty_empty_jaccard = 1.0
+novel_wireset_rule = "exact_48bit_wireset_not_in_gen0_set"
+dominant_wireset_tiebreak = "lexicographically_smallest_canonical_edge_list"
+reeval_rule = "unused_phase_g32_shared_reeval_noise_tabl_nomut_n12_founder_patch"
+reeval_ctrl_rule_standing = "inherit_nomut_final_gen_dominant_wireset"
+reeval_ctrl_rule_clonal = "gen0_clone_wireset"
+reeval_missing_rule = "both_alive_diff_gt_0_win; mut_only_missing_nonwin; ctrl_only_missing_mut_gt_0_win_and_report_ctrl_extinct_wins; both_missing_nonwin"
+late_reversal_note_rule = "mandatory_when_block_late_passes_and_median_delta_cum_le_0"
+gs6_reuse_rule = "full_env_fingerprint_all_12_runtime_deps_and_smoke_out_sha256_exact_match_only"
+predicted_gate = "STAGE4_DENOVO_PASS"
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Evaluation seeds 924001..924024 are consumed once by S92-4 run and MUST NOT be reused. Dev seeds 929401..929404 are shared within S92-4 dev/smoke/NC/founder and MUST NOT be reused in any experiment after S92-4. Spare seeds 929405..929408 remain unused."
+
+[phase_shift]
+base_seed = 924000
+mul_seed = 173
+mul_gen = 271
+modulo = 999
+offset = 1
+reeval_gen_index = 32
+min_reeval_circular_distance_mod1000_ge = 16
+
+[rng_tags]
+founder_tabl = "S92-4:founder_tabl"
+founder_tabl_parts = "(929401)"
+gen0_wires = "S92-4:gen0_wires"
+gen0_wires_parts = "(seed, slot)"
+gen0_clone = "S92-4:gen0_clone"
+gen0_clone_parts = "(seed)"
+life_noise = "S92-4:life_noise"
+life_noise_parts = "(seed, gen, slot)"
+tabl_draw = "S92-4:tabl_draw"
+tabl_draw_parts = "(seed, gen, slot)"
+mut = "S92-4:mut"
+mut_parts = "(seed, gen, slot, emit_seq)"
+transfer = "S92-4:transfer"
+transfer_parts = "g==0:(seed, mut_tag, 0); g>=1:(seed, arm_name, g)"
+noinherit_wires = "S92-4:noinherit_wires"
+noinherit_wires_parts = "(seed, arm_name, gen, slot)"
+reeval_noise = "S92-4:reeval_noise"
+reeval_noise_parts = "(seed, slot)"
+reeval_tabl = "S92-4:reeval_tabl"
+reeval_tabl_parts = "(seed, slot)"
+
+[seeds.evaluation]
+standing_22 = [924001, 924012]    # inclusive, 12 lineages (12 diverse 22-edge founders)
+clonal_22 = [924013, 924024]      # inclusive, 12 lineages (1 single random 22-edge clone x 12)
+determinism_rep_standing = [924001]
+determinism_rep_clonal = [924013]
+
+[seeds.test_fixtures]
+dev_smoke_nc = [929401, 929404]   # inclusive, 4 seeds (929401..929402 standing_22, 929403..929404 clonal_22 in smoke; all 4 clonal_22 in one-shot dev sanity)
+spare_unused = [929405, 929408]
+existing_repo_intersection = 0
+
+[arms]
+all = ["INHERIT_MUT", "INHERIT_NOMUT", "NO_INHERIT_MUT"]
+primary_denovo_pair = ["INHERIT_MUT", "INHERIT_NOMUT"]
+secondary_inherit_pair = ["INHERIT_MUT", "NO_INHERIT_MUT"]
+
+[negative_controls]
+required_count = 21
+exact_once_per_id = true
+required_ids = [
+  "NC-E1a", "NC-E1b_bal", "NC-E1b_port", "NC-E1c",
+  "NC-E2a", "NC-E2b", "NC-E2c",
+  "NC-E3a", "NC-E3b",
+  "NC-E4a", "NC-E4b", "NC-E4c", "NC-E4d", "NC-E4e",
+  "NC-E5a", "NC-E5b", "NC-E5c",
+  "NC-E6a", "NC-E6b", "NC-E6c", "NC-E6d",
+]
+
+[predictions.E0]
+description = "GS-1..GS-7 PASS, all 21 negative control subcases NC-E1a..NC-E6d confirmed rejected, 72/72 lineage runs valid, finite, external-capital balanced, Gen 0 identical across 3 arms (clonal_22 unique==1), all 24 transgressive_gain reevals valid and finite, and pre-specified 6/72 representative runs (924001, 924013 x 3 arms) plus their 4 primary reeval runs bit-identical on reverse-order single-thread rerun"
+expected_outcome = "HIT"
+required_lineage_runs = 72
+required_reeval_lineages = 24
+required_nc_count = 21
+required_det_rep_runs = 6
+required_det_rep_reeval_runs = 4
+determinism_check = "smoke_full_t1_vs_t12_plus_rep_6_of_72_and_4_primary_reevals_reverse_single_thread_match"
+
+[predictions.E1]
+description = "Gen 0 viability sanity check: INHERIT_MUT has strictly fewer than half (< 6/12) Gen 0 zero-spore immediate extinctions in each block"
+expected_outcome = "HIT"
+arm = "INHERIT_MUT"
+gen0_zero_spore_standing_22_le = 5
+gen0_zero_spore_clonal_22_le = 5
+
+[predictions.E2]
+description = "Primary hypothesis (gate-linked): INHERIT_MUT strictly outperforms INHERIT_NOMUT in late-window (g = 24..31) paid spore settlements (paired per seed, extinct = 0, ties not wins): >= 10/12 wins in standing_22 AND >= 10/12 wins in clonal_22"
+expected_outcome = "HIT"
+arm = "INHERIT_MUT"
+baseline = "INHERIT_NOMUT"
+window_start_gen = 24
+window_end_gen = 31
+wins_standing_22_ge = 10
+wins_clonal_22_ge = 10
+
+[predictions.E3a]
+description = "Secondary hypothesis A (independent of stage4_gate): INHERIT_MUT strictly outperforms NO_INHERIT_MUT in late-window (g = 24..31) paid spore settlements (>= 10/12 wins in standing_22 AND >= 10/12 wins in clonal_22)"
+expected_outcome = "HIT"
+arm = "INHERIT_MUT"
+baseline = "NO_INHERIT_MUT"
+wins_standing_22_ge = 10
+wins_clonal_22_ge = 10
+
+[predictions.E3b]
+description = "Secondary hypothesis B (independent of stage4_gate): spontaneous edge compression — at final generation g = 31, lineage mean edges of INHERIT_MUT is strictly less than NO_INHERIT_MUT (non-win iff N_31 == 0 for either arm; N_31 >= 1 with empty final bank is included) in >= 10/12 pairs of standing_22"
+expected_outcome = "HIT"
+arm = "INHERIT_MUT"
+baseline = "NO_INHERIT_MUT"
+target_gen = 31
+nonwin_condition = "N_31_eq_0_for_either_arm"
+wins_standing_22_ge = 10
+
+[predictions.E3c]
+description = "Secondary hypothesis C (independent of stage4_gate): standalone transgressive_gain re-evaluation at unused phase g=32 (NOMUT, N=12) strictly positive (Delta_reeval > 0 under the 4-case missing rule: both alive -> diff>0 win; mut missing -> non-win; ctrl-only missing -> mut>0 win & report ctrl_extinct_wins; both missing -> non-win) in >= 10/12 pairs of standing_22 AND >= 10/12 pairs of clonal_22"
+expected_outcome = "HIT"
+wins_standing_22_ge = 10
+wins_clonal_22_ge = 10
+
+[stage4_gate]
+description = "6-way mutually exclusive Stage 4 progression gate (evaluated in exact priority order, matching spec §5.3)"
+priority_1_stop_redesign = "Confirmed unexpected acceptance of any of the 21 NC subcases NC-E1a..NC-E6d under valid script_sha256"
+priority_2_invalid = "No NC unexpected acceptance confirmed, but any E0 requirement fails or is undecidable (freeze mismatch, missing/unreadable NC log, script_sha256 mismatch/duplicate/missing, not exactly once for each of the 21 required_ids, GS-1..GS-7 failure, non-finite value, rep 6/72 or 4 primary reeval determinism mismatch, Gen 0 arm mismatch or clonal_22 unique!=1, external capital ledger mismatch)"
+priority_3_hold_gen0_collapse = "E0 passes AND E1 fails (gen0_zero_spore_standing_22 >= 6 OR gen0_zero_spore_clonal_22 >= 6 for INHERIT_MUT)"
+priority_4_stage4_denovo_pass = "E0 passes AND E1 passes AND E2 passes in BOTH blocks (standing_22 >= 10/12 wins AND clonal_22 >= 10/12 wins)"
+priority_5_stage4_partial_pass = "E0 passes AND E1 passes AND E2 passes in EXACTLY ONE block (must report partial_block = standing_22 or clonal_22; strictly separated from full PASS)"
+priority_6_hold_no_denovo_gain = "E0 passes AND E1 passes AND E2 fails in BOTH blocks (must report hold_reasons)"
+partial_blocks = ["standing_22", "clonal_22"]
+hold_reasons = ["standing_22_wins_below_10", "clonal_22_wins_below_10"]
