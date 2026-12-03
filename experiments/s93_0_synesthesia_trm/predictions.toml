@@ -1,0 +1,92 @@
+# S93-0 Frozen Predictions (r1 — S-R Round 1 fixes applied; SHA-256 frozen before run)
+# Spec: discussion/specs/S93-0-draft-synesthesia-trm.md
+# phenomenal_claim = ":not_certified" (fixed; cross-modal predictive gain is operational Hypothesis H only)
+
+[meta]
+experiment = "S93-0"
+branch = "AUE-1st"
+spec_path = "discussion/specs/S93-0-draft-synesthesia-trm.md"
+phenomenal_claim = ":not_certified"
+eval_seeds_start = 930001
+eval_seeds_end = 930016
+eval_seed_count = 16
+test_seeds = [939001, 939002, 939003, 939004]
+det_rep_seeds = [930001, 930002, 930009, 930010]
+
+[task_and_budget]
+seq_len = 15
+vocab_size = 20
+hidden_dim = 32
+num_heads = 4
+head_dim = 8
+inter_dim = 64
+num_layers = 2
+trm_cfg = [2, 4, 2]       # Hc, Lc, hmax
+ctrl_1x1_cfg = [1, 1, 1]
+n_params_exact = 21824
+b_total_bytes = 266240
+meta_bytes = 64
+tabl_total_slots = 8300
+tabl_mode_slots = 220
+tabl_uni_slots = 5800
+tabl_pair_slots = 2280
+t_train = 6000
+blk = 4
+batch = 4
+ring_size = 64
+p_silence = 0.08
+mask_probs = [0.30, 0.30, 0.30, 0.10]   # MASK_A, MASK_V, MASK_BOTH, MASK_ALL
+t_rev_diag = 1200
+adam_lr = 0.003
+sgd_lr = 0.05
+
+[gate_priority]
+priority_1_stop_redesign = "valid script_sha256 in out/neg_controls.out with >= 1 ACCEPTED_UNEXPECTEDLY overrides all other read/precheck errors and duplicate IDs"
+priority_2_invalid = "freeze SHA mismatch, GS-1..GS-7 fail, missing or duplicate NC-X1..NC-X7 ID (exact_once_per_id = true), invalid script_sha256, any NaN/Inf/ledger overflow, or det_rep_seeds reverse-order mismatch"
+priority_3_gate = "if E0 && E1 && E2 && E3 all HIT -> PROCEED_S93_1; else -> REDESIGN_TASK"
+required_nc_ids = ["NC-X1", "NC-X2", "NC-X3", "NC-X4", "NC-X5", "NC-X6", "NC-X7"]
+exact_once_per_id = true
+
+[predictions.E0]
+description = "All gates GS-1..GS-7 pass; NC-X1..NC-X7 each exactly once REJECTED_AS_EXPECTED; all 16 seeds valid and finite; byte ledger <= 266240 B; det_rep_seeds 4/4 bit-identical"
+require_all_valid = true
+require_all_finite = true
+require_det_matches = 4
+
+[predictions.E1]
+description = "For every distinct arm in {TRM_2B_ADAM, SELECTED_OPT}, on real-pair EVAL_HELDOUT (16 seeds x 256 cases): median delta_va > +0.20, median delta_av > +0.20, >=14/16 positive each, >=14/16 wins in delta_bi against each matched NC (NC_PRETRAIN, NC_REINIT, NC_SHUF_PAIR), and EVAL_SILENCE delta_sil (2-dir equal -> 16 (u,g) mean -> 16-seed median) > +0.20"
+required_arms = ["TRM_2B_ADAM", "SELECTED_OPT"]
+nc_compare_suite = "EVAL_HELDOUT_real_pair"
+nc_metric = "delta_bi"
+min_median_delta_va_bits = 0.20
+min_median_delta_av_bits = 0.20
+min_positive_seeds = 14
+min_wins_vs_each_nc = 14
+silence_agg_order = "pos_mean_per_dir -> equal_2dir -> mean_16_ug -> median_16_seeds"
+min_median_delta_silence_bits = 0.20
+ties_count_as_win = false
+
+[predictions.E2]
+# Note: single_arm_min_wins_adam_vs_sgd (13/16) is the E2 Adam-vs-SGD gate threshold;
+# select_2a_min_wins_* (12/16) are separate mechanical thresholds for choosing 2A_ADAM vs 2B_ADAM.
+description = "At least one single Adam arm (TRM_2B_ADAM or TRM_2A_ADAM) beats TRM_2B_SGD on >=13/16 seeds on EVAL_HELDOUT delta_bi; mechanical selection rule selects 2A_ADAM iff all three thresholds hold"
+single_arm_min_wins_adam_vs_sgd = 13
+select_2a_min_median_diff_bits = 0.10
+select_2a_min_wins_heldout = 12
+select_2a_min_wins_train = 12
+ties_count_as_win = false
+
+[predictions.E3]
+description = "Recursion advantage (including selection rule and reporting op-count differences) on uniquely identifiable EVAL_HELDOUT: SELECTED_OPT TRM beats TABL_MATCHED (>=14/16 wins, median diff > +0.15 bits/token) AND beats same-optimizer CFG_1X1 (>=12/16 wins, median diff > +0.05 bits/token)"
+arm = "SELECTED_OPT"
+ctrl_1x1_same_optimizer = true
+tabl_variant = "TABL_MATCHED_MODE_UNI_PAIR_8300"
+min_wins_vs_tabl = 14
+min_median_diff_vs_tabl_bits = 0.15
+min_wins_vs_1x1 = 12
+min_median_diff_vs_1x1_bits = 0.05
+ties_count_as_win = false
+
+[predictions.E4]
+description = "Secondary diagnostic (outside gate): reversal adaptation over T_REV=1200 steps after cyclic mode shift; descriptive recovery curve and 50%-recovery step reported"
+outside_gate = true

@@ -1,0 +1,2 @@
+d298983bb1939a72edd3641667b2c7d0d536ad477d3cce76db263012ca50f9f2  experiments/s93_0_synesthesia_trm/predictions.toml
+9963a054868cc36997c0e4ec09857465de7f5685a3e6c3478446b2660d260c61  discussion/specs/S93-0-draft-synesthesia-trm.md

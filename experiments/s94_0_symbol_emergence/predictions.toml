@@ -1,0 +1,223 @@
+# S94-0 Frozen Pre-Registered Predictions (r2 — exact mirror of discussion/specs/S94-0-draft-symbol-emergence.md r2)
+# phenomenal_claim = "not_certified" (fixed; operational Hypothesis H only)
+
+[meta]
+experiment = "S94-0"
+branch = "AUE-1st"
+spec_path = "discussion/specs/S94-0-draft-symbol-emergence.md"
+spec_rev = "r2"
+phenomenal_claim = "not_certified"
+space = "C1_3x3_3band_64_injective"
+protocol = "pure_alternating_obverter_post_disclosure_zero_reward"
+
+[seeds]
+eval_start = 940001
+eval_end = 940016
+eval_count = 16
+test_start = 949001
+test_end = 949004
+det_rep_seeds = [940001, 940009, 940016]
+det_cross_support_trm_seeds = [940002, 940010]
+gs5_seed = 949003
+gs6_seeds = [949003, 949004]
+disclosed_dev_touched = [949001, 949002]
+
+[seeds.forbidden_main_seq_a]
+start = 1600
+end = 1617
+
+[seeds.forbidden_main_seq_b]
+start = 2860
+end = 2899
+
+[constants]
+S = 12
+V = 5
+C = 4
+H = 32
+NH = 4
+HD = 8
+IM = 64
+NL = 2
+RMS_EPS = 1.0e-5
+ROPE_BASE = 10000.0
+N_PARAMS = 20836
+B_TOTAL = 266240
+NEURAL_LEDGER_BYTES = 250736
+TABL_LEDGER_BYTES = 18496
+META_BYTES = 64
+RING = 64
+RING_EX_BYTES = 10
+BATCH = 16
+UPD_EVERY = 4
+T_ROUNDS = 4000
+BETA = 4.0
+EPSILON = 0.05
+ADAMW_LR = 0.003
+ADAMW_WD = 0.01
+ADAMW_B1 = 0.9
+ADAMW_B2 = 0.99
+ADAMW_EPS = 1.0e-8
+GRAD_CLIP = 1.0
+TABL_INIT = 0.25
+TABL_DECAY = 0.995
+TABL_FLOOR = 0.01
+REQUIRED_THREADS = 12
+BLAS_THREADS = 1
+TRM_CFG = [1, 3, 1]
+ONE_CFG = [1, 1, 1]
+IV_DENOM = 576
+GS2_EPS = 1.0e-5
+GS4_L2_ROUNDS = 200
+GS6_SHORT_ROUNDS = 400
+
+[tiebreak]
+emit = "strict_gt_lowest_m"
+draw = "strict_gt_lowest_v"
+
+[gs5_init]
+neural_b_lm = [2.0, -0.67, -0.67, -0.67]
+neural_lm_sigma = 0.02
+tabl_bg_count = 10.0
+tabl_fg_count = 0.5
+require_all_64_zero_draw_at_t0 = true
+
+[unchanged_refs]
+jsmath_path = "core/jsmath.jl"
+jsmath_sha256 = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+trmc0_path = "experiments/c0_trm/TrmC0.jl"
+trmc0_sha256 = "5b5a92b32e45870dfb11ee471ae5717e83f1c06aee78abe7a932675b2fa8f23a"
+
+[gates]
+nc_ids = ["NC-S1", "NC-S2", "NC-S3", "NC-S4", "NC-S5", "NC-S6", "NC-S7", "NC-S8", "NC-S9", "NC-S10", "NC-S11"]
+
+[gates.gs2_max_rel_l2]
+op = "<"
+value = 1.0e-4
+
+[gates.gs2_mut_min_rel_l2]
+op = ">"
+value = 1.0e-3
+
+[gates.gs5_neural_tr_exact]
+op = ">="
+value = 0.25
+
+[gates.gs5_neural_tr_pix]
+op = ">="
+value = 0.80
+
+[gates.gs5_neural_iv_chg]
+op = ">="
+value = 0.70
+
+[gates.gs5_neural_uniq]
+op = ">="
+value = 20.0
+
+[gates.gs5_tabl_tr_pix]
+op = ">="
+value = 0.75
+
+[gates.gs5_tabl_iv_chg]
+op = ">="
+value = 0.40
+
+[predictions.E0]
+description = "Freeze/ref SHA, 11/11 NC rejected, GS-1..GS-7 pass, 80/80 valid/finite/ledger<=B_TOTAL, 16/16 YOKED m_alt SHA match, 17/17 reverse determinism (15 rep + 2 support TRM_PAIR at 940002,940010) + two-sided CROSS_SAME(3/3)/CROSS_DIFF(3/3) bitwise match, Layer 2 ON/OFF full-state SHA bit-identical"
+expected = "HIT"
+
+[predictions.E1]
+description = "Contingency (Live > Yoked) and Pair-Specific Dialect Emergence on TRM_PAIR (16 eval pairs)"
+expected = "HIT"
+
+[predictions.E1.med_tr_gain_over_t0]
+op = ">="
+value = 0.25
+
+[predictions.E1.tr_gain_pair_thresh]
+op = ">"
+value = 0.10
+
+[predictions.E1.tr_gain_pairs]
+op = ">="
+value = 12
+
+[predictions.E1.med_live_minus_yoked]
+op = ">="
+value = 0.20
+
+[predictions.E1.live_gt_yoked_pairs]
+op = ">="
+value = 13
+
+[predictions.E1.cross_same_ratio]
+op = "<"
+value = 0.80
+
+[predictions.E1.cross_diff_ratio]
+op = "<"
+value = 0.80
+
+[predictions.E1.shuffle_ratio]
+op = "<"
+value = 0.20
+
+[predictions.E1.med_hm]
+op = ">="
+value = 3.5
+
+[predictions.E2]
+description = "Compositional Zero-Shot Emergence on Heldout 16 scenes + 1-Component Intervention (TRM_PAIR vs TABL_PAIR)"
+expected = "HIT"
+
+[predictions.E2.med_ho_exact_diff]
+op = ">="
+value = 0.0625
+
+[predictions.E2.med_ho_pix_diff]
+op = ">="
+value = 0.05
+
+[predictions.E2.ho_ll_win_pairs]
+op = ">="
+value = 12
+
+[predictions.E2.med_iv_chg]
+op = ">="
+value = 0.70
+
+[predictions.E2.med_iv_1at_diff]
+op = ">"
+value = 0.0
+
+[predictions.E2.iv_1at_win_pairs]
+op = ">="
+value = 12
+
+[predictions.E3]
+description = "Option B Recursive Advantage: TRM_PAIR (1,3,1) vs ONE_PAIR (1,1,1) on Heldout 16 scenes (independent gate; no prior hit/miss claim)"
+expected = "NO_PREDICTION_INDEPENDENT_GATE"
+
+[predictions.E3.med_ho_ll_diff_trm_minus_one]
+op = ">"
+value = 0.0
+
+[predictions.E3.ho_ll_win_pairs_trm_over_one]
+op = ">="
+value = 10
+
+[predictions.E3.med_ho_exact_diff_trm_minus_one]
+op = ">="
+value = 0.0
+
+[gate_order]
+key = "s94_0_gate"
+precedence = [
+  "1: confirmed NC ACCEPTED_UNEXPECTEDLY -> STOP_REDESIGN",
+  "2: !E0 -> INVALID",
+  "3: E0 && E1 && E2 && E3 -> PROCEED_S94_1",
+  "4: E0 && E1 && E2 && !E3 -> SYMBOL_EMERGED_NO_RECURSION_GAIN",
+  "5: otherwise -> REDESIGN_EMERGENCE"
+]
+values = ["STOP_REDESIGN", "INVALID", "PROCEED_S94_1", "SYMBOL_EMERGED_NO_RECURSION_GAIN", "REDESIGN_EMERGENCE"]

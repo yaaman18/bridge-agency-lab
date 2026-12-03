@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUE-1st S94-0 共感覚・記号創発 TRM スタジオ (Read-Only Layer 2)</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #131924;
+    --panel2: #1a2232;
+    --border: #2a3548;
+    --text: #e6edf3;
+    --muted: #8b9bb4;
+    --accent: #58a6ff;
+    --good: #3fb950;
+    --warn: #d29922;
+    --bad: #f85149;
+    --c0: #111622;
+    --c1: #ff5d5d;
+    --c2: #3ddc97;
+    --c3: #4ea8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--border);
+  }
+  .title-block h1 { margin: 0; font-size: 16px; letter-spacing: 0.02em; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--muted);
+  }
+  .badge.ro { border-color: #2f81f7; color: #79c0ff; }
+  .badge.nc { border-color: #d29922; color: #e3b341; }
+  .controls-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    padding: 10px 18px; background: #0f141e; border-bottom: 1px solid var(--border);
+  }
+  select, button, input[type="range"] {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: #1f6feb; border-color: #58a6ff; color: #fff; }
+  button.mic-on { background: #da3633; border-color: #f85149; color: #fff; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(248,81,73,0.45); } 50% { box-shadow: 0 0 0 8px rgba(248,81,73,0); } }
+  .metrics-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 8px; padding: 10px 18px;
+  }
+  .metric-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .metric-card .k { font-size: 11px; color: var(--muted); }
+  .metric-card .v { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .stage {
+    display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px;
+    padding: 4px 18px 14px;
+  }
+  @media (max-width: 1020px) { .stage { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+  .card h2 {
+    margin: 0 0 8px; font-size: 13px; color: #c9d1d9; display: flex; justify-content: space-between; align-items: center;
+  }
+  .sub { font-size: 11px; color: var(--muted); }
+  .grid3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    width: 210px; height: 210px; margin: 10px auto;
+  }
+  .cell {
+    border-radius: 8px; border: 1px solid #303a4d; position: relative;
+    cursor: pointer; transition: transform 0.08s ease;
+  }
+  .cell:hover { transform: scale(1.04); border-color: #8b9bb4; }
+  .cell-label {
+    position: absolute; bottom: 3px; right: 5px; font-size: 10px; color: rgba(255,255,255,0.65);
+    pointer-events: none;
+  }
+  .layer2-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  canvas.scene-canvas {
+    border-radius: 10px; border: 1px solid var(--border); background: #090c12;
+  }
+  .msg-slots {
+    display: flex; justify-content: center; gap: 10px; margin: 10px 0;
+  }
+  .slot {
+    width: 78px; padding: 8px 6px; border-radius: 8px; border: 2px solid var(--border);
+    background: var(--panel2); text-align: center; cursor: pointer;
+  }
+  .slot.selected { border-color: var(--accent); box-shadow: 0 0 12px rgba(88,166,255,0.3); }
+  .slot .s-idx { font-size: 10px; color: var(--muted); }
+  .slot .s-val { font-size: 22px; font-weight: 800; margin: 2px 0; }
+  .slot .s-note { font-size: 11px; color: #79c0ff; }
+  .tone-keys {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0;
+  }
+  .tone-btn {
+    padding: 10px 4px; font-weight: 700; text-align: center; border-radius: 8px;
+  }
+  .mic-box {
+    margin-top: 10px; padding: 10px; border-radius: 8px; background: #0e131d; border: 1px solid var(--border);
+  }
+  .mic-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+  canvas.audio-canvas { width: 100%; height: 74px; border-radius: 6px; background: #070a10; border: 1px solid #222c3c; }
+  .pitch-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+  .pitch-seg {
+    height: 22px; border-radius: 4px; background: #182030; border: 1px solid #283448;
+    font-size: 11px; display: flex; align-items: center; justify-content: center; color: var(--muted);
+  }
+  .pitch-seg.lit { background: #1f6feb; color: #fff; border-color: #79c0ff; font-weight: 700; }
+  .gallery-section { padding: 0 18px 24px; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; margin-top: 8px;
+  }
+  .gal-item {
+    background: #0e131d; border: 1px solid var(--border); border-radius: 6px; padding: 4px;
+    text-align: center; cursor: pointer;
+  }
+  .gal-item:hover, .gal-item.cur { border-color: var(--accent); background: #162236; }
+  .gal-item .gm { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: monospace; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+  .pill-toggle { font-size: 11px; padding: 3px 8px; }
+  .status-line { font-size: 11px; color: var(--muted); margin-top: 6px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-block">
+    <h1>AUE-1st S94-0 共感覚・記号創発 TRM スタジオ</h1>
+    <div class="badges">
+      <span class="badge ro">LAYER 2: READ-ONLY (系への逆流 0 bit)</span>
+      <span class="badge nc">phenomenal_claim = :not_certified</span>
+      <span class="badge">開発テスト種子 949001–949002 のみ（評価種子非接触）</span>
+      <span class="badge">人工報酬 0 / 採否 0 / 個体間勾配 0</span>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button onclick="location.href='exhibition.html'" style="background:linear-gradient(135deg,#1f6feb,#2ea043);border-color:#79c0ff;color:#fff;">★ 美麗展示モード (WebGL2)</button>
+    <button id="btnSoundOut" class="active">シンセ音: ON</button>
+    <button id="btnPlayMsg">今の 3 音を鳴らす</button>
+  </div>
+</header>
+
+<div class="controls-bar">
+  <label class="sub">モデル:</label>
+  <select id="selModel"></select>
+  <button id="btnCrossPair" class="pill-toggle">Cross-pair 相手交換 (949001 A → 949002 B): OFF</button>
+  <button id="btnDir" class="pill-toggle">方向: A 話 → B 聞</button>
+  <span style="flex:1"></span>
+  <label class="sub">学習ステップ:</label>
+  <input id="rngStep" type="range" min="0" max="4" value="4" style="width:150px" />
+  <span id="lblStep" style="font-family:monospace; font-size:12px; min-width:74px;">t = 4000</span>
+  <button id="btnPlayTimeline">タイムライン再生</button>
+</div>
+
+<div class="metrics-strip" id="metricsStrip"></div>
+
+<div class="stage">
+  <!-- Left: World Scene X_t (Light -> Sound via Speaker Obverter) -->
+  <div class="card">
+    <h2>
+      <span>1. 共有空間の光景 X（光 → 音）</span>
+      <span class="sub" id="lblSceneTag">留保ゼロショット</span>
+    </h2>
+    <div class="sub">セルをクリックすると色を自由に描けます。描くと話し手が Obverter で 3 音を発信します。</div>
+    <div class="grid3" id="gridX"></div>
+    <div class="btn-row">
+      <button id="btnRandHO">未見(留保16)をランダム</button>
+      <button id="btnRandTR">訓練(48)をランダム</button>
+      <button id="btnEmitFromX" class="active">話し手に音で言わせる</button>
+    </div>
+    <div class="status-line" id="lblXInfo"></div>
+  </div>
+
+  <!-- Center: Sound Channel + Real-time Microphone Pitch Input -->
+  <div class="card">
+    <h2>
+      <span>2. 音列チャンネル m = (m1, m2, m3) ＋ 音声入力</span>
+      <span class="sub">キー 1–4 / マイク対応</span>
+    </h2>
+    <div class="sub">1 音だけ変えると構成的介入（上段・中段・下段の連動変化）を体感できます。</div>
+    <div class="msg-slots" id="msgSlots"></div>
+    <div class="tone-keys" id="toneKeys"></div>
+
+    <div class="mic-box">
+      <div class="mic-row">
+        <button id="btnMic">マイク音声入力を開始</button>
+        <button id="btnMicMode" class="pill-toggle">モード: 3音シーケンス入力</button>
+        <button id="btnMicClear" class="pill-toggle">スロット先頭へ</button>
+      </div>
+      <canvas id="audioCanvas" class="audio-canvas" width="420" height="74"></canvas>
+      <div class="pitch-bar" id="pitchBar">
+        <div class="pitch-seg" data-t="0">0: 低 (C4)</div>
+        <div class="pitch-seg" data-t="1">1: 中低 (D4)</div>
+        <div class="pitch-seg" data-t="2">2: 中高 (E4)</div>
+        <div class="pitch-seg" data-t="3">3: 高 (G4)</div>
+      </div>
+      <div class="mic-row" style="margin-top:8px; margin-bottom:2px;">
+        <span class="sub">声域プリセット:</span>
+        <button class="pill-toggle voice-preset" data-lo="110" data-hi="280">低め声</button>
+        <button class="pill-toggle voice-preset active" data-lo="180" data-hi="440">標準/楽器</button>
+        <button class="pill-toggle voice-preset" data-lo="380" data-hi="950">高め/口笛</button>
+        <span id="lblPitch" class="sub" style="margin-left:auto; font-family:monospace;">-- Hz</span>
+      </div>
+      <div class="sub" id="lblMicStatus">※マイク利用には `http://localhost` での起動（付属 `serve.sh`）を推奨。ボタン/キーボード `1〜4` は `file://` のまま即動作します。</div>
+    </div>
+  </div>
+
+  <!-- Right: Listener Layer 2 Mental-Imagery Overlay + Layer 1 Rendered Response Y_t -->
+  <div class="card">
+    <h2>
+      <span>3. 聞き手の心象オーバーレイ & 応答 Y（音 → 光）</span>
+      <span class="sub" id="lblMatchBadge">-</span>
+    </h2>
+    <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
+      <button id="btnL2Prob" class="pill-toggle active">Layer 2: 心象分布</button>
+      <button id="btnL2Err" class="pill-toggle">誤差マップ |X-Y|</button>
+      <button id="btnL2Off" class="pill-toggle">Layer 2 OFF (描画Yのみ)</button>
+    </div>
+    <div class="layer2-wrap">
+      <canvas id="canvasY" class="scene-canvas" width="228" height="228"></canvas>
+      <div class="status-line" id="lblYInfo"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gallery-section">
+  <div class="card">
+    <h2>
+      <span>全 64 音列の心象ギャラリー（クリックで再生・入力）</span>
+      <span class="sub">TRM / 1X1 と TABL を切り替えると構成性（桁ごとの規則性）の差が一目で見えます</span>
+    </h2>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<script src="s94_viewer_data.js"></script>
+<script>
+(() => {
+  const DATA = window.S94_DATA;
+  if (!DATA) {
+    document.body.innerHTML = "<div style='padding:24px;color:#f85149'>s94_viewer_data.js が見つかりません。先に export_viewer_data.jl を実行してください。</div>";
+    return;
+  }
+
+  // Palette: 0=bg, 1=coral-red, 2=emerald, 3=sky-blue
+  const RGB = [[17, 22, 34], [255, 93, 93], [61, 220, 151], [78, 168, 255]];
+  const HEX = ["#111622", "#ff5d5d", "#3ddc97", "#4ea8ff"];
+  const CNAME = ["背景(0)", "色1(赤)", "色2(緑)", "色3(青)"];
+  const FREQS = [261.63, 293.66, 329.63, 392.00]; // C4, D4, E4, G4
+  const NOTES = ["C4", "D4", "E4", "G4"];
+
+  // State
+  let modelIdx = 1; // default TRM_949001_BG_ESC if present
+  if (modelIdx >= DATA.models.length) modelIdx = 0;
+  let stepIdx = DATA.models[modelIdx].snaps.length - 1;
+  let crossPair = false;
+  let dirAB = true; // true: A speaks -> B listens
+  let soundOut = true;
+  let layer2Mode = "prob"; // "prob" | "err" | "off"
+  let currentX = [...DATA.scenes[DATA.heldout_idx[0]]];
+  let currentSceneId = DATA.heldout_idx[0];
+  let currentM = [0, 0, 0];
+  let activeSlot = 0;
+  let timelineTimer = null;
+
+  // Web Audio Synth
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  function playTone(t, startOffset = 0, dur = 0.16) {
+    if (!soundOut) return;
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(FREQS[t], ctx.currentTime + startOffset);
+    gain.gain.setValueAtTime(0.001, ctx.currentTime + startOffset);
+    gain.gain.exponentialRampToValueAtTime(0.20, ctx.currentTime + startOffset + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startOffset + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + startOffset);
+    osc.stop(ctx.currentTime + startOffset + dur + 0.02);
+  }
+  function playMessage(mArr) {
+    mArr.forEach((t, i) => playTone(t, i * 0.14, 0.15));
+  }
+
+  function getSnap(idx = modelIdx) {
+    const m = DATA.models[idx];
+    const si = Math.min(stepIdx, m.snaps.length - 1);
+    return m.snaps[si];
+  }
+  function getSpeakerProbs() {
+    const snap = getSnap(modelIdx);
+    return dirAB ? snap.pA : snap.pB;
+  }
+  function getListenerProbs() {
+    if (crossPair) {
+      // Pair speaker from TRM_949001 with listener from TRM_949002
+      const idx2 = DATA.models.findIndex(m => m.label === "TRM_949002");
+      const snap2 = getSnap(idx2 >= 0 ? idx2 : 0);
+      return dirAB ? snap2.pB : snap2.pA;
+    }
+    const snap = getSnap(modelIdx);
+    return dirAB ? snap.pB : snap.pA;
+  }
+
+  function msgToInt(mArr) { return (mArr[0] << 4) | (mArr[1] << 2) | mArr[2]; }
+  function intToMsg(mi) { return [(mi >> 4) & 3, (mi >> 2) & 3, mi & 3]; }
+
+  // Deterministic Obverter emission matching Julia tie-break (strict >)
+  function obverterEmit(pSpeaker, scene) {
+    let bestM = 0, bestU = -Infinity;
+    for (let m = 0; m < 64; m++) {
+      let u = 0;
+      const cells = pSpeaker[m];
+      for (let c = 0; c < 9; c++) {
+        u += Math.log(Math.max(cells[c][scene[c]], 1e-6));
+      }
+      if (u > bestU) { bestU = u; bestM = m; }
+    }
+    return { m: bestM, u: bestU };
+  }
+
+  function argmaxCell(probs4) {
+    let bv = 0, bp = probs4[0];
+    for (let v = 1; v < 4; v++) if (probs4[v] > bp) { bp = probs4[v]; bv = v; }
+    return bv;
+  }
+
+  // DOM setup
+  const selModel = document.getElementById("selModel");
+  DATA.models.forEach((m, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${m.label} (seed ${m.seed}${m.bg_collapse ? ", 崩壊脱出" : ""})`;
+    selModel.appendChild(opt);
+  });
+  selModel.value = modelIdx;
+
+  function renderMetrics() {
+    const snap = getSnap(modelIdx);
+    const items = [
+      ["訓練48 完全一致", (snap.tr_ex * 100).toFixed(1) + "%", snap.tr_ex >= 0.4 ? "var(--good)" : "var(--text)"],
+      ["留保16 ゼロショット", (snap.ho_ex * 100).toFixed(1) + "%", snap.ho_ex >= 0.15 ? "var(--good)" : (snap.ho_ex > 0 ? "var(--warn)" : "var(--bad)")],
+      ["留保 ピクセル正答", (snap.ho_px * 100).toFixed(1) + "%", "var(--text)"],
+      ["音シャッフル一致", (snap.sh_ex * 100).toFixed(1) + "%", "var(--muted)"],
+      ["構成介入 1属性率", (snap.iv_1at * 100).toFixed(1) + "%", snap.iv_1at >= 0.25 ? "var(--good)" : "var(--text)"],
+      ["置換不変 TopSim", (snap.topsim >= 0 ? "+" : "") + snap.topsim.toFixed(2), snap.topsim >= 0.35 ? "var(--good)" : "var(--text)"],
+      ["使用語彙数 / 48", snap.uniq.toFixed(1), "var(--accent)"],
+      ["発話エントロピー", snap.hm.toFixed(2) + " b", "var(--accent)"],
+    ];
+    const strip = document.getElementById("metricsStrip");
+    strip.innerHTML = items.map(([k, v, col]) =>
+      `<div class="metric-card"><div class="k">${k}</div><div class="v" style="color:${col}">${v}</div></div>`
+    ).join("");
+    document.getElementById("lblStep").textContent = `t = ${snap.step}`;
+  }
+
+  function renderGridX() {
+    const grid = document.getElementById("gridX");
+    grid.innerHTML = "";
+    currentX.forEach((v, i) => {
+      const d = document.createElement("div");
+      d.className = "cell";
+      d.style.background = HEX[v];
+      d.innerHTML = `<span class="cell-label">${v}</span>`;
+      d.title = `セル ${i + 1}: ${CNAME[v]}（クリックで切替）`;
+      d.onclick = () => {
+        currentX[i] = (currentX[i] + 1) % 4;
+        currentSceneId = -1;
+        emitFromCurrentX(true);
+      };
+      grid.appendChild(d);
+    });
+    const tag = document.getElementById("lblSceneTag");
+    if (currentSceneId < 0) {
+      tag.textContent = "カスタム手描き光景";
+      document.getElementById("lblXInfo").textContent = "自由描画モード（話し手が最も近い記号を Obverter 逆推論）";
+    } else {
+      const isHO = DATA.heldout_idx.includes(currentSceneId);
+      const z = DATA.z_coords[currentSceneId];
+      tag.textContent = isHO ? "★ 留保16 (未見ゼロショット)" : "訓練48 光景";
+      tag.style.color = isHO ? "#3fb950" : "#8b9bb4";
+      document.getElementById("lblXInfo").textContent = `光景 #${currentSceneId}  属性 z = (${z[0]}, ${z[1]}, ${z[2]})`;
+    }
+  }
+
+  function renderMsgControls() {
+    const slots = document.getElementById("msgSlots");
+    slots.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement("div");
+      s.className = "slot" + (i === activeSlot ? " selected" : "");
+      s.innerHTML = `<div class="s-idx">第 ${i + 1} 音</div><div class="s-val">${currentM[i]}</div><div class="s-note">${NOTES[currentM[i]]}</div>`;
+      s.onclick = () => { activeSlot = i; renderMsgControls(); };
+      slots.appendChild(s);
+    }
+    const keys = document.getElementById("toneKeys");
+    keys.innerHTML = "";
+    for (let t = 0; t < 4; t++) {
+      const b = document.createElement("button");
+      b.className = "tone-btn";
+      b.innerHTML = `${t}<br><span class="sub">${NOTES[t]}</span>`;
+      b.onclick = () => inputTone(t, true);
+      keys.appendChild(b);
+    }
+  }
+
+  function inputTone(t, advance = true) {
+    currentM[activeSlot] = t;
+    playTone(t, 0, 0.15);
+    if (advance) activeSlot = (activeSlot + 1) % 3;
+    renderMsgControls();
+    renderListenerY();
+    highlightGallery();
+  }
+
+  function emitFromCurrentX(playAudio = true) {
+    const res = obverterEmit(getSpeakerProbs(), currentX);
+    currentM = intToMsg(res.m);
+    if (playAudio) playMessage(currentM);
+    renderGridX();
+    renderMsgControls();
+    renderListenerY();
+    highlightGallery();
+  }
+
+  function renderListenerY() {
+    const cv = document.getElementById("canvasY");
+    const ctx = cv.getContext("2d");
+    const mi = msgToInt(currentM);
+    const cells = getListenerProbs()[mi];
+    ctx.clearRect(0, 0, cv.width, cv.height);
+
+    const pad = 10, gap = 8, sz = (cv.width - 2 * pad - 2 * gap) / 3;
+    let exactMatch = true, pixMatch = 0, entSum = 0;
+
+    for (let i = 0; i < 9; i++) {
+      const r = Math.floor(i / 3), c = i % 3;
+      const x = pad + c * (sz + gap), y = pad + r * (sz + gap);
+      const p = cells[i];
+      const pred = argmaxCell(p);
+      const ok = pred === currentX[i];
+      if (ok) pixMatch++; else exactMatch = false;
+      let H = 0;
+      for (let k = 0; k < 4; k++) if (p[k] > 1e-6) H -= p[k] * Math.log2(p[k]);
+      entSum += H;
+
+      if (layer2Mode === "off") {
+        ctx.fillStyle = HEX[pred];
+        ctx.fillRect(x, y, sz, sz);
+      } else if (layer2Mode === "prob") {
+        // Layer 2 mental-imagery probability blend + uncertainty halo
+        let R = 0, G = 0, B = 0;
+        for (let k = 0; k < 4; k++) {
+          R += p[k] * RGB[k][0]; G += p[k] * RGB[k][1]; B += p[k] * RGB[k][2];
+        }
+        ctx.fillStyle = `rgb(${Math.round(R)},${Math.round(G)},${Math.round(B)})`;
+        ctx.fillRect(x, y, sz, sz);
+        // Inner crisp argmax core proportional to confidence (1 - H/2)
+        const conf = Math.max(0.15, 1 - H / 2.0);
+        const inset = (1 - conf) * sz * 0.32;
+        ctx.strokeStyle = `rgba(255,255,255,${(0.15 + 0.55 * conf).toFixed(2)})`;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + inset, y + inset, sz - 2 * inset, sz - 2 * inset);
+      } else {
+        // Error map |X - P(X)|
+        const err = 1.0 - p[currentX[i]];
+        const rCol = Math.round(30 + 225 * err);
+        const gCol = Math.round(180 * (1 - err));
+        ctx.fillStyle = `rgb(${rCol},${gCol},55)`;
+        ctx.fillRect(x, y, sz, sz);
+      }
+      // Match border & confidence text
+      ctx.strokeStyle = ok ? "rgba(63,185,80,0.9)" : "rgba(248,81,73,0.9)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, sz, sz);
+
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "bold 11px monospace";
+      ctx.fillText(`Y=${pred}`, x + 5, y + 15);
+      ctx.font = "10px monospace";
+      ctx.fillStyle = "rgba(255,255,255,0.72)";
+      ctx.fillText(`${Math.round(p[pred] * 100)}%`, x + 5, y + sz - 6);
+    }
+
+    const badge = document.getElementById("lblMatchBadge");
+    if (exactMatch) {
+      badge.textContent = "9/9 完全一致!"; badge.style.color = "#3fb950";
+    } else {
+      badge.textContent = `${pixMatch}/9 ピクセル一致`; badge.style.color = pixMatch >= 7 ? "#d29922" : "#f85149";
+    }
+    document.getElementById("lblYInfo").textContent =
+      `音列 m=(${currentM.join(",")}) [#${mi}]  平均エントロピー ${(entSum / 9).toFixed(2)} bits/cell` +
+      (crossPair ? "  [Cross-pair 相手交換中]" : "");
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById("galleryGrid");
+    const pL = getListenerProbs();
+    grid.innerHTML = "";
+    for (let m = 0; m < 64; m++) {
+      const item = document.createElement("div");
+      item.className = "gal-item";
+      item.dataset.m = m;
+      const cv = document.createElement("canvas");
+      cv.width = 54; cv.height = 54;
+      const ctx = cv.getContext("2d");
+      const cells = pL[m];
+      for (let i = 0; i < 9; i++) {
+        const r = Math.floor(i / 3), c = i % 3;
+        const p = cells[i];
+        let R = 0, G = 0, B = 0;
+        for (let k = 0; k < 4; k++) { R += p[k]*RGB[k][0]; G += p[k]*RGB[k][1]; B += p[k]*RGB[k][2]; }
+        ctx.fillStyle = `rgb(${Math.round(R)},${Math.round(G)},${Math.round(B)})`;
+        ctx.fillRect(c * 18 + 1, r * 18 + 1, 16, 16);
+      }
+      const d = intToMsg(m);
+      const lbl = document.createElement("div");
+      lbl.className = "gm";
+      lbl.textContent = `${d[0]}${d[1]}${d[2]}`;
+      item.appendChild(cv); item.appendChild(lbl);
+      item.onclick = () => {
+        currentM = d;
+        playMessage(currentM);
+        renderMsgControls();
+        renderListenerY();
+        highlightGallery();
+      };
+      grid.appendChild(item);
+    }
+    highlightGallery();
+  }
+
+  function highlightGallery() {
+    const mi = msgToInt(currentM);
+    document.querySelectorAll(".gal-item").forEach(el => {
+      el.classList.toggle("cur", Number(el.dataset.m) === mi);
+    });
+  }
+
+  function refreshAll(reemit = false) {
+    const m = DATA.models[modelIdx];
+    const rng = document.getElementById("rngStep");
+    rng.max = m.snaps.length - 1;
+    if (stepIdx > m.snaps.length - 1) stepIdx = m.snaps.length - 1;
+    rng.value = stepIdx;
+    renderMetrics();
+    renderGallery();
+    if (reemit) emitFromCurrentX(false);
+    else { renderGridX(); renderMsgControls(); renderListenerY(); }
+  }
+
+  // Event bindings
+  selModel.onchange = () => { modelIdx = Number(selModel.value); stepIdx = DATA.models[modelIdx].snaps.length - 1; refreshAll(true); };
+  document.getElementById("rngStep").oninput = (e) => { stepIdx = Number(e.target.value); refreshAll(true); };
+  document.getElementById("btnCrossPair").onclick = (e) => {
+    crossPair = !crossPair;
+    e.target.classList.toggle("active", crossPair);
+    e.target.textContent = `Cross-pair 相手交換 (949001 A → 949002 B): ${crossPair ? "ON" : "OFF"}`;
+    refreshAll(false);
+  };
+  document.getElementById("btnDir").onclick = (e) => {
+    dirAB = !dirAB;
+    e.target.textContent = dirAB ? "方向: A 話 → B 聞" : "方向: B 話 → A 聞";
+    refreshAll(true);
+  };
+  document.getElementById("btnSoundOut").onclick = (e) => {
+    soundOut = !soundOut;
+    e.target.classList.toggle("active", soundOut);
+    e.target.textContent = `シンセ音: ${soundOut ? "ON" : "OFF"}`;
+  };
+  document.getElementById("btnPlayMsg").onclick = () => playMessage(currentM);
+  document.getElementById("btnEmitFromX").onclick = () => emitFromCurrentX(true);
+  document.getElementById("btnRandHO").onclick = () => {
+    currentSceneId = DATA.heldout_idx[Math.floor(Math.random() * DATA.heldout_idx.length)];
+    currentX = [...DATA.scenes[currentSceneId]];
+    emitFromCurrentX(true);
+  };
+  document.getElementById("btnRandTR").onclick = () => {
+    currentSceneId = DATA.train_idx[Math.floor(Math.random() * DATA.train_idx.length)];
+    currentX = [...DATA.scenes[currentSceneId]];
+    emitFromCurrentX(true);
+  };
+  document.getElementById("btnPlayTimeline").onclick = (e) => {
+    if (timelineTimer) { clearInterval(timelineTimer); timelineTimer = null; e.target.textContent = "タイムライン再生"; return; }
+    stepIdx = 0; refreshAll(true);
+    e.target.textContent = "停止";
+    timelineTimer = setInterval(() => {
+      const maxS = DATA.models[modelIdx].snaps.length - 1;
+      if (stepIdx >= maxS) { clearInterval(timelineTimer); timelineTimer = null; e.target.textContent = "タイムライン再生"; return; }
+      stepIdx++; refreshAll(true);
+    }, 900);
+  };
+
+  function setL2Mode(m) {
+    layer2Mode = m;
+    document.getElementById("btnL2Prob").classList.toggle("active", m === "prob");
+    document.getElementById("btnL2Err").classList.toggle("active", m === "err");
+    document.getElementById("btnL2Off").classList.toggle("active", m === "off");
+    renderListenerY();
+  }
+  document.getElementById("btnL2Prob").onclick = () => setL2Mode("prob");
+  document.getElementById("btnL2Err").onclick = () => setL2Mode("err");
+  document.getElementById("btnL2Off").onclick = () => setL2Mode("off");
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key >= "1" && e.key <= "4") inputTone(Number(e.key) - 1, true);
+    else if (e.key === " ") { e.preventDefault(); playMessage(currentM); }
+  });
+
+  // ================================================================
+  // Real-time Microphone Pitch Detection -> 4-Tone Quantizer
+  // ================================================================
+  let micStream = null, micNode = null, analyser = null, micRAF = null;
+  let micContinuous = false;
+  let pitchLo = 180, pitchHi = 440;
+  let lastCandidate = -1, holdFrames = 0, lockedUntilSilence = false, silenceFrames = 0;
+
+  document.querySelectorAll(".voice-preset").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".voice-preset").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      pitchLo = Number(btn.dataset.lo); pitchHi = Number(btn.dataset.hi);
+    };
+  });
+  document.getElementById("btnMicMode").onclick = (e) => {
+    micContinuous = !micContinuous;
+    e.target.textContent = micContinuous ? "モード: ライブ連続共感覚" : "モード: 3音シーケンス入力";
+    e.target.classList.toggle("active", micContinuous);
+  };
+  document.getElementById("btnMicClear").onclick = () => { activeSlot = 0; renderMsgControls(); };
+
+  // First-peak autocorrelation pitch estimator (prevents 2x/3x subharmonic octave drop!)
+  function detectPitch(buf, sr) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.004) return { hz: -1, rms };
+
+    const minLag = Math.max(16, Math.floor(sr / 1400));
+    const maxLag = Math.min(Math.floor(sr / 65), Math.floor(buf.length / 2));
+    const corrs = new Float32Array(maxLag + 1);
+    for (let lag = 0; lag <= maxLag; lag++) {
+      let c = 0, e1 = 0, e2 = 0;
+      for (let i = 0; i < maxLag; i += 2) {
+        const a = buf[i], b = buf[i + lag];
+        c += a * b; e1 += a * a; e2 += b * b;
+      }
+      corrs[lag] = c / (Math.sqrt(e1 * e2) + 1e-9);
+    }
+    let dipped = false;
+    for (let lag = 2; lag < maxLag; lag++) {
+      if (!dipped) { if (corrs[lag] < 0.35) dipped = true; continue; }
+      if (lag < minLag) continue;
+      if (corrs[lag] >= 0.45 && corrs[lag] > corrs[lag - 1] && corrs[lag] >= corrs[lag + 1]) {
+        return { hz: sr / lag, rms };
+      }
+    }
+    return { hz: -1, rms };
+  }
+
+  function hzToTone(hz) {
+    const r = (Math.log2(hz) - Math.log2(pitchLo)) / (Math.log2(pitchHi) - Math.log2(pitchLo));
+    if (r < 0.25) return 0;
+    if (r < 0.50) return 1;
+    if (r < 0.75) return 2;
+    return 3;
+  }
+
+  function stopMic() {
+    if (micRAF) cancelAnimationFrame(micRAF);
+    micRAF = null;
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    micStream = null; analyser = null;
+    const b = document.getElementById("btnMic");
+    b.classList.remove("mic-on"); b.textContent = "マイク音声入力を開始";
+    document.getElementById("lblPitch").textContent = "-- Hz";
+    document.querySelectorAll(".pitch-seg").forEach(el => el.classList.remove("lit"));
+  }
+
+  document.getElementById("btnMic").onclick = async () => {
+    if (micStream) { stopMic(); return; }
+    try {
+      const ctx = getAudioCtx();
+      await ctx.resume();
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+      micNode = ctx.createMediaStreamSource(micStream);
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      const silentGain = ctx.createGain(); silentGain.gain.value = 0.0;
+      micNode.connect(analyser);
+      analyser.connect(silentGain);
+      silentGain.connect(ctx.destination);
+      const buf = new Float32Array(analyser.fftSize);
+      const cv = document.getElementById("audioCanvas");
+      const g = cv.getContext("2d");
+      const b = document.getElementById("btnMic");
+      b.classList.add("mic-on"); b.textContent = "マイク停止";
+      document.getElementById("lblMicStatus").textContent = "マイク稼働中：4段階の高さで 3 音歌う（または鳴らす）と TRM の心象と光景が変化します。";
+
+      const loop = () => {
+        if (!analyser) return;
+        analyser.getFloatTimeDomainData(buf);
+        // Draw waveform
+        g.fillStyle = "#070a10"; g.fillRect(0, 0, cv.width, cv.height);
+        g.strokeStyle = "#58a6ff"; g.lineWidth = 1.5; g.beginPath();
+        const step = Math.floor(buf.length / cv.width);
+        for (let x = 0; x < cv.width; x++) {
+          const y = (0.5 - buf[x * step] * 1.8) * cv.height;
+          if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.stroke();
+
+        const { hz, rms } = detectPitch(buf, ctx.sampleRate);
+        if (hz > 0) {
+          silenceFrames = 0;
+          const tone = hzToTone(hz);
+          document.getElementById("lblPitch").textContent = `${hz.toFixed(0)} Hz → 音 ${tone}`;
+          document.querySelectorAll(".pitch-seg").forEach(el => el.classList.toggle("lit", Number(el.dataset.t) === tone));
+          if (micContinuous) {
+            if (currentM[activeSlot] !== tone) {
+              currentM[activeSlot] = tone;
+              renderMsgControls(); renderListenerY(); highlightGallery();
+            }
+          } else {
+            if (!lockedUntilSilence) {
+              if (tone === lastCandidate) {
+                holdFrames++;
+                if (holdFrames >= 7) { // ~120 ms stable tone
+                  currentM[activeSlot] = tone;
+                  activeSlot = (activeSlot + 1) % 3;
+                  renderMsgControls(); renderListenerY(); highlightGallery();
+                  lockedUntilSilence = true; holdFrames = 0;
+                }
+              } else { lastCandidate = tone; holdFrames = 1; }
+            }
+          }
+        } else {
+          document.getElementById("lblPitch").textContent = rms > 0.005 ? "... (非周期音)" : "無音";
+          document.querySelectorAll(".pitch-seg").forEach(el => el.classList.remove("lit"));
+          silenceFrames++;
+          if (silenceFrames >= 5) { lockedUntilSilence = false; holdFrames = 0; lastCandidate = -1; }
+        }
+        micRAF = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch (err) {
+      document.getElementById("lblMicStatus").textContent =
+        `マイク起動失敗: ${err.message}（file:// ではブラウザがマイクを拒否する場合があります。viewer/serve.sh で http://localhost:8765 から開いてください）`;
+    }
+  };
+
+  // Init
+  refreshAll(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+S93-0 smoke (spec r1; test seeds 939001..939004 for every model; GS-1 also reads the partner specs of 930001..930016). phenomenal_claim = :not_certified
+nthreads 12, BLAS threads 1
+frozen: OK (freeze-s93-0.txt 2 lines, spec + predictions SHA-256, every mirrored predictions.toml field)
+unchanged references: experiments/c0_trm/TrmC0.jl, core/jsmath.jl SHA-256 OK
+impl note: derive_u32(tag, parts...) = first 4 bytes (LE UInt32) of SHA-256("<tag>:<part1>:...") as S92-3; Mulberry from core/jsmath.jl
+impl note: RNG tags not named by the spec: S93_0_FRAME (silence draw then z uniform in Z_train, per step), S93_0_MASK (mask type then the MASK_BOTH subsets by partial Fisher-Yates), S93_0_RING (2A draw, state kept in meta rng_state)
+impl note: partner draw order: rho_V (24 perms, lexicographic), rho_A, the 4 (r_m, c_m) by partial Fisher-Yates over 0..15 (r = k div 4, c = k mod 4), alpha (r() < 0.5 -> 1 else 3), beta
+impl note: stream: per t, u_t then g_t (uniform 0..3); input of step t is (u_t, g_{t-1}) with g_0 = 0; streams run T_TRAIN + T_REV steps, the reversal phase (E4) is steps 6001..7200 with (r, c) of mode (m + 1) mod 4
+impl note: training loss: nats, mean over every masked position of the batch (equal weight per position), mean over ACT steps; reports in bits
+impl note: 2A batch: 1 of the latest block's 4 examples (uniform) + 3 uniform with replacement from the ring slots 1..ring_len, all from the meta Mulberry
+impl note: EVAL_TRAIN (u, g): u = m and the unique g with (alpha g + beta) mod 4 = 0 (the parenthesis of spec §3.1 item 2)
+impl note: 'median difference' of E2/E3: median of the paired per-seed differences (the difference of the medians is printed beside it)
+impl note: NC_SHUF_PAIR diagnostic suite: heldout z_i shown on the light side, audio of z_(i mod 16 + 1)
+impl note: E4: new-correspondence EVAL_HELDOUT every 100 steps; 50% step = first such step with delta_bi >= 0.5 x the trained delta_bi (NA if that is <= 0)
+impl note: ops: measured multiply-accumulate counts of the GEMMs and attention products (ops_pred: scoring forwards; ops_bwd: the gradient pass, its forward included; ops_upd: parameters touched by the optimizer; ops_tbl: table probes and updates)
+impl note: GS-2's array relative error: ||num - bwd||_2 / max(||num||_2, ||bwd||_2) over every element of the array (< 1e-4; the sign flip must give > 1e-3); TrmC0's element-wise max is printed beside it as a diagnostic (at eps 1e-5 it measures the 1/eps rounding noise of small elements)
+impl note: TABL_MATCHED keeps a derived key->slot index of T_PAIR (recomputable from the ledgered keys; GS-4 checks it equals the rebuild); T_MODE/T_UNI slots are direct-indexed, the key is stored and compared
+GS-1 PASS (seeds = 20, candidates_min = 32, candidates_max = 32, train_obs = 768, held_obs = 256) (3.4 s)
+GS-2 PASS Dict{String, Any}("CFG_TRM" => (worst_array_rel = 2.5873327468034946e-9, elementwise_max_diag = 0.00010484935591739164, neg_worst_array_rel = 1.0000006148711185, zero_groups = ["H_init", "L_init"]), "CFG_1X1" => (worst_array_rel = 1.3661983512434843e-9, elementwise_max_diag = 2.123599638500064e-5, neg_worst_array_rel = 1.0004960186454772, zero_groups = String[])) (38.4 s)
+GS-3 PASS (seeds = 4, interventions = 192, yoked_steps = 300) (0.4 s)
+GS-4 PASS (arms = 7, leak_checks = 70, agent_block_lines = 683, ledger = Dict("TABL_MATCHED" => 265664, "TRM_2B_SGD" => 87495, "TRM_2A_SGD" => 90375, "TRM_2A_ADAM" => 264967, "TRM_1X1_2A_ADAM" => 264967, "TRM_1X1_2B_ADAM" => 262087, "TRM_2B_ADAM" => 262087)) (27.7 s)
+GS-5 PASS NC-X1..NC-X7 exactly once each, REJECTED_AS_EXPECTED, 1 script_sha256 line OK (1.0 s)
+GS-6 PASS (jobs = 18, nthreads = 12, wall_t12 = 159.3, wall_t1_fwd = 795.6, wall_t1_rev = 786.8) (1771.8 s)
+GS-7 PASS Dict("b_wrong_sha" => "exit 0, INVALID (/tmp/jl_ivxc8p)", "a_run" => "exit 0, stdout fallback, INVALID (/tmp/jl_vkQGtG)", "c_valid" => "exit 0, STOP_REDESIGN (/tmp/jl_Ad4AHV)", "c_invalid" => "exit 0, INVALID (/tmp/jl_VgIYE1)", "a_smoke" => "exit 0, stdout fallback, INVALID (/tmp/jl_OQVLh8)", "b" => "exit 0, STOP_REDESIGN (/tmp/jl_eICiSc)", "gs6_t2_reject" => "exit 1, rejected nthreads=2") (28.0 s)
+smoke jobs (seed job heldout dva dav dbi | silence dbi | preq_tail | ledger | ops pred bwd upd tbl | digest):
+  939001 TRM_2B_SGD +0.1749 +0.1130 +0.1439 | +3.8228 | +1.9260 | 87495 | 40320000000 80640000000 32736000 0 | 05af98cf97ced3e5
+  939001 TRM_2B_ADAM -0.0000 +0.0000 -0.0000 | -0.0000 | +2.2250 | 262087 | 40320000000 80640000000 32736000 0 | 171d86684841442e
+  939001 TRM_2A_SGD +0.1050 +0.1044 +0.1047 | +5.2792 | +1.9757 | 90375 | 40320000000 80640000000 32736000 0 | db84e1d5d2ac8a9b
+  939001 TRM_2A_ADAM +0.0000 -0.0000 +0.0000 | -0.0000 | +2.2263 | 264967 | 40320000000 80640000000 32736000 0 | 33d152f46965c904
+  939001 TRM_1X1_2B_ADAM +0.0714 +0.0819 +0.0767 | +3.9979 | +1.9454 | 262087 | 4032000000 12096000000 32736000 0 | a271ab24f92af966
+  939001 TRM_1X1_2A_ADAM -0.0002 -0.0002 -0.0002 | +7.8626 | +1.9581 | 264967 | 4032000000 12096000000 32736000 0 | 6ef58f7bd8aa9a01
+  939001 TABL_MATCHED +0.3744 +0.2673 +0.3208 | +3.1706 | +1.7196 | 265664 | 0 0 0 589391 | 1902a511011e38e3
+  939001 SHUF_TRM_2B_ADAM +0.0000 -0.0000 +0.0000 | +0.0000 | +2.2449 | 262087 | 40320000000 80640000000 32736000 0 | b67af74ca9027121
+  939001 SHUF_TRM_2A_ADAM +0.0000 -0.0000 +0.0000 | +0.0000 | +2.2542 | 264967 | 40320000000 80640000000 32736000 0 | 165dd0eacf9115d3
+  939002 TRM_2B_SGD +0.1471 -0.0099 +0.0686 | +3.5450 | +1.8435 | 87495 | 40320000000 80640000000 32736000 0 | 402b2f720e707f47
+  939002 TRM_2B_ADAM +0.0000 -0.0000 +0.0000 | -0.0000 | +2.2765 | 262087 | 40320000000 80640000000 32736000 0 | 621592f02e8552cd
+  939002 TRM_2A_SGD +0.1362 +0.0373 +0.0868 | +3.6349 | +1.8467 | 90375 | 40320000000 80640000000 32736000 0 | 61870efd826d09e5
+  939002 TRM_2A_ADAM +0.0000 -0.0000 -0.0000 | +0.0136 | +2.2818 | 264967 | 40320000000 80640000000 32736000 0 | 7f1e6a00eb7edd32
+  939002 TRM_1X1_2B_ADAM +0.2304 +0.0228 +0.1266 | +3.1255 | +1.7962 | 262087 | 4032000000 12096000000 32736000 0 | 73574ce5f965629a
+  939002 TRM_1X1_2A_ADAM +0.0000 -0.0000 +0.0000 | +2.4378 | +2.0113 | 264967 | 4032000000 12096000000 32736000 0 | 5ff912db5caa7196
+  939002 TABL_MATCHED +0.3989 +0.2170 +0.3079 | +3.2027 | +1.7144 | 265664 | 0 0 0 578475 | 465ee1d65724191f
+  939002 SHUF_TRM_2B_ADAM +0.0000 +0.0000 +0.0000 | -0.0000 | +2.2636 | 262087 | 40320000000 80640000000 32736000 0 | 32449ab1ce7da21a
+  939002 SHUF_TRM_2A_ADAM -0.0000 +0.0000 -0.0000 | +0.0000 | +2.2721 | 264967 | 40320000000 80640000000 32736000 0 | 90b432edbedb3a55
+timing (-t 1 forward pass; seconds per job: total = score + learn + eval/other):
+  TRM_2B_SGD         total 29.9  score 7.4  learn 20.5  eval+rest 1.9  (mean of 2 test seeds)
+  TRM_2B_ADAM        total 79.5  score 7.5  learn 45.2  eval+rest 26.9  (mean of 2 test seeds)
+  TRM_2A_SGD         total 29.7  score 7.5  learn 20.5  eval+rest 1.7  (mean of 2 test seeds)
+  TRM_2A_ADAM        total 76.8  score 7.5  learn 44.3  eval+rest 25.0  (mean of 2 test seeds)
+  TRM_1X1_2B_ADAM    total 36.9  score 0.8  learn 35.9  eval+rest 0.2  (mean of 2 test seeds)
+  TRM_1X1_2A_ADAM    total 36.5  score 0.8  learn 35.4  eval+rest 0.2  (mean of 2 test seeds)
+  TABL_MATCHED       total 0.2  score 0.1  learn 0.0  eval+rest 0.0  (mean of 2 test seeds)
+  SHUF_TRM_2B_ADAM   total 54.0  score 7.5  learn 43.9  eval+rest 2.6  (mean of 2 test seeds)
+  SHUF_TRM_2A_ADAM   total 54.0  score 7.5  learn 43.9  eval+rest 2.6  (mean of 2 test seeds)
+timing gates: GS-1 3.4 s, GS-2 38.4 s (gradient check), GS-3 0.4 s, GS-4 27.7 s, GS-5 1.0 s, GS-6 1771.7 s (parallel 159.3 s + -t 1 forward 795.6 s + -t 1 reverse 786.8 s), GS-7 28.0 s
+estimate for run: one seed's 9 jobs 397.4 s single-thread; measured -t 12 speed-up on 18 jobs 4.99x; 144 jobs 1275 s + 4 representative seeds single-thread reverse 1590 s + prechecks (= this smoke) 1873 s = 4737 s (78.9 min)
+  (the speed-up on 18 jobs over 12 threads understates the balance of 144 jobs; the estimate is conservative in that respect)
+summary dry run (test seeds 939001, 939002; code path check only, not an evaluation; 16-seed thresholds): OK, 60 lines, all values finite, gate code path -> REDESIGN_TASK
+script_sha256: 18467ae1441e797e01f33e00cc91aafcfb434c4bde6249dc74eae575983fe97a
+elapsed 1877.3 s, nthreads 12
+smoke: GS-1..GS-7 PASS

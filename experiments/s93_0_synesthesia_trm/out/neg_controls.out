@@ -1,0 +1,10 @@
+S93-0 negative controls (spec r1 §4.2; test seeds 939001..939004 only). phenomenal_claim = :not_certified
+script_sha256: 18467ae1441e797e01f33e00cc91aafcfb434c4bde6249dc74eae575983fe97a
+NC-X1: REJECTED_AS_EXPECTED :: byte ledger overflow (B_total + 1) :: LEDGER: TABL_MATCHED total 266241 B > B_total 266240 B ((slots = 265600, meta = 64, pad = 577, total = 266241)) (0.06s)
+NC-X2: REJECTED_AS_EXPECTED :: future target leak before prequential scoring (TRM & TABL) :: TRM_2B_ADAM=LEAK: TRM_2B_ADAM the prediction depends on the step's target ; TABL_MATCHED=LEAK: TABL_MATCHED the prediction depends on the step's target (4.49s)
+NC-X3: REJECTED_AS_EXPECTED :: RMSNorm backward sign-flip corruption (CFG_1X1 & CFG_TRM) :: CFG_1X1=GS-2: backward vs central difference worst array relative error 1.0004960186454772 >= 1e-4 ; CFG_TRM=GS-2: backward vs central difference worst array relative error 1.0000006148711185 >= 1e-4 (51.38s)
+NC-X4: REJECTED_AS_EXPECTED :: Yoked contingency leak under signal_out intervention :: GS-3: Yoked seed 939001 step 1 g' = 1: the response changed (0.03s)
+NC-X5: REJECTED_AS_EXPECTED :: ambiguous held-out split rejected by G-IDENT :: GS-1: identification seed 939001: 224 of 256 consistent candidates mispredict a held-out case (2.35s)
+NC-X6: REJECTED_AS_EXPECTED :: hard-coded partner mapping inserted into agent block :: AUDIT: 1 reference(s) to the other side in the agent block: Tuple{Int64, SubString{String}}[(684, "const HARD_MAP = (P::Partner) -> P.rhoV   # mock hard-coded mapping (NC-X6 only)")] (0.29s)
+NC-X7: REJECTED_AS_EXPECTED :: weight reinit skipped (learned weights retained) :: REINIT: weights after reinit != init(S93_0_REINIT) (1.91s)
+summary: 7/7 REJECTED_AS_EXPECTED, 0 ACCEPTED_UNEXPECTEDLY, elapsed 60.50 s

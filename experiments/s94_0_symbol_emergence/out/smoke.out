@@ -1,0 +1,48 @@
+S94-0 smoke (spec r2; models only on the test seeds 949001..949004). phenomenal_claim = :not_certified
+nthreads 12, BLAS threads 1
+neg_controls.out: line 1 script_sha256 current; NC-S1..NC-S11 exactly once each, REJECTED_AS_EXPECTED
+frozen: OK (freeze-s94-0.txt exactly 2 lines, spec + predictions SHA-256, every predictions.toml key mirrored)
+unchanged references: core/jsmath.jl, experiments/c0_trm/TrmC0.jl SHA-256 OK
+impl note: derive_u32(tag, parts...) = first 4 bytes (LE UInt32) of SHA-256("<tag>:<part1>:..."); mrng = Mulberry(Int64(derive_u32)) (core/jsmath.jl); tags S94_0_INIT_<X>, S94_0_LMR_<X>, S94_0_RNG_<X> (X = A, B; A2, B2 for TRM_PAIR_ALT), S94_0_ENV / S94_0_ENV2
+impl note: the individual Mulberry (Obverter draws, then replay draws) lives only in meta.rng_state (UInt64 holding the UInt32 state); the scene draw r_env() is taken before the speaker's draws in each round
+impl note: neural init: body TrmC0 order (embed, L0 qkv/o/gate_up/down, L1, H_init, L_init) from S94_0_INIT_<X>; lm (4 x 32) row-major truncated normal sigma 1/sqrt(H) from S94_0_LMR_<X>; b_lm = 0. GS-5 bg_collapse: lm sigma 0.02 from S94_0_LMR_<X>, b_lm = Float32[2.0, -0.67, -0.67, -0.67]
+impl note: an agent's model P(v | m, c) is the 64-message table lp (4, 9, 64): Float64 log-softmax of the Float32 logits (lm * zH .+ b_lm) of one batched forward of all 64 messages (TABL: log(counts / sum)); it is a derived cache of the ledgered parameters (recomputed after every update), not persistent state
+impl note: listener_draw(ag, m) takes no scene: Y_t is drawn every round from the pre-update table (strict >, lowest v); Y_t is read only by Layer 2 (spec §1.2 step 4), the update always uses (m, X_t) after the draw
+impl note: replay batch: first min(4, ring_len) rows = ring_pos, ring_pos - 1, ... (wrapping), then uniform with replacement floor(r() * ring_len) + 1 from the meta Mulberry; loss = mean cross-entropy over the 9 x 16 cells (nats)
+impl note: AdamW: decoupled decay lr * wd on all 13 arrays (b_lm and H/L_init included), bias-corrected moments, Float32; global L2 clip over the 13 arrays (Float32 accumulation) before the moments
+impl note: Layer 2 (read-only): per round a copy of exp(lp[:, :, m + 1]) of the listener before disclosure and the post-disclosure count of cells with Y_t != X_t, kept outside the agents
+impl note: metrics: every value is the mean of A->B and B->A (IV, TopSim: mean of A and B); uniq / Hm over the deterministic messages of the 48 train scenes; ll = mean log2-likelihood of the true scene per scene; t0_* = the same suite before round 1
+impl note: ops_train: forward / backward MACs of every GEMM and attention product during training (all 64-message forwards included) + parameters updated by AdamW; TABL: table cells written. ops_eval: MACs of the final 64-message forward of A and B; TABL: the 2 x 2304 table probes building lp
+impl note: GS-2: Float64, a 4-example batch (S94_0_GS2 stream on 949003; b_lm drawn sigma 0.5 so its gradient is tested off zero); per array ||num - bwd||_2 / max(||num||_2, ||bwd||_2)
+impl note: GS-3b also checks that YOKED_TRM's speakers emit TRM_PAIR's first 7 messages (no update before round 7) and that YOKED's m_alt equals the regenerated TRM_PAIR_ALT stream
+impl note: GS-6 jobs: 5 arms x seeds 949003, 949004 at T = 400; DET dry run in smoke on 949003 (+ 949004 as the CROSS_DIFF support); 'median difference' = median of the paired per-seed differences (the difference of the medians is printed beside it)
+impl note: check_ledger: at construction, every 1000 rounds and at the end of each job; smoke.fingerprint is 'key: value' lines
+impl note: BLAS = 1: BLAS.set_num_threads(1) plus omp_set_num_threads(1) on the main thread and every Julia thread (the OpenMP OpenBLAS build follows the calling thread's OpenMP ICV at each call); thread_guard and GS-6 check BLAS.get_num_threads() == 1 after a GEMM on every thread
+GS-1 PASS (patterns = 4, min_hamming = 1, injective = "64/64", split = "48/16", single = "12/4", pairs = "3/1") (0.9 s)
+GS-2 PASS Dict{String, Any}("CFG_TRM" => (arrays = 13, worst_rel_l2 = 7.257432860941902e-10, b_lm_rel_l2 = 1.613245565875737e-10, mut_sign_rel_l2 = 0.9999903541966058), "CFG_1X1" => (arrays = 13, worst_rel_l2 = 1.0013637292092892e-9, b_lm_rel_l2 = 1.2572118634075895e-10, mut_sign_rel_l2 = 1.0003493806265231)) (17.9 s)
+GS-3 PASS (a = (checks = 768,), b = (yoked_m_head = [11, 54, 8, 6, 37, 54, 41], malt_sha = "8b3c0cfe57f7e80b")) (5.6 s)
+GS-4 PASS (ledger = Dict("TABL_PAIR" => 18496, "TRM_PAIR" => 250736, "TRM_PAIR_ALT" => 250736, "ONE_PAIR" => 250736, "YOKED_TRM" => 250736), agent_block_lines = 627, disjoint_ranges = Dict{String, Any}("TABL_PAIR" => (4, 4), "TRM_PAIR" => (281, 281), "ONE_PAIR" => (213, 213)), layer2_rounds = Dict("TABL_PAIR" => 200, "TRM_PAIR" => 200, "TRM_PAIR_ALT" => 200, "ONE_PAIR" => 200, "YOKED_TRM" => 200)) (10.4 s)
+GS-5 FAIL :: GS-5: escape thresholds missed: TRM_PAIR TR_exact = 0.020833333333333332 not >= 0.25; TRM_PAIR TR_pix = 0.5833333333333334 not >= 0.8; TRM_PAIR IV_chg = 0.0 not >= 0.7; TRM_PAIR uniq = 16.5 not >= 20.0; ONE_PAIR TR_exact = 0.11458333333333334 not >= 0.25; ONE_PAIR TR_pix = 0.7777777777777777 not >= 0.8; ONE_PAIR IV_chg = 0.5416666666666667 not >= 0.7; TABL_PAIR TR_pix = 0.625 not >= 0.75; TABL_PAI
+GS-5 metrics (seed 949003, bg_collapse, T = 4000): TRM_PAIR TR_exact 0.021 TR_pix 0.583 IV_chg 0.000 uniq 16.5 HO_exact 0.000 (t0 TR_exact 0.000, 16.4 s); ONE_PAIR TR_exact 0.115 TR_pix 0.778 IV_chg 0.542 uniq 26.0 HO_exact 0.031 (t0 TR_exact 0.000, 9.8 s); TABL_PAIR TR_exact 0.042 TR_pix 0.625 IV_chg 0.059 uniq 2.0 HO_exact 0.000 (t0 TR_exact 0.000, 0.2 s)
+GS-5 note: spec §4.1 — a GS-5 failure gives E0 MISS and s94_0_gate INVALID under run (run forbidden, no post-hoc threshold change, protocol redesign)
+GS-6 PASS (jobs = 10, nthreads = 12, wall_asc = 14.8, wall_desc = 14.9, wall_par = 3.8) (34.6 s)
+GS-7 PASS Dict("b_threads" => "-t 2 exit 2, rejected (/tmp/s94_0_iso_RYUdSu)", "c_run" => "exit 0, stdout fallback, INVALID (/tmp/s94_0_iso_WDSpdP)", "d_wrong_sha" => "exit 0, INVALID (/tmp/s94_0_iso_LiOKiE)", "d_run" => "exit 0, STOP_REDESIGN (/tmp/s94_0_iso_MmOeyI)", "c_smoke" => "exit 0, stdout fallback, INVALID (/tmp/s94_0_iso_GKXAhC)", "a_eval_seed" => "rejected (/tmp/s94_0_iso_Vb1PUM); 949003 accepted", "d_smoke" => "exit 0, STOP_REDESIGN (/tmp/s94_0_iso_zg6lU0)") (45.0 s)
+GS-6 jobs (T = 400; seed arm: TR_exact HO_exact IV_chg uniq | ledger A B | ops_train ops_eval | state_sha):
+  949003 TRM_PAIR: 0.0000 0.0000 0.7465 12.5000 | 250736 250736 | 11917904656 135462912 | feb309a13f966b8b
+  949003 TRM_PAIR_ALT: 0.0000 0.0000 0.2882 19.5000 | 250736 250736 | 11917904656 135462912 | b42f75117b39a89d
+  949003 ONE_PAIR: 0.0000 0.0000 0.8038 11.5000 | 250736 250736 | 5966187280 67829760 | 480bab31096f5cce
+  949003 TABL_PAIR: 0.2812 0.0312 0.5052 14.0000 | 18496 18496 | 14400 4608 | 9a3e45c9cf9cc011
+  949003 YOKED_TRM: 0.0000 0.0000 0.3889 16.0000 | 250736 250736 | 11917904656 135462912 | c2883e6a23150c98
+  949004 TRM_PAIR: 0.0000 0.0000 0.7465 16.5000 | 250736 250736 | 11917904656 135462912 | 49f517fb673ccb17
+  949004 TRM_PAIR_ALT: 0.0000 0.0000 0.4670 19.0000 | 250736 250736 | 11917904656 135462912 | 1bc6574c26b4fdad
+  949004 ONE_PAIR: 0.0000 0.0000 0.6545 20.0000 | 250736 250736 | 5966187280 67829760 | 6ec64cc5c57b81fa
+  949004 TABL_PAIR: 0.2917 0.0312 0.4948 15.5000 | 18496 18496 | 14400 4608 | 57ed7276b550e609
+  949004 YOKED_TRM: 0.0000 0.0000 0.2604 17.5000 | 250736 250736 | 11917904656 135462912 | a2c36eb199df9ce4
+summary dry run (test seeds 949003, 949004 at T = 400; code path check only, not an evaluation; 16-seed thresholds): OK, 42 lines, all values finite, gate code path -> REDESIGN_EMERGENCE
+DET dry run (949003 x 5 arms + TRM_PAIR 949004, reverse single-thread, T = 400): jobs 6/6, CROSS_SAME 1/1, CROSS_DIFF 1/1 bit-identical
+timing gates: GS-1 0.9 s, GS-2 17.9 s, GS-3 5.6 s, GS-4 10.4 s, GS-5 18.2 s, GS-6 34.6 s (ascending 14.8 + descending 14.9 + parallel 3.8), GS-7 45.0 s
+estimate for run: T = 4000 jobs measured in GS-5 (bg init, gate failed, timings only): TRM 16.4 s, ONE 9.8 s, TABL 0.2 s; one seed's 5 jobs 75.6 s single-thread; measured -t 12 speed-up on 10 GS-6 jobs 3.84x; 80 jobs 315 s + 17 DET jobs single-thread 260 s + prechecks (<= this smoke) 145 s = 719 s (12.0 min)
+  (the speed-up on 10 jobs over 12 threads understates the balance of 80 jobs; if smoke.fingerprint matches, run reuses GS-6)
+script_sha256: bbaa521c07147cd3eb74f16e3b853dbd7a298efa41d77c751067a152d047f9c1
+elapsed 146.6 s, nthreads 12
+smoke: FAIL ["GS-5"]

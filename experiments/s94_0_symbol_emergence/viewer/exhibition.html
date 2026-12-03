@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AUE-1st S94-0 — Synesthetic Resonance (Media Art Exhibition)</title>
+<style>
+  :root {
+    --glass: rgba(10, 14, 24, 0.62);
+    --glass-border: rgba(130, 175, 255, 0.18);
+    --text: #eef4ff;
+    --muted: #8ea4c8;
+    --accent: #6cb8ff;
+  }
+  * { box-sizing: border-box; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #03050a; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Inter", sans-serif;
+  }
+  #glCanvas, #fxCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; display: block;
+  }
+  #glCanvas { z-index: 1; }
+  #fxCanvas { z-index: 2; cursor: pointer; }
+
+  .hud {
+    position: fixed; z-index: 10; transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  body.exhibition .hud-hideable {
+    opacity: 0; pointer-events: none; transform: translateY(-8px);
+  }
+  .top-bar {
+    top: 16px; left: 18px; right: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    pointer-events: none;
+  }
+  .top-bar > * { pointer-events: auto; }
+  .pill-group {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    padding: 7px 11px; border-radius: 999px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .brand {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0 6px; color: #dbeafe;
+  }
+  select, button {
+    background: rgba(255,255,255,0.06); color: var(--text);
+    border: 1px solid rgba(150, 190, 255, 0.22);
+    border-radius: 999px; padding: 5px 12px; font-size: 11.5px; cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  button:hover, select:hover { background: rgba(108,184,255,0.18); border-color: rgba(140,205,255,0.55); }
+  button.active {
+    background: linear-gradient(135deg, rgba(64,158,255,0.45), rgba(61,220,151,0.35));
+    border-color: rgba(140,220,255,0.75); color: #fff;
+    box-shadow: 0 0 18px rgba(88,166,255,0.32);
+  }
+  button.mic-live {
+    background: rgba(235, 68, 88, 0.55); border-color: #ff7b89; color: #fff;
+    box-shadow: 0 0 20px rgba(255, 90, 110, 0.45);
+  }
+
+  .bottom-dock {
+    bottom: 18px; left: 18px; right: 18px;
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
+    pointer-events: none;
+  }
+  .bottom-dock > * { pointer-events: auto; }
+  .panel-glass {
+    padding: 10px 14px; border-radius: 16px;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+  .stage-bar { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .stage-dot {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16); color: var(--muted); cursor: pointer;
+  }
+  .stage-dot.on {
+    color: #fff; border-color: #6cb8ff; background: rgba(88,166,255,0.3);
+    box-shadow: 0 0 10px rgba(88,166,255,0.4);
+  }
+  .stat-row {
+    display: flex; gap: 14px; font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace;
+  }
+  .stat-row b { color: #e2eeff; font-weight: 600; }
+  .credit-corner {
+    position: fixed; bottom: 10px; right: 16px; z-index: 12;
+    font-size: 10px; letter-spacing: 0.06em; color: rgba(185, 208, 242, 0.55);
+    font-family: ui-monospace, monospace; pointer-events: auto; cursor: pointer;
+  }
+  .credit-corner:hover { color: rgba(220, 238, 255, 0.92); }
+  .hint-mini { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+<canvas id="glCanvas"></canvas>
+<canvas id="fxCanvas"></canvas>
+
+<!-- Top Floating Bar -->
+<div class="hud top-bar hud-hideable">
+  <div class="pill-group">
+    <span class="brand">Synesthetic Resonance</span>
+    <select id="selModel"></select>
+    <button id="btnStyle0" class="active">流体オーロラ</button>
+    <button id="btnStyle1">光結晶グリフ</button>
+    <button id="btnStyle2">波動干渉星雲</button>
+  </div>
+  <div class="pill-group">
+    <button id="btnAuto" class="active">自律対話: ON</button>
+    <button id="btnSound" class="active">残響音響: ON</button>
+    <button id="btnMic">マイク共感覚</button>
+    <button id="btnAttn" class="active">Attention 光束</button>
+    <button id="btnErr">誤差波紋</button>
+    <button id="btnHide">展示モード (H)</button>
+    <button onclick="location.href='index.html'">研究画面へ</button>
+  </div>
+</div>
+
+<!-- Bottom Floating Dock -->
+<div class="hud bottom-dock hud-hideable">
+  <div class="panel-glass">
+    <div class="stat-row" id="statRow"></div>
+    <div class="stage-bar">
+      <span style="font-size:11px; color:var(--muted);">再帰思考サイクル:</span>
+      <span id="stageDots" style="display:flex; gap:5px;"></span>
+      <button id="btnReplayRec" style="padding:3px 10px; font-size:11px;">再帰再生 (Space)</button>
+    </div>
+    <div class="hint-mini">光の核をクリックして描画 → TRM が Obverter 推論して音で返答 / キー 1–4 またはマイクで音→光</div>
+  </div>
+
+  <div class="panel-glass" style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+      <button id="btnNextHO">★ 未見(留保16)光景</button>
+      <button id="btnNextTR">訓練(48)光景</button>
+      <button id="btnTone0">音0 C4</button>
+      <button id="btnTone1">音1 D4</button>
+      <button id="btnTone2">音2 E4</button>
+      <button id="btnTone3">音3 G4</button>
+    </div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span style="font-size:10.5px; color:var(--muted);">マイク声域:</span>
+      <button class="vp" data-lo="110" data-hi="280" style="padding:2px 8px; font-size:10.5px;">低め</button>
+      <button class="vp active" data-lo="180" data-hi="440" style="padding:2px 8px; font-size:10.5px;">標準</button>
+      <button class="vp" data-lo="380" data-hi="950" style="padding:2px 8px; font-size:10.5px;">高め/口笛</button>
+      <span id="lblPitch" style="font-family:monospace; font-size:11px; color:#79c0ff; min-width:74px; text-align:right;">-- Hz</span>
+    </div>
+  </div>
+</div>
+
+<div class="credit-corner" id="creditCorner" title="クリックで HUD 表示切替">
+  AUE-1st S94-0 · READ-ONLY LAYER 2 · phenomenal_claim: :not_certified · [H] HUD
+</div>
+
+<script src="s94_art_data.js"></script>
+<script>
+(() => {
+  const ART = window.S94_ART;
+  if (!ART) {
+    document.body.innerHTML = "<div style='padding:32px;color:#ff7b89'>s94_art_data.js が見つかりません。export_art_data.jl を実行してください。</div>";
+    return;
+  }
+
+  // ================================================================
+  // 1. WebGL2 Fragment Shader (100% driven by real TRM continuous dynamics)
+  // ================================================================
+  const glCanvas = document.getElementById("glCanvas");
+  const fxCanvas = document.getElementById("fxCanvas");
+  const gl = glCanvas.getContext("webgl2", { antialias: true, alpha: false, preserveDrawingBuffer: false });
+  const fx = fxCanvas.getContext("2d");
+
+  const VS_SRC = `#version 300 es
+  in vec2 aPos;
+  out vec2 vUv;
+  void main() {
+    vUv = aPos * 0.5 + 0.5;
+    gl_Position = vec4(aPos, 0.0, 1.0);
+  }`;
+
+  const FS_SRC = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  out vec4 fragColor;
+
+  uniform vec2 uRes;
+  uniform float uTime;
+  uniform int uStyle;
+  uniform float uRecProgress; // 0..1 recursive crystallization
+  uniform float uAudioLevel;  // live mic energy
+  uniform float uPulse;       // impact flash when sound arrives
+  uniform int uShowErr;
+  uniform vec2 uCellPos[9];   // normalized [-aspect..aspect, -1..1]
+  uniform vec4 uCellProb[9];  // (p0_bg, p1_coral, p2_emerald, p3_cyan)
+  uniform float uCellNorm[9]; // latent L2 energy of z_L / z_H
+  uniform float uCellEnt[9];  // Shannon entropy 0..2 bits
+  uniform float uCellErr[9];  // post-disclosure error 0..1
+
+  // Simplex-like smooth value noise & fBm for organic auroral flow
+  float hash21(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+  }
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(
+      mix(hash21(i + vec2(0.0, 0.0)), hash21(i + vec2(1.0, 0.0)), u.x),
+      mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+      u.y
+    );
+  }
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = m * p * 2.04 + vec2(1.7, 9.2);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  vec3 classColor(vec4 p) {
+    // Rich bioluminescent synesthetic palette
+    vec3 c0 = vec3(0.05, 0.08, 0.16); // deep indigo void
+    vec3 c1 = vec3(1.00, 0.28, 0.42); // crimson coral
+    vec3 c2 = vec3(0.14, 0.94, 0.66); // bioluminescent emerald
+    vec3 c3 = vec3(0.24, 0.64, 1.00); // electric sapphire
+    return p.x * c0 + p.y * c1 + p.z * c2 + p.w * c3;
+  }
+
+  void main() {
+    vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / min(uRes.x, uRes.y) * 2.0;
+    float t = uTime;
+
+    // Deep cosmic darkroom backdrop with subtle breathing aurora
+    float bgN = fbm(uv * 1.4 + vec2(t * 0.06, -t * 0.04));
+    vec3 col = mix(vec3(0.012, 0.018, 0.036), vec3(0.035, 0.052, 0.095), bgN);
+    float radial = exp(-dot(uv, uv) * 0.55);
+    col += vec3(0.015, 0.03, 0.065) * radial;
+
+    // Domain warp driven by live audio & global uncertainty
+    vec2 warp = vec2(
+      fbm(uv * 2.2 + vec2(t * 0.18, 0.0)) - 0.5,
+      fbm(uv * 2.2 + vec2(0.0, -t * 0.16) + 3.1) - 0.5
+    );
+
+    float waveSum = 0.0;
+    vec3 waveCol = vec3(0.0);
+
+    for (int i = 0; i < 9; i++) {
+      vec4 pr = uCellProb[i];
+      float ent = uCellEnt[i];         // 0 = crisp crystal, 2 = diffuse mist
+      float conf = clamp(1.0 - ent * 0.5, 0.0, 1.0);
+      float fg = clamp(1.0 - pr.x, 0.0, 1.0); // non-background activation
+      float energy = clamp(uCellNorm[i], 0.3, 1.8);
+      vec3 cCol = classColor(pr);
+      vec3 fgCol = normalize(pr.y * vec3(1.0, 0.25, 0.42) + pr.z * vec3(0.12, 0.96, 0.68) + pr.w * vec3(0.22, 0.66, 1.0) + vec3(0.001));
+
+      // Subtle breathing displacement proportional to entropy (uncertain cells drift more)
+      vec2 drift = warp * (0.04 + 0.14 * (1.0 - conf) + 0.08 * uAudioLevel);
+      vec2 d = uv - uCellPos[i] + drift * (uStyle == 1 ? 0.25 : 1.0);
+      float r = length(d);
+
+      if (uStyle == 0) {
+        // STYLE 0: BIOLUMINESCENT FLUID / AURORA METABALLS
+        float spread = mix(0.27, 0.155, conf * uRecProgress);
+        float aura = exp(-(r * r) / (spread * spread * (1.0 + 0.35 * ent)));
+        // Smooth luminous core + misty halo
+        float core = exp(-(r * r) / (0.0065 + 0.018 * (1.0 - conf)));
+        float dr0 = r - (0.14 + 0.04 * (1.0 - conf) + 0.03 * uPulse);
+        float ring = exp(-(dr0 * dr0) / 0.00085);
+
+        col += cCol * aura * (0.38 + 0.72 * fg) * energy;
+        col += fgCol * core * (0.28 + 1.15 * fg * conf) * (1.0 + 0.35 * uPulse);
+        col += mix(vec3(0.45, 0.65, 1.0), fgCol, fg) * ring * (0.12 + 0.45 * conf * fg);
+      } else if (uStyle == 1) {
+        // STYLE 1: CRYSTALLINE GLYPHS (Architectural light geometry)
+        float boxD = max(abs(d.x), abs(d.y));
+        float octD = max(boxD, (abs(d.x) + abs(d.y)) * 0.7071);
+        float size = mix(0.155, 0.132, conf);
+        float fill = smoothstep(size + 0.02 + 0.06 * (1.0 - conf), size - 0.02, octD);
+        float de1 = octD - size;
+        float edge = exp(-(de1 * de1) / (0.00018 + 0.0005 * (1.0 - conf)));
+        float crossL = (exp(-abs(d.x) * 48.0) + exp(-abs(d.y) * 48.0)) * exp(-r * 5.0);
+        col += cCol * fill * (0.45 + 0.65 * fg) * energy;
+        col += mix(vec3(0.5, 0.7, 1.0), fgCol, fg) * edge * (0.35 + 1.15 * fg * conf);
+        col += fgCol * crossL * 0.38 * fg * conf;
+      } else {
+        // STYLE 2: NEBULA WAVE INTERFERENCE
+        float freq = 18.0 + 14.0 * conf;
+        float phase = r * freq - t * (1.8 + 1.4 * energy) - float(i) * 0.7;
+        float env = exp(-r * r * (3.2 + 2.8 * conf));
+        float wv = (0.5 + 0.5 * sin(phase)) * env * (0.25 + 0.95 * fg);
+        waveSum += wv;
+        waveCol += fgCol * wv;
+        float star = exp(-(r * r) / (0.005 + 0.012 * (1.0 - conf)));
+        col += fgCol * star * (0.3 + 1.2 * fg) * energy;
+      }
+
+      // Optional post-disclosure prediction-error shockwave ripple
+      if (uShowErr == 1 && uCellErr[i] > 0.08) {
+        float er = uCellErr[i];
+        float waveR = mod(t * 0.42 + float(i) * 0.13, 0.42);
+        float drw = r - waveR;
+        float ripple = exp(-(drw * drw) / 0.00045) * (1.0 - waveR / 0.42);
+        col += vec3(1.0, 0.32, 0.18) * ripple * er * 1.4;
+      }
+    }
+
+    if (uStyle == 2) {
+      float ws = clamp(waveSum * 0.45, 0.0, 1.5);
+      col += waveCol * 0.62 + vec3(0.18, 0.32, 0.65) * (ws * ws);
+    }
+
+    // Filmic ACES-like tone mapping + subtle vignette
+    col = col / (col + vec3(0.85));
+    col = pow(clamp(col, 0.0, 1.0), vec3(0.92));
+    float vig = 1.0 - 0.24 * dot(vUv - 0.5, vUv - 0.5);
+    fragColor = vec4(col * vig, 1.0);
+  }`;
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, VS_SRC));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, FS_SRC));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const U = {
+    res: gl.getUniformLocation(prog, "uRes"),
+    time: gl.getUniformLocation(prog, "uTime"),
+    style: gl.getUniformLocation(prog, "uStyle"),
+    recProg: gl.getUniformLocation(prog, "uRecProgress"),
+    audio: gl.getUniformLocation(prog, "uAudioLevel"),
+    pulse: gl.getUniformLocation(prog, "uPulse"),
+    showErr: gl.getUniformLocation(prog, "uShowErr"),
+    cellPos: gl.getUniformLocation(prog, "uCellPos"),
+    cellProb: gl.getUniformLocation(prog, "uCellProb"),
+    cellNorm: gl.getUniformLocation(prog, "uCellNorm"),
+    cellEnt: gl.getUniformLocation(prog, "uCellEnt"),
+    cellErr: gl.getUniformLocation(prog, "uCellErr"),
+  };
+
+  // ================================================================
+  // 2. Ambient Reverb Synthesizer (Web Audio API)
+  // ================================================================
+  const FREQS = [261.63, 293.66, 329.63, 392.00]; // C4, D4, E4, G4
+  const NOTES = ["C4", "D4", "E4", "G4"];
+  const TONE_HEX = ["#ff6b81", "#3ddc97", "#4ea8ff", "#c084fc"];
+  const CLS_HEX = ["#182236", "#ff4d6d", "#24f0aa", "#3da8ff"];
+
+  let audioCtx = null, reverbNode = null, masterGain = null;
+  let soundOn = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.42;
+      // Procedural stereo cathedral impulse response (2.6s shimmer reverb)
+      const sr = audioCtx.sampleRate, len = Math.floor(sr * 2.6);
+      const ir = audioCtx.createBuffer(2, len, sr);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          const decay = Math.pow(1 - i / len, 2.8);
+          d[i] = (Math.random() * 2 - 1) * decay * 0.55;
+        }
+      }
+      reverbNode = audioCtx.createConvolver();
+      reverbNode.buffer = ir;
+      const wet = audioCtx.createGain(); wet.gain.value = 0.52;
+      const dry = audioCtx.createGain(); dry.gain.value = 0.65;
+      masterGain.connect(dry); dry.connect(audioCtx.destination);
+      masterGain.connect(reverbNode); reverbNode.connect(wet); wet.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playBellTone(t, offset = 0) {
+    if (!soundOn) return;
+    const ctx = ensureAudio();
+    const now = ctx.currentTime + offset;
+    const f = FREQS[t];
+    // Harmonic crystalline bell (fundamental + octave + fifth shimmer)
+    [[1.0, 0.22, 0.95], [2.0, 0.08, 0.55], [3.003, 0.035, 0.35]].forEach(([mul, amp, dur]) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = mul === 1.0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(f * mul, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(amp, now + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + dur + 0.04);
+    });
+  }
+
+  function playMsgChord(mArr) {
+    mArr.forEach((t, i) => playBellTone(t, i * 0.18));
+  }
+
+  // ================================================================
+  // 3. Model State, Recursive Animation & Interactive Logic
+  // ================================================================
+  let modelIdx = 0; // TRM_949001_BG_ESC (4 stages: L1->L2->L3->H, TopSim +0.67)
+  let styleIdx = 0;
+  let autoDialogue = true;
+  let showAttn = true;
+  let showErr = false;
+  let currentSceneId = ART.heldout_idx[0];
+  let currentX = [...ART.scenes[currentSceneId]];
+  let currentM = [0, 0, 0];
+  let activeSlot = 0;
+  let obverterScores = new Float64Array(64);
+  let obverterMax = 0, obverterMin = -1;
+
+  // Recursive stage interpolation (smooth animation from L1 -> L2 -> L3 -> H)
+  let recAnimTime = 0;      // seconds since message arrived
+  let pinnedStage = -1;     // -1 = auto animate all stages, 0..N-1 = pin specific stage
+  let impactPulse = 0;      // decaying flash
+  let lastAutoTime = 0;
+  let hoCursor = 0;
+
+  // Animated smooth cell state (lerped toward target stage probabilities for silky 60fps)
+  const curProb = Array.from({ length: 9 }, () => [1, 0, 0, 0]);
+  const curNorm = new Float32Array(9).fill(1.0);
+  const curEnt = new Float32Array(9).fill(2.0);
+  const curErr = new Float32Array(9).fill(0.0);
+  const particles = [];
+
+  function getModel() { return ART.models[modelIdx]; }
+  function msgToInt(m) { return (m[0] << 4) | (m[1] << 2) | m[2]; }
+  function intToMsg(mi) { return [(mi >> 4) & 3, (mi >> 2) & 3, mi & 3]; }
+
+  function computeObverter(scene) {
+    const pA = getModel().pA;
+    let bestM = 0, bestU = -Infinity, minU = Infinity;
+    for (let m = 0; m < 64; m++) {
+      let u = 0;
+      const cells = pA[m];
+      for (let c = 0; c < 9; c++) u += Math.log(Math.max(cells[c][scene[c]], 1e-6));
+      obverterScores[m] = u;
+      if (u > bestU) { bestU = u; bestM = m; }
+      if (u < minU) minU = u;
+    }
+    obverterMax = bestU; obverterMin = minU;
+    return bestM;
+  }
+
+  function spawnAttnParticles() {
+    const mi = msgToInt(currentM);
+    const attn = getModel().attnB[mi];
+    for (let c = 0; c < 9; c++) {
+      for (let s = 0; s < 3; s++) {
+        const w = attn[c][s];
+        if (w > 0.04) {
+          const count = Math.max(1, Math.round(w * 10));
+          for (let k = 0; k < count; k++) {
+            particles.push({
+              toneIdx: s, cellIdx: c, weight: w,
+              t: -Math.random() * 0.45,
+              speed: 0.55 + Math.random() * 0.45,
+              color: TONE_HEX[currentM[s]],
+            });
+          }
+        }
+      }
+    }
+    if (particles.length > 260) particles.splice(0, particles.length - 260);
+  }
+
+  function triggerMessage(mArr, playAudio = true) {
+    currentM = [...mArr];
+    recAnimTime = 0;
+    impactPulse = 1.0;
+    spawnAttnParticles();
+    if (playAudio) playMsgChord(currentM);
+    updateStatsUI();
+  }
+
+  function selectScene(sceneId, playAudio = true) {
+    currentSceneId = sceneId;
+    currentX = [...ART.scenes[sceneId]];
+    const m = computeObverter(currentX);
+    triggerMessage(intToMsg(m), playAudio);
+  }
+
+  // Cell layout in normalized GL space and pixel FX space
+  function getLayout(W, H) {
+    const S = Math.min(W, H);
+    const cx = W * 0.5, cy = H * 0.46;
+    const spacingPx = S * 0.195;
+    const cellsPx = [];
+    const cellsGl = new Float32Array(18);
+    for (let i = 0; i < 9; i++) {
+      const r = Math.floor(i / 3) - 1, c = (i % 3) - 1;
+      const x = cx + c * spacingPx;
+      const y = cy + r * spacingPx;
+      cellsPx.push({ x, y });
+      // Map to GL uv = (gl_FragCoord - 0.5*uRes) / min(W,H) * 2 (note Y flipped)
+      cellsGl[i * 2]     = ((x - 0.5 * W) / S) * 2.0;
+      cellsGl[i * 2 + 1] = (((H - y) - 0.5 * H) / S) * 2.0;
+    }
+    const toneNodes = [0, 1, 2].map(i => ({
+      x: cx + (i - 1) * S * 0.22,
+      y: cy + S * 0.365,
+    }));
+    const ringRadius = S * 0.36;
+    return { S, cx, cy, spacingPx, cellsPx, cellsGl, toneNodes, ringRadius };
+  }
+
+  // UI population
+  const selModel = document.getElementById("selModel");
+  ART.models.forEach((m, i) => {
+    const o = document.createElement("option");
+    o.value = i;
+    o.textContent = `${m.label} (${m.stagesB.length}段 · HO ${(m.metrics.ho_ex*100).toFixed(0)}% · TopSim ${m.metrics.topsim>=0?'+':''}${m.metrics.topsim.toFixed(2)})`;
+    selModel.appendChild(o);
+  });
+
+  function stageNames(n) {
+    if (n === 4) return ["L1", "L2", "L3", "H (結晶)"];
+    if (n === 2) return ["L1", "H"];
+    return ["Lookup"];
+  }
+
+  function renderStageDots(activeIdx) {
+    const n = getModel().stagesB.length;
+    const names = stageNames(n);
+    const wrap = document.getElementById("stageDots");
+    wrap.innerHTML = "";
+    names.forEach((nm, i) => {
+      const sp = document.createElement("span");
+      sp.className = "stage-dot" + (i === activeIdx ? " on" : "");
+      sp.textContent = nm + (pinnedStage === i ? " [固定]" : "");
+      sp.onclick = () => {
+        pinnedStage = (pinnedStage === i) ? -1 : i;
+        if (pinnedStage < 0) recAnimTime = 0;
+        renderStageDots(pinnedStage >= 0 ? pinnedStage : activeIdx);
+      };
+      wrap.appendChild(sp);
+    });
+  }
+
+  function updateStatsUI() {
+    const m = getModel();
+    const isHO = currentSceneId >= 0 && ART.heldout_idx.includes(currentSceneId);
+    const mi = msgToInt(currentM);
+    const finalP = m.stagesB[m.stagesB.length - 1].probs[mi];
+    let match = 0;
+    for (let c = 0; c < 9; c++) {
+      let bv = 0, bp = finalP[c][0];
+      for (let v = 1; v < 4; v++) if (finalP[c][v] > bp) { bp = finalP[c][v]; bv = v; }
+      if (bv === currentX[c]) match++;
+    }
+    document.getElementById("statRow").innerHTML =
+      `<span>光景 <b>${currentSceneId < 0 ? "手描き" : (isHO ? "★留保#"+currentSceneId : "訓練#"+currentSceneId)}</b></span>` +
+      `<span>音列 <b>(${currentM.join(",")})</b></span>` +
+      `<span>一致 <b style="color:${match===9?'#3ddc97':'#ffd166'}">${match}/9</b></span>` +
+      `<span>HO <b>${(m.metrics.ho_ex*100).toFixed(1)}%</b></span>` +
+      `<span>TopSim <b>${m.metrics.topsim>=0?'+':''}${m.metrics.topsim.toFixed(2)}</b></span>`;
+  }
+
+  // Controls
+  selModel.onchange = () => { modelIdx = Number(selModel.value); pinnedStage = -1; computeObverter(currentX); triggerMessage(intToMsg(computeObverter(currentX)), true); };
+  [0, 1, 2].forEach(s => {
+    document.getElementById("btnStyle" + s).onclick = () => {
+      styleIdx = s;
+      [0, 1, 2].forEach(k => document.getElementById("btnStyle" + k).classList.toggle("active", k === s));
+    };
+  });
+  document.getElementById("btnAuto").onclick = (e) => {
+    autoDialogue = !autoDialogue;
+    e.target.classList.toggle("active", autoDialogue);
+    e.target.textContent = `自律対話: ${autoDialogue ? "ON" : "OFF"}`;
+  };
+  document.getElementById("btnSound").onclick = (e) => {
+    soundOn = !soundOn;
+    e.target.classList.toggle("active", soundOn);
+    e.target.textContent = `残響音響: ${soundOn ? "ON" : "OFF"}`;
+  };
+  document.getElementById("btnAttn").onclick = (e) => { showAttn = !showAttn; e.target.classList.toggle("active", showAttn); };
+  document.getElementById("btnErr").onclick = (e) => { showErr = !showErr; e.target.classList.toggle("active", showErr); };
+  const toggleExhibition = () => document.body.classList.toggle("exhibition");
+  document.getElementById("btnHide").onclick = toggleExhibition;
+  document.getElementById("creditCorner").onclick = toggleExhibition;
+  document.getElementById("btnReplayRec").onclick = () => { pinnedStage = -1; triggerMessage(currentM, true); };
+  document.getElementById("btnNextHO").onclick = () => {
+    hoCursor = (hoCursor + 1) % ART.heldout_idx.length;
+    selectScene(ART.heldout_idx[hoCursor], true);
+  };
+  document.getElementById("btnNextTR").onclick = () => {
+    selectScene(ART.train_idx[Math.floor(Math.random() * ART.train_idx.length)], true);
+  };
+  [0, 1, 2, 3].forEach(t => {
+    document.getElementById("btnTone" + t).onclick = () => {
+      autoDialogue = false;
+      document.getElementById("btnAuto").classList.remove("active");
+      document.getElementById("btnAuto").textContent = "自律対話: OFF";
+      const nm = [...currentM]; nm[activeSlot] = t; activeSlot = (activeSlot + 1) % 3;
+      triggerMessage(nm, true);
+    };
+  });
+
+  // Canvas click: click any of the 9 light orbs to paint custom scene -> TRM sings back via Obverter!
+  fxCanvas.addEventListener("click", (e) => {
+    const rect = fxCanvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * devicePixelRatio;
+    const y = (e.clientY - rect.top) * devicePixelRatio;
+    const L = getLayout(fxCanvas.width, fxCanvas.height);
+    for (let i = 0; i < 9; i++) {
+      const dx = x - L.cellsPx[i].x, dy = y - L.cellsPx[i].y;
+      if (dx * dx + dy * dy < (L.spacingPx * 0.42) ** 2) {
+        currentX[i] = (currentX[i] + 1) % 4;
+        currentSceneId = -1;
+        const m = computeObverter(currentX);
+        triggerMessage(intToMsg(m), true);
+        return;
+      }
+    }
+    // Click one of the 3 tone orbs to increment that tone (compositional intervention!)
+    for (let s = 0; s < 3; s++) {
+      const dx = x - L.toneNodes[s].x, dy = y - L.toneNodes[s].y;
+      if (dx * dx + dy * dy < (L.S * 0.055) ** 2) {
+        autoDialogue = false;
+        document.getElementById("btnAuto").classList.remove("active");
+        document.getElementById("btnAuto").textContent = "自律対話: OFF";
+        const nm = [...currentM]; nm[s] = (nm[s] + 1) % 4;
+        triggerMessage(nm, true);
+        return;
+      }
+    }
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "h" || e.key === "H") toggleExhibition();
+    else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    } else if (e.key === " ") { e.preventDefault(); pinnedStage = -1; triggerMessage(currentM, true); }
+    else if (e.key >= "1" && e.key <= "4") {
+      autoDialogue = false;
+      document.getElementById("btnAuto").classList.remove("active");
+      document.getElementById("btnAuto").textContent = "自律対話: OFF";
+      const nm = [...currentM]; nm[activeSlot] = Number(e.key) - 1; activeSlot = (activeSlot + 1) % 3;
+      triggerMessage(nm, true);
+    }
+  });
+
+  // ================================================================
+  // 4. Live Microphone Synesthetic Ribbon & Pitch/Spectral Input
+  // ================================================================
+  let micStream = null, analyser = null, micBuf = null, micFreq = null;
+  let pitchLo = 140, pitchHi = 420;
+  let liveAudioLevel = 0;
+  let voiceActive = false, silFrames = 0, lastToneTime = 0;
+
+  document.querySelectorAll(".vp").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(".vp").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      pitchLo = Number(b.dataset.lo); pitchHi = Number(b.dataset.hi);
+    };
+  });
+
+  function detectPitchOrSpectral(buf, freqBuf, sr) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.003) return { hz: -1, rms, mode: "quiet" };
+
+    // 1) First-peak normalized autocorrelation (prevents 2x/3x subharmonic octave drop!)
+    const minLag = Math.max(16, Math.floor(sr / 1400));
+    const maxLag = Math.min(Math.floor(sr / 65), buf.length >> 1);
+    const corrs = new Float32Array(maxLag + 1);
+    for (let lag = 0; lag <= maxLag; lag++) {
+      let c = 0, e1 = 0, e2 = 0;
+      for (let i = 0; i < maxLag; i += 2) {
+        const a = buf[i], b = buf[i + lag];
+        c += a * b; e1 += a * a; e2 += b * b;
+      }
+      corrs[lag] = c / (Math.sqrt(e1 * e2) + 1e-9);
+    }
+    // Find first dip below 0.35 (leaving the lag=0 peak), then take the FIRST local maximum >= 0.45
+    let dipped = false;
+    let bestLag = -1, bestVal = 0;
+    for (let lag = 2; lag < maxLag; lag++) {
+      if (!dipped) {
+        if (corrs[lag] < 0.35) dipped = true;
+        continue;
+      }
+      if (lag < minLag) continue;
+      if (corrs[lag] >= 0.45 && corrs[lag] > corrs[lag - 1] && corrs[lag] >= corrs[lag + 1]) {
+        // Parabolic interpolation around peak
+        const y0 = corrs[lag - 1], y1 = corrs[lag], y2 = corrs[lag + 1];
+        const denom = 2 * (y0 - 2 * y1 + y2);
+        const shift = Math.abs(denom) > 1e-9 ? (y0 - y2) / denom : 0;
+        const exactLag = lag + Math.max(-0.5, Math.min(0.5, shift));
+        return { hz: sr / exactLag, rms, mode: "pitch" };
+      }
+      if (corrs[lag] > bestVal) { bestVal = corrs[lag]; bestLag = lag; }
+    }
+    if (bestVal >= 0.42 && bestLag >= minLag) return { hz: sr / bestLag, rms, mode: "pitch" };
+
+    // 2) Fallback: FFT spectral centroid (speaking, whispering, percussion)
+    const binHz = sr / (freqBuf.length * 2);
+    const minBin = Math.max(1, Math.floor(80 / binHz));
+    const maxBin = Math.min(freqBuf.length - 1, Math.floor(2400 / binHz));
+    let wSum = 0, fSum = 0;
+    for (let i = minBin; i <= maxBin; i++) {
+      const mag = freqBuf[i];
+      const w = mag * mag;
+      wSum += w; fSum += w * (i * binHz);
+    }
+    if (wSum > 0) return { hz: fSum / wSum, rms, mode: "spec" };
+    return { hz: -1, rms, mode: "none" };
+  }
+
+  let micSilentGain = null;
+  document.getElementById("btnMic").onclick = async (e) => {
+    if (micStream) {
+      micStream.getTracks().forEach(t => t.stop());
+      if (micSilentGain) { try { micSilentGain.disconnect(); } catch(_){} micSilentGain = null; }
+      micStream = null; analyser = null; liveAudioLevel = 0; voiceActive = false;
+      e.target.classList.remove("mic-live"); e.target.textContent = "マイク共感覚";
+      document.getElementById("lblPitch").textContent = "-- Hz";
+      return;
+    }
+    try {
+      const ctx = ensureAudio();
+      await ctx.resume();
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
+      const trackLabel = micStream.getAudioTracks()[0]?.label || "Mic";
+      const src = ctx.createMediaStreamSource(micStream);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.5;
+      micBuf = new Float32Array(analyser.fftSize);
+      micFreq = new Uint8Array(analyser.frequencyBinCount);
+      // Connect through 0-gain node to destination so Safari/Chrome always pulls the audio graph!
+      micSilentGain = ctx.createGain();
+      micSilentGain.gain.value = 0.0;
+      src.connect(analyser);
+      analyser.connect(micSilentGain);
+      micSilentGain.connect(ctx.destination);
+      autoDialogue = false;
+      document.getElementById("btnAuto").classList.remove("active");
+      document.getElementById("btnAuto").textContent = "自律対話: OFF";
+      e.target.classList.add("mic-live"); e.target.textContent = `マイク稼働 (${trackLabel.slice(0,12)})`;
+    } catch (err) {
+      alert("マイク権限が必要です (http://localhost:8765/exhibition.html で開いてください): " + err.message);
+    }
+  };
+
+  // ================================================================
+  // 5. Main 60fps Render Loop (WebGL2 Field + 2D Attention/Terrain/Ribbon)
+  // ================================================================
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.floor(window.innerWidth * dpr), H = Math.floor(window.innerHeight * dpr);
+    if (glCanvas.width !== W || glCanvas.height !== H) {
+      glCanvas.width = W; glCanvas.height = H;
+      fxCanvas.width = W; fxCanvas.height = H;
+      gl.viewport(0, 0, W, H);
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let prevT = performance.now() * 0.001;
+  let lastRenderedStage = -1;
+
+  selectScene(ART.heldout_idx[0], false);
+
+  function frame(nowMs) {
+    const now = nowMs * 0.001;
+    const dt = Math.min(0.05, now - prevT);
+    prevT = now;
+
+    // Auto exhibition dialogue every 4.2s cycling heldout zero-shot scenes
+    if (autoDialogue && (now - lastAutoTime > 4.2)) {
+      lastAutoTime = now;
+      hoCursor = (hoCursor + 1) % ART.heldout_idx.length;
+      selectScene(ART.heldout_idx[hoCursor], true);
+    }
+
+    // Mic live processing (immediate real-time synesthetic response + breath-gated slot advance)
+    if (analyser && micBuf && micFreq) {
+      analyser.getFloatTimeDomainData(micBuf);
+      analyser.getByteFrequencyData(micFreq);
+      const { hz, rms, mode } = detectPitchOrSpectral(micBuf, micFreq, audioCtx.sampleRate);
+      liveAudioLevel = liveAudioLevel * 0.72 + Math.min(1.5, rms * 14.0) * 0.28;
+      const lvlBars = "▁▂▃▄▅▆▇█"[Math.min(7, Math.floor(liveAudioLevel * 6))];
+      if (hz > 0) {
+        silFrames = 0;
+        const lo = mode === "spec" ? pitchLo * 1.4 : pitchLo;
+        const hi = mode === "spec" ? pitchHi * 2.2 : pitchHi;
+        const r = (Math.log2(Math.max(hz, 40)) - Math.log2(lo)) / Math.max(0.1, Math.log2(hi) - Math.log2(lo));
+        const tone = r < 0.25 ? 0 : r < 0.50 ? 1 : r < 0.75 ? 2 : 3;
+        document.getElementById("lblPitch").textContent = `${lvlBars} ${hz.toFixed(0)}Hz→音${tone}`;
+        // Immediately update current slot on onset or pitch change (rate-limited to 90ms for smoothness)
+        if ((!voiceActive || currentM[activeSlot] !== tone) && (now - lastToneTime > 0.09)) {
+          const nm = [...currentM]; nm[activeSlot] = tone;
+          triggerMessage(nm, false);
+          lastToneTime = now;
+        }
+        voiceActive = true;
+      } else {
+        document.getElementById("lblPitch").textContent = `${lvlBars} 無音`;
+        if (voiceActive) {
+          silFrames++;
+          if (silFrames >= 5) {
+            // Breath/pause advances to next of the 3 sound slots!
+            activeSlot = (activeSlot + 1) % 3;
+            voiceActive = false; silFrames = 0;
+          }
+        }
+      }
+    } else {
+      liveAudioLevel *= 0.9;
+    }
+
+    // Recursive stage trajectory (L1 -> L2 -> L3 -> H over 1.5s)
+    const m = getModel();
+    const stages = m.stagesB;
+    const nSt = stages.length;
+    recAnimTime += dt;
+    impactPulse = Math.max(0, impactPulse - dt * 1.4);
+
+    let stageFloat = pinnedStage >= 0 ? pinnedStage : Math.min(nSt - 1, recAnimTime / 0.42);
+    const s0 = Math.floor(stageFloat);
+    const s1 = Math.min(nSt - 1, s0 + 1);
+    const frac = stageFloat - s0;
+    const dispStage = Math.round(stageFloat);
+    if (dispStage !== lastRenderedStage) {
+      lastRenderedStage = dispStage;
+      renderStageDots(dispStage);
+    }
+
+    const mi = msgToInt(currentM);
+    const p0Arr = stages[s0].probs[mi], p1Arr = stages[s1].probs[mi];
+    const n0Arr = stages[s0].norms[mi], n1Arr = stages[s1].norms[mi];
+
+    const lerpRate = 1.0 - Math.exp(-dt * 11.0);
+    const flatProb = new Float32Array(36);
+    for (let c = 0; c < 9; c++) {
+      let ent = 0;
+      for (let k = 0; k < 4; k++) {
+        const tgt = p0Arr[c][k] * (1 - frac) + p1Arr[c][k] * frac;
+        curProb[c][k] += (tgt - curProb[c][k]) * lerpRate;
+        flatProb[c * 4 + k] = curProb[c][k];
+        if (curProb[c][k] > 1e-5) ent -= curProb[c][k] * Math.log2(curProb[c][k]);
+      }
+      const tgtNorm = n0Arr[c] * (1 - frac) + n1Arr[c] * frac;
+      curNorm[c] += (tgtNorm - curNorm[c]) * lerpRate;
+      curEnt[c] = ent;
+      const tgtErr = 1.0 - curProb[c][currentX[c]];
+      curErr[c] += (tgtErr - curErr[c]) * lerpRate;
+    }
+
+    const W = glCanvas.width, H = glCanvas.height;
+    const L = getLayout(W, H);
+
+    // 1) WebGL2 Synesthetic Continuous Field
+    gl.useProgram(prog);
+    gl.uniform2f(U.res, W, H);
+    gl.uniform1f(U.time, now);
+    gl.uniform1i(U.style, styleIdx);
+    gl.uniform1f(U.recProg, nSt > 1 ? stageFloat / (nSt - 1) : 1.0);
+    gl.uniform1f(U.audio, liveAudioLevel);
+    gl.uniform1f(U.pulse, impactPulse);
+    gl.uniform1i(U.showErr, showErr ? 1 : 0);
+    gl.uniform2fv(U.cellPos, L.cellsGl);
+    gl.uniform4fv(U.cellProb, flatProb);
+    gl.uniform1fv(U.cellNorm, curNorm);
+    gl.uniform1fv(U.cellEnt, curEnt);
+    gl.uniform1fv(U.cellErr, curErr);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+    // 2) 2D Vector & Particle Overlay (Obverter Ring + Real Attention Filaments + Crisp Cell Glyphs + Mic Ribbon)
+    fx.clearRect(0, 0, W, H);
+
+    // 2a. 64-Message Obverter Energy Ring (real log P_A(X | m) terrain)
+    const span = Math.max(1e-4, obverterMax - obverterMin);
+    fx.save();
+    for (let k = 0; k < 64; k++) {
+      const ang = (k / 64) * Math.PI * 2 - Math.PI * 0.5;
+      const normU = (obverterScores[k] - obverterMin) / span;
+      const isCur = k === mi;
+      const rIn = L.ringRadius;
+      const rOut = rIn + (isCur ? L.S * 0.068 : L.S * (0.008 + 0.036 * Math.pow(normU, 3)));
+      fx.strokeStyle = isCur ? "rgba(120, 225, 255, 0.95)" : `rgba(110, 165, 255, ${(0.08 + 0.45 * Math.pow(normU, 2)).toFixed(2)})`;
+      fx.lineWidth = isCur ? 3.2 : 1.4;
+      fx.beginPath();
+      fx.moveTo(L.cx + Math.cos(ang) * rIn, L.cy + Math.sin(ang) * rIn);
+      fx.lineTo(L.cx + Math.cos(ang) * rOut, L.cy + Math.sin(ang) * rOut);
+      fx.stroke();
+    }
+    fx.restore();
+
+    // 2b. Real Sound->Light Attention Filaments (m1, m2, m3 -> 9 light cells)
+    const attn = m.attnB[mi];
+    if (showAttn) {
+      fx.save();
+      fx.globalCompositeOperation = "lighter";
+      for (let s = 0; s < 3; s++) {
+        const tn = L.toneNodes[s];
+        const col = TONE_HEX[currentM[s]];
+        for (let c = 0; c < 9; c++) {
+          const w = attn[c][s];
+          if (w < 0.025) continue;
+          const cp = L.cellsPx[c];
+          const midX = (tn.x + cp.x) * 0.5 + (s - 1) * L.S * 0.04;
+          const midY = (tn.y + cp.y) * 0.5 + L.S * 0.05;
+          fx.strokeStyle = col;
+          fx.globalAlpha = Math.min(0.62, w * 1.45);
+          fx.lineWidth = 0.8 + w * 7.5;
+          fx.beginPath();
+          fx.moveTo(tn.x, tn.y);
+          fx.quadraticCurveTo(midX, midY, cp.x, cp.y);
+          fx.stroke();
+        }
+      }
+      // Travelling light pulses along attention curves
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.t += dt * pt.speed;
+        if (pt.t > 1.0) { particles.splice(i, 1); continue; }
+        if (pt.t < 0) continue;
+        const tn = L.toneNodes[pt.toneIdx], cp = L.cellsPx[pt.cellIdx];
+        const midX = (tn.x + cp.x) * 0.5 + (pt.toneIdx - 1) * L.S * 0.04;
+        const midY = (tn.y + cp.y) * 0.5 + L.S * 0.05;
+        const u = 1 - pt.t;
+        const px = u*u*tn.x + 2*u*pt.t*midX + pt.t*pt.t*cp.x;
+        const py = u*u*tn.y + 2*u*pt.t*midY + pt.t*pt.t*cp.y;
+        fx.fillStyle = pt.color;
+        fx.globalAlpha = Math.sin(pt.t * Math.PI) * 0.9;
+        fx.beginPath();
+        fx.arc(px, py, 2.2 + pt.weight * 5.0, 0, Math.PI * 2);
+        fx.fill();
+      }
+      fx.restore();
+    }
+
+    // 2c. Subtle target X_t corner brackets + crisp predicted argmax glyph rings on each of the 9 cells
+    fx.save();
+    for (let c = 0; c < 9; c++) {
+      const p = L.cellsPx[c];
+      const rad = L.spacingPx * 0.34;
+      let bv = 0, bp = curProb[c][0];
+      for (let v = 1; v < 4; v++) if (curProb[c][v] > bp) { bp = curProb[c][v]; bv = v; }
+      const targetV = currentX[c];
+      const matched = bv === targetV;
+
+      // Subtle outer reticle showing true world scene X_t color
+      fx.strokeStyle = targetV === 0 ? "rgba(130,160,210,0.16)" : CLS_HEX[targetV];
+      fx.globalAlpha = targetV === 0 ? 0.35 : 0.62;
+      fx.lineWidth = matched ? 1.8 : 2.2;
+      fx.setLineDash(matched ? [] : [4, 4]);
+      fx.beginPath();
+      fx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+      fx.stroke();
+      fx.setLineDash([]);
+    }
+    fx.restore();
+
+    // 2d. 3 Sound Nodes (m1, m2, m3) at bottom of the luminous field
+    fx.save();
+    for (let s = 0; s < 3; s++) {
+      const tn = L.toneNodes[s];
+      const col = TONE_HEX[currentM[s]];
+      const r = L.S * (0.028 + 0.008 * impactPulse);
+      const grd = fx.createRadialGradient(tn.x, tn.y, 1, tn.x, tn.y, r * 2.2);
+      grd.addColorStop(0, col);
+      grd.addColorStop(1, "rgba(0,0,0,0)");
+      fx.fillStyle = grd;
+      fx.beginPath(); fx.arc(tn.x, tn.y, r * 2.2, 0, Math.PI * 2); fx.fill();
+
+      fx.strokeStyle = s === activeSlot ? "#ffffff" : col;
+      fx.lineWidth = s === activeSlot ? 2.4 : 1.6;
+      fx.beginPath(); fx.arc(tn.x, tn.y, r, 0, Math.PI * 2); fx.stroke();
+
+      fx.fillStyle = "#ffffff";
+      fx.font = `600 ${Math.round(L.S * 0.02)}px ui-monospace, monospace`;
+      fx.textAlign = "center"; fx.textBaseline = "middle";
+      fx.fillText(String(currentM[s]), tn.x, tn.y);
+      fx.fillStyle = "rgba(210,230,255,0.68)";
+      fx.font = `${Math.round(L.S * 0.013)}px ui-monospace, monospace`;
+      fx.fillText(`m${s+1}·${NOTES[currentM[s]]}`, tn.x, tn.y + r + L.S * 0.022);
+    }
+    fx.restore();
+
+    // 2e. Live Microphone Luminous Ribbon
+    if (analyser && micBuf) {
+      fx.save();
+      fx.globalCompositeOperation = "lighter";
+      fx.strokeStyle = "rgba(110, 215, 255, 0.85)";
+      fx.lineWidth = 2.4;
+      fx.shadowColor = "#4ea8ff"; fx.shadowBlur = 14;
+      fx.beginPath();
+      const yBase = H * 0.88, amp = L.S * 0.09;
+      for (let i = 0; i < 160; i++) {
+        const px = W * (0.22 + 0.56 * (i / 159));
+        const env = Math.sin((i / 159) * Math.PI);
+        const py = yBase + micBuf[Math.floor(i * micBuf.length / 160)] * amp * env;
+        if (i === 0) fx.moveTo(px, py); else fx.lineTo(px, py);
+      }
+      fx.stroke();
+      fx.restore();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

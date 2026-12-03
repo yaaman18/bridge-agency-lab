@@ -1,0 +1,2 @@
+f462c602e740d19a2b718e2a1fde877d403d654fa41971a7052ec185851b834a  experiments/s94_0_symbol_emergence/predictions.toml
+199998c12b3a6527dded7b67a49aaf60440c1dda2e0481babe4eec9f96b386f6  discussion/specs/S94-0-draft-symbol-emergence.md
