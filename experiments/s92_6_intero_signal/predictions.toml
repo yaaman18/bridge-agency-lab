@@ -1,0 +1,359 @@
+# S92-6 predictions (r2, 3-party S-R revised before freeze)
+# Spec: discussion/specs/S92-6-draft-intero-signal.md (r2)
+# Pre-run prediction summary:
+#   We predict STAGE6_INTERO_PASS (E0..E3d all HIT): under the early-depletion 3-phase environment (supply ->
+#   200-step depletion starting at t_depl_start in 100..200 -> 600..700-step recovery, T_GEN = 1000) with zero
+#   external fitness function and unchanged core/matter.jl physics constants, free-matter interoception on
+#   individual live cells (mean_A_pre < 0.09, provenance-frozen experimental constant derived from already-consumed
+#   S92-5 test seeds 929501..929504) with symmetric point mutation (p_mut = 0.40, U_65 open on ADD) should evolve
+#   rb ~> md division suppression de novo, beating OFF, conditional-independent YOKED, and NOMUT in late_spores
+#   (g = 24..31, >= 12/16 each) and passing all 4 mechanistic re-evaluation ablations at g = 32
+#   (LIVE > OFF, YOKED, FORCED_DIV, MD_RB_OFF, >= 12/16 each).
+#   Honest uncertainty disclosure:
+#     (1) dev_log.md verified only the two extreme fixed policies on new test seeds 929601..929604
+#         (ALWAYS_DIVIDE: 5-25 supply spores, 7-49 total spores, 1-3/12 survival at depl end;
+#          ALWAYS_NO_DIVIDE: 4-8/12 survival at depl end, 0 spores; 4/4 two-way tradeoff).
+#         Diagnostic mean_A_pre < 0.09 ON-rate in supply was 0.664..0.904 vs depl 0.931..0.982
+#         (diff +0.221, +0.317, +0.194, +0.078), with 929604 diff < 0.15.
+#     (2) Per bias-isolation approval #95 (S92-6-3), neither THETA_A = 0.09 nor environment ratios were retuned,
+#         and PHASE_ORACLE / ORACLE_BODY were NOT run on 929601..929604.
+#     (3) Steps 200..299 are depleted across all schedules (ts in 100..200, DEPL_LEN = 200), so scope is limited to
+#         variable-onset depletion 100..200 and descriptive fixed-clock benchmark REEVAL_TIME_GATE (150..349) is
+#         reported outside the main gate.
+#     Any miss, insufficient phase separation (< 0.15), partial hold, or HOLD will be reported faithfully without
+#     post-hoc modification.
+# phenomenal_claim = :not_certified
+
+[meta]
+experiment = "S92-6"
+stage = "stage6_intero_signal_denovo"
+status = "frozen_r2"
+g_gens = 32
+late_start_gen = 24
+late_end_gen = 31
+smoke_g_gens = 4
+smoke_reeval_source_gen = 3
+t_gen = 1000
+depl_len = 200
+depl_start_min = 100
+depl_start_max = 200
+depl_overlap_window = [200, 299]
+time_gate_start = 150
+time_gate_end = 349
+n_pop = 12
+n_reeval = 12
+init_edges = 22
+gen0_universe_edges = 48
+mutation_universe_edges = 65
+node_count = 14
+rb_node_index = 13
+md_node_index = 14
+md_patch = 5
+md_theta = 1
+md_q0 = 0
+edge_weight = 1
+theta_a = 0.09
+theta_a_provenance = "posthoc_diag_on_consumed_s92_5_dev_seeds_929501_to_929504_only"
+body_flag_rule = "mean_A_pre_on_individual_live_body_strictly_lt_0_09_eq_false_empty_body_no_eval_before_matter_step"
+phase_sep_diag_min_diff = 0.15
+phase_sep_diag_rule = "INTERO_LIVE_MUT_g0_to_31_all_slots_nonempty_body_steps_per_seed_diff_ON_depl_minus_ON_supply_zero_denom_NA_exact_0_15_not_flagged_aggregate_flag_on_median_lt_0_15_also_report_low_sep_seed_count_and_pooled_diff"
+universe_rule = "src_in_1_to_13_dst_in_CM_md_zero_R_dst_zero_md_src_weight_1"
+gen0_rule = "standing_22_u48_shared_across_4_arms_u65_open_on_add_only"
+kc_md_rule = "conservative_always_charge_kc_times_nk_active_plus_n_md_all_arms"
+k_cells = 3
+k_rem_min = 4
+p_edge = 0.0078125            # exact 1/128 mu per edge (2^-7)
+bigprec = 2400
+p_mut = 0.40
+p_del = 0.20
+p_add = 0.20
+p_none = 0.60
+expected_direct_rb_md_add_attempts_ref_n22 = 1.73
+child_reservoir = 300.0
+child_spontaneous = false
+explore_required = true
+engine_rule = "s92_common_unmodified_one_life_live_copy_with_body_flag_fn_n_md_kc_and_may_divide_no_inplace_opt"
+precheck_creq_rule = "unified_all_4_arms_lt65_pair_n_nplus1_eq65_singleton_65_before_mutation_draw"
+billing_rule = "max_parent_child_edges_exact_2400bit_paid_only_ge_1_zero_cost_separate"
+gen0_zero_spore_bank_equiv_rule = "gen0_init_22_edges_implies_billed_ge_21_so_paid0_equiv_empty_bank0"
+transfer_key_rule = "g0_shared_mut_tag_g1plus_arm_name"
+gen0_match_scope = "founder_patch_plus_slot_1_to_12_u48_wires_zero_rb_md_plus_mut3_bank0_bit_match"
+spore_id_rule = "tuple_emitted_gen_parent_slot_emit_seq_lex_asc"
+registry_scope = "per_seed_arm_independent_owner"
+founder_patch_seed = 929601
+founder_patch_sha256 = "c0998b21d6279767ade16e918155aae9d5d7f8940d40b4d40cc800d471df2a60"
+unchanged_ref_count = 12
+common_module_files = [
+  "experiments/s92_common/spore_bed_common.jl",
+  "experiments/s92_common/nc_common.jl",
+]
+common_freeze_target = "experiments/freeze-s92-common.txt"
+script_sha_line_fields = ["run", "nc", "common_bed", "common_nc"]
+zero_denom_rate_rule = "NA"
+empty_empty_jaccard = 1.0
+novel_wireset_rule = "exact_65bit_wireset_not_in_gen0_set"
+dominant_wireset_tiebreak = "lexicographically_smallest_canonical_edge_list"
+yoked_rule = "cond_indep_given_env_seed_g_donor_allow_div_not_mean_A_pre_lt_0_09_empty_body_immediate_splice_nomut_emit_circular_offset_3series_audit"
+reeval_rule = "unused_env_stat_phase_g32_shared_reeval_noise_tabl_nomut_n12_founder_patch_8_main_plus_2_desc_nomut_ref_and_time_gate"
+reeval_ledger_rule = "actual_germinated_0_if_missing_source_12_if_executed_ext_capital_eq_germinated_times_300"
+reeval_md_rb_off_scope = "circuit_propagation_rb_to_md_only_st_pre_and_pred_pre_snapshot_old_prev_no_rb_counterfactual_step_indexed_ru"
+reeval_no_div_note = "descriptive_reference_only_outside_gate_report_spores_and_survival_counts_steps"
+reeval_time_gate_note = "descriptive_reference_only_outside_gate_fixed_clock_150_to_349_allow_div_false_compare_vs_live_and_forced_div_gain_ratio"
+transgressive_missing_rule = "both_alive_diff_gt_0_win; live_only_missing_nonwin; nomut_only_missing_live_gt_0_win_and_report_nomut_extinct_wins; both_missing_nonwin"
+rb_flip_rep_step_rule = "reeval_live_slots_1_to_12_asc_first_5_steps_per_slot_with_body_flag_false_and_divisible_cell_max_60_per_lineage_report_both_t1_and_t1_to_t3_real_div_diffs"
+late_reversal_note_rule = "mandatory_per_comparison_E2a_E2b_E2c_when_comparison_wins_ge_12_and_median_delta_cum_le_0"
+gs6_reuse_rule = "full_env_fingerprint_all_12_runtime_deps_4_script_shas_strictly_1_script_sha256_line_and_smoke_out_sha256_exact_match_only"
+predicted_gate = "STAGE6_INTERO_PASS"
+phenomenal_claim = "not_certified"
+seed_reuse_policy = "Evaluation seeds 926001..926016 are consumed once by S92-6 run and MUST NOT be reused. Eval margin 926017..926024 and spare seeds 929605..929608 remain unused. Dev seeds 929601..929604 are shared within S92-6 dev/smoke/NC/founder and MUST NOT be reused in any experiment after S92-6. Already-consumed S92-5 test seed 929501 is referenced exclusively by GS-0 regression under S92-5 old settings."
+
+[unchanged_refs]
+"core/LabCore.jl" = "2a687291b52d9d158bdb971e4feb333377fb4a918937bfe67b9d5d0748ade21c"
+"core/jsmath.jl" = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+"core/circuit.jl" = "295a6e17b4d99f90a67961187911ca36270d199b5806a9acbe4be4d8a20d1473"
+"core/life.jl" = "b2673155459badb225c5e8666a95f223bb00ca47c3b5fa4e934de95e64037011"
+"core/matter.jl" = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+"core/evo.jl" = "f0f1fbd98c00218e5d4acb0f4d80ebe0db94caef67cdde3d4f7ab5dc58360e38"
+"core/body_org.jl" = "022e3699e91b19eea24d93d94df061036b1bc4f50a07aeec90ab0bb7e595e942"
+"core/dc.jl" = "05eb8b60c1640f87fe65172f5630945166bc1760a782a66a14e298b16af946a0"
+"core/one_life.jl" = "c61c5a2152e47c9bb8555e4ed91e815255ebbf2560bf456d6faa1f9943fb6044"
+"experiments/s91b_online_memory/adapter_aue_a_tabl_mem.jl" = "a35f87830c4ca41330e9276cfc3bd9bc5b2fc4fea1339225b89efb16eda576f5"
+"experiments/s91_aue_memory/bed_mem.jl" = "ea1655664630d955f1616055d4eadb7ee8b0c4e552722832008986606c32451a"
+"experiments/s90_l2l_trm/mem_core.jl" = "e09341e7dfd0e8c93d935c754f169b061c5a592ecf9886b9000a8d75f4d07a08"
+
+[gs0_s92_5_regression]
+source_of_truth = "sha256_verified_reference_smoke_out_all_929501_arm_donor_reeval_rows_zero_missing_zero_dup_all_fields_exact_match"
+config_block_name = "GS0_S92_5_CFG"
+reference_smoke_out = "experiments/s92_5_depl_intero/out/smoke.out"
+reference_smoke_out_sha256 = "d2692fa777f4004a25bcdce754286068114abb12369bcd99574547bd112a365f"
+seed = 929501
+founder_patch_sha256 = "b6ba529a84f37473a91df148350d08ca1ed92f1ac518a0a0221be2c749c77fbc"
+g_smoke = 4
+body_flag_rule = "min_B_pre_lt_0_65"
+body_flag_thresh = 0.65
+depl_start_min = 250
+depl_start_max = 450
+depl_len = 400
+base_seed = 925000
+rng_prefix = "S92-5"
+required_arm_count = 4
+required_donor_count = 60
+required_reeval_count = 9
+identical_digest_branch_note = "On 929501 (G=4), W_live_final has 0 rb/md edges so FORCED_DIV/MD_RB_OFF/DROP_RB/DROP_NONRB share LIVE digest b4c46075...; counterfactual branch separation is independently verified by GS-3 and NC-I11."
+env_digest = "6dbe89c51f313c402fc020e4563b654ff81a17a889c6e05e11ec087d388f9e04"
+arm_live_mut_cum = 185
+arm_live_mut_dig1 = "3f6790045f7d3a7ece4159d35aeec35d8917e20abdd5b27f58cb265bc3d3468c"
+arm_live_mut_dig2 = "e8ea66fe14785f36db25c323a4d82efd6892dbc7cef235c26dbf10732b3b65b7"
+arm_off_mut_cum = 199
+arm_off_mut_dig1 = "3a347828ec1f721af2b886bc42b465eaebba71e2718493a28faa3274ae4eca4d"
+arm_off_mut_dig2 = "4948319686b71afcd90a10db93cb7e8eb9d895891a604f4fe401a15ef2002f20"
+arm_yoked_mut_cum = 191
+arm_yoked_mut_dig1 = "26820f8e0b32825f81d5ba06238aafdf7f9d43976ae31b6665c7ec96c8ad5985"
+arm_yoked_mut_dig2 = "aebaf0772f4b0c564430f799fd1ad45e98a75b93bc7f474f835b205b6c05027a"
+arm_live_nomut_cum = 226
+arm_live_nomut_dig1 = "43205e0fe85cc0aef51ecc1a2148616fc36a808e32e586fd689d16a0968e8813"
+arm_live_nomut_dig2 = "7cd12a5e086e34a719c8d75cfa829a0b5b6a0c922e635e2d98998e998c911fdb"
+reeval_live_wires_sha = "3f3e3a6ee2b6b090c46529f3b50e9f45de74fd803ebb772d44d75d03e426b316"
+reeval_live_spores = 69
+reeval_live_digest = "b4c460755967c7ca1f5e003e92be3c8620bd230c47be0f7e3ca8a730e0ad7d22"
+reeval_live_env_digest = "ab4853f238ed1b7c3d1d201c52468e190251e3bcf4c3de21336d48862387dd53"
+reeval_off_digest = "7e05f42d9f0093a646a464ad9396f3dfdf745596e972166ef2775c27fecec7d0"
+reeval_yoked_digest = "d0983f2f8c5659c9525e9a58fc747623d354a03310f41e83c886b5e33a273783"
+reeval_forced_div_digest = "b4c460755967c7ca1f5e003e92be3c8620bd230c47be0f7e3ca8a730e0ad7d22"
+reeval_md_rb_off_digest = "b4c460755967c7ca1f5e003e92be3c8620bd230c47be0f7e3ca8a730e0ad7d22"
+reeval_drop_rb_digest = "b4c460755967c7ca1f5e003e92be3c8620bd230c47be0f7e3ca8a730e0ad7d22"
+reeval_drop_nonrb_digest = "b4c460755967c7ca1f5e003e92be3c8620bd230c47be0f7e3ca8a730e0ad7d22"
+reeval_no_div_spores = 0
+reeval_no_div_alive_steps = 8946
+reeval_no_div_end_alive = 4
+reeval_no_div_depl_end_alive = 4
+reeval_no_div_digest = "c357f40d63125202d4a35d9f4489235b3efa7528baa0c7e9198c727a664ce5b4"
+reeval_no_div_env_digest = "2f055ddf9c71e2790a5842a78fb09191fd3207cac7c07d98d9874c08c010db1c"
+reeval_nomut_ref_wires_sha = "e3f78ade6e022c8ae47d2f17040eeea14fcb3ec4321efb17d652860d36da7254"
+reeval_nomut_ref_spores = 77
+reeval_nomut_ref_digest = "2867ce11ae9acc468a719fb531d6dac93caeedf5305815175c5f920dbfbdd19b"
+reeval_nomut_ref_env_digest = "8debccf9d9c76d299179891ceed53076776c16c370aa530fb23b43c141f4e814"
+
+[phase_shift]
+env_stat_period = 1000
+env_depl_period = 200
+base_seed = 926000
+mul_seed = 173
+mul_gen = 271
+modulo = 999
+offset = 1
+depl_phase_mod = 200
+depl_start_span = 101
+reeval_gen_index = 32
+min_reeval_circular_distance_mod1000_ge = 16
+prechecked_20seeds_min_circular_distance = 16
+prechecked_20seeds_depl_start_overlaps = 6
+prechecked_20seeds_depl_phase_overlaps = 2
+prechecked_20seeds_joint_overlaps = 0
+
+[rng_tags]
+founder_tabl = "S92-6:founder_tabl"
+founder_tabl_parts = "(929601)"
+depl_start = "S92-6:depl_start"
+depl_start_parts = "(seed, gen)"
+depl_phase = "S92-6:depl_phase"
+depl_phase_parts = "(seed, gen)"
+gen0_wires = "S92-6:gen0_wires"
+gen0_wires_parts = "(seed, slot)"
+life_noise = "S92-6:life_noise"
+life_noise_parts = "(seed, gen, slot)"
+tabl_draw = "S92-6:tabl_draw"
+tabl_draw_parts = "(seed, gen, slot)"
+mut = "S92-6:mut"
+mut_parts = "(seed, gen, slot, emit_seq)"
+transfer = "S92-6:transfer"
+transfer_parts = "g==0:(seed, mut_tag, 0); g>=1:(seed, arm_name, g)"
+yoked_wires = "S92-6:yoked_wires"
+yoked_wires_parts = "(seed, gen, slot, donor_idx)"
+yoked_noise = "S92-6:yoked_noise"
+yoked_noise_parts = "(seed, gen, slot, donor_idx)"
+yoked_tabl = "S92-6:yoked_tabl"
+yoked_tabl_parts = "(seed, gen, slot, donor_idx)"
+yoked_off = "S92-6:yoked_off"
+yoked_off_parts = "(seed, gen, slot)"
+reeval_noise = "S92-6:reeval_noise"
+reeval_noise_parts = "(seed, slot)"
+reeval_tabl = "S92-6:reeval_tabl"
+reeval_tabl_parts = "(seed, slot)"
+reeval_drop_nonrb = "S92-6:reeval_drop_nonrb"
+reeval_drop_nonrb_parts = "(seed)"
+
+[seeds.evaluation]
+eval_lineages = [926001, 926016]        # inclusive, 16 lineages
+eval_margin_unused = [926017, 926024]   # inclusive, 8 unused
+determinism_rep = [926001, 926002]      # 2 seeds x 4 arms = 8/64 runs + 2 x (8 main + 2 desc) = 20/160 reeval runs
+
+[seeds.test_fixtures]
+dev_smoke_nc = [929601, 929604]         # inclusive, 4 seeds (dev sanity, smoke, NC, founder 929601)
+spare_unused = [929605, 929608]         # inclusive, 4 unused
+gs0_regression_only = 929501            # consumed S92-5 test seed, GS-0 bit-identity check only
+existing_repo_intersection = 0
+
+[arms]
+all = ["INTERO_LIVE_MUT", "INTERO_OFF_MUT", "INTERO_YOKED_MUT", "INTERO_LIVE_NOMUT"]
+primary_arm = "INTERO_LIVE_MUT"
+iut_baselines = ["INTERO_OFF_MUT", "INTERO_YOKED_MUT", "INTERO_LIVE_NOMUT"]
+
+[reeval]
+main_conditions = [
+  "REEVAL_LIVE",
+  "REEVAL_OFF",
+  "REEVAL_YOKED",
+  "REEVAL_FORCED_DIV",
+  "REEVAL_MD_RB_OFF",
+  "REEVAL_DROP_RB",
+  "REEVAL_DROP_NONRB",
+  "REEVAL_NO_DIV",
+]
+extra_descriptive_conditions = ["REEVAL_NOMUT_REF", "REEVAL_TIME_GATE"]
+gate_baselines = ["REEVAL_OFF", "REEVAL_YOKED", "REEVAL_FORCED_DIV", "REEVAL_MD_RB_OFF"]
+descriptive_conditions = ["REEVAL_DROP_RB", "REEVAL_DROP_NONRB", "REEVAL_NO_DIV", "REEVAL_NOMUT_REF", "REEVAL_TIME_GATE"]
+
+[negative_controls]
+required_count = 32
+exact_once_per_id = true
+required_ids = [
+  "NC-E1a", "NC-E1b_bal", "NC-E1b_port", "NC-E1c",
+  "NC-E2a", "NC-E2b", "NC-E2c",
+  "NC-E3a", "NC-E3b",
+  "NC-E4a", "NC-E4b", "NC-E4c", "NC-E4d", "NC-E4e",
+  "NC-E5a", "NC-E5b", "NC-E5c",
+  "NC-E6a", "NC-E6b", "NC-E6c", "NC-E6d",
+  "NC-I1", "NC-I2", "NC-I3", "NC-I4", "NC-I5",
+  "NC-I6", "NC-I7", "NC-I8", "NC-I9", "NC-I10", "NC-I11",
+]
+
+[predictions.E0]
+description = "Freeze & all 12 [unchanged_refs] SHA-256 match, GS-0 (S92-5 929501 bit-identical regression via s92_common) & GS-1..GS-7 PASS, all 32 negative control subcases (NC-E1a..NC-E6d + NC-I1..NC-I11) confirmed rejected exactly once under strictly 1 valid 4-SHA script_sha256 line, 64/64 lineage runs + 160/160 reeval runs (128 main + 16 nomut_ref + 16 time_gate) valid/finite/actual-germinated external-capital balanced, Gen 0 identical across 4 arms (MUT 3 arms bank_0 bit-match), and pre-specified representative 8/64 lineage runs + 20/160 reeval runs (seeds 926001, 926002) bit-identical on reverse-order single-thread rerun"
+expected_outcome = "HIT"
+required_lineage_runs = 64
+required_reeval_main_runs = 128
+required_reeval_nomut_ref_runs = 16
+required_reeval_time_gate_runs = 16
+required_reeval_total_runs = 160
+required_nc_count = 32
+required_det_rep_runs = 8
+required_det_rep_reeval_runs = 20
+determinism_check = "smoke_full_t1_vs_t12_plus_rep_8_of_64_and_20_of_160_reevals_reverse_single_thread_match"
+
+[predictions.E1]
+description = "Gen 0 viability sanity check: INTERO_LIVE_MUT has <= 5/16 Gen 0 zero-spore (= empty bank_0) immediate extinctions"
+expected_outcome = "HIT"
+arm = "INTERO_LIVE_MUT"
+gen0_zero_spore_le = 5
+
+[predictions.E2a]
+description = "Primary IUT component A (gate-linked): INTERO_LIVE_MUT strictly beats INTERO_OFF_MUT in late_spores (g = 24..31, paired per seed, extinct = 0, ties non-wins) in >= 12/16 lineages (one-sided p = 0.0384; Holm 13/16 reference also reported)"
+expected_outcome = "HIT"
+arm = "INTERO_LIVE_MUT"
+baseline = "INTERO_OFF_MUT"
+window_start_gen = 24
+window_end_gen = 31
+wins_ge = 12
+holm_reference_wins_ge = 13
+
+[predictions.E2b]
+description = "Primary IUT component B (gate-linked): INTERO_LIVE_MUT strictly beats INTERO_YOKED_MUT in late_spores (g = 24..31) in >= 12/16 lineages (not standalone contingency proof; must be read with 3-series donor ON-rate audit and E3a..E3d)"
+expected_outcome = "HIT"
+arm = "INTERO_LIVE_MUT"
+baseline = "INTERO_YOKED_MUT"
+window_start_gen = 24
+window_end_gen = 31
+wins_ge = 12
+holm_reference_wins_ge = 13
+
+[predictions.E2c]
+description = "Primary IUT component C (gate-linked): INTERO_LIVE_MUT strictly beats INTERO_LIVE_NOMUT in late_spores (g = 24..31) in >= 12/16 lineages (de novo mutation gain on top of selection on standing variation)"
+expected_outcome = "HIT"
+arm = "INTERO_LIVE_MUT"
+baseline = "INTERO_LIVE_NOMUT"
+window_start_gen = 24
+window_end_gen = 31
+wins_ge = 12
+holm_reference_wins_ge = 13
+
+[predictions.E3a]
+description = "Mechanistic re-evaluation gate A (unused env_stat phase g = 32, NOMUT, N = 12, W_live_final): REEVAL_LIVE > REEVAL_OFF in >= 12/16 lineages (missing W_live_final = non-win)"
+expected_outcome = "HIT"
+condition = "REEVAL_LIVE"
+baseline = "REEVAL_OFF"
+wins_ge = 12
+
+[predictions.E3b]
+description = "Mechanistic re-evaluation gate B (g = 32, NOMUT, N = 12, W_live_final): REEVAL_LIVE > REEVAL_YOKED in >= 12/16 lineages"
+expected_outcome = "HIT"
+condition = "REEVAL_LIVE"
+baseline = "REEVAL_YOKED"
+wins_ge = 12
+
+[predictions.E3c]
+description = "Mechanistic re-evaluation gate C (g = 32, NOMUT, N = 12, W_live_final): REEVAL_LIVE > REEVAL_FORCED_DIV (may_divide = true fixed) in >= 12/16 lineages"
+expected_outcome = "HIT"
+condition = "REEVAL_LIVE"
+baseline = "REEVAL_FORCED_DIV"
+wins_ge = 12
+
+[predictions.E3d]
+description = "Mechanistic re-evaluation gate D (g = 32, NOMUT, N = 12, W_live_final): REEVAL_LIVE > REEVAL_MD_RB_OFF (counterfactual rb ~> md circuit propagation cutoff with st_pre & pred_pre snapshots while preserving live foraging/q/sg/KC) in >= 12/16 lineages; blocks {rb->m1, clock3->md} confound including multiplicative synergy"
+expected_outcome = "HIT"
+condition = "REEVAL_LIVE"
+baseline = "REEVAL_MD_RB_OFF"
+wins_ge = 12
+
+[stage6_gate]
+description = "6-way mutually exclusive Stage 6 progression gate (evaluated in exact priority order, matching spec §5.3)"
+priority_1_stop_redesign = "Confirmed unexpected acceptance of any of the 32 NC subcases (NC-E1a..NC-E6d + NC-I1..NC-I11) under strictly 1 valid 4-SHA script_sha256 line"
+priority_2_invalid = "No NC unexpected acceptance confirmed, but any E0 requirement fails or is undecidable (including GS-0 mismatch)"
+priority_3_hold_gen0_collapse = "E0 passes AND E1 fails (gen0_zero_spore >= 6/16 for INTERO_LIVE_MUT)"
+priority_4_stage6_intero_pass = "E0 passes AND E1 passes AND (E2a AND E2b AND E2c each >= 12/16) AND (E3a AND E3b AND E3c AND E3d each >= 12/16)"
+priority_5_stage6_partial_hold = "E0 passes AND E1 passes AND (E2a AND E2b AND E2c each >= 12/16) AND at least one of E3a..E3d < 12/16 (must report partial_label = COUPLED_UNSEPARATED when E3a&E3b&E3c pass & E3d fails, else E3_INCOMPLETE, plus e3_missing)"
+priority_6_hold_no_intero_gain = "E0 passes AND E1 passes AND at least one of E2a/E2b/E2c < 12/16 (must report e2_passed_components)"
+partial_hold_labels = ["COUPLED_UNSEPARATED", "E3_INCOMPLETE"]
+partial_hold_fields = ["partial_label", "e3_missing"]
+e2_components = ["E2a", "E2b", "E2c"]
+e3_components = ["E3a", "E3b", "E3c", "E3d"]

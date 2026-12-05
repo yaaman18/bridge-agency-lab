@@ -877,3 +877,27 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - **`S92-4-5`**: 評価種子 `924001..924024`（消費後再利用禁止）、S92-4 内 dev 種子 `929401..929404`（予備 `929405..929408` 未使用；S92-4 完了後は再利用禁止）。絶対非変更境界および `phenomenal_claim = :not_certified` 固定。
 - 元に戻す方法: `experiments/s92_4_longterm_denovo/`・`discussion/specs/S92-4-*`・`experiments/freeze-s92-4.txt`・本項を戻す（既存凍結資産へ影響なし）。
 - ユーザー: 承認済み（2026-12-03）。commit はしていない。
+
+## #94 `main` 純粋進化ライン S92-5（段階 5：枯渇ストレス下での de novo 進化 × 内受容結線［軸 1 × 軸 2］、`D-S92-5-DEPL-INTERO-DENOVO.md` r2、承認票 `S92-5-1`〜`S92-5-5`）（2026-12-04、ユーザー「承認する」）
+- 種別: `main` ブランチにおける新規隔離実験系（`experiments/s92_5_depl_intero/`）の枯渇 3 相環境・14 ノード `rb`/`md` 配線空間 `U_65`・保守的 `KC` 課金・条件付き独立 `YOKED`・IUT 全成立＋4 機構アブレーション（`REEVAL_MD_RB_OFF` 含む）ゲート・32 NC・新規種子区画の承認（`~/bridge-protocol/`・`core/`・`rust/`・`formal/`・過去凍結物・過去実験ディレクトリ・未使用主列種子は一切非変更）。
+- 経緯: S92-4 完了（`cf7d587`）後、軸 1（内受容・分裂制御）と軸 2（非パラメーター構造胞子多世代進化）を統合する次段設計書 `D-S92-5-DEPL-INTERO-DENOVO.md` を起草し、3 者並列 D-round 3 往復（Round 1 `.claude-turns/20261203-225532-medium.json` / `.codex-turns/20261203-225530-medium.jsonl` → Round 2 `20261204-061342-low`［`codex-lab` P4 `BLOCK` 検出］ → Round 3 `20261204-061817-low` / `20261204-061816-low`、両者 `ALL ACCEPT`・`BLOCK 0`）で r2 を確定 → ユーザー承認票 `S92-5-1`〜`S92-5-5` 全承認。
+- 決めたこと:
+  - **`S92-5-1`**: `G = 32`・`T_GEN = 1000`・`N_POP = 12`・`16` 評価系統（`925001..925016`）× 4 腕（`INTERO_LIVE_MUT`, `INTERO_OFF_MUT`, `INTERO_YOKED_MUT`, `INTERO_LIVE_NOMUT`）＝ 64 系統ラン、S92-3/S92-4 同一 `p_mut = 0.40`（`DEL 0.20 / ADD 0.20`）・無改変 `_live` コピー。
+  - **`S92-5-2`**: 既存 `env_stat`＋`env_depl` の世代内 3 相切替（`t_depl_start(seed, g) ∈ 250..450`、枯渇 400 歩、区間内位相明示・全腕共有）。承認後・凍結前にテスト種子 `929501..929504` のみで `ALWAYS_DIVIDE` vs `ALWAYS_NO_DIVIDE` の基礎物理トレードオフ（供給期有償胞子数 vs 枯渇最終歩終了時点の生存個体数：同一種子両成立 `0/4` または `ALWAYS_DIVIDE` Gen 0 即絶滅 `>= 2/4` で中止）を事前 SHA 記録つき 1 回限り確認（`ORACLE_BODY` 非実行・同種子比率調整禁止）。
+  - **`S92-5-3`**: `body_flag = (min_B_pre < 0.65)`（B-1 固定）、Gen 0 全腕共通 `U_48` 一様 22 辺、変異 `ADD` のみ `U_65` 開放、`md` 入辺は `q0 = 0` のまま毎歩維持費 `nk` へ `n_md` 常時加算＋胞子 `P_EDGE` 課金、`INTERO_YOKED_MUT` は共有環境 `(seed, g)` 下の条件付き独立ドナー列（`ORACLE_BODY` 生存断片連結＋一様循環オフセット；循環前後区間別 ON 率監査必須）。
+  - **`S92-5-4`**: `E0`・`E1` 通過のうえ、IUT 全成立 `E2a ∧ E2b ∧ E2c`（各 `>= 12/16` 勝、Holm `13/16` 参考併記）＋独立再評価 4 機構関門 **`E3a ∧ E3b ∧ E3c ∧ E3d`**（`LIVE > OFF`, `LIVE > YOKED`, `LIVE > FORCED_DIV`, **`LIVE > MD_RB_OFF`** 各 `>= 12/16` 勝）全成立で `STAGE5_INTERO_PASS`（`E3d` 未達時は `STAGE5_PARTIAL_HOLD [COUPLED_UNSEPARATED]` として `rb ⇝ md` 回路伝播経路経由の利得は主張しない）。固定分裂禁止参照は独立再評価 `REEVAL_NO_DIV` へ一本化。32 NC（既存 21 ＋ `NC-I1..NC-I11`）＋ `GS-1..GS-7` ＋ 代表 `8/64` 系統＆`16/128` 再評価の単スレッド逆順決定性。
+  - **`S92-5-5`**: 評価種子 `925001..925016`・dev 種子 `929501..929504`（予備 `929505..929508`・評価余白 `925017..925024` 未使用、衝突 0・消費後再利用禁止）。絶対非変更境界および `phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/s92_5_depl_intero/`・`discussion/specs/S92-5-*`・`experiments/freeze-s92-5.txt`・本項を戻す（既存凍結資産へ影響なし）。
+- ユーザー: 承認済み（2026-12-04）。commit はしていない。
+
+## #95 `main` 純粋進化ライン S92-6（段階 6：自由物質内受容 `mean_A_pre < 0.09` × 早期枯渇 3 相環境での de novo 内受容進化 ＋ `experiments/s92_common/` 共通土台モジュール化、`D-S92-6-INTERO-SIGNAL.md` r1、承認票 `S92-6-1`〜`S92-6-5`）（2026-12-04、ユーザー「本番まで一気にやっちゃって」）
+- 種別: `main` ブランチにおける新規隔離実験系（`experiments/s92_6_intero_signal/`）および共通土台凍結モジュール（`experiments/s92_common/`）の仕様・内受容信号・環境スケジュール・回帰関門・新規種子区画の承認（`~/bridge-protocol/`・`core/`・`rust/`・`formal/`・過去凍結物・過去実験ディレクトリ・未使用主列種子は一切非変更）。
+- 経緯: S92-5 完了（`HOLD_NO_INTERO_GAIN`）後、`core/matter.jl` 精読および既消費 S92-5 テスト種子 `929501..929504` のみの事後診断を経て `D-S92-6-INTERO-SIGNAL.md` を起草、3 者並列 D-round 2 往復（Round 1 `20261204-214323-medium` / `214321-medium` → Round 2 `20261204-215012-low` / `215011-low`、両者 `ALL ACCEPT`・`BLOCK 0`）で r1 確定 → ユーザー全承認＋本番まで一括実行指示。
+- 決めたこと:
+  - **`S92-6-1`**: `16` 評価系統（`926001..926016`）× 4 腕＝64 系統ラン、`G = 32, T_GEN = 1000, N_POP = 12, p_mut = 0.40, U_65`, 保守的 `KC`, IUT `E2a..E2c`（各 `>= 12/16`）＋4 機構関門 `E3a..E3d`（`REEVAL_MD_RB_OFF` 含む、各 `>= 12/16`）全成立で `STAGE6_INTERO_PASS`、32 NC＋`GS-0..GS-7`＋代表決定性（`8/64` 系統＋`20/160` 再評価）。
+  - **`S92-6-2`**: `core/matter.jl` 無変更、個体生細胞集合 `body` 上のみの `mean_A_pre < 0.09`（等号 `false`, `body = ∅` 非評価、既消費 `929501..929504` 由来実験定数として凍結、`YOKED` ドナー同式統一）。新評価種子で相別 ON 率差 `< 0.15` なら分離不足明記。
+  - **`S92-6-3`**: 既存 `env_stat`＋`env_depl` で `t_depl_start ∈ 100..200, depl = 200, recovery = 600..700`（重複枯渇窓 `200..299` 明示・射程限定、主ゲート外に `REEVAL_TIME_GATE` 併記）。承認後・凍結前に新規テスト種子 `929601..929604` のみで固定 2 方策（`ALWAYS_DIVIDE` vs `ALWAYS_NO_DIVIDE`）の 1 回限り健全性確認を実施。
+  - **`S92-6-4`**: `experiments/s92_common/{spore_bed_common.jl, nc_common.jl}` 切り出し＋4 段階凍結・ビット一致回帰関門 `GS-0`（既存 21 NC 全拒否＋種子 `929501`・S92-5 旧条件で無変更 `s92_5_run.jl` `smoke.out` ダイジェスト 100% ビット一致）、I-R 通過後 SHA を `freeze-s92-common.txt` 凍結し `S92-7` 以降の `[unchanged_refs]` へ組み込む。
+  - **`S92-6-5`**: 評価 `926001..926016`・dev `929601..929604`（評価余白 `926017..926024`・予備 `929605..929608` 未使用、衝突 0・消費後再利用禁止）。絶対非変更境界・`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/s92_6_intero_signal/`・`experiments/s92_common/`・`discussion/specs/S92-6-*`・`experiments/freeze-s92-6.txt`・`experiments/freeze-s92-common.txt`・本項を戻す（既存凍結資産へ影響なし）。
+- ユーザー: 承認済み（2026-12-04）。commit はしていない。
