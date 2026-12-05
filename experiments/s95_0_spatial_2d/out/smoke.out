@@ -1,0 +1,58 @@
+== S95-0 smoke (synthetic seed 959999, G = 4, re-evaluation g = 4 from bank_3), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 freeze-s95-0 2/2 OK, freeze-s95-0-dev 5/5 OK, [unchanged_refs] 9/9 OK, neg_controls.out ALL_18_NC_PASS with matching script_sha256
+main run (threaded) 11.3 s
+GS-1 settlements 19453 all 2400-bit verified; legal zero-edge (n=0, charged=0) 0, illegal nonzero-edge zero charge 0, illegal charge on 0 edges 0 (classifier both classes: true); worlds 360, max per-world conservation error 4.279e-10 (< 1e-9); external capital ledger 360 worlds exact: true (sum 720465.804979); KC audit violations 0; input audit violations 0 -> PASS
+GS-2 5 arms x G=4 and 10 re-evaluations at g=4 valid/finite: true; probe REEVAL_LIVE n_unique 2283 flip_rate 0.000 delta_dir 0.000 (cause if < 100: -); REEVAL_REF14_LIVE n_unique 1488 flip_rate 0.000 delta_dir 0.000 (cause if < 100: -) -> PASS
+GS-3 Gen 0 (seed 959999, 12 slots): 5 arms identical up to the first cut (first cut steps 21,21,21,21,21,21,21,21,21,21,21,21): true; signed 3 arms all 1000-step world digests identical: true; bank_0 (154 spores, owner excluded) identical: true
+GS-4 single-thread reverse order (arms, slots, conditions reversed; 38.7 s): 15/15 digests bit-identical (5 lineages + 10 re-evaluations), donors identical: true -> PASS
+GS-5 YOKED-2D donor audit:
+  donor (959999, g  0): restarts 5  ON E/W/S/N 0.103 0.459 0.033 0.929  runlen 8.6 41.7 16.5 154.8  seg-ON(E) 0.02 0.08 0.00 0.31
+    slot 1 shift 286: shifted-stream seg-ON(E) 0.05 0.03 0.28 0.05
+  donor (959999, g  1): restarts 1  ON E/W/S/N 0.548 0.089 0.384 0.437  runlen 17.7 3.9 25.6 87.4  seg-ON(E) 0.23 0.05 0.91 1.00
+    slot 1 shift 430: shifted-stream seg-ON(E) 0.63 1.00 0.41 0.15
+  donor (959999, g  4): restarts 0  ON E/W/S/N 0.175 0.519 0.090 0.713  runlen 3.6 11.8 15.0 47.5  seg-ON(E) 0.36 0.11 0.03 0.19
+    slot 1 shift 259: shifted-stream seg-ON(E) 0.10 0.03 0.19 0.38
+  REEVAL_LIVE own vision (959999, 9891 living heads): ON E/W/S/N 0.137 0.771 0.236 0.696
+  shifts: 60 slots, min 257 max 731 (range [250, 750]: true)
+  residual corr(shifted donor, donor) mean|r| 0.1453 over 240 streams; corr(yoked input, own vision) mean|r| 0.1697 over 179
+GS-5 -> PASS
+== smoke diagnostics (seed 959999 is synthetic; no gate is judged on it)
+== lineages (bank sizes per generation; final generation: mean edges, vision-edge / ctl_retract possession, track, steps, s_intero=1)
+959999 SPATIAL_LIVE_MUT   banks [154 1116 792 1579]  edges 4.25  vis-edge 0.58  retract 0.25  track 0.418  steps 1000  intero1 0.198
+959999 SPATIAL_OFF_MUT    banks [154 1096 660 1320]  edges 3.75  vis-edge 0.08  retract 0.00  track 0.372  steps 1000  intero1 0.274
+959999 SPATIAL_YOKED_MUT  banks [154 1096 660 1320]  edges 3.75  vis-edge 0.08  retract 0.00  track 0.372  steps 1000  intero1 0.274
+959999 SPATIAL_LIVE_NOMUT banks [84 1016 812 1559]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.348  steps 1000  intero1 0.307
+959999 SPATIAL_REF14_MUT  banks [154 1096 660 1320]  edges 3.75  vis-edge 0.08  retract 0.00  track 0.372  steps 1000  intero1 0.274
+== re-evaluation (score = spores paid by up to 12 individuals; track; living steps; probe n / flip_rate / delta_dir)
+959999 REEVAL_LIVE            n_ind 12  score  294  track 0.060  steps   9891  probe n 2283 flip 0.000 delta 0.000
+959999 REEVAL_OFF             n_ind 12  score  287  track 0.060  steps   9699
+959999 REEVAL_YOKED_2D        n_ind 12  score  292  track 0.051  steps   9823
+959999 REEVAL_NOCTL           n_ind 12  score  287  track 0.052  steps   8691  [diagnostic only]
+959999 EVOLVED_OFF            n_ind 12  score  255  track 0.039  steps   8968
+959999 EVOLVED_YOKED          n_ind 12  score  258  track 0.044  steps   8690
+959999 EVOLVED_NOMUT          n_ind 12  score  291  track 0.045  steps   9114  [diagnostic only]
+959999 REEVAL_REF14_LIVE      n_ind 12  score  229  track 0.052  steps   7432  probe n 1488 flip 0.000 delta 0.000
+959999 REEVAL_REF14_OFF       n_ind 12  score  229  track 0.052  steps   7432
+959999 REEVAL_REF14_YOKED_2D  n_ind 12  score  229  track 0.052  steps   7432
+== representative acquired circuits (seed 959999, final bank, most frequent child circuits)
+  SPATIAL_LIVE_MUT: 1579 spores, 291 distinct circuits
+    x338  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x173  [5 edges] s_S->ctl_retract(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x150  [4 edges] s_S->ctl_N(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+)
+  SPATIAL_OFF_MUT: 1320 spores, 202 distinct circuits
+    x403  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x186  [3 edges] b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x121  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  SPATIAL_YOKED_MUT: 1320 spores, 202 distinct circuits
+    x403  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x186  [3 edges] b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x121  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  SPATIAL_LIVE_NOMUT: 1559 spores, 1 distinct circuits
+    x1559  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  SPATIAL_REF14_MUT: 1320 spores, 166 distinct circuits
+    x404  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x186  [3 edges] b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x121  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+smoke = GS-0 PASS, GS-1 PASS, GS-2 PASS, GS-3 PASS, GS-4 PASS, GS-5 PASS
+verdict = SMOKE_PASS

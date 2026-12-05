@@ -1,0 +1,318 @@
+== S95-0 run (evaluation seeds 950001..950016, G = 32, re-evaluation g = 32 from bank_31), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 freeze-s95-0 2/2 OK, freeze-s95-0-dev 5/5 OK, [unchanged_refs] 9/9 OK, neg_controls.out ALL_18_NC_PASS with matching script_sha256
+GS-0 smoke.fingerprint matches (scripts, freeze files, smoke.out, GS-0..GS-5 PASS)
+start record out/s95_0.run.lock created (exclusive)
+main run (threaded) 488.8 s
+E0 settlements 1551064 (legal zero-edge 210, illegal zero charge 0), worlds 32640, max per-world conservation error 6.671e-10, ledger exact true (32640 worlds), KC/input audit violations 0/0
+determinism (single thread, reversed; 430.3 s): lineages 10/10, re-evaluations 20/20 bit-identical
+E1 SPATIAL_LIVE_MUT Gen 0 empty banks: 0/16 (collapse at >= 4)
+scores REEVAL_LIVE [109, 295, 180, 515, 1074, 531, 74, 409, 279, 1044, 99, 451, 126, 1377, 109, 343]
+scores REEVAL_OFF             [109, 397, 128, 530, 1089, 735, 74, 500, 266, 1043, 99, 451, 156, 1291, 109, 340]
+scores REEVAL_YOKED_2D        [108, 131, 125, 619, 1117, 584, 74, 452, 279, 970, 97, 451, 140, 1359, 109, 407]
+scores REEVAL_NOCTL           [140, 735, 1314, 641, 1045, 863, 136, 587, 867, 1180, 134, 795, 275, 1546, 128, 784]
+scores EVOLVED_OFF            [103, 253, 649, 373, 660, 385, 117, 521, 335, 968, 94, 508, 133, 1497, 92, 531]
+scores EVOLVED_YOKED          [100, 105, 586, 610, 469, 586, 107, 499, 412, 986, 129, 274, 65, 804, 118, 310]
+scores EVOLVED_NOMUT          [163, 647, 994, 728, 1035, 739, 134, 569, 653, 1157, 130, 838, 246, 1540, 134, 582]
+scores REEVAL_REF14_LIVE      [123, 321, 411, 485, 761, 668, 108, 596, 386, 1027, 126, 775, 184, 1590, 100, 446]
+scores REEVAL_REF14_OFF       [119, 316, 424, 485, 738, 666, 109, 555, 389, 987, 127, 345, 175, 1589, 100, 446]
+scores REEVAL_REF14_YOKED_2D  [111, 361, 243, 485, 742, 671, 104, 615, 386, 999, 126, 393, 185, 1681, 100, 446]
+E2a REEVAL_LIVE > REEVAL_OFF       wins  5/16  median_diff +0.00  p 0.856445  -> FAIL
+E2b REEVAL_LIVE > REEVAL_YOKED_2D  wins  6/16  median_diff +0.00  p 0.567139  -> FAIL
+E2c probe: valid lineages 16/16, passing 0/16 -> FAIL
+    950001 n_unique  2946 flip_rate 0.000 delta_dir +0.000
+    950002 n_unique  2288 flip_rate 0.651 delta_dir +0.000
+    950003 n_unique  5312 flip_rate 0.063 delta_dir +0.063
+    950004 n_unique  4171 flip_rate 0.474 delta_dir +0.000
+    950005 n_unique  3387 flip_rate 0.071 delta_dir +0.000
+    950006 n_unique  2494 flip_rate 0.250 delta_dir +0.000
+    950007 n_unique  3146 flip_rate 0.000 delta_dir +0.000
+    950008 n_unique  3120 flip_rate 0.118 delta_dir -0.077
+    950009 n_unique  2071 flip_rate 0.079 delta_dir +0.000
+    950010 n_unique  6422 flip_rate 0.003 delta_dir +0.000
+    950011 n_unique  2669 flip_rate 0.000 delta_dir +0.000
+    950012 n_unique  2136 flip_rate 0.000 delta_dir +0.000
+    950013 n_unique  2316 flip_rate 0.800 delta_dir -0.459
+    950014 n_unique  5954 flip_rate 0.223 delta_dir +0.000
+    950015 n_unique  3294 flip_rate 0.000 delta_dir +0.000
+    950016 n_unique  5676 flip_rate 0.036 delta_dir +0.000
+E3a REEVAL_LIVE > EVOLVED_OFF      wins  8/16  median_diff -1.00  p 0.647141  -> FAIL
+E3b REEVAL_LIVE > EVOLVED_YOKED    wins  8/16  median_diff +0.00  p 0.329620  -> FAIL
+R2a REEVAL_REF14_LIVE > REEVAL_REF14_OFF       wins  9/16  median_diff +1.50  p 0.028198  -> FAIL
+R2b REEVAL_REF14_LIVE > REEVAL_REF14_YOKED_2D  wins  6/16  median_diff +0.00  p 0.267090  -> FAIL
+R2c REF14 probe: valid lineages 16/16, passing 1/16 -> FAIL
+E_EXPR REEVAL_LIVE > REEVAL_REF14_LIVE  wins  4/16  median_diff -46.00  p 0.989304  -> FAIL
+E_EXPR = REF14_R2_FAIL
+E_EXPR pair test REEVAL_LIVE > REEVAL_REF14_LIVE (recorded apart from E_EXPR) = FAIL
+GS-5 / YOKED-2D audit:
+  donor (950001, g  0): restarts 5  ON E/W/S/N 0.579 0.239 0.089 0.623  runlen 26.3 12.6 5.9 19.5  seg-ON(E) 0.36 0.96 0.96 0.02
+    slot 1 shift 374: shifted-stream seg-ON(E) 1.00 0.47 0.18 0.67
+  donor (950001, g  1): restarts 0  ON E/W/S/N 0.808 0.235 0.043 0.603  runlen 44.9 13.1 7.2 24.1  seg-ON(E) 0.36 0.96 1.00 0.90
+    slot 1 shift 733: shifted-stream seg-ON(E) 0.97 0.32 0.94 1.00
+  donor (950001, g 32): restarts 3  ON E/W/S/N 0.329 0.414 0.005 0.889  runlen 32.9 34.5 5.0 177.8  seg-ON(E) 0.02 0.10 0.73 0.46
+    slot 1 shift 265: shifted-stream seg-ON(E) 0.07 0.79 0.40 0.05
+  REEVAL_LIVE own vision (950001, 4656 living heads): ON E/W/S/N 0.133 0.204 0.028 0.997
+  shifts: 6336 slots, min 250 max 750 (range [250, 750]: true)
+  residual corr(shifted donor, donor) mean|r| 0.1768 over 24756 streams; corr(yoked input, own vision) mean|r| 0.1788 over 3049
+== lineages (bank sizes per generation; final generation: mean edges, vision-edge / ctl_retract possession, track, steps, s_intero=1)
+950001 SPATIAL_LIVE_MUT   banks [495 885 1012 905 .. 1068 108 738]  edges 7.67  vis-edge 0.83  retract 0.67  track 0.194  steps 947  intero1 0.387
+950001 SPATIAL_OFF_MUT    banks [495 885 1012 905 .. 748 104 836]  edges 4.08  vis-edge 0.42  retract 0.00  track 0.196  steps 982  intero1 0.363
+950001 SPATIAL_YOKED_MUT  banks [495 885 1012 905 .. 620 105 675]  edges 6.58  vis-edge 1.00  retract 0.92  track 0.195  steps 876  intero1 0.390
+950001 SPATIAL_LIVE_NOMUT banks [588 1005 1123 1157 .. 872 133 997]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.249  steps 983  intero1 0.475
+950001 SPATIAL_REF14_MUT  banks [495 885 1012 905 .. 665 92 739]  edges 5.83  vis-edge 0.83  retract 0.50  track 0.250  steps 996  intero1 0.340
+950002 SPATIAL_LIVE_MUT   banks [761 1086 326 854 .. 704 714 114]  edges 7.92  vis-edge 1.00  retract 0.08  track 0.030  steps 433  intero1 0.603
+950002 SPATIAL_OFF_MUT    banks [761 1086 326 889 .. 439 302 165]  edges 5.33  vis-edge 1.00  retract 1.00  track 0.037  steps 555  intero1 0.722
+950002 SPATIAL_YOKED_MUT  banks [761 1086 326 863 .. 281 309 90]  edges 11.17  vis-edge 1.00  retract 1.00  track 0.032  steps 331  intero1 0.601
+950002 SPATIAL_LIVE_NOMUT banks [888 1078 553 977 .. 888 1061 152]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.035  steps 564  intero1 0.788
+950002 SPATIAL_REF14_MUT  banks [761 1076 538 805 .. 643 663 88]  edges 7.08  vis-edge 0.67  retract 0.67  track 0.035  steps 530  intero1 0.575
+950003 SPATIAL_LIVE_MUT   banks [1206 866 911 594 .. 69 713 701]  edges 8.75  vis-edge 0.92  retract 0.00  track 0.275  steps 980  intero1 0.326
+950003 SPATIAL_OFF_MUT    banks [1206 866 911 594 .. 84 939 827]  edges 6.17  vis-edge 1.00  retract 0.08  track 0.301  steps 873  intero1 0.344
+950003 SPATIAL_YOKED_MUT  banks [1206 866 911 594 .. 128 1021 988]  edges 6.08  vis-edge 0.42  retract 1.00  track 0.301  steps 967  intero1 0.378
+950003 SPATIAL_LIVE_NOMUT banks [1080 899 1404 542 .. 131 1329 1127]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.273  steps 999  intero1 0.461
+950003 SPATIAL_REF14_MUT  banks [1206 866 911 594 .. 84 917 926]  edges 9.83  vis-edge 1.00  retract 0.25  track 0.280  steps 883  intero1 0.407
+950004 SPATIAL_LIVE_MUT   banks [1180 1061 867 800 .. 1054 634 201]  edges 5.75  vis-edge 0.83  retract 0.58  track 0.038  steps 695  intero1 0.671
+950004 SPATIAL_OFF_MUT    banks [1180 1061 864 708 .. 894 777 196]  edges 7.33  vis-edge 0.67  retract 0.58  track 0.062  steps 663  intero1 0.629
+950004 SPATIAL_YOKED_MUT  banks [1180 1061 860 694 .. 1038 686 179]  edges 7.42  vis-edge 0.50  retract 0.33  track 0.047  steps 535  intero1 0.667
+950004 SPATIAL_LIVE_NOMUT banks [2148 1149 1268 799 .. 1221 866 314]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.037  steps 858  intero1 0.701
+950004 SPATIAL_REF14_MUT  banks [1180 1061 864 708 .. 613 641 246]  edges 3.58  vis-edge 0.33  retract 0.17  track 0.067  steps 849  intero1 0.511
+950005 SPATIAL_LIVE_MUT   banks [626 742 433 129 .. 987 318 268]  edges 8.42  vis-edge 1.00  retract 1.00  track 0.085  steps 606  intero1 0.623
+950005 SPATIAL_OFF_MUT    banks [626 742 433 129 .. 827 301 270]  edges 6.42  vis-edge 1.00  retract 1.00  track 0.140  steps 839  intero1 0.437
+950005 SPATIAL_YOKED_MUT  banks [626 742 449 105 .. 741 253 160]  edges 7.58  vis-edge 0.83  retract 0.08  track 0.058  steps 582  intero1 0.543
+950005 SPATIAL_LIVE_NOMUT banks [624 1082 531 117 .. 1168 451 563]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.146  steps 975  intero1 0.614
+950005 SPATIAL_REF14_MUT  banks [626 742 433 132 .. 937 222 538]  edges 5.92  vis-edge 1.00  retract 0.33  track 0.192  steps 991  intero1 0.480
+950006 SPATIAL_LIVE_MUT   banks [888 143 1248 671 .. 791 128 779]  edges 5.58  vis-edge 1.00  retract 0.08  track 0.241  steps 1000  intero1 0.169
+950006 SPATIAL_OFF_MUT    banks [888 143 1248 678 .. 433 98 752]  edges 4.00  vis-edge 0.33  retract 0.25  track 0.268  steps 1000  intero1 0.177
+950006 SPATIAL_YOKED_MUT  banks [888 143 1248 679 .. 612 118 689]  edges 4.75  vis-edge 0.92  retract 0.17  track 0.222  steps 982  intero1 0.164
+950006 SPATIAL_LIVE_NOMUT banks [912 145 1114 736 .. 949 153 1246]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.193  steps 1000  intero1 0.370
+950006 SPATIAL_REF14_MUT  banks [888 139 1004 698 .. 768 105 884]  edges 4.25  vis-edge 0.17  retract 0.00  track 0.234  steps 991  intero1 0.247
+950007 SPATIAL_LIVE_MUT   banks [161 261 538 342 .. 315 459 389]  edges 5.08  vis-edge 0.83  retract 0.50  track 0.170  steps 908  intero1 0.388
+950007 SPATIAL_OFF_MUT    banks [161 261 538 342 .. 468 292 634]  edges 7.25  vis-edge 0.92  retract 0.67  track 0.194  steps 783  intero1 0.426
+950007 SPATIAL_YOKED_MUT  banks [161 266 558 341 .. 506 501 699]  edges 7.58  vis-edge 0.83  retract 0.08  track 0.203  steps 753  intero1 0.427
+950007 SPATIAL_LIVE_NOMUT banks [84 287 588 318 .. 1128 665 978]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.225  steps 877  intero1 0.445
+950007 SPATIAL_REF14_MUT  banks [161 261 538 341 .. 674 532 781]  edges 6.33  vis-edge 1.00  retract 0.25  track 0.224  steps 851  intero1 0.472
+950008 SPATIAL_LIVE_MUT   banks [954 136 302 343 .. 400 1519 387]  edges 6.08  vis-edge 1.00  retract 0.17  track 0.102  steps 761  intero1 0.566
+950008 SPATIAL_OFF_MUT    banks [954 136 302 343 .. 386 1651 321]  edges 7.58  vis-edge 0.83  retract 1.00  track 0.085  steps 695  intero1 0.599
+950008 SPATIAL_YOKED_MUT  banks [954 136 302 343 .. 442 1812 365]  edges 6.42  vis-edge 0.83  retract 0.17  track 0.071  steps 770  intero1 0.602
+950008 SPATIAL_LIVE_NOMUT banks [1020 131 305 452 .. 529 1991 482]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.100  steps 826  intero1 0.592
+950008 SPATIAL_REF14_MUT  banks [954 136 302 343 .. 390 1223 268]  edges 6.67  vis-edge 1.00  retract 0.33  track 0.056  steps 737  intero1 0.620
+950009 SPATIAL_LIVE_MUT   banks [824 536 136 626 .. 628 918 920]  edges 10.25  vis-edge 1.00  retract 0.17  track 0.200  steps 1000  intero1 0.285
+950009 SPATIAL_OFF_MUT    banks [824 536 136 626 .. 710 788 1047]  edges 11.17  vis-edge 1.00  retract 0.58  track 0.167  steps 957  intero1 0.368
+950009 SPATIAL_YOKED_MUT  banks [824 536 136 626 .. 590 840 935]  edges 7.75  vis-edge 1.00  retract 0.17  track 0.201  steps 869  intero1 0.329
+950009 SPATIAL_LIVE_NOMUT banks [936 598 127 902 .. 817 935 1509]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.243  steps 1000  intero1 0.331
+950009 SPATIAL_REF14_MUT  banks [824 536 136 626 .. 701 1062 1153]  edges 7.17  vis-edge 1.00  retract 0.92  track 0.205  steps 941  intero1 0.346
+950010 SPATIAL_LIVE_MUT   banks [382 128 909 474 .. 149 445 185]  edges 4.00  vis-edge 0.50  retract 0.00  track 0.081  steps 815  intero1 0.463
+950010 SPATIAL_OFF_MUT    banks [382 128 916 852 .. 118 760 614]  edges 8.83  vis-edge 1.00  retract 0.08  track 0.116  steps 765  intero1 0.492
+950010 SPATIAL_YOKED_MUT  banks [382 128 905 695 .. 102 657 336]  edges 8.33  vis-edge 1.00  retract 0.08  track 0.074  steps 724  intero1 0.533
+950010 SPATIAL_LIVE_NOMUT banks [300 145 1276 940 .. 157 1102 1125]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.251  steps 955  intero1 0.356
+950010 SPATIAL_REF14_MUT  banks [382 128 909 479 .. 126 691 661]  edges 4.83  vis-edge 0.75  retract 0.08  track 0.174  steps 871  intero1 0.505
+950011 SPATIAL_LIVE_MUT   banks [1086 1336 621 783 .. 991 589 397]  edges 8.92  vis-edge 1.00  retract 0.83  track 0.071  steps 881  intero1 0.572
+950011 SPATIAL_OFF_MUT    banks [1086 1336 661 670 .. 688 677 506]  edges 11.17  vis-edge 0.92  retract 1.00  track 0.092  steps 927  intero1 0.515
+950011 SPATIAL_YOKED_MUT  banks [1086 1336 656 664 .. 853 655 618]  edges 5.92  vis-edge 0.50  retract 0.00  track 0.077  steps 881  intero1 0.571
+950011 SPATIAL_LIVE_NOMUT banks [600 1613 1053 833 .. 1036 718 714]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.062  steps 980  intero1 0.554
+950011 SPATIAL_REF14_MUT  banks [1086 1336 661 706 .. 1144 621 501]  edges 5.17  vis-edge 0.42  retract 0.00  track 0.073  steps 886  intero1 0.574
+950012 SPATIAL_LIVE_MUT   banks [153 573 711 706 .. 405 453 147]  edges 7.25  vis-edge 1.00  retract 1.00  track 0.054  steps 726  intero1 0.508
+950012 SPATIAL_OFF_MUT    banks [153 573 711 706 .. 621 643 144]  edges 10.67  vis-edge 1.00  retract 0.17  track 0.078  steps 557  intero1 0.478
+950012 SPATIAL_YOKED_MUT  banks [153 573 711 706 .. 350 1117 267]  edges 5.50  vis-edge 0.50  retract 0.00  track 0.100  steps 788  intero1 0.440
+950012 SPATIAL_LIVE_NOMUT banks [84 542 1013 1100 .. 1104 983 516]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.118  steps 974  intero1 0.672
+950012 SPATIAL_REF14_MUT  banks [153 573 711 706 .. 817 1069 358]  edges 7.83  vis-edge 1.00  retract 0.17  track 0.095  steps 709  intero1 0.511
+950013 SPATIAL_LIVE_MUT   banks [819 794 644 653 .. 757 111 539]  edges 6.42  vis-edge 0.92  retract 0.00  track 0.110  steps 860  intero1 0.532
+950013 SPATIAL_OFF_MUT    banks [819 794 631 615 .. 372 126 368]  edges 11.42  vis-edge 1.00  retract 1.00  track 0.102  steps 754  intero1 0.466
+950013 SPATIAL_YOKED_MUT  banks [819 782 774 551 .. 1063 79 260]  edges 8.33  vis-edge 1.00  retract 0.75  track 0.093  steps 816  intero1 0.406
+950013 SPATIAL_LIVE_NOMUT banks [1068 634 888 744 .. 952 306 523]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.067  steps 908  intero1 0.588
+950013 SPATIAL_REF14_MUT  banks [819 794 631 615 .. 975 166 458]  edges 9.75  vis-edge 1.00  retract 0.00  track 0.109  steps 761  intero1 0.528
+950014 SPATIAL_LIVE_MUT   banks [1109 962 170 388 .. 236 514 292]  edges 6.67  vis-edge 1.00  retract 0.58  track 0.048  steps 819  intero1 0.550
+950014 SPATIAL_OFF_MUT    banks [1109 1038 190 176 .. 233 505 236]  edges 5.17  vis-edge 0.92  retract 0.00  track 0.040  steps 707  intero1 0.624
+950014 SPATIAL_YOKED_MUT  banks [1109 942 144 397 .. 58 548 130]  edges 5.00  vis-edge 1.00  retract 0.83  track 0.043  steps 730  intero1 0.346
+950014 SPATIAL_LIVE_NOMUT banks [600 1380 132 526 .. 323 666 794]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.096  steps 965  intero1 0.600
+950014 SPATIAL_REF14_MUT  banks [1109 1038 190 178 .. 228 481 548]  edges 6.92  vis-edge 1.00  retract 0.17  track 0.054  steps 844  intero1 0.605
+950015 SPATIAL_LIVE_MUT   banks [716 1034 618 661 .. 119 365 172]  edges 3.58  vis-edge 0.08  retract 0.00  track 0.039  steps 635  intero1 0.663
+950015 SPATIAL_OFF_MUT    banks [716 1034 618 677 .. 123 170 107]  edges 5.25  vis-edge 0.75  retract 0.17  track 0.030  steps 546  intero1 0.677
+950015 SPATIAL_YOKED_MUT  banks [716 1034 618 657 .. 87 450 130]  edges 4.58  vis-edge 0.92  retract 0.58  track 0.032  steps 622  intero1 0.601
+950015 SPATIAL_LIVE_NOMUT banks [516 1280 634 800 .. 130 521 157]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.033  steps 574  intero1 0.771
+950015 SPATIAL_REF14_MUT  banks [716 1034 618 677 .. 104 268 106]  edges 7.42  vis-edge 0.75  retract 1.00  track 0.029  steps 413  intero1 0.720
+950016 SPATIAL_LIVE_MUT   banks [667 131 1242 565 .. 1023 316 263]  edges 7.17  vis-edge 1.00  retract 0.08  track 0.051  steps 783  intero1 0.522
+950016 SPATIAL_OFF_MUT    banks [667 131 1242 565 .. 1240 514 363]  edges 8.33  vis-edge 1.00  retract 0.75  track 0.084  steps 788  intero1 0.600
+950016 SPATIAL_YOKED_MUT  banks [667 131 1242 565 .. 1257 86 130]  edges 6.92  vis-edge 0.25  retract 1.00  track 0.043  steps 582  intero1 0.508
+950016 SPATIAL_LIVE_NOMUT banks [1236 138 1446 880 .. 1838 816 658]  edges 4.00  vis-edge 0.00  retract 0.00  track 0.094  steps 927  intero1 0.570
+950016 SPATIAL_REF14_MUT  banks [667 131 1242 541 .. 1357 368 319]  edges 5.50  vis-edge 0.67  retract 0.00  track 0.049  steps 790  intero1 0.610
+== re-evaluation (score = spores paid by up to 12 individuals; track; living steps; probe n / flip_rate / delta_dir)
+950001 REEVAL_LIVE            n_ind 12  score  109  track 0.029  steps   4656  probe n 2946 flip 0.000 delta 0.000
+950001 REEVAL_OFF             n_ind 12  score  109  track 0.029  steps   4656
+950001 REEVAL_YOKED_2D        n_ind 12  score  108  track 0.029  steps   4663
+950001 REEVAL_NOCTL           n_ind 12  score  140  track 0.029  steps   6444  [diagnostic only]
+950001 EVOLVED_OFF            n_ind 12  score  103  track 0.030  steps   7499
+950001 EVOLVED_YOKED          n_ind 12  score  100  track 0.033  steps   4811
+950001 EVOLVED_NOMUT          n_ind 12  score  163  track 0.029  steps   6821  [diagnostic only]
+950001 REEVAL_REF14_LIVE      n_ind 12  score  123  track 0.028  steps   6012  probe n 3277 flip 0.000 delta 0.000
+950001 REEVAL_REF14_OFF       n_ind 12  score  119  track 0.028  steps   6061
+950001 REEVAL_REF14_YOKED_2D  n_ind 12  score  111  track 0.030  steps   5856
+950002 REEVAL_LIVE            n_ind 12  score  295  track 0.070  steps   7567  probe n 2288 flip 0.651 delta 0.000
+950002 REEVAL_OFF             n_ind 12  score  397  track 0.047  steps   9610
+950002 REEVAL_YOKED_2D        n_ind 12  score  131  track 0.032  steps   5599
+950002 REEVAL_NOCTL           n_ind 12  score  735  track 0.106  steps  10882  [diagnostic only]
+950002 EVOLVED_OFF            n_ind 12  score  253  track 0.068  steps   9263
+950002 EVOLVED_YOKED          n_ind 12  score  105  track 0.036  steps   5775
+950002 EVOLVED_NOMUT          n_ind 12  score  647  track 0.074  steps  11184  [diagnostic only]
+950002 REEVAL_REF14_LIVE      n_ind 12  score  321  track 0.046  steps   7689  probe n 3130 flip 0.274 delta 0.000
+950002 REEVAL_REF14_OFF       n_ind 12  score  316  track 0.059  steps   7906
+950002 REEVAL_REF14_YOKED_2D  n_ind 12  score  361  track 0.051  steps   7911
+950003 REEVAL_LIVE            n_ind 12  score  180  track 0.093  steps   9425  probe n 5312 flip 0.063 delta 0.063
+950003 REEVAL_OFF             n_ind 12  score  128  track 0.093  steps   9304
+950003 REEVAL_YOKED_2D        n_ind 12  score  125  track 0.089  steps   9310
+950003 REEVAL_NOCTL           n_ind 12  score 1314  track 0.172  steps  12000  [diagnostic only]
+950003 EVOLVED_OFF            n_ind 12  score  649  track 0.124  steps  11394
+950003 EVOLVED_YOKED          n_ind 12  score  586  track 0.116  steps  10096
+950003 EVOLVED_NOMUT          n_ind 12  score  994  track 0.134  steps  12000  [diagnostic only]
+950003 REEVAL_REF14_LIVE      n_ind 12  score  411  track 0.089  steps   7267  probe n 3888 flip 0.092 delta 0.046
+950003 REEVAL_REF14_OFF       n_ind 12  score  424  track 0.103  steps   8675
+950003 REEVAL_REF14_YOKED_2D  n_ind 12  score  243  track 0.063  steps   6665
+950004 REEVAL_LIVE            n_ind 12  score  515  track 0.091  steps  10237  probe n 4171 flip 0.474 delta 0.000
+950004 REEVAL_OFF             n_ind 12  score  530  track 0.091  steps  10701
+950004 REEVAL_YOKED_2D        n_ind 12  score  619  track 0.116  steps   9933
+950004 REEVAL_NOCTL           n_ind 12  score  641  track 0.075  steps  12000  [diagnostic only]
+950004 EVOLVED_OFF            n_ind 12  score  373  track 0.082  steps  11160
+950004 EVOLVED_YOKED          n_ind 12  score  610  track 0.095  steps  12000
+950004 EVOLVED_NOMUT          n_ind 12  score  728  track 0.124  steps  12000  [diagnostic only]
+950004 REEVAL_REF14_LIVE      n_ind 12  score  485  track 0.137  steps  12000  probe n 4997 flip 0.000 delta 0.000
+950004 REEVAL_REF14_OFF       n_ind 12  score  485  track 0.137  steps  12000
+950004 REEVAL_REF14_YOKED_2D  n_ind 12  score  485  track 0.137  steps  12000
+950005 REEVAL_LIVE            n_ind 12  score 1074  track 0.291  steps  10629  probe n 3387 flip 0.071 delta 0.000
+950005 REEVAL_OFF             n_ind 12  score 1089  track 0.291  steps  10682
+950005 REEVAL_YOKED_2D        n_ind 12  score 1117  track 0.292  steps  10682
+950005 REEVAL_NOCTL           n_ind 12  score 1045  track 0.238  steps  11095  [diagnostic only]
+950005 EVOLVED_OFF            n_ind 12  score  660  track 0.207  steps  10494
+950005 EVOLVED_YOKED          n_ind 12  score  469  track 0.135  steps   9748
+950005 EVOLVED_NOMUT          n_ind 12  score 1035  track 0.286  steps  11488  [diagnostic only]
+950005 REEVAL_REF14_LIVE      n_ind 12  score  761  track 0.238  steps  10758  probe n 2926 flip 0.006 delta 0.000
+950005 REEVAL_REF14_OFF       n_ind 12  score  738  track 0.227  steps  10758
+950005 REEVAL_REF14_YOKED_2D  n_ind 12  score  742  track 0.228  steps  10758
+950006 REEVAL_LIVE            n_ind 12  score  531  track 0.158  steps   9036  probe n 2494 flip 0.250 delta 0.000
+950006 REEVAL_OFF             n_ind 12  score  735  track 0.177  steps   9486
+950006 REEVAL_YOKED_2D        n_ind 12  score  584  track 0.171  steps   9685
+950006 REEVAL_NOCTL           n_ind 12  score  863  track 0.209  steps  10410  [diagnostic only]
+950006 EVOLVED_OFF            n_ind 12  score  385  track 0.150  steps  11512
+950006 EVOLVED_YOKED          n_ind 12  score  586  track 0.211  steps  10909
+950006 EVOLVED_NOMUT          n_ind 12  score  739  track 0.153  steps   9750  [diagnostic only]
+950006 REEVAL_REF14_LIVE      n_ind 12  score  668  track 0.227  steps  10406  probe n 2229 flip 0.047 delta 0.047
+950006 REEVAL_REF14_OFF       n_ind 12  score  666  track 0.228  steps  10477
+950006 REEVAL_REF14_YOKED_2D  n_ind 12  score  671  track 0.228  steps  10580
+950007 REEVAL_LIVE            n_ind 12  score   74  track 0.029  steps   6813  probe n 3146 flip 0.000 delta 0.000
+950007 REEVAL_OFF             n_ind 12  score   74  track 0.029  steps   6813
+950007 REEVAL_YOKED_2D        n_ind 12  score   74  track 0.029  steps   6813
+950007 REEVAL_NOCTL           n_ind 12  score  136  track 0.029  steps   6293  [diagnostic only]
+950007 EVOLVED_OFF            n_ind 12  score  117  track 0.034  steps   4787
+950007 EVOLVED_YOKED          n_ind 12  score  107  track 0.036  steps   4894
+950007 EVOLVED_NOMUT          n_ind 12  score  134  track 0.037  steps   5951  [diagnostic only]
+950007 REEVAL_REF14_LIVE      n_ind 12  score  108  track 0.033  steps   4877  probe n 3501 flip 0.000 delta 0.000
+950007 REEVAL_REF14_OFF       n_ind 12  score  109  track 0.033  steps   4961
+950007 REEVAL_REF14_YOKED_2D  n_ind 12  score  104  track 0.033  steps   4743
+950008 REEVAL_LIVE            n_ind 12  score  409  track 0.065  steps  11226  probe n 3120 flip 0.118 delta -0.077
+950008 REEVAL_OFF             n_ind 12  score  500  track 0.092  steps  11226
+950008 REEVAL_YOKED_2D        n_ind 12  score  452  track 0.076  steps  11066
+950008 REEVAL_NOCTL           n_ind 12  score  587  track 0.087  steps  11199  [diagnostic only]
+950008 EVOLVED_OFF            n_ind 12  score  521  track 0.101  steps  10323
+950008 EVOLVED_YOKED          n_ind 12  score  499  track 0.082  steps  10778
+950008 EVOLVED_NOMUT          n_ind 12  score  569  track 0.094  steps  10963  [diagnostic only]
+950008 REEVAL_REF14_LIVE      n_ind 12  score  596  track 0.090  steps  11369  probe n 3040 flip 0.375 delta 0.170
+950008 REEVAL_REF14_OFF       n_ind 12  score  555  track 0.109  steps  11761
+950008 REEVAL_REF14_YOKED_2D  n_ind 12  score  615  track 0.092  steps  11845
+950009 REEVAL_LIVE            n_ind 12  score  279  track 0.073  steps   6968  probe n 2071 flip 0.079 delta 0.000
+950009 REEVAL_OFF             n_ind 12  score  266  track 0.066  steps   7101
+950009 REEVAL_YOKED_2D        n_ind 12  score  279  track 0.073  steps   6968
+950009 REEVAL_NOCTL           n_ind 12  score  867  track 0.136  steps  11495  [diagnostic only]
+950009 EVOLVED_OFF            n_ind 12  score  335  track 0.103  steps   7207
+950009 EVOLVED_YOKED          n_ind 12  score  412  track 0.084  steps   8103
+950009 EVOLVED_NOMUT          n_ind 12  score  653  track 0.079  steps  11403  [diagnostic only]
+950009 REEVAL_REF14_LIVE      n_ind 12  score  386  track 0.095  steps   8428  probe n 2254 flip 0.587 delta 0.000
+950009 REEVAL_REF14_OFF       n_ind 12  score  389  track 0.096  steps   8646
+950009 REEVAL_REF14_YOKED_2D  n_ind 12  score  386  track 0.095  steps   8428
+950010 REEVAL_LIVE            n_ind 12  score 1044  track 0.311  steps  11637  probe n 6422 flip 0.003 delta 0.000
+950010 REEVAL_OFF             n_ind 12  score 1043  track 0.330  steps  11756
+950010 REEVAL_YOKED_2D        n_ind 12  score  970  track 0.354  steps  12000
+950010 REEVAL_NOCTL           n_ind 12  score 1180  track 0.278  steps  11842  [diagnostic only]
+950010 EVOLVED_OFF            n_ind 12  score  968  track 0.260  steps  11296
+950010 EVOLVED_YOKED          n_ind 12  score  986  track 0.237  steps  11326
+950010 EVOLVED_NOMUT          n_ind 12  score 1157  track 0.265  steps  11699  [diagnostic only]
+950010 REEVAL_REF14_LIVE      n_ind 12  score 1027  track 0.317  steps  12000  probe n 6160 flip 0.013 delta 0.000
+950010 REEVAL_REF14_OFF       n_ind 12  score  987  track 0.316  steps  12000
+950010 REEVAL_REF14_YOKED_2D  n_ind 12  score  999  track 0.222  steps  12000
+950011 REEVAL_LIVE            n_ind 12  score   99  track 0.029  steps   4604  probe n 2669 flip 0.000 delta 0.000
+950011 REEVAL_OFF             n_ind 12  score   99  track 0.029  steps   4604
+950011 REEVAL_YOKED_2D        n_ind 12  score   97  track 0.029  steps   4605
+950011 REEVAL_NOCTL           n_ind 12  score  134  track 0.025  steps   6433  [diagnostic only]
+950011 EVOLVED_OFF            n_ind 12  score   94  track 0.037  steps   4264
+950011 EVOLVED_YOKED          n_ind 12  score  129  track 0.036  steps   5530
+950011 EVOLVED_NOMUT          n_ind 12  score  130  track 0.034  steps   6157  [diagnostic only]
+950011 REEVAL_REF14_LIVE      n_ind 12  score  126  track 0.028  steps   6225  probe n 3438 flip 0.073 delta 0.073
+950011 REEVAL_REF14_OFF       n_ind 12  score  127  track 0.028  steps   6181
+950011 REEVAL_REF14_YOKED_2D  n_ind 12  score  126  track 0.028  steps   6225
+950012 REEVAL_LIVE            n_ind 12  score  451  track 0.190  steps  10147  probe n 2136 flip 0.000 delta 0.000
+950012 REEVAL_OFF             n_ind 12  score  451  track 0.190  steps  10147
+950012 REEVAL_YOKED_2D        n_ind 12  score  451  track 0.190  steps  10147
+950012 REEVAL_NOCTL           n_ind 12  score  795  track 0.207  steps  10611  [diagnostic only]
+950012 EVOLVED_OFF            n_ind 12  score  508  track 0.199  steps   9916
+950012 EVOLVED_YOKED          n_ind 12  score  274  track 0.130  steps  10641
+950012 EVOLVED_NOMUT          n_ind 12  score  838  track 0.228  steps  10448  [diagnostic only]
+950012 REEVAL_REF14_LIVE      n_ind 12  score  775  track 0.233  steps   9902  probe n 2785 flip 0.500 delta 0.448
+950012 REEVAL_REF14_OFF       n_ind 12  score  345  track 0.130  steps   9609
+950012 REEVAL_REF14_YOKED_2D  n_ind 12  score  393  track 0.142  steps   8192
+950013 REEVAL_LIVE            n_ind 12  score  126  track 0.046  steps   6567  probe n 2316 flip 0.800 delta -0.459
+950013 REEVAL_OFF             n_ind 12  score  156  track 0.048  steps   6771
+950013 REEVAL_YOKED_2D        n_ind 12  score  140  track 0.047  steps   6738
+950013 REEVAL_NOCTL           n_ind 12  score  275  track 0.048  steps   9009  [diagnostic only]
+950013 EVOLVED_OFF            n_ind 12  score  133  track 0.055  steps   5794
+950013 EVOLVED_YOKED          n_ind 12  score   65  track 0.037  steps   5317
+950013 EVOLVED_NOMUT          n_ind 12  score  246  track 0.044  steps   7742  [diagnostic only]
+950013 REEVAL_REF14_LIVE      n_ind 12  score  184  track 0.057  steps   5666  probe n 1138 flip 0.004 delta 0.000
+950013 REEVAL_REF14_OFF       n_ind 12  score  175  track 0.054  steps   5559
+950013 REEVAL_REF14_YOKED_2D  n_ind 12  score  185  track 0.055  steps   6172
+950014 REEVAL_LIVE            n_ind 12  score 1377  track 0.376  steps  11177  probe n 5954 flip 0.223 delta 0.000
+950014 REEVAL_OFF             n_ind 12  score 1291  track 0.403  steps  11555
+950014 REEVAL_YOKED_2D        n_ind 12  score 1359  track 0.387  steps  11610
+950014 REEVAL_NOCTL           n_ind 12  score 1546  track 0.323  steps  12000  [diagnostic only]
+950014 EVOLVED_OFF            n_ind 12  score 1497  track 0.407  steps  12000
+950014 EVOLVED_YOKED          n_ind 12  score  804  track 0.230  steps  10575
+950014 EVOLVED_NOMUT          n_ind 12  score 1540  track 0.342  steps  12000  [diagnostic only]
+950014 REEVAL_REF14_LIVE      n_ind 12  score 1590  track 0.329  steps  12000  probe n 5492 flip 0.009 delta 0.000
+950014 REEVAL_REF14_OFF       n_ind 12  score 1589  track 0.329  steps  12000
+950014 REEVAL_REF14_YOKED_2D  n_ind 12  score 1681  track 0.352  steps  12000
+950015 REEVAL_LIVE            n_ind 12  score  109  track 0.038  steps   7645  probe n 3294 flip 0.000 delta 0.000
+950015 REEVAL_OFF             n_ind 12  score  109  track 0.038  steps   7645
+950015 REEVAL_YOKED_2D        n_ind 12  score  109  track 0.038  steps   7645
+950015 REEVAL_NOCTL           n_ind 12  score  128  track 0.034  steps   6019  [diagnostic only]
+950015 EVOLVED_OFF            n_ind 12  score   92  track 0.036  steps   6543
+950015 EVOLVED_YOKED          n_ind 12  score  118  track 0.031  steps   8387
+950015 EVOLVED_NOMUT          n_ind 12  score  134  track 0.035  steps   6269  [diagnostic only]
+950015 REEVAL_REF14_LIVE      n_ind 12  score  100  track 0.034  steps   4866  probe n 2982 flip 0.049 delta 0.000
+950015 REEVAL_REF14_OFF       n_ind 12  score  100  track 0.034  steps   4918
+950015 REEVAL_REF14_YOKED_2D  n_ind 12  score  100  track 0.034  steps   4866
+950016 REEVAL_LIVE            n_ind 12  score  343  track 0.142  steps  11293  probe n 5676 flip 0.036 delta 0.000
+950016 REEVAL_OFF             n_ind 12  score  340  track 0.144  steps  11193
+950016 REEVAL_YOKED_2D        n_ind 12  score  407  track 0.160  steps  11094
+950016 REEVAL_NOCTL           n_ind 12  score  784  track 0.239  steps  11932  [diagnostic only]
+950016 EVOLVED_OFF            n_ind 12  score  531  track 0.141  steps   9350
+950016 EVOLVED_YOKED          n_ind 12  score  310  track 0.129  steps  10103
+950016 EVOLVED_NOMUT          n_ind 12  score  582  track 0.152  steps  10463  [diagnostic only]
+950016 REEVAL_REF14_LIVE      n_ind 12  score  446  track 0.108  steps   9443  probe n 5336 flip 0.000 delta 0.000
+950016 REEVAL_REF14_OFF       n_ind 12  score  446  track 0.108  steps   9443
+950016 REEVAL_REF14_YOKED_2D  n_ind 12  score  446  track 0.108  steps   9443
+== representative acquired circuits (seed 950001, final bank, most frequent child circuits)
+  SPATIAL_LIVE_MUT: 738 spores, 170 distinct circuits
+    x116  [8 edges] s_W->ctl_retract(-) b_const->h1(-) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_E(+) h2->ctl_W(+)
+    x105  [8 edges] s_W->ctl_retract(-) s_S->ctl_S(-) b_const->h1(-) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h2->ctl_W(+)
+    x90  [7 edges] b_const->h1(-) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_E(+) h2->ctl_W(+)
+  SPATIAL_OFF_MUT: 836 spores, 187 distinct circuits
+    x95  [3 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+)
+    x65  [5 edges] s_intero->ctl_N(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x59  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) h1->ctl_N(+)
+  SPATIAL_YOKED_MUT: 675 spores, 184 distinct circuits
+    x66  [7 edges] s_W->ctl_retract(+) s_S->h1(+) s_S->ctl_W(-) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x65  [6 edges] s_W->ctl_retract(+) s_S->ctl_W(-) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x52  [5 edges] s_W->ctl_retract(+) s_S->ctl_W(-) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  SPATIAL_LIVE_NOMUT: 997 spores, 1 distinct circuits
+    x997  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  SPATIAL_REF14_MUT: 739 spores, 168 distinct circuits
+    x79  [4 edges] s_intero->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) h3->ctl_E(+)
+    x69  [6 edges] s_E->h1(+) s_W->ctl_retract(+) s_intero->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_N(+)
+    x63  [7 edges] s_E->h1(+) s_W->ctl_retract(+) s_intero->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+verdict = HOLD_NO_SPATIAL_GAIN

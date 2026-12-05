@@ -1,0 +1,54 @@
+== S95-0 negative controls (synthetic seed 959999), julia 1.11.6
+phenomenal_claim = not_certified
+    NOCTL     clean bit-identical true (574 steps); flipped bit at step 100 found at step 100
+    REF_TRACK clean bit-identical true (777 steps); flipped bit at step 100 found at step 100
+NC-S1   PASS : 1-bit tamper found (core deepcopy reference vs the run's in-place engine, per-step digests)
+    fixture cut (276, 277, 278) (step 21, billed 4): clean true, port true, carrier true, non-lex-min (301, 302, 303) true
+NC-S2   PASS : 2400-bit settlement tamper (port +2^-40, carrier cell_B, non-lex-min triple) refused
+    clean consume true; double true, unregistered true, other arm true, same generation true, same arm other seed true (also: re-register true, altered content true)
+NC-S3   PASS : SporeRegistry refuses double germination, unregistered, other arm, same generation, same arm other seed
+    clean true; edge outside U63 true, hidden->hidden true, duplicate true, unsorted true, weight 2 true, REF14 negative true; mutations stay valid true
+NC-S4   PASS : U_63 structure violations and a REF14 negative weight refused
+    n_probe_nc 1772, difference 0 -> PASS; leaky block difference 1772 -> INVALID; synthetic n = 0 -> INVALID; synthetic difference 1 -> INVALID
+NC-S5   PASS : OFF block probe NC: T_unique from the pre-block own vision, n_probe_nc > 0 and difference 0; tampered -> INVALID
+    n_probe_nc 1356, difference 0 -> PASS; circuit with vision edges difference 1328 -> INVALID; synthetic n = 0 -> INVALID
+NC-S6   PASS : Gen 0 no-vision-edge circuit probe NC: n_probe_nc > 0 and difference 0; tampered -> INVALID
+    clean violations 0 (steps 1000); leak violations 999 (steps 1000)
+NC-S7   PASS : OFF own-vision leak detected by the input audit
+    shift 286; clean violations 0; own-vision leak 597; s_intero replaced 527
+NC-S8   PASS : YOKED-2D own-vision leak and s_intero replacement detected by the input audit
+    clean KC violations 0; KC exemption violations 661; P_EDGE exemption refused true
+NC-S9   PASS : b_const edge exemption (KC upkeep or P_EDGE billing) detected
+    7-cell row, q units [1, 1, 1, 1, 1, 1, 1]: remainder pays 4 = n_parent < C_req 5; conservative rule cuts nothing true; lax rule refused true
+NC-S10  PASS : conservative C_req look-ahead deviation (paying n_parent instead of n_parent + 1) refused
+    clean freeze/dev/refs true, fingerprint true, NC record true; freeze sha true, dev line dropped true, ref sha true, ref 63 hex true; fingerprint run true, smoke.out true, GS FAIL true, freeze true; NC record core true, verdict true, each NC line missing (18 cases) true, each NC line twice (18 cases) true, all 18 missing true, NC-S7 FAIL true, extra NC-S19 true
+NC-S11  PASS : freeze, [unchanged_refs] and smoke.fingerprint tampering refused
+    smoke 950001 true, smoke 950016 true, smoke 959001 true, run 959999 true, run 959005 true, run 959004 true, run 950017 true, env 950001 in nc true; allowed pairs true
+    start lock (temporary dirs): created with pid true; existing lock refused true (untouched true); existing s95_0.out refused true; 8 racing starts one winner true; production path refused outside run true; out/s95_0.run.lock and out/s95_0.out absent true
+NC-S12  PASS : seed guard (smoke refuses evaluation seeds; run refuses test / dev / margin seeds)
+    forward == reverse for 60 individuals true (arms distinct true); 154 mutation keys, one tag each true; arm-keyed tag detected true; pick order-free and non-replacing true
+NC-S13  PASS : 5 arms forward / reverse order bit-identical; common random-number tags (S95-0:mut, S95-0:pick) arm-independent
+    d = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, p = 0.00001526 (expected 0.00001526) true
+    d = [1.0, 2.0, 3.0, 4.0, 5.0]                p = 0.03125000 (expected 0.03125000) true
+    d = [1.0, -1.0]                              p = 0.75000000 (expected 0.75000000) true
+    d = [0.0, 0.0, 3.0]                          p = 0.50000000 (expected 0.50000000) true
+    d = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, p = 1.00000000 (expected 1.00000000) true
+    d = [2.0, 2.0, -1.0]                         p = 0.25000000 (expected 0.25000000) true
+    d = [-1.0, -2.0, -3.0]                       p = 1.00000000 (expected 1.00000000) true
+    d = [1.0, 1.0, 1.0, -1.0]                    p = 0.31250000 (expected 0.31250000) true
+    pair tests: 8 wins pass false; median-0 pass false (median 0.0); 16 wins pass true
+NC-S14  PASS : exact one-sided Wilcoxon (all 2^n_nz signs, zeros dropped, average ranks; n_nz = 0 -> p = 1)
+    synthetic Gen 0 world: exact_total - RESERVOIR = 2.727818e-13 (bound 4 eps(RESERVOIR) = 9.094947e-13) within true; port +2^-30 refused true, B +2^-30 refused true; ledger with self-consistent port tamper true, B tamper true
+    clean 4 worlds true (Gen 0 exact capital - RESERVOIR = 2.7278179715040096e-13); carrier +1 ulp true, world total +2^-40 true, Gen 0 capital +2^-44 (inside the RESERVOIR bound, caught by the recomputation) true
+NC-S15  PASS : external capital ledger tampering detected
+    clean true (same as make_world + placement true); shift by 1 true; across the torus edge clean true, no wrap true
+NC-S16  PASS : germination placement tampering (shift, torus wrap) detected
+    SPATIAL_LIVE_MUT: snapshot 12 of 38 spores; 4 conditions clean / foreign spore / missing spore checked; second pick refused true
+    SPATIAL_REF14_MUT: snapshot 12 of 38 spores; 3 conditions clean / foreign spore / missing spore checked; second pick refused true
+    run_reeval source check: table == REEVAL_DEF true; clean REEVAL_LIVE runs true; REF14 snapshot into 4 LIVE-group conditions refused true; LIVE snapshot into 3 REF14 + 3 EVOLVED conditions refused true; OFF-arm snapshot true; wrong generation true; wrong seed true; one foreign entry true
+NC-S17  PASS : re-evaluation snapshot mismatch (another spore in a LIVE-group or REF14-group condition) detected
+    11 valid -> INSUFFICIENT / INVALID [INSUFFICIENT_PROBE_STEPS]; 12 valid -> true / PHASE2_SPATIAL_PASS; E3a missing -> STAGE_PARTIAL_HOLD [EVOL_GAP_UNPROVEN]; 11 passing -> HOLD_NO_SPATIAL_GAIN; Gen 0 collapse 4 -> HOLD_GEN0_COLLAPSE; REF14 11 valid -> REF14_PROBE_INSUFFICIENT (main gate untouched), 12 -> NOT_DETECTED_ADOPT_REF14; signed_vs_ref = true with REF14 11 valid -> REF14_PROBE_INSUFFICIENT, 12 valid -> SIGNED_BEATS
+NC-S18  PASS : INSUFFICIENT_PROBE_STEPS boundary: 11/16 valid lineages -> INVALID, 12/16 -> normal judgement
+passed 18/18
+script_sha256 run=5856b263cb29dfcca0381844aa24ad5a425fc3113e8e826ee0ae68a8cdf024a7 nc=05b2121e902f87c8a8363e9d355bce306305d86c83e44c4c26ff4cfeeed5fd83 core=a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db
+verdict = ALL_18_NC_PASS

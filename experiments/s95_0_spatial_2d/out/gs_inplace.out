@@ -1,0 +1,29 @@
+== S95-0 GS-INPLACE (synthetic seed 959999 only), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+spec_compat: species sha256 1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a, mapping_spec_hash ok, ports_in 5 / ports_out 7, organs 3, max_slots 4
+env: d = NWES, center(0) = (12, 10), center(999) = (13, 10), init body (300, 301, 302)
+  DONOR(REF_TRACK) steps 1000  spores   9  restarts 5  max_cons_err 4.150e-10  bit_eq true
+  REF_TRACK        steps  777  spores   8  deferred 0  max_cons_err 4.150e-10  bit_eq true
+  REF_TRACK_NORET  steps 1000  spores  13  deferred 0  max_cons_err 3.563e-10  bit_eq true
+  NOCTL            steps  574  spores   7  deferred 0  max_cons_err 1.287e-10  bit_eq true
+  STATIC_HOLD      steps 1000  spores   0  deferred 0  max_cons_err 4.193e-10  bit_eq true
+  OFF              steps   27  spores   0  deferred 0  max_cons_err 7.958e-12  bit_eq true
+  YOKED-2D         steps  526  spores   4  deferred 0  max_cons_err 1.610e-10  bit_eq true
+bit_eq_all_steps = true  (settlements verified at 2400 bits in both engines: 41; max conservation error 4.193e-10 < 1e-9; STATIC_HOLD spores 0: true)
+  LIVE/REF_TRACK   b3b66bfaa138d99a  steps  777 spores   8  fwd==rev true
+  OFF              fb14d553b40e510e  steps   27 spores   0  fwd==rev true
+  YOKED-2D         04a1716c61551974  steps  526 spores   4  fwd==rev true
+  NOCTL            052061dabf38df2a  steps  574 spores   7  fwd==rev true
+  STATIC_HOLD      1b30563ca2eeb244  steps 1000 spores   0  fwd==rev true
+arm_order_reversal_eq = true  (donor digest equal: true; 5 arm digests distinct: true)
+NC-1 (one flipped bit of A in the reference found at that step): true
+NC-2 (tampered settlement fails the 2400-bit gate): true  [fixture cut (251, 252, 253): clean ok true, port +2^-40 caught true, carrier changed caught true, non-lex-min triple caught true]
+NC-3 (seed guard refuses 959001/959004/950001/950016 in GS mode): true
+benchmark arm REF_TRACK (steps 777, spores 8):
+  1T  deepcopy  1 job : 0.1719 s (gc 0.0161 s = 9.4%, alloc 152.9 MiB)
+  1T  in-place 1 job : 0.0760 s (gc 0.0000 s = 0.0%, alloc 2.2 MiB)
+  12T deepcopy 24 jobs: 0.8902 s (gc 0.3710 s = 41.7%, alloc 3668.7 MiB)
+  12T in-place 24 jobs: 0.2302 s (gc 0.0000 s = 0.0%, alloc 60.8 MiB)
+  speedup 1T = 2.26x (gate >= 2.0x: true), 12T = 3.87x (gate >= 4.0x: false), bench bit_eq = true
+spec_compat = true
+GS-INPLACE correctness: PASS  (performance gate, recorded separately: NOT MET)

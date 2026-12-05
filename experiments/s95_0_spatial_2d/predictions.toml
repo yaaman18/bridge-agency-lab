@@ -1,0 +1,138 @@
+# S95-0 Phase 2 (P2-1) Main Experiment Pre-Registered Predictions (r1)
+# Frozen BEFORE implementation/running evaluation seeds 950001..950016 via experiments/freeze-s95-0.txt.
+# Modifying predictions or thresholds after seeing results is a strict BLOCK.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (E0..E3b, R2a..R2c, E_EXPR; honest falsifiable forecasts) ===
+# E0 (Integrity, per-world conservation < 1e-9, 2400-bit settlement, determinism, 18 NC):
+#   - All 80 lineage runs (16 seeds x 5 arms) and 160 reeval runs (16 seeds x 10 conds) valid & finite,
+#     per-world conservation max error < 1e-9, external capital ledger exact match, illegal zero-cost spores == 0,
+#     18/18 NC pass, representative determinism 10/10 lineages + 20/20 reevals bit-exact.
+# E1 (No Gen 0 collapse):
+#   - `SPATIAL_LIVE_MUT` Gen 0 empty-bank count < 4/16 (dev showed NOCTL produces 22..50 spores/ind on 4/4 seeds).
+# E2a (Primary causal gate 1: REEVAL_LIVE > REEVAL_OFF on SPATIAL_LIVE_MUT final population, g=32):
+#   - Predicted HIT: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: de novo evolution from 0 vision edges in G=32 with p_mut=0.40 may require sequential
+#     deletion of b_const->ctl_d edges + addition of s_d->ctl_d edges (fitness valley), causing < 12/16 wins.
+# E2b (Primary causal gate 2: REEVAL_LIVE > REEVAL_YOKED_2D on SPATIAL_LIVE_MUT final population, g=32):
+#   - Predicted HIT: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: if evolved lineages rely on non-directional global activity/retraction triggered by any
+#     nonzero vision bit (or if residual cross-segment correlation remains in the yoked stream), YOKED-2D may
+#     match LIVE and reduce wins below 12/16.
+# E2c (Primary causal gate 3: 1-bit vision-flip intervention on REEVAL_LIVE, g=32):
+#   - Predicted HIT: >= 12/16 valid lineages (|T_unique| >= 100) AND >= 12/16 lineages with
+#     flip_rate >= 0.25 and delta_dir >= 0.20 (positive approach hypothesis).
+#   - Falsification risk: lineages may evolve rear-retraction / inhibitory-only control (delta_dir < 0.20)
+#     without positive approach gain, or insufficient |T_unique| < 100 triggering INVALID [INSUFFICIENT_PROBE_STEPS].
+# E3a (Evolutionary arm contrast 1: REEVAL_LIVE > EVOLVED_OFF, g=32):
+#   - Predicted HIT: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: if OFF evolves a strong non-visual static/edge-pruned saving strategy that rivals
+#     spatial tracking within 32 generations, EVOLVED_OFF may close the gap and keep wins < 12/16.
+# E3b (Evolutionary arm contrast 2: REEVAL_LIVE > EVOLVED_YOKED, g=32):
+#   - Predicted HIT: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: if YOKED evolves to exploit stochastic switching (random exploration) or prunes
+#     vision edges back to a lean NOCTL-like state while LIVE suffers mutation load, wins may fall below 12/16.
+# R2a, R2b, R2c (Symmetric causal gates on positive-only baseline SPATIAL_REF14_MUT, g=32):
+#   - Predicted MISS (or weaker than signed): positive-only U_63 must delete b_const->ctl_d before s_d->ctl_d
+#     can selectively gate division, creating a deeper fitness valley in 32 generations.
+#   - Falsification risk: if REF14 crosses the valley and passes all three (R2a & R2b & R2c), signed may fail
+#     to exceed it.
+# E_EXPR (Representation comparison: signed SPATIAL_LIVE_MUT vs positive-only SPATIAL_REF14_MUT):
+#   - Predicted HIT (SIGNED_BEATS): inhibitory edges allow suppressing unselected directions while keeping
+#     b_const->ctl_d active (bridging the DEL fitness valley), so REEVAL_LIVE > REEVAL_REF14_LIVE on the 3-part test.
+#   - Falsification rule: outcome recorded in 4 categories (SIGNED_BEATS / NOT_DETECTED_ADOPT_REF14 /
+#     REF14_R2_FAIL / REF14_PROBE_INSUFFICIENT); if NOT_DETECTED_ADOPT_REF14, adopt simpler positive-only 14-node
+#     representation as a design decision without claiming signed edges are proved unnecessary.
+
+[meta]
+experiment = "S95-0"
+spec_file = "discussion/specs/S95-0-draft-spatial-2d.md"
+design_doc = "discussion/notes/D-S95-0-SPATIAL-2D.md"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md"
+approval_id = "decisions-log #96 (S95-0-1..S95-0-5)"
+dev_freeze = "experiments/freeze-s95-0-dev.txt"
+dev_out_sha256 = "6a41cc20de8f258e9d036c23a956213c96dd0502ad0db832cc1550fe4df206df"
+phenomenal_claim = "not_certified"
+
+[unchanged_refs]
+"core/matter.jl" = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+"core/jsmath.jl" = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+"rust/onelife-trm/src/spec.rs" = "cca8c1d3e291cee2994e9253dc7d02a348663fa4a94374360e36df7979df374e"
+"rust/onelife-trm/src/bed.rs" = "679c4a2b1ca800bab4b561dcdf608c5ebfe90823489fdfb62eeba2f8ba72235e"
+"experiments/s92_common/spore_bed_common.jl" = "9094d2b895db287a11680d8f39733520b3731df9fd1a72a4d588ab33bd118c8c"
+"experiments/s92_common/nc_common.jl" = "ca5814951c88358b5a5e6a34cd7fc17a1ab3aca804011cd8252e657ba6be2098"
+"experiments/s95_0_spatial_2d/s95_0_core.jl" = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+"experiments/s95_0_spatial_2d/port_mapping_contract.toml" = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+"experiments/s95_0_spatial_2d/species_aue_2d.toml" = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+
+[seeds]
+eval_seeds = [950001, 950002, 950003, 950004, 950005, 950006, 950007, 950008, 950009, 950010, 950011, 950012, 950013, 950014, 950015, 950016]
+eval_margin_unused = [950017, 950018, 950019, 950020, 950021, 950022, 950023, 950024]
+det_rep_seeds = [950001, 950002]
+smoke_synthetic_seed = 959999
+consumed_dev_seeds_do_not_reuse = [959001, 959002, 959003, 959004]
+reserve_dev_seeds_unused = [959005, 959006, 959007, 959008]
+
+[params]
+G = 32
+T_GEN = 1000
+N_POP = 12
+N_REEVAL = 12
+REEVAL_GEN = 32
+SMOKE_G = 4
+SMOKE_REEVAL_GEN = 4
+P_MUT = 0.40
+P_DEL = 0.20
+P_ADD = 0.20
+P_ADD_POS_SIGNED = 0.10
+P_ADD_NEG_SIGNED = 0.10
+P_NONE = 0.60
+NU63 = 63
+INIT_EDGES = 4
+RESERVOIR = 2000.0
+T_SEG = 250
+T_MOVE = 20
+PATCH_SRC_SCALE = 1.5
+INIT_OFFSET = 2
+R_SENSE = 6
+INTERO_THETA_A = 0.09
+KC_LIFE = 0.002
+P_EDGE = 0.0078125
+K_CELLS = 3
+K_REM_MIN = 4
+BIGPREC = 2400
+YOKED_SHIFT_MIN = 250
+YOKED_SHIFT_SPAN = 501
+TRACK_CHEB = 3.0
+
+[arms]
+names = ["SPATIAL_LIVE_MUT", "SPATIAL_OFF_MUT", "SPATIAL_YOKED_MUT", "SPATIAL_LIVE_NOMUT", "SPATIAL_REF14_MUT"]
+reeval_names = ["REEVAL_LIVE", "REEVAL_OFF", "REEVAL_YOKED_2D", "REEVAL_NOCTL", "EVOLVED_OFF", "EVOLVED_YOKED", "EVOLVED_NOMUT", "REEVAL_REF14_LIVE", "REEVAL_REF14_OFF", "REEVAL_REF14_YOKED_2D"]
+diagnostic_only_reevals = ["REEVAL_NOCTL", "EVOLVED_NOMUT"]
+
+[gates]
+max_gen0_collapse = 3
+min_wins = 12
+n_eval = 16
+wilcoxon_alpha = 0.05
+min_median_diff_strict_gt = 0.0
+probe_min_steps = 100
+probe_min_valid_lineages = 12
+probe_min_flip_rate = 0.25
+probe_min_delta_dir = 0.20
+probe_min_pass_lineages = 12
+nc_count = 18
+max_cons_err_per_world = 1e-9
+
+[predictions]
+E0 = "PASS"
+E1 = "PASS"
+E2a = "PASS"
+E2b = "PASS"
+E2c = "PASS"
+E3a = "PASS"
+E3b = "PASS"
+R2a = "FAIL"
+R2b = "FAIL"
+R2c = "FAIL"
+E_EXPR = "SIGNED_BEATS"

@@ -1,0 +1,85 @@
+# S95-0 Phase 2 (P2-1) Pre-Registered Dev Predictions & Gate Criteria
+# Frozen BEFORE running dev seeds 959001..959004 via experiments/freeze-s95-0-dev.txt.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# D0 (GS-INPLACE correctness & spec.rs compatibility):
+#   - `in-place` step matches `core/matter.jl` per-step `deepcopy` reference bit-for-bit across all 1000 steps.
+#   - Arm execution order reversal produces bit-identical trajectory digests for all arms.
+#   - `species_aue_2d.toml` passes `rust/onelife-trm/src/spec.rs` invariant rules (phenomenal_claim="not_certified",
+#     positive budgets/dormancy, exact BTreeSet port names) and `mapping_spec_hash` matches `port_mapping_contract.toml`.
+#   - Speedup (separate performance gate): 1T >= 2.0x and 12T >= 4.0x on identical alive trajectories.
+# D1 (Physical validity & reservoir conservation):
+#   - Total matter conservation `abs(total(w) - total_0) < 1e-9` at every step of all 4 policies x 4 seeds.
+#   - `STATIC_HOLD` produces exactly `S(STATIC_HOLD) == 0` paid spores (nonzero => implementation bug / STOP).
+#   - `RESERVOIR = 2000.0` does not hit 0 (actual supplied == requested 810.0 mu across 1000 steps).
+# D2 (P2-1 active headroom hypothesis vs NOCTL):
+#   - Hypothesis under test: `REF_TRACK` (5 edges) yields `S(REF_TRACK) > 0`, beats both `NOCTL` (4 edges) and
+#     `STATIC_HOLD` (0 edges) by >= +30%, AND `NOCTL` stays below 70% of `REF_TRACK` on BOTH `spores_paid`
+#     and `centroid_track_rate` (Chebyshev distance <= 3.0).
+#   - Explicit falsification risk (honest prior): because `core/matter.jl` automatically places daughters into the
+#     max-A empty neighbor and `TURNOVER = 0.02` decays depleted rear cells even under `NOCTL`, `NOCTL` may
+#     passively track >= 70% of `REF_TRACK`, OR `T_MOVE = 20` (`v_patch = 0.05`) may outpace `REF_TRACK` front growth
+#     resulting in `S(REF_TRACK) == 0` or `< 1.30 * S(NOCTL)`. If either occurs, we MUST halt P2-1 without opening
+#     evaluation seeds 950001..950016 and move to P2-2 redesign.
+
+[meta]
+experiment = "S95-0-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S95-0-SPATIAL-2D.md (r1.1)"
+approval_id = "decisions-log #96 (S95-0-1..S95-0-5)"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "950001..950016"
+
+[seeds]
+dev_seeds = [959001, 959002, 959003, 959004]
+reserve_dev_seeds_unused = [959005, 959006, 959007, 959008]
+gs_inplace_synthetic_seed = 959999
+
+[environment]
+W = 24
+H = 24
+reservoir = 2000.0
+spontaneous = false
+t_gen = 1000
+t_seg = 250
+t_move = 20
+expected_moves = 49
+expected_turns = 3
+patch_radius = 1
+patch_src_scale = 1.5
+init_offset = 2
+r_sense = 6
+intero_theta_A = 0.09
+kc_life = 0.002
+p_edge = 0.0078125
+k_cells = 3
+k_rem_min = 4
+bigprec = 2400
+
+[dev_policies]
+# Equalized circuit edge billing across dev fixed policies and evolved arms
+ref_track_edges = 5
+ref_track_noret_edges = 4
+noctl_edges = 4
+static_hold_edges = 0
+
+[gates]
+min_ref_spores_sum = 1
+min_ratio_vs_noctl = 1.30
+min_ratio_vs_static = 1.30
+max_noctl_spores_share = 0.70
+max_noctl_track_share = 0.70
+centroid_track_chebyshev_max = 3.0
+static_hold_must_be_zero = true
+min_speedup_1t = 2.0
+min_speedup_12t = 4.0
+# Decision rule (independent application):
+#   FAIL_BUG     if static_hold_spores_sum != 0 or conservation/2400-bit check fails or GS-INPLACE correctness fails
+#   STOP_TO_P2_2 if S(REF_TRACK) == 0
+#                or S(REF_TRACK) < 1.30 * S(NOCTL)
+#                or S(REF_TRACK) < 1.30 * S(STATIC_HOLD)
+#                or S(NOCTL) >= 0.70 * S(REF_TRACK)
+#                or mean_track(NOCTL) >= 0.70 * mean_track(REF_TRACK)
+#   PROCEED_SPEC otherwise (all conditions pass simultaneously)

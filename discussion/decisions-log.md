@@ -901,3 +901,18 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - **`S92-6-5`**: 評価 `926001..926016`・dev `929601..929604`（評価余白 `926017..926024`・予備 `929605..929608` 未使用、衝突 0・消費後再利用禁止）。絶対非変更境界・`phenomenal_claim = :not_certified` 固定。
 - 元に戻す方法: `experiments/s92_6_intero_signal/`・`experiments/s92_common/`・`discussion/specs/S92-6-*`・`experiments/freeze-s92-6.txt`・`experiments/freeze-s92-common.txt`・本項を戻す（既存凍結資産へ影響なし）。
 - ユーザー: 承認済み（2026-12-04）。commit はしていない。
+
+## #96 Phase 2 第 1 実験 `S95-0`（最小 2D 空間種 `AUE-2D`・案 P2-1・サブ案 A1、`D-PHASE2-CONVERGENCE-BLUEPRINT.md` r2.1 ＋ `D-S95-0-SPATIAL-2D.md` r1.1、承認票 `S95-0-1`〜`S95-0-5`）（2026-12-05、ユーザー「一気にやること増えたなあ。それらを実装してからgit pushしておいて」）
+- 種別: `main` ブランチにおける新規隔離実験系（`experiments/s95_0_spatial_2d/`）の仕様・Port 契約・新規固定数値・2 段階凍結・P2-1 dev 反証関門・本試験関門・新規種子区画の承認（`~/bridge-protocol/`・`core/`・`rust/`・既存 `formal/`・全 11 凍結ファイル・`experiments/s92_common/`・過去実験・未使用主列種子は一切非変更）。
+- 経緯: `D-PHASE2-CONVERGENCE-BLUEPRINT.md`（r2.1、3 者 D-round 2 往復合意）および `main` チェックポイント `f779269` の後、`D-S95-0-SPATIAL-2D.md` を起草し 3 者並列 D-round 2 往復（Round 1 `20261205-191650-medium` / `191649-medium` → Round 2 `20261205-192206-low` / `192205-low`、`BLOCK 0`）で r1.1 を確定 → ユーザー承認＋実装後 `git push` 指示。
+- 決めたこと（新規固定数値すべてを明示）:
+  - **`S95-0-1`**: `core/matter.jl` 無変更、`RESERVOIR = 2000.0`（`core/matter.jl:49` 既定値）、`d_0` 直交一直線 3 セル回転対称初期配置（重心厳密 `(12.0, 12.0)`、初期重なり 0）、3×3 移動パッチ（`PATCH_SRC_SCALE = 1.5`, `INIT_OFFSET = 2`, `T_MOVE = 20`［49 回移動・区間 0 で 14 サイト到達し全系統でトーラス境界跨ぎ保証］, `T_SEG = 250` 転向 3 回）、`species_aue_2d.toml`（`spec.rs` `BTreeSet` 整合＋`port_mapping_contract.toml` SHA-256 を `mapping_spec_hash` として入力 5［`R_SENSE = 6`］・出力 7［制御 5＋観測 2］固定）、P2-1 `Ctl`（`may_divide`＋`bind`, `activity = 1.0`）、全腕自己 `s_intero`（`mean_A_pre < 0.09`）維持＆`OFF`/`YOKED-2D` とも視野 4 ビットのみ操作（`shift_yoked = 250 + derive_u32(...) % 501` の `[250, 750]` 剰余選択）。
+  - **`S95-0-2`**: 14 ノード `U_63`（`b_const` 含む全非ゼロ辺へ毎歩 `KC_LIFE = 0.002` 保存徴収＋胞子 `P_EDGE = 1/128` 2400-bit 決済を dev・本試験共通適用）。サブ案 A1（Julia `in-place` エンジン）は評価外固定入力 1,000 歩で無変更 `core/matter.jl` 毎歩 `deepcopy` 参照との全歩全状態 100% ビット一致＋腕順逆転 100% ビット一致を必須正しさ関門とし、1T `>= 2.0x`・12T `>= 4.0x` 速度は分離性能関門（未達時は同入力で 1 回監査・再測定）。
+  - **`S95-0-3`**: dev 実行単位は新規テスト種子 `959001..959004` の各 1 個体 × 1,000 歩（Gen 0 単世代、胞子決済あり・再発芽なし）、固定 4 方策の等価辺数課金は `REF_TRACK = 5`, `REF_TRACK_NORET = 4`, `NOCTL = 4`, `STATIC_HOLD = 0`。`experiments/freeze-s95-0-dev.txt` 凍結後に 1 回限り実行し、以下の 2 反証条件を独立適用：
+    - (a) `S(REF_TRACK) == 0` または `S(REF_TRACK) < 1.30 * S(NOCTL)` または `S(REF_TRACK) < 1.30 * S(STATIC_HOLD)`（`STATIC_HOLD` で `S != 0` は実装誤り・反証として即停止）
+    - (b) `S(NOCTL) >= 0.70 * S(REF_TRACK)` または 重心追従率 `centroid_track_rate`（重心とパッチ中心のトーラス・チェビシェフ距離 `<= 3.0`、死亡後 0）で `mean_track(NOCTL) >= 0.70 * mean_track(REF_TRACK)`
+    - 抵触時は評価種子 `950001..950016` 未開封のまま即 P2-1 中止→P2-2 別設計審議へ移行（同種子での数値調整・再実行禁止）。
+  - **`S95-0-4`**: 本試験 `S95-0`（dev 通過時のみ S 段 `freeze-s95-0.txt` 凍結後実施）：16 評価系統 × 5 腕、`G = 32, T_GEN = 1000, N_POP = 12, p_mut = 0.40`、厳密片側 Wilcoxon（非ゼロ対 `n_nz` 平均順位・`2^{n_nz}` 全符号列挙 `p < 0.05`）＋`>= 12/16`＋中央値差 `> 0`。1 ビット視野反転介入は正方向仮説のもと有効系統（`|T_unique(k)| >= 100`）`< 12/16` 時は即 `INVALID`、有効時 `>= 12/16` 系統で `flip_rate >= 0.25 ∧ delta_dir >= 0.20`（NC 2 種で比較歩数 `0` または差 `>= 1` は即 `INVALID`）。主 3 条件＋進化腕間 2 条件および `REF14` 対称 3 再評価＋反転プローブで判定。
+  - **`S95-0-5`**: 評価 `950001..950016`・dev `959001..959004`（衝突 0・再利用禁止、余白 `950017..950024`・予備 `959005..959008` 未使用）。絶対非変更境界・`phenomenal_claim = :not_certified` 固定、Rust 化・Pi 5 常駐は別途承認待ち。
+- 元に戻す方法: `experiments/s95_0_spatial_2d/`・`experiments/freeze-s95-0-dev.txt`（および本試験実施時は `discussion/specs/S95-0-*`・`experiments/freeze-s95-0.txt`）・本項を戻す（既存凍結資産・`core/`・`rust/`・`s92_common/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-05）。実装・検証完了後に commit & `git push` 指示あり。

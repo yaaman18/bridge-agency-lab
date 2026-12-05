@@ -1,0 +1,39 @@
+# Port index mapping & P2-1 contract for AUE-2D-Spatial-P21 (S95-0)
+# SHA-256 of this file is recorded as `mapping_spec_hash` in species_aue_2d.toml.
+# `rust/onelife-trm/src/spec.rs` validates the Port name sets (BTreeSet);
+# this file freezes exact index ordering, domains, read timing, and Ctl mapping.
+
+schema = "aue_2d_port_mapping_v1"
+species_id = "AUE-2D-Spatial-P21"
+phenomenal_claim = "not_certified"
+read_timing = "step_head_before_matter_step"
+
+[inputs]
+order = ["s_E", "s_W", "s_S", "s_N", "s_intero"]
+index_s_E = 1
+index_s_W = 2
+index_s_S = 3
+index_s_N = 4
+index_s_intero = 5
+domain = "binary_0_1"
+r_sense_chebyshev = 6
+intero_theta_A = 0.09
+
+[outputs]
+control_order = ["ctl_E", "ctl_W", "ctl_S", "ctl_N", "ctl_retract"]
+index_ctl_E = 1
+index_ctl_W = 2
+index_ctl_S = 3
+index_ctl_N = 4
+index_ctl_retract = 5
+control_domain = "binary_0_1"
+observation_order = ["alive", "constituents"]
+total_outputs = 7
+
+[ctl_mapping_p21]
+activity_fixed = 1.0
+bind_selected = 1.0
+bind_unselected_retract_on = 0.0
+bind_unselected_retract_off = 1.0
+center_threshold_chebyshev = 0.5
+daughter_placement = "core_matter_jl_unchanged_max_A_nb4"
