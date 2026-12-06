@@ -1,0 +1,496 @@
+== S95-1 run (evaluation seeds 951001..951016, G = 96, N_POP = 24, re-evaluation g = 96 from bank_95, N_REEVAL = 24), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 freeze-s95-1 2/2 OK, freeze-s95-0-dev 5/5 OK, freeze-s95-0 2/2 OK, [unchanged_refs] 9/9 OK, [params]/[gates]/[seeds]/[arms] match the script, neg_controls.out ALL_18_NC_PASS (18 lines, each once) with matching script_sha256
+GS-0 smoke.fingerprint matches (scripts, 3 freeze files, smoke.out, GS-0..GS-5 PASS)
+start record s95_1.run.lock created (exclusive)
+main run (threaded) 1972.0 s
+E0 settlements 8038813 (legal zero-edge 35, illegal zero charge 0, illegal charge on 0 edges 0), worlds 150144 (+ 1552 donors), max per-world conservation error 7.385e-10, Gen 0 worlds 1536 max |capital - bf(RESERVOIR)| 2.728e-13, ledger exact (2 layers) true (150144 worlds), KC/input audit violations 0/0
+determinism (seed 951001, single thread, reversed; 669.7 s): executed worlds 9481 vs 9481 (key set equal true, count equal true, differing digests 0; incl. 97 donors), lineage digests true, re-evaluation digests true
+E1 REF14_LIVE_MUT Gen 0 empty banks: 0/16 (collapse at >= 4)
+scores REEVAL_LIVE      [877, 1261, 244, 2533, 993, 2000, 2804, 1059, 219, 1955, 1997, 1572, 1126, 1677, 876, 244]
+scores REEVAL_OFF       [877, 1261, 244, 2575, 979, 1970, 2751, 1059, 219, 1955, 1997, 1572, 1130, 1677, 876, 244]
+scores REEVAL_YOKED_2D  [877, 1261, 244, 2529, 952, 1967, 2842, 1059, 219, 1955, 1997, 1572, 1160, 1677, 876, 244]
+scores REEVAL_NOCTL     [1074, 1461, 287, 2588, 1140, 2141, 3163, 1153, 271, 2466, 2084, 1614, 1452, 2077, 1078, 271]
+scores EVOLVED_OFF      [925, 1160, 236, 2754, 649, 1623, 2568, 1208, 265, 2022, 1787, 1249, 978, 1432, 1049, 204]
+scores EVOLVED_YOKED    [870, 1194, 247, 2403, 1151, 1724, 2794, 1223, 211, 1473, 2090, 1307, 1361, 1687, 876, 238]
+scores EVOLVED_NOMUT    [1126, 1249, 260, 2702, 1112, 2155, 3078, 1298, 281, 2079, 1843, 1397, 1668, 2021, 1081, 272]
+E2a REEVAL_LIVE > REEVAL_OFF       wins  3/16  median_diff +0.00  p 0.312500  -> FAIL
+E2b REEVAL_LIVE > REEVAL_YOKED_2D  wins  3/16  median_diff +0.00  p 0.500000  -> FAIL
+E2c probe: valid lineages (|T_unique| >= 200) 16/16, passing 0/16 -> FAIL
+    951001 |T_unique| 12505  E/W/S/N 9/787/9/11700  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951002 |T_unique|  7609  E/W/S/N 254/2583/0/4772  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951003 |T_unique|  5865  E/W/S/N 31/5/0/5829  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951004 |T_unique|  8492  E/W/S/N 966/880/4211/2435  contrib 24/24  pooled flip 0.018 delta +0.009  ind-mean flip 0.022 delta +0.008  -> fail
+    951005 |T_unique|  5443  E/W/S/N 61/4472/78/832  contrib 24/24  pooled flip 0.043 delta +0.000  ind-mean flip 0.039 delta +0.000  -> fail
+    951006 |T_unique|  7943  E/W/S/N 1865/244/3611/2223  contrib 24/24  pooled flip 0.015 delta +0.015  ind-mean flip 0.012 delta +0.012  -> fail
+    951007 |T_unique|  9850  E/W/S/N 239/1565/2678/5368  contrib 24/24  pooled flip 0.018 delta +0.018  ind-mean flip 0.038 delta +0.038  -> fail
+    951008 |T_unique|  7296  E/W/S/N 218/2359/1063/3656  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951009 |T_unique|  6141  E/W/S/N 0/0/0/6141  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951010 |T_unique|  6667  E/W/S/N 1370/231/3087/1979  contrib 24/24  pooled flip 0.001 delta +0.000  ind-mean flip 0.001 delta +0.000  -> fail
+    951011 |T_unique|  8233  E/W/S/N 840/2867/821/3705  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951012 |T_unique|  7573  E/W/S/N 1543/133/13/5884  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951013 |T_unique|  6516  E/W/S/N 29/2710/866/2911  contrib 24/24  pooled flip 0.015 delta +0.000  ind-mean flip 0.013 delta +0.000  -> fail
+    951014 |T_unique|  6624  E/W/S/N 1173/282/3880/1289  contrib 24/24  pooled flip 0.074 delta +0.000  ind-mean flip 0.080 delta +0.000  -> fail
+    951015 |T_unique|  6760  E/W/S/N 135/1809/863/3953  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+    951016 |T_unique|  6023  E/W/S/N 0/0/0/6023  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000  -> fail
+E3a REEVAL_LIVE > EVOLVED_OFF      wins 10/16  median_diff +70.50  p 0.079529  -> FAIL
+E3b REEVAL_LIVE > EVOLVED_YOKED    wins  9/16  median_diff +6.50  p 0.248718  -> FAIL
+E4a REEVAL_LIVE > REEVAL_NOCTL     wins  0/16  median_diff -144.00  p 1.000000  -> FAIL
+E4b REEVAL_LIVE > EVOLVED_NOMUT    wins  3/16  median_diff -139.50  p 0.996857  -> FAIL
+n_joint_causal (same lineage d_E2a > 0, d_E2b > 0, E2c pass) = 0/16; n_joint_all (and d_E4a > 0) = 0/16
+re-evaluated individuals per condition: REEVAL_LIVE 384, REEVAL_OFF 384, REEVAL_YOKED_2D 384, REEVAL_NOCTL 384, EVOLVED_OFF 384, EVOLVED_YOKED 384, EVOLVED_NOMUT 384
+== predictions (frozen) vs observed
+  E0   predicted PASS observed PASS -> hit
+  E1   predicted PASS observed PASS -> hit
+  E2a  predicted PASS observed FAIL -> MISS
+  E2b  predicted PASS observed FAIL -> MISS
+  E2c  predicted PASS observed FAIL -> MISS
+  E3a  predicted PASS observed FAIL -> MISS
+  E3b  predicted PASS observed FAIL -> MISS
+  E4a  predicted PASS observed FAIL -> MISS
+  E4b  predicted PASS observed FAIL -> MISS
+  verdict predicted PHASE2_SPATIAL_PASS observed HOLD_NO_SPATIAL_GAIN -> MISS
+  secondary n_joint_causal_min predicted >= 12 observed 0 -> MISS
+  secondary mean_edges_g95_lt_5 predicted true observed 5.701 -> MISS
+  n_joint_causal < 12/16: conclusions are restricted to population-level individual gate passes
+GS-5 / YOKED-2D audit:
+  donor (951001, g  0): restarts 0  ON E/W/S/N 0.808 0.235 0.043 0.603  runlen 44.9 13.1 7.2 24.1  seg-ON(E) 0.36 0.96 1.00 0.90
+    slot 1 shift 647: shifted-stream seg-ON(E) 1.00 0.50 0.73 1.00
+  donor (951001, g  1): restarts 0  ON E/W/S/N 0.444 0.497 0.126 0.736  runlen 5.9 8.0 7.4 35.0  seg-ON(E) 0.36 0.51 0.66 0.24
+    slot 1 shift 272: shifted-stream seg-ON(E) 0.47 0.69 0.20 0.42
+  donor (951001, g 96): restarts 1  ON E/W/S/N 0.282 0.275 0.029 0.902  runlen 9.4 7.2 2.6 34.7  seg-ON(E) 0.02 0.04 0.42 0.65
+    slot 1 shift 423: shifted-stream seg-ON(E) 0.28 0.71 0.09 0.05
+  REEVAL_LIVE own vision (951001, 21943 living heads): ON E/W/S/N 0.092 0.348 0.049 0.957
+  shifts: 37248 slots, min 250 max 750 (range [250, 750]: true)
+  residual corr(shifted donor, donor) mean|r| 0.1764 over 145824 streams; corr(yoked input, own vision) mean|r| 0.1914 over 5172
+== lineages (bank sizes per generation; spores paid over all generations; final generation g = 95: mean edges, vision-edge / ctl_retract possession, track, steps, s_intero=1)
+951001 REF14_LIVE_MUT    banks [1956 1440 2819 2324 .. 1321 248 1036]  paid  114423  n_ind 24  edges  5.96  vis-edge 0.92  retract 0.00  track 0.101  steps  895  intero1 0.505
+951001 REF14_OFF_MUT     banks [1956 1440 2819 2324 .. 1397 238 1025]  paid  112250  n_ind 24  edges  6.08  vis-edge 0.96  retract 0.92  track 0.103  steps  898  intero1 0.523
+951001 REF14_YOKED_MUT   banks [1956 1440 2819 2324 .. 1610 224 1495]  paid  108013  n_ind 24  edges  6.17  vis-edge 1.00  retract 0.04  track 0.118  steps  868  intero1 0.563
+951001 REF14_LIVE_NOMUT  banks [2136 2019 3267 2510 .. 1729 295 1887]  paid  132901  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.139  steps 1000  intero1 0.574
+951002 REF14_LIVE_MUT    banks [1170 945 1778 2104 .. 742 1999 1204]  paid  128216  n_ind 24  edges  6.33  vis-edge 1.00  retract 0.04  track 0.127  steps  869  intero1 0.529
+951002 REF14_OFF_MUT     banks [1170 945 1778 2104 .. 730 2379 1584]  paid  135284  n_ind 24  edges  5.25  vis-edge 0.42  retract 0.58  track 0.221  steps  876  intero1 0.497
+951002 REF14_YOKED_MUT   banks [1170 945 1778 2104 .. 849 2314 1628]  paid  136876  n_ind 24  edges  4.88  vis-edge 0.33  retract 0.38  track 0.175  steps  913  intero1 0.515
+951002 REF14_LIVE_NOMUT  banks [1176 869 1517 2060 .. 1223 2698 1642]  paid  154972  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.201  steps  913  intero1 0.518
+951003 REF14_LIVE_MUT    banks [924 1619 2174 1293 .. 295 1686 1651]  paid  127248  n_ind 24  edges  5.17  vis-edge 0.71  retract 0.08  track 0.169  steps  918  intero1 0.465
+951003 REF14_OFF_MUT     banks [924 1619 2174 1293 .. 232 2153 1647]  paid  123885  n_ind 24  edges  7.12  vis-edge 1.00  retract 0.04  track 0.175  steps  872  intero1 0.479
+951003 REF14_YOKED_MUT   banks [924 1619 2174 1293 .. 204 1212 1039]  paid  119461  n_ind 24  edges  5.83  vis-edge 1.00  retract 0.00  track 0.144  steps  907  intero1 0.416
+951003 REF14_LIVE_NOMUT  banks [528 1474 2140 1426 .. 261 2295 1924]  paid  146305  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.206  steps  982  intero1 0.513
+951004 REF14_LIVE_MUT    banks [2227 1485 333 688 .. 2475 1023 1325]  paid  120148  n_ind 24  edges  6.71  vis-edge 1.00  retract 0.42  track 0.165  steps  933  intero1 0.422
+951004 REF14_OFF_MUT     banks [2227 1485 333 688 .. 1693 1058 1455]  paid  120307  n_ind 24  edges  6.50  vis-edge 0.25  retract 0.38  track 0.146  steps  910  intero1 0.481
+951004 REF14_YOKED_MUT   banks [2227 1485 333 688 .. 2062 1014 1327]  paid  121841  n_ind 24  edges  4.21  vis-edge 0.38  retract 0.00  track 0.122  steps  970  intero1 0.460
+951004 REF14_LIVE_NOMUT  banks [1200 1727 307 651 .. 2609 1583 1742]  paid  139248  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.184  steps  963  intero1 0.478
+951005 REF14_LIVE_MUT    banks [238 1377 1410 1577 .. 760 211 206]  paid  106060  n_ind 24  edges  7.12  vis-edge 1.00  retract 1.00  track 0.032  steps  402  intero1 0.706
+951005 REF14_OFF_MUT     banks [238 1377 1410 1577 .. 725 206 195]  paid  102296  n_ind 24  edges  9.25  vis-edge 1.00  retract 1.00  track 0.033  steps  366  intero1 0.718
+951005 REF14_YOKED_MUT   banks [238 1377 1410 1577 .. 791 215 241]  paid  110378  n_ind 24  edges  5.83  vis-edge 0.58  retract 0.58  track 0.030  steps  483  intero1 0.735
+951005 REF14_LIVE_NOMUT  banks [168 1246 1428 1754 .. 976 254 278]  paid  128578  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.033  steps  512  intero1 0.773
+951006 REF14_LIVE_MUT    banks [1820 2574 718 2308 .. 626 783 1089]  paid  114638  n_ind 24  edges  5.58  vis-edge 0.92  retract 0.00  track 0.169  steps  881  intero1 0.509
+951006 REF14_OFF_MUT     banks [1820 2574 718 2308 .. 658 1178 986]  paid  117266  n_ind 24  edges  5.42  vis-edge 0.83  retract 0.83  track 0.168  steps  887  intero1 0.494
+951006 REF14_YOKED_MUT   banks [1820 2574 718 2308 .. 787 927 1173]  paid  116110  n_ind 24  edges  5.50  vis-edge 0.38  retract 0.25  track 0.167  steps  899  intero1 0.512
+951006 REF14_LIVE_NOMUT  banks [3432 2190 528 2152 .. 842 1334 1297]  paid  136944  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.174  steps  962  intero1 0.578
+951007 REF14_LIVE_MUT    banks [1228 1109 2217 1196 .. 247 244 2189]  paid  121818  n_ind 24  edges  6.00  vis-edge 1.00  retract 0.00  track 0.226  steps  919  intero1 0.398
+951007 REF14_OFF_MUT     banks [1228 1109 2217 1196 .. 247 213 1919]  paid  117947  n_ind 24  edges  5.75  vis-edge 0.42  retract 1.00  track 0.233  steps  899  intero1 0.369
+951007 REF14_YOKED_MUT   banks [1228 1109 2217 1196 .. 226 227 1775]  paid  121376  n_ind 24  edges  6.62  vis-edge 1.00  retract 1.00  track 0.197  steps  936  intero1 0.376
+951007 REF14_LIVE_NOMUT  banks [1104 994 2347 1030 .. 264 258 2508]  paid  138335  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.265  steps 1000  intero1 0.407
+951008 REF14_LIVE_MUT    banks [739 1815 269 1014 .. 1481 1796 2074]  paid  120819  n_ind 24  edges  5.08  vis-edge 0.33  retract 0.33  track 0.266  steps  943  intero1 0.476
+951008 REF14_OFF_MUT     banks [739 1815 269 1014 .. 803 929 1577]  paid  100028  n_ind 24  edges  5.92  vis-edge 0.38  retract 0.08  track 0.201  steps  983  intero1 0.367
+951008 REF14_YOKED_MUT   banks [739 1815 269 1014 .. 1492 1875 2051]  paid  117222  n_ind 24  edges  5.46  vis-edge 0.46  retract 0.04  track 0.274  steps  932  intero1 0.491
+951008 REF14_LIVE_NOMUT  banks [600 1523 299 1975 .. 1537 1968 2268]  paid  136158  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.278  steps  970  intero1 0.480
+951009 REF14_LIVE_MUT    banks [1349 1774 559 1866 .. 241 2865 1611]  paid  117032  n_ind 24  edges  7.00  vis-edge 0.92  retract 0.50  track 0.164  steps  878  intero1 0.488
+951009 REF14_OFF_MUT     banks [1349 1774 559 1866 .. 269 2993 1309]  paid  114613  n_ind 24  edges  5.88  vis-edge 1.00  retract 0.58  track 0.112  steps  866  intero1 0.594
+951009 REF14_YOKED_MUT   banks [1349 1774 559 1866 .. 220 2422 1154]  paid   96258  n_ind 24  edges  5.96  vis-edge 1.00  retract 0.25  track 0.098  steps  849  intero1 0.497
+951009 REF14_LIVE_NOMUT  banks [960 1696 561 1817 .. 285 3305 1897]  paid  131504  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.191  steps  958  intero1 0.510
+951010 REF14_LIVE_MUT    banks [2170 1776 252 1727 .. 1958 1520 664]  paid  124874  n_ind 24  edges  5.83  vis-edge 0.96  retract 0.54  track 0.093  steps  748  intero1 0.617
+951010 REF14_OFF_MUT     banks [2170 1776 252 1727 .. 2100 1579 782]  paid  124741  n_ind 24  edges  5.29  vis-edge 0.17  retract 0.96  track 0.091  steps  741  intero1 0.593
+951010 REF14_YOKED_MUT   banks [2170 1776 252 1727 .. 1779 1320 823]  paid  110584  n_ind 24  edges  4.17  vis-edge 0.54  retract 0.25  track 0.090  steps  910  intero1 0.528
+951010 REF14_LIVE_NOMUT  banks [2880 1896 287 1945 .. 2344 1742 890]  paid  141972  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.102  steps  811  intero1 0.621
+951011 REF14_LIVE_MUT    banks [521 1786 2003 1337 .. 1705 276 254]  paid  125853  n_ind 24  edges  5.79  vis-edge 0.58  retract 0.00  track 0.029  steps  458  intero1 0.731
+951011 REF14_OFF_MUT     banks [521 1786 2003 1337 .. 1694 234 233]  paid  122274  n_ind 24  edges  6.46  vis-edge 0.96  retract 0.42  track 0.031  steps  460  intero1 0.766
+951011 REF14_YOKED_MUT   banks [521 1786 2003 1337 .. 1774 233 243]  paid  121746  n_ind 24  edges  5.33  vis-edge 1.00  retract 0.04  track 0.031  steps  523  intero1 0.713
+951011 REF14_LIVE_NOMUT  banks [528 1839 2039 1293 .. 2107 272 317]  paid  142876  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.032  steps  554  intero1 0.766
+951012 REF14_LIVE_MUT    banks [1409 977 1189 1304 .. 2193 1202 1705]  paid  128755  n_ind 24  edges  4.83  vis-edge 0.21  retract 0.04  track 0.236  steps  906  intero1 0.437
+951012 REF14_OFF_MUT     banks [1409 977 1189 1304 .. 1863 908 1771]  paid  124401  n_ind 24  edges  9.33  vis-edge 1.00  retract 1.00  track 0.223  steps  811  intero1 0.390
+951012 REF14_YOKED_MUT   banks [1409 977 1189 1304 .. 1989 1221 1823]  paid  130355  n_ind 24  edges  6.33  vis-edge 0.58  retract 0.62  track 0.182  steps  884  intero1 0.429
+951012 REF14_LIVE_NOMUT  banks [648 1044 1230 1673 .. 2447 1635 1857]  paid  150164  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.227  steps  923  intero1 0.481
+951013 REF14_LIVE_MUT    banks [957 1147 1210 1938 .. 246 240 233]  paid  118514  n_ind 24  edges  4.71  vis-edge 0.25  retract 0.17  track 0.030  steps  490  intero1 0.733
+951013 REF14_OFF_MUT     banks [957 1147 1210 1938 .. 353 237 234]  paid  105452  n_ind 24  edges  4.00  vis-edge 0.17  retract 0.04  track 0.043  steps  595  intero1 0.699
+951013 REF14_YOKED_MUT   banks [957 1147 1210 1938 .. 219 234 242]  paid  118917  n_ind 24  edges  6.04  vis-edge 0.83  retract 0.00  track 0.032  steps  424  intero1 0.747
+951013 REF14_LIVE_NOMUT  banks [600 927 1331 1983 .. 284 238 276]  paid  130652  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.032  steps  509  intero1 0.774
+951014 REF14_LIVE_MUT    banks [523 1074 704 1747 .. 585 224 2077]  paid  111691  n_ind 24  edges  5.21  vis-edge 0.17  retract 0.08  track 0.204  steps  978  intero1 0.309
+951014 REF14_OFF_MUT     banks [523 1074 704 1751 .. 425 192 1836]  paid  100103  n_ind 24  edges  5.21  vis-edge 0.12  retract 0.12  track 0.228  steps  986  intero1 0.216
+951014 REF14_YOKED_MUT   banks [523 1074 704 1762 .. 474 213 2135]  paid  117640  n_ind 24  edges  7.08  vis-edge 0.58  retract 0.38  track 0.224  steps  944  intero1 0.344
+951014 REF14_LIVE_NOMUT  banks [528 1093 860 1649 .. 800 266 2470]  paid  139260  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.207  steps  989  intero1 0.361
+951015 REF14_LIVE_MUT    banks [254 2098 1560 1200 .. 1607 1253 1171]  paid  112863  n_ind 24  edges  5.33  vis-edge 0.92  retract 0.38  track 0.096  steps  943  intero1 0.541
+951015 REF14_OFF_MUT     banks [254 2098 1560 1200 .. 2014 1150 1296]  paid  106370  n_ind 24  edges  4.83  vis-edge 0.25  retract 0.00  track 0.084  steps  908  intero1 0.521
+951015 REF14_YOKED_MUT   banks [254 2098 1560 1200 .. 1746 853 1130]  paid  113346  n_ind 24  edges  7.21  vis-edge 1.00  retract 0.46  track 0.087  steps  851  intero1 0.513
+951015 REF14_LIVE_NOMUT  banks [168 1916 1638 1160 .. 2342 1457 1232]  paid  139157  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.111  steps  940  intero1 0.585
+951016 REF14_LIVE_MUT    banks [1028 2641 1675 875 .. 1198 797 251]  paid  132328  n_ind 24  edges  4.54  vis-edge 0.29  retract 0.04  track 0.027  steps  532  intero1 0.770
+951016 REF14_OFF_MUT     banks [1028 2641 1675 875 .. 1012 619 185]  paid  119559  n_ind 24  edges  6.58  vis-edge 0.75  retract 1.00  track 0.028  steps  439  intero1 0.639
+951016 REF14_YOKED_MUT   banks [1028 2641 1675 875 .. 1412 639 244]  paid  119033  n_ind 24  edges  6.75  vis-edge 1.00  retract 0.46  track 0.033  steps  457  intero1 0.720
+951016 REF14_LIVE_NOMUT  banks [648 2093 1725 1032 .. 1341 1033 291]  paid  145421  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.031  steps  544  intero1 0.763
+== mutation counts per (seed, arm): (1) trials = settled mutation draws (emit_seq units), port_deferred_count apart; (2) paid mutant spores DEL / ADD; (3) germinated mutant individuals g = 1..95
+951001 REF14_LIVE_MUT    trials   114423  port_deferred_count      0  paid DEL    9169 ADD    8994  germinated mutants   366
+951001 REF14_OFF_MUT     trials   112250  port_deferred_count      0  paid DEL    8889 ADD    8915  germinated mutants   368
+951001 REF14_YOKED_MUT   trials   108013  port_deferred_count      0  paid DEL    8636 ADD    8511  germinated mutants   353
+951001 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951002 REF14_LIVE_MUT    trials   128216  port_deferred_count      0  paid DEL   10075 ADD   10285  germinated mutants   390
+951002 REF14_OFF_MUT     trials   135284  port_deferred_count      0  paid DEL   10714 ADD   10888  germinated mutants   366
+951002 REF14_YOKED_MUT   trials   136876  port_deferred_count      0  paid DEL   10928 ADD   10882  germinated mutants   340
+951002 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951003 REF14_LIVE_MUT    trials   127248  port_deferred_count      0  paid DEL   10235 ADD    9952  germinated mutants   381
+951003 REF14_OFF_MUT     trials   123885  port_deferred_count      0  paid DEL    9938 ADD    9769  germinated mutants   320
+951003 REF14_YOKED_MUT   trials   119461  port_deferred_count      0  paid DEL    9517 ADD    9427  germinated mutants   380
+951003 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951004 REF14_LIVE_MUT    trials   120148  port_deferred_count      0  paid DEL    9659 ADD    9528  germinated mutants   373
+951004 REF14_OFF_MUT     trials   120307  port_deferred_count      0  paid DEL    9633 ADD    9553  germinated mutants   336
+951004 REF14_YOKED_MUT   trials   121841  port_deferred_count      0  paid DEL    9681 ADD    9669  germinated mutants   363
+951004 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951005 REF14_LIVE_MUT    trials   106060  port_deferred_count      0  paid DEL    8495 ADD    8503  germinated mutants   399
+951005 REF14_OFF_MUT     trials   102296  port_deferred_count      0  paid DEL    8212 ADD    8199  germinated mutants   348
+951005 REF14_YOKED_MUT   trials   110378  port_deferred_count      0  paid DEL    8885 ADD    8750  germinated mutants   364
+951005 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951006 REF14_LIVE_MUT    trials   114638  port_deferred_count      0  paid DEL    9178 ADD    9068  germinated mutants   374
+951006 REF14_OFF_MUT     trials   117266  port_deferred_count      0  paid DEL    9394 ADD    9339  germinated mutants   359
+951006 REF14_YOKED_MUT   trials   116110  port_deferred_count      0  paid DEL    9282 ADD    9283  germinated mutants   369
+951006 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951007 REF14_LIVE_MUT    trials   121818  port_deferred_count      0  paid DEL    9808 ADD    9631  germinated mutants   371
+951007 REF14_OFF_MUT     trials   117947  port_deferred_count      0  paid DEL    9576 ADD    9346  germinated mutants   352
+951007 REF14_YOKED_MUT   trials   121376  port_deferred_count      0  paid DEL    9775 ADD    9599  germinated mutants   365
+951007 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951008 REF14_LIVE_MUT    trials   120819  port_deferred_count      0  paid DEL    9729 ADD    9682  germinated mutants   373
+951008 REF14_OFF_MUT     trials   100028  port_deferred_count      0  paid DEL    8039 ADD    8074  germinated mutants   392
+951008 REF14_YOKED_MUT   trials   117222  port_deferred_count      0  paid DEL    9474 ADD    9518  germinated mutants   389
+951008 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951009 REF14_LIVE_MUT    trials   117032  port_deferred_count      0  paid DEL    9369 ADD    9261  germinated mutants   373
+951009 REF14_OFF_MUT     trials   114613  port_deferred_count      0  paid DEL    9142 ADD    9077  germinated mutants   353
+951009 REF14_YOKED_MUT   trials    96258  port_deferred_count      0  paid DEL    7672 ADD    7610  germinated mutants   380
+951009 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951010 REF14_LIVE_MUT    trials   124874  port_deferred_count      0  paid DEL    9845 ADD    9996  germinated mutants   385
+951010 REF14_OFF_MUT     trials   124741  port_deferred_count      0  paid DEL    9802 ADD    9920  germinated mutants   348
+951010 REF14_YOKED_MUT   trials   110584  port_deferred_count      0  paid DEL    8736 ADD    8849  germinated mutants   366
+951010 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951011 REF14_LIVE_MUT    trials   125853  port_deferred_count      0  paid DEL    9885 ADD   10064  germinated mutants   338
+951011 REF14_OFF_MUT     trials   122274  port_deferred_count      0  paid DEL    9666 ADD    9747  germinated mutants   342
+951011 REF14_YOKED_MUT   trials   121746  port_deferred_count      0  paid DEL    9679 ADD    9770  germinated mutants   324
+951011 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951012 REF14_LIVE_MUT    trials   128755  port_deferred_count      0  paid DEL   10300 ADD   10228  germinated mutants   340
+951012 REF14_OFF_MUT     trials   124401  port_deferred_count      0  paid DEL    9925 ADD    9854  germinated mutants   336
+951012 REF14_YOKED_MUT   trials   130355  port_deferred_count      0  paid DEL   10409 ADD   10325  germinated mutants   374
+951012 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951013 REF14_LIVE_MUT    trials   118514  port_deferred_count      0  paid DEL    9624 ADD    9557  germinated mutants   367
+951013 REF14_OFF_MUT     trials   105452  port_deferred_count      0  paid DEL    8529 ADD    8498  germinated mutants   361
+951013 REF14_YOKED_MUT   trials   118917  port_deferred_count      0  paid DEL    9576 ADD    9600  germinated mutants   334
+951013 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951014 REF14_LIVE_MUT    trials   111691  port_deferred_count      0  paid DEL    9076 ADD    8879  germinated mutants   407
+951014 REF14_OFF_MUT     trials   100103  port_deferred_count      0  paid DEL    8067 ADD    8031  germinated mutants   360
+951014 REF14_YOKED_MUT   trials   117640  port_deferred_count      0  paid DEL    9536 ADD    9436  germinated mutants   366
+951014 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951015 REF14_LIVE_MUT    trials   112863  port_deferred_count      0  paid DEL    8947 ADD    9060  germinated mutants   404
+951015 REF14_OFF_MUT     trials   106370  port_deferred_count      0  paid DEL    8455 ADD    8521  germinated mutants   381
+951015 REF14_YOKED_MUT   trials   113346  port_deferred_count      0  paid DEL    9051 ADD    9085  germinated mutants   358
+951015 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+951016 REF14_LIVE_MUT    trials   132328  port_deferred_count      0  paid DEL   10632 ADD   10446  germinated mutants   384
+951016 REF14_OFF_MUT     trials   119559  port_deferred_count      0  paid DEL    9671 ADD    9434  germinated mutants   378
+951016 REF14_YOKED_MUT   trials   119033  port_deferred_count      0  paid DEL    9648 ADD    9424  germinated mutants   351
+951016 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+== checkpoints g = 0, 16, 32, 48, 64, 80, 95 (mean over lineages with individuals: edges, b_const->ctl_d edges, s_d->ctl_d edges / holders, ctl_retract holders, centroid_track_rate)
+g  0 REF14_LIVE_MUT    lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.087
+g  0 REF14_OFF_MUT     lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.087
+g  0 REF14_YOKED_MUT   lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.087
+g  0 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.092
+g 16 REF14_LIVE_MUT    lineages 16/16  edges  4.86  b_const->ctl_d 3.75  s_d->ctl_d 0.08 (holders 0.08)  retract 0.16  track 0.159
+g 16 REF14_OFF_MUT     lineages 16/16  edges  4.81  b_const->ctl_d 3.68  s_d->ctl_d 0.07 (holders 0.07)  retract 0.16  track 0.156
+g 16 REF14_YOKED_MUT   lineages 16/16  edges  4.92  b_const->ctl_d 3.78  s_d->ctl_d 0.12 (holders 0.12)  retract 0.17  track 0.160
+g 16 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.163
+g 32 REF14_LIVE_MUT    lineages 16/16  edges  5.55  b_const->ctl_d 3.74  s_d->ctl_d 0.10 (holders 0.09)  retract 0.28  track 0.135
+g 32 REF14_OFF_MUT     lineages 16/16  edges  5.27  b_const->ctl_d 3.60  s_d->ctl_d 0.13 (holders 0.12)  retract 0.31  track 0.135
+g 32 REF14_YOKED_MUT   lineages 16/16  edges  5.26  b_const->ctl_d 3.65  s_d->ctl_d 0.22 (holders 0.16)  retract 0.17  track 0.136
+g 32 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.148
+g 48 REF14_LIVE_MUT    lineages 16/16  edges  5.69  b_const->ctl_d 3.78  s_d->ctl_d 0.13 (holders 0.10)  retract 0.29  track 0.145
+g 48 REF14_OFF_MUT     lineages 16/16  edges  5.33  b_const->ctl_d 3.61  s_d->ctl_d 0.11 (holders 0.10)  retract 0.30  track 0.155
+g 48 REF14_YOKED_MUT   lineages 16/16  edges  5.28  b_const->ctl_d 3.60  s_d->ctl_d 0.24 (holders 0.18)  retract 0.22  track 0.135
+g 48 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.151
+g 64 REF14_LIVE_MUT    lineages 16/16  edges  5.58  b_const->ctl_d 3.74  s_d->ctl_d 0.14 (holders 0.13)  retract 0.20  track 0.148
+g 64 REF14_OFF_MUT     lineages 16/16  edges  5.66  b_const->ctl_d 3.64  s_d->ctl_d 0.06 (holders 0.06)  retract 0.33  track 0.146
+g 64 REF14_YOKED_MUT   lineages 16/16  edges  5.85  b_const->ctl_d 3.60  s_d->ctl_d 0.18 (holders 0.15)  retract 0.30  track 0.143
+g 64 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.153
+g 80 REF14_LIVE_MUT    lineages 16/16  edges  5.69  b_const->ctl_d 3.79  s_d->ctl_d 0.14 (holders 0.13)  retract 0.22  track 0.162
+g 80 REF14_OFF_MUT     lineages 16/16  edges  6.12  b_const->ctl_d 3.59  s_d->ctl_d 0.09 (holders 0.09)  retract 0.51  track 0.149
+g 80 REF14_YOKED_MUT   lineages 16/16  edges  5.94  b_const->ctl_d 3.54  s_d->ctl_d 0.14 (holders 0.12)  retract 0.34  track 0.155
+g 80 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.161
+g 95 REF14_LIVE_MUT    lineages 16/16  edges  5.70  b_const->ctl_d 3.77  s_d->ctl_d 0.21 (holders 0.20)  retract 0.23  track 0.133
+g 95 REF14_OFF_MUT     lineages 16/16  edges  6.18  b_const->ctl_d 3.65  s_d->ctl_d 0.06 (holders 0.06)  retract 0.56  track 0.133
+g 95 REF14_YOKED_MUT   lineages 16/16  edges  5.84  b_const->ctl_d 3.60  s_d->ctl_d 0.13 (holders 0.13)  retract 0.30  track 0.125
+g 95 REF14_LIVE_NOMUT  lineages 16/16  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.151
+  g  0 951001 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.204
+  g  0 951002 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.066
+  g  0 951003 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.061
+  g  0 951004 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.163
+  g  0 951005 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.040
+  g  0 951006 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.119
+  g  0 951007 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.077
+  g  0 951008 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.040
+  g  0 951009 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.099
+  g  0 951010 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.203
+  g  0 951011 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.058
+  g  0 951012 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.082
+  g  0 951013 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.044
+  g  0 951014 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.058
+  g  0 951015 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.040
+  g  0 951016 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.043
+  g 16 951001 REF14_LIVE_MUT n_ind 24  edges  5.00  b_const->ctl_d 3.96  s_d->ctl_d 0.04  retract 0.50  track 0.212
+  g 16 951002 REF14_LIVE_MUT n_ind 24  edges  4.75  b_const->ctl_d 3.71  s_d->ctl_d 0.21  retract 0.04  track 0.213
+  g 16 951003 REF14_LIVE_MUT n_ind 24  edges  4.71  b_const->ctl_d 3.96  s_d->ctl_d 0.25  retract 0.04  track 0.034
+  g 16 951004 REF14_LIVE_MUT n_ind 24  edges  4.92  b_const->ctl_d 3.75  s_d->ctl_d 0.00  retract 0.12  track 0.056
+  g 16 951005 REF14_LIVE_MUT n_ind 24  edges  3.83  b_const->ctl_d 3.08  s_d->ctl_d 0.00  retract 0.04  track 0.205
+  g 16 951006 REF14_LIVE_MUT n_ind 24  edges  5.12  b_const->ctl_d 3.88  s_d->ctl_d 0.08  retract 0.00  track 0.030
+  g 16 951007 REF14_LIVE_MUT n_ind 24  edges  4.79  b_const->ctl_d 3.75  s_d->ctl_d 0.04  retract 0.04  track 0.122
+  g 16 951008 REF14_LIVE_MUT n_ind 24  edges  4.29  b_const->ctl_d 3.58  s_d->ctl_d 0.08  retract 0.00  track 0.231
+  g 16 951009 REF14_LIVE_MUT n_ind 24  edges  4.79  b_const->ctl_d 3.92  s_d->ctl_d 0.42  retract 0.08  track 0.412
+  g 16 951010 REF14_LIVE_MUT n_ind 24  edges  4.54  b_const->ctl_d 3.96  s_d->ctl_d 0.08  retract 0.00  track 0.079
+  g 16 951011 REF14_LIVE_MUT n_ind 24  edges  5.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.201
+  g 16 951012 REF14_LIVE_MUT n_ind 24  edges  5.88  b_const->ctl_d 3.71  s_d->ctl_d 0.00  retract 0.58  track 0.232
+  g 16 951013 REF14_LIVE_MUT n_ind 24  edges  4.42  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.08  track 0.198
+  g 16 951014 REF14_LIVE_MUT n_ind 24  edges  5.17  b_const->ctl_d 3.54  s_d->ctl_d 0.00  retract 0.12  track 0.128
+  g 16 951015 REF14_LIVE_MUT n_ind 24  edges  5.21  b_const->ctl_d 3.42  s_d->ctl_d 0.00  retract 0.58  track 0.032
+  g 16 951016 REF14_LIVE_MUT n_ind 24  edges  5.33  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.29  track 0.161
+  g 32 951001 REF14_LIVE_MUT n_ind 24  edges  5.08  b_const->ctl_d 3.88  s_d->ctl_d 0.21  retract 0.21  track 0.047
+  g 32 951002 REF14_LIVE_MUT n_ind 24  edges  5.08  b_const->ctl_d 3.62  s_d->ctl_d 0.00  retract 0.12  track 0.136
+  g 32 951003 REF14_LIVE_MUT n_ind 24  edges  4.71  b_const->ctl_d 3.75  s_d->ctl_d 0.21  retract 0.54  track 0.196
+  g 32 951004 REF14_LIVE_MUT n_ind 24  edges  5.58  b_const->ctl_d 3.62  s_d->ctl_d 0.00  retract 0.21  track 0.297
+  g 32 951005 REF14_LIVE_MUT n_ind 24  edges  5.33  b_const->ctl_d 3.75  s_d->ctl_d 0.00  retract 0.38  track 0.166
+  g 32 951006 REF14_LIVE_MUT n_ind 24  edges  6.38  b_const->ctl_d 3.62  s_d->ctl_d 0.50  retract 0.04  track 0.130
+  g 32 951007 REF14_LIVE_MUT n_ind 24  edges  5.17  b_const->ctl_d 3.58  s_d->ctl_d 0.00  retract 0.29  track 0.263
+  g 32 951008 REF14_LIVE_MUT n_ind 24  edges  5.67  b_const->ctl_d 3.92  s_d->ctl_d 0.04  retract 0.62  track 0.140
+  g 32 951009 REF14_LIVE_MUT n_ind 24  edges  4.79  b_const->ctl_d 3.88  s_d->ctl_d 0.12  retract 0.08  track 0.098
+  g 32 951010 REF14_LIVE_MUT n_ind 24  edges  4.21  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.21  track 0.029
+  g 32 951011 REF14_LIVE_MUT n_ind 24  edges  5.17  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.29  track 0.052
+  g 32 951012 REF14_LIVE_MUT n_ind 24  edges  7.33  b_const->ctl_d 3.75  s_d->ctl_d 0.38  retract 0.62  track 0.031
+  g 32 951013 REF14_LIVE_MUT n_ind 24  edges  4.67  b_const->ctl_d 3.62  s_d->ctl_d 0.00  retract 0.00  track 0.305
+  g 32 951014 REF14_LIVE_MUT n_ind 24  edges  7.04  b_const->ctl_d 3.88  s_d->ctl_d 0.04  retract 0.17  track 0.035
+  g 32 951015 REF14_LIVE_MUT n_ind 24  edges  6.12  b_const->ctl_d 3.42  s_d->ctl_d 0.00  retract 0.71  track 0.171
+  g 32 951016 REF14_LIVE_MUT n_ind 24  edges  6.54  b_const->ctl_d 3.92  s_d->ctl_d 0.04  retract 0.00  track 0.067
+  g 48 951001 REF14_LIVE_MUT n_ind 24  edges  4.54  b_const->ctl_d 3.67  s_d->ctl_d 0.00  retract 0.25  track 0.029
+  g 48 951002 REF14_LIVE_MUT n_ind 24  edges  5.83  b_const->ctl_d 3.58  s_d->ctl_d 0.62  retract 0.58  track 0.148
+  g 48 951003 REF14_LIVE_MUT n_ind 24  edges  6.96  b_const->ctl_d 3.96  s_d->ctl_d 1.17  retract 0.92  track 0.298
+  g 48 951004 REF14_LIVE_MUT n_ind 24  edges  7.00  b_const->ctl_d 3.92  s_d->ctl_d 0.00  retract 0.50  track 0.057
+  g 48 951005 REF14_LIVE_MUT n_ind 24  edges  5.46  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 1.00  track 0.033
+  g 48 951006 REF14_LIVE_MUT n_ind 24  edges  6.29  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.17  track 0.242
+  g 48 951007 REF14_LIVE_MUT n_ind 24  edges  4.62  b_const->ctl_d 3.88  s_d->ctl_d 0.04  retract 0.00  track 0.246
+  g 48 951008 REF14_LIVE_MUT n_ind 24  edges  5.00  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.42  track 0.239
+  g 48 951009 REF14_LIVE_MUT n_ind 24  edges  4.83  b_const->ctl_d 3.75  s_d->ctl_d 0.08  retract 0.00  track 0.102
+  g 48 951010 REF14_LIVE_MUT n_ind 24  edges  4.25  b_const->ctl_d 3.71  s_d->ctl_d 0.00  retract 0.08  track 0.067
+  g 48 951011 REF14_LIVE_MUT n_ind 24  edges  4.75  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.00  track 0.082
+  g 48 951012 REF14_LIVE_MUT n_ind 24  edges  7.04  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.25  track 0.119
+  g 48 951013 REF14_LIVE_MUT n_ind 24  edges  4.50  b_const->ctl_d 3.38  s_d->ctl_d 0.04  retract 0.08  track 0.247
+  g 48 951014 REF14_LIVE_MUT n_ind 24  edges  7.46  b_const->ctl_d 3.88  s_d->ctl_d 0.04  retract 0.12  track 0.198
+  g 48 951015 REF14_LIVE_MUT n_ind 24  edges  6.67  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.25  track 0.058
+  g 48 951016 REF14_LIVE_MUT n_ind 24  edges  5.83  b_const->ctl_d 3.67  s_d->ctl_d 0.08  retract 0.04  track 0.159
+  g 64 951001 REF14_LIVE_MUT n_ind 24  edges  5.25  b_const->ctl_d 3.75  s_d->ctl_d 0.29  retract 0.12  track 0.212
+  g 64 951002 REF14_LIVE_MUT n_ind 24  edges  7.12  b_const->ctl_d 3.71  s_d->ctl_d 0.96  retract 0.42  track 0.202
+  g 64 951003 REF14_LIVE_MUT n_ind 24  edges  4.08  b_const->ctl_d 3.79  s_d->ctl_d 0.04  retract 0.04  track 0.222
+  g 64 951004 REF14_LIVE_MUT n_ind 24  edges  7.71  b_const->ctl_d 4.00  s_d->ctl_d 0.21  retract 0.71  track 0.397
+  g 64 951005 REF14_LIVE_MUT n_ind 24  edges  5.38  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.42  track 0.070
+  g 64 951006 REF14_LIVE_MUT n_ind 24  edges  5.79  b_const->ctl_d 3.62  s_d->ctl_d 0.12  retract 0.00  track 0.030
+  g 64 951007 REF14_LIVE_MUT n_ind 24  edges  4.42  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.04  track 0.059
+  g 64 951008 REF14_LIVE_MUT n_ind 24  edges  5.92  b_const->ctl_d 3.75  s_d->ctl_d 0.17  retract 0.38  track 0.052
+  g 64 951009 REF14_LIVE_MUT n_ind 24  edges  4.54  b_const->ctl_d 3.42  s_d->ctl_d 0.00  retract 0.38  track 0.029
+  g 64 951010 REF14_LIVE_MUT n_ind 24  edges  5.04  b_const->ctl_d 3.75  s_d->ctl_d 0.12  retract 0.00  track 0.338
+  g 64 951011 REF14_LIVE_MUT n_ind 24  edges  4.58  b_const->ctl_d 3.75  s_d->ctl_d 0.00  retract 0.00  track 0.179
+  g 64 951012 REF14_LIVE_MUT n_ind 24  edges  6.50  b_const->ctl_d 3.71  s_d->ctl_d 0.00  retract 0.29  track 0.175
+  g 64 951013 REF14_LIVE_MUT n_ind 24  edges  5.50  b_const->ctl_d 3.79  s_d->ctl_d 0.08  retract 0.12  track 0.098
+  g 64 951014 REF14_LIVE_MUT n_ind 24  edges  7.75  b_const->ctl_d 3.62  s_d->ctl_d 0.04  retract 0.04  track 0.051
+  g 64 951015 REF14_LIVE_MUT n_ind 24  edges  5.12  b_const->ctl_d 3.96  s_d->ctl_d 0.08  retract 0.04  track 0.069
+  g 64 951016 REF14_LIVE_MUT n_ind 24  edges  4.58  b_const->ctl_d 3.54  s_d->ctl_d 0.04  retract 0.12  track 0.183
+  g 80 951001 REF14_LIVE_MUT n_ind 24  edges  6.04  b_const->ctl_d 3.92  s_d->ctl_d 0.00  retract 0.00  track 0.261
+  g 80 951002 REF14_LIVE_MUT n_ind 24  edges  6.75  b_const->ctl_d 3.79  s_d->ctl_d 1.00  retract 0.21  track 0.031
+  g 80 951003 REF14_LIVE_MUT n_ind 24  edges  4.58  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.08  track 0.081
+  g 80 951004 REF14_LIVE_MUT n_ind 24  edges  6.42  b_const->ctl_d 3.46  s_d->ctl_d 0.21  retract 0.62  track 0.336
+  g 80 951005 REF14_LIVE_MUT n_ind 24  edges  7.58  b_const->ctl_d 3.67  s_d->ctl_d 0.29  retract 0.96  track 0.181
+  g 80 951006 REF14_LIVE_MUT n_ind 24  edges  5.50  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.04  track 0.209
+  g 80 951007 REF14_LIVE_MUT n_ind 24  edges  6.00  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.96  track 0.054
+  g 80 951008 REF14_LIVE_MUT n_ind 24  edges  4.38  b_const->ctl_d 3.67  s_d->ctl_d 0.00  retract 0.00  track 0.156
+  g 80 951009 REF14_LIVE_MUT n_ind 24  edges  5.67  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.17  track 0.275
+  g 80 951010 REF14_LIVE_MUT n_ind 24  edges  4.71  b_const->ctl_d 3.58  s_d->ctl_d 0.00  retract 0.04  track 0.214
+  g 80 951011 REF14_LIVE_MUT n_ind 24  edges  4.50  b_const->ctl_d 3.71  s_d->ctl_d 0.00  retract 0.00  track 0.130
+  g 80 951012 REF14_LIVE_MUT n_ind 24  edges  5.50  b_const->ctl_d 3.92  s_d->ctl_d 0.00  retract 0.04  track 0.070
+  g 80 951013 REF14_LIVE_MUT n_ind 24  edges  5.62  b_const->ctl_d 3.88  s_d->ctl_d 0.00  retract 0.08  track 0.226
+  g 80 951014 REF14_LIVE_MUT n_ind 24  edges  7.00  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.04  track 0.284
+  g 80 951015 REF14_LIVE_MUT n_ind 24  edges  6.04  b_const->ctl_d 4.00  s_d->ctl_d 0.67  retract 0.08  track 0.028
+  g 80 951016 REF14_LIVE_MUT n_ind 24  edges  4.75  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 0.17  track 0.062
+  g 95 951001 REF14_LIVE_MUT n_ind 24  edges  5.96  b_const->ctl_d 3.50  s_d->ctl_d 0.00  retract 0.00  track 0.101
+  g 95 951002 REF14_LIVE_MUT n_ind 24  edges  6.33  b_const->ctl_d 3.75  s_d->ctl_d 0.96  retract 0.04  track 0.127
+  g 95 951003 REF14_LIVE_MUT n_ind 24  edges  5.17  b_const->ctl_d 3.71  s_d->ctl_d 0.04  retract 0.08  track 0.169
+  g 95 951004 REF14_LIVE_MUT n_ind 24  edges  6.71  b_const->ctl_d 3.46  s_d->ctl_d 0.04  retract 0.42  track 0.165
+  g 95 951005 REF14_LIVE_MUT n_ind 24  edges  7.12  b_const->ctl_d 3.83  s_d->ctl_d 0.00  retract 1.00  track 0.032
+  g 95 951006 REF14_LIVE_MUT n_ind 24  edges  5.58  b_const->ctl_d 3.71  s_d->ctl_d 0.17  retract 0.00  track 0.169
+  g 95 951007 REF14_LIVE_MUT n_ind 24  edges  6.00  b_const->ctl_d 3.75  s_d->ctl_d 1.04  retract 0.00  track 0.226
+  g 95 951008 REF14_LIVE_MUT n_ind 24  edges  5.08  b_const->ctl_d 3.92  s_d->ctl_d 0.00  retract 0.33  track 0.266
+  g 95 951009 REF14_LIVE_MUT n_ind 24  edges  7.00  b_const->ctl_d 3.92  s_d->ctl_d 0.83  retract 0.50  track 0.164
+  g 95 951010 REF14_LIVE_MUT n_ind 24  edges  5.83  b_const->ctl_d 3.79  s_d->ctl_d 0.04  retract 0.54  track 0.093
+  g 95 951011 REF14_LIVE_MUT n_ind 24  edges  5.79  b_const->ctl_d 3.96  s_d->ctl_d 0.00  retract 0.00  track 0.029
+  g 95 951012 REF14_LIVE_MUT n_ind 24  edges  4.83  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.04  track 0.236
+  g 95 951013 REF14_LIVE_MUT n_ind 24  edges  4.71  b_const->ctl_d 3.75  s_d->ctl_d 0.04  retract 0.17  track 0.030
+  g 95 951014 REF14_LIVE_MUT n_ind 24  edges  5.21  b_const->ctl_d 3.71  s_d->ctl_d 0.00  retract 0.08  track 0.204
+  g 95 951015 REF14_LIVE_MUT n_ind 24  edges  5.33  b_const->ctl_d 3.75  s_d->ctl_d 0.00  retract 0.38  track 0.096
+  g 95 951016 REF14_LIVE_MUT n_ind 24  edges  4.54  b_const->ctl_d 3.96  s_d->ctl_d 0.17  retract 0.04  track 0.027
+mean edges REF14_LIVE_MUT g = 95 over 16 lineages: 5.701  (< 5.0: false; stays in S95-0's 5..11 range: falsification of the edge-bloat suppression hypothesis recorded)
+== re-evaluation at g = 96 (score = spores paid by up to 24 individuals; track; living steps)
+951001 REEVAL_LIVE      n_ind 24  score   877  track 0.116  steps  21943  probe |T_unique| 12505  E/W/S/N 9/787/9/11700  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951001 REEVAL_OFF       n_ind 24  score   877  track 0.116  steps  21943
+951001 REEVAL_YOKED_2D  n_ind 24  score   877  track 0.116  steps  21943
+951001 REEVAL_NOCTL     n_ind 24  score  1074  track 0.134  steps  23675
+951001 EVOLVED_OFF      n_ind 24  score   925  track 0.122  steps  22431
+951001 EVOLVED_YOKED    n_ind 24  score   870  track 0.097  steps  21265
+951001 EVOLVED_NOMUT    n_ind 24  score  1126  track 0.114  steps  23391
+951002 REEVAL_LIVE      n_ind 24  score  1261  track 0.089  steps  24000  probe |T_unique|  7609  E/W/S/N 254/2583/0/4772  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951002 REEVAL_OFF       n_ind 24  score  1261  track 0.089  steps  24000
+951002 REEVAL_YOKED_2D  n_ind 24  score  1261  track 0.089  steps  24000
+951002 REEVAL_NOCTL     n_ind 24  score  1461  track 0.101  steps  23977
+951002 EVOLVED_OFF      n_ind 24  score  1160  track 0.074  steps  23292
+951002 EVOLVED_YOKED    n_ind 24  score  1194  track 0.053  steps  22719
+951002 EVOLVED_NOMUT    n_ind 24  score  1249  track 0.093  steps  24000
+951003 REEVAL_LIVE      n_ind 24  score   244  track 0.033  steps  12025  probe |T_unique|  5865  E/W/S/N 31/5/0/5829  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951003 REEVAL_OFF       n_ind 24  score   244  track 0.033  steps  12025
+951003 REEVAL_YOKED_2D  n_ind 24  score   244  track 0.033  steps  12025
+951003 REEVAL_NOCTL     n_ind 24  score   287  track 0.029  steps  12512
+951003 EVOLVED_OFF      n_ind 24  score   236  track 0.036  steps  10101
+951003 EVOLVED_YOKED    n_ind 24  score   247  track 0.031  steps  12360
+951003 EVOLVED_NOMUT    n_ind 24  score   260  track 0.034  steps  12366
+951004 REEVAL_LIVE      n_ind 24  score  2533  track 0.219  steps  23785  probe |T_unique|  8492  E/W/S/N 966/880/4211/2435  contrib 24/24  pooled flip 0.018 delta +0.009  ind-mean flip 0.022 delta +0.008
+951004 REEVAL_OFF       n_ind 24  score  2575  track 0.224  steps  23926
+951004 REEVAL_YOKED_2D  n_ind 24  score  2529  track 0.229  steps  23814
+951004 REEVAL_NOCTL     n_ind 24  score  2588  track 0.246  steps  23590
+951004 EVOLVED_OFF      n_ind 24  score  2754  track 0.252  steps  23425
+951004 EVOLVED_YOKED    n_ind 24  score  2403  track 0.227  steps  22953
+951004 EVOLVED_NOMUT    n_ind 24  score  2702  track 0.241  steps  23880
+951005 REEVAL_LIVE      n_ind 24  score   993  track 0.070  steps  19234  probe |T_unique|  5443  E/W/S/N 61/4472/78/832  contrib 24/24  pooled flip 0.043 delta +0.000  ind-mean flip 0.039 delta +0.000
+951005 REEVAL_OFF       n_ind 24  score   979  track 0.075  steps  19234
+951005 REEVAL_YOKED_2D  n_ind 24  score   952  track 0.069  steps  19234
+951005 REEVAL_NOCTL     n_ind 24  score  1140  track 0.064  steps  23480
+951005 EVOLVED_OFF      n_ind 24  score   649  track 0.054  steps  15467
+951005 EVOLVED_YOKED    n_ind 24  score  1151  track 0.099  steps  21746
+951005 EVOLVED_NOMUT    n_ind 24  score  1112  track 0.059  steps  22944
+951006 REEVAL_LIVE      n_ind 24  score  2000  track 0.231  steps  23370  probe |T_unique|  7943  E/W/S/N 1865/244/3611/2223  contrib 24/24  pooled flip 0.015 delta +0.015  ind-mean flip 0.012 delta +0.012
+951006 REEVAL_OFF       n_ind 24  score  1970  track 0.234  steps  23370
+951006 REEVAL_YOKED_2D  n_ind 24  score  1967  track 0.234  steps  23370
+951006 REEVAL_NOCTL     n_ind 24  score  2141  track 0.249  steps  23154
+951006 EVOLVED_OFF      n_ind 24  score  1623  track 0.220  steps  22279
+951006 EVOLVED_YOKED    n_ind 24  score  1724  track 0.218  steps  22454
+951006 EVOLVED_NOMUT    n_ind 24  score  2155  track 0.249  steps  22982
+951007 REEVAL_LIVE      n_ind 24  score  2804  track 0.334  steps  22593  probe |T_unique|  9850  E/W/S/N 239/1565/2678/5368  contrib 24/24  pooled flip 0.018 delta +0.018  ind-mean flip 0.038 delta +0.038
+951007 REEVAL_OFF       n_ind 24  score  2751  track 0.328  steps  22971
+951007 REEVAL_YOKED_2D  n_ind 24  score  2842  track 0.335  steps  22971
+951007 REEVAL_NOCTL     n_ind 24  score  3163  track 0.352  steps  22889
+951007 EVOLVED_OFF      n_ind 24  score  2568  track 0.286  steps  22868
+951007 EVOLVED_YOKED    n_ind 24  score  2794  track 0.309  steps  23636
+951007 EVOLVED_NOMUT    n_ind 24  score  3078  track 0.348  steps  24000
+951008 REEVAL_LIVE      n_ind 24  score  1059  track 0.064  steps  22591  probe |T_unique|  7296  E/W/S/N 218/2359/1063/3656  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951008 REEVAL_OFF       n_ind 24  score  1059  track 0.064  steps  22591
+951008 REEVAL_YOKED_2D  n_ind 24  score  1059  track 0.064  steps  22591
+951008 REEVAL_NOCTL     n_ind 24  score  1153  track 0.066  steps  21847
+951008 EVOLVED_OFF      n_ind 24  score  1208  track 0.104  steps  23133
+951008 EVOLVED_YOKED    n_ind 24  score  1223  track 0.059  steps  22925
+951008 EVOLVED_NOMUT    n_ind 24  score  1298  track 0.069  steps  22850
+951009 REEVAL_LIVE      n_ind 24  score   219  track 0.033  steps  10582  probe |T_unique|  6141  E/W/S/N 0/0/0/6141  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951009 REEVAL_OFF       n_ind 24  score   219  track 0.033  steps  10582
+951009 REEVAL_YOKED_2D  n_ind 24  score   219  track 0.033  steps  10582
+951009 REEVAL_NOCTL     n_ind 24  score   271  track 0.031  steps  12424
+951009 EVOLVED_OFF      n_ind 24  score   265  track 0.033  steps  10922
+951009 EVOLVED_YOKED    n_ind 24  score   211  track 0.033  steps  11009
+951009 EVOLVED_NOMUT    n_ind 24  score   281  track 0.033  steps  12975
+951010 REEVAL_LIVE      n_ind 24  score  1955  track 0.238  steps  21467  probe |T_unique|  6667  E/W/S/N 1370/231/3087/1979  contrib 24/24  pooled flip 0.001 delta +0.000  ind-mean flip 0.001 delta +0.000
+951010 REEVAL_OFF       n_ind 24  score  1955  track 0.238  steps  21467
+951010 REEVAL_YOKED_2D  n_ind 24  score  1955  track 0.238  steps  21467
+951010 REEVAL_NOCTL     n_ind 24  score  2466  track 0.251  steps  23824
+951010 EVOLVED_OFF      n_ind 24  score  2022  track 0.249  steps  22238
+951010 EVOLVED_YOKED    n_ind 24  score  1473  track 0.201  steps  22962
+951010 EVOLVED_NOMUT    n_ind 24  score  2079  track 0.227  steps  22690
+951011 REEVAL_LIVE      n_ind 24  score  1997  track 0.212  steps  22706  probe |T_unique|  8233  E/W/S/N 840/2867/821/3705  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951011 REEVAL_OFF       n_ind 24  score  1997  track 0.212  steps  22706
+951011 REEVAL_YOKED_2D  n_ind 24  score  1997  track 0.212  steps  22706
+951011 REEVAL_NOCTL     n_ind 24  score  2084  track 0.228  steps  23729
+951011 EVOLVED_OFF      n_ind 24  score  1787  track 0.183  steps  23052
+951011 EVOLVED_YOKED    n_ind 24  score  2090  track 0.274  steps  23234
+951011 EVOLVED_NOMUT    n_ind 24  score  1843  track 0.168  steps  23491
+951012 REEVAL_LIVE      n_ind 24  score  1572  track 0.163  steps  23378  probe |T_unique|  7573  E/W/S/N 1543/133/13/5884  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951012 REEVAL_OFF       n_ind 24  score  1572  track 0.163  steps  23378
+951012 REEVAL_YOKED_2D  n_ind 24  score  1572  track 0.163  steps  23378
+951012 REEVAL_NOCTL     n_ind 24  score  1614  track 0.155  steps  22947
+951012 EVOLVED_OFF      n_ind 24  score  1249  track 0.108  steps  21935
+951012 EVOLVED_YOKED    n_ind 24  score  1307  track 0.133  steps  21955
+951012 EVOLVED_NOMUT    n_ind 24  score  1397  track 0.124  steps  23277
+951013 REEVAL_LIVE      n_ind 24  score  1126  track 0.049  steps  22090  probe |T_unique|  6516  E/W/S/N 29/2710/866/2911  contrib 24/24  pooled flip 0.015 delta +0.000  ind-mean flip 0.013 delta +0.000
+951013 REEVAL_OFF       n_ind 24  score  1130  track 0.049  steps  22090
+951013 REEVAL_YOKED_2D  n_ind 24  score  1160  track 0.052  steps  22090
+951013 REEVAL_NOCTL     n_ind 24  score  1452  track 0.053  steps  23151
+951013 EVOLVED_OFF      n_ind 24  score   978  track 0.070  steps  23310
+951013 EVOLVED_YOKED    n_ind 24  score  1361  track 0.059  steps  23128
+951013 EVOLVED_NOMUT    n_ind 24  score  1668  track 0.066  steps  23047
+951014 REEVAL_LIVE      n_ind 24  score  1677  track 0.196  steps  21574  probe |T_unique|  6624  E/W/S/N 1173/282/3880/1289  contrib 24/24  pooled flip 0.074 delta +0.000  ind-mean flip 0.080 delta +0.000
+951014 REEVAL_OFF       n_ind 24  score  1677  track 0.196  steps  21574
+951014 REEVAL_YOKED_2D  n_ind 24  score  1677  track 0.196  steps  21574
+951014 REEVAL_NOCTL     n_ind 24  score  2077  track 0.233  steps  22565
+951014 EVOLVED_OFF      n_ind 24  score  1432  track 0.244  steps  22078
+951014 EVOLVED_YOKED    n_ind 24  score  1687  track 0.205  steps  21726
+951014 EVOLVED_NOMUT    n_ind 24  score  2021  track 0.252  steps  22828
+951015 REEVAL_LIVE      n_ind 24  score   876  track 0.058  steps  21382  probe |T_unique|  6760  E/W/S/N 135/1809/863/3953  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951015 REEVAL_OFF       n_ind 24  score   876  track 0.058  steps  21382
+951015 REEVAL_YOKED_2D  n_ind 24  score   876  track 0.058  steps  21382
+951015 REEVAL_NOCTL     n_ind 24  score  1078  track 0.058  steps  23703
+951015 EVOLVED_OFF      n_ind 24  score  1049  track 0.057  steps  22882
+951015 EVOLVED_YOKED    n_ind 24  score   876  track 0.060  steps  21125
+951015 EVOLVED_NOMUT    n_ind 24  score  1081  track 0.052  steps  23560
+951016 REEVAL_LIVE      n_ind 24  score   244  track 0.034  steps  12116  probe |T_unique|  6023  E/W/S/N 0/0/0/6023  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+951016 REEVAL_OFF       n_ind 24  score   244  track 0.034  steps  12116
+951016 REEVAL_YOKED_2D  n_ind 24  score   244  track 0.034  steps  12116
+951016 REEVAL_NOCTL     n_ind 24  score   271  track 0.035  steps  12412
+951016 EVOLVED_OFF      n_ind 24  score   204  track 0.030  steps  10056
+951016 EVOLVED_YOKED    n_ind 24  score   238  track 0.034  steps  10518
+951016 EVOLVED_NOMUT    n_ind 24  score   272  track 0.031  steps  12310
+== representative acquired circuits (final bank bank_95; most frequent child circuits)
+  951001 REF14_LIVE_MUT: 1036 spores, 93 distinct circuits
+    x404  [6 edges] s_N->h1(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_W(+)
+    x164  [5 edges] s_N->h1(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_W(+)
+    x132  [7 edges] s_W->h3(+) s_N->h1(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_W(+)
+  951001 REF14_OFF_MUT: 1025 spores, 136 distinct circuits
+    x119  [8 edges] s_E->ctl_S(+) s_W->h2(+) s_S->ctl_retract(+) s_N->h1(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x106  [5 edges] s_S->ctl_retract(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x98  [6 edges] s_W->h2(+) s_S->ctl_retract(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951001 REF14_YOKED_MUT: 1495 spores, 147 distinct circuits
+    x358  [6 edges] s_E->h1(+) s_W->ctl_N(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x202  [7 edges] s_E->h1(+) s_W->ctl_N(+) b_const->h3(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x173  [7 edges] s_E->h1(+) s_E->ctl_N(+) s_W->ctl_N(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951001 REF14_LIVE_NOMUT: 1887 spores, 1 distinct circuits
+    x1887  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951002 REF14_LIVE_MUT: 1204 spores, 105 distinct circuits
+    x533  [6 edges] s_E->h1(+) s_W->ctl_W(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951003 REF14_LIVE_MUT: 1651 spores, 148 distinct circuits
+    x428  [5 edges] s_N->ctl_E(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951004 REF14_LIVE_MUT: 1325 spores, 151 distinct circuits
+    x228  [6 edges] s_S->h3(+) s_S->ctl_W(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) h2->ctl_N(+)
+  951005 REF14_LIVE_MUT: 206 spores, 32 distinct circuits
+    x83  [7 edges] s_S->ctl_retract(+) s_intero->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h3->ctl_S(+)
+  951006 REF14_LIVE_MUT: 1089 spores, 110 distinct circuits
+    x410  [6 edges] s_S->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h2->ctl_N(+)
+  951007 REF14_LIVE_MUT: 2189 spores, 162 distinct circuits
+    x746  [6 edges] s_W->h2(+) s_S->ctl_S(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951008 REF14_LIVE_MUT: 2074 spores, 185 distinct circuits
+    x465  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951009 REF14_LIVE_MUT: 1611 spores, 182 distinct circuits
+    x225  [7 edges] s_N->ctl_S(+) s_N->ctl_N(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h1->ctl_N(+)
+  951010 REF14_LIVE_MUT: 664 spores, 72 distinct circuits
+    x243  [6 edges] s_E->ctl_S(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h3->ctl_retract(+)
+  951011 REF14_LIVE_MUT: 254 spores, 35 distinct circuits
+    x92  [5 edges] s_intero->ctl_E(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951012 REF14_LIVE_MUT: 1705 spores, 128 distinct circuits
+    x634  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951013 REF14_LIVE_MUT: 233 spores, 40 distinct circuits
+    x73  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951014 REF14_LIVE_MUT: 2077 spores, 165 distinct circuits
+    x387  [5 edges] b_const->h3(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951015 REF14_LIVE_MUT: 1171 spores, 113 distinct circuits
+    x321  [5 edges] s_S->h2(+) b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  951016 REF14_LIVE_MUT: 251 spores, 26 distinct circuits
+    x149  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+verdict = HOLD_NO_SPATIAL_GAIN

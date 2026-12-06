@@ -1,0 +1,67 @@
+== S95-1 smoke (synthetic seed 959998, G = 4, N_POP = 24, re-evaluation g = 4 from bank_3, N_REEVAL = 24), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 freeze-s95-1 2/2 OK, freeze-s95-0-dev 5/5 OK, freeze-s95-0 2/2 OK, [unchanged_refs] 9/9 OK, [params]/[gates]/[seeds]/[arms] match the script, neg_controls.out ALL_18_NC_PASS (18 lines, each once) with matching script_sha256
+main run (threaded) 15.6 s
+GS-1 settlements 27056 all 2400-bit verified; legal zero-edge (n=0, charged=0) 0, illegal nonzero-edge zero charge 0, illegal charge on 0 edges 0 (classifier all classes: true); worlds 552, max per-world conservation error 4.341e-10 (< 1e-9); Gen 0 worlds 96, max |capital - bf(RESERVOIR)| 2.728e-13 (< GEN0_TOL 9.095e-13); external capital ledger 552 worlds exact (2 layers): true (sum 1104718.550245); KC audit violations 0; input audit violations 0 -> PASS
+GS-2 4 arms x G=4 and 7 re-evaluations at g=4 valid/finite: true; donor (g 4) in-place == core deepcopy reference: true; shared environment / donor / shifts across the 7 conditions and snapshot use verified; NOMUT mutation counts all 0: true; E2c probe REEVAL_LIVE |T_unique|  6824  E/W/S/N 10/1/0/6813  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000 (valid >= 200: true) -> PASS
+GS-3 Gen 0 (seed 959998, 24 slots): 4 arms identical up to the first cut (first cut steps 21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21): true; mutating 3 arms all 1000-step world digests identical: true; bank_0 (2368 spores, owner excluded) identical across the 3 mutating arms: true
+GS-4 single-thread reverse order (donors, arms, slots, conditions reversed; 55.9 s): executed worlds 557 vs 557 (key set equal true, count equal true, differing digests 0; incl. 5 donors), lineage digests true, re-evaluation digests true -> PASS
+GS-5 YOKED-2D donor audit:
+  donor (959998, g  0): restarts 2  ON E/W/S/N 0.454 0.189 0.302 0.448  runlen 13.0 7.6 21.6 49.8  seg-ON(E) 0.23 0.05 0.91 0.62
+    slot 1 shift 602: shifted-stream seg-ON(E) 1.00 0.27 0.23 0.32
+  donor (959998, g  1): restarts 4  ON E/W/S/N 0.460 0.428 0.000 0.841  runlen 38.3 35.7 0.0 841.0  seg-ON(E) 0.02 0.10 0.73 0.98
+    slot 1 shift 587: shifted-stream seg-ON(E) 0.85 0.64 0.06 0.29
+  donor (959998, g  4): restarts 0  ON E/W/S/N 0.386 0.459 0.066 0.884  runlen 42.9 41.7 16.5 294.7  seg-ON(E) 0.02 0.10 0.89 0.53
+    slot 1 shift 486: shifted-stream seg-ON(E) 0.83 0.53 0.08 0.10
+  REEVAL_LIVE own vision (959998, 12749 living heads): ON E/W/S/N 0.071 0.237 0.167 0.997
+  shifts: 120 slots, min 256 max 749 (range [250, 750]: true)
+  residual corr(shifted donor, donor) mean|r| 0.2001 over 456 streams; corr(yoked input, own vision) mean|r| 0.1859 over 334
+GS-5 -> PASS
+== smoke diagnostics (seed 959998 is synthetic; no gate is judged on it)
+== lineages (bank sizes per generation; spores paid over all generations; final generation g = 3: mean edges, vision-edge / ctl_retract possession, track, steps, s_intero=1)
+959998 REF14_LIVE_MUT    banks [2368 297 1366 2272]  paid    6303  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.242  steps  959  intero1 0.376
+959998 REF14_OFF_MUT     banks [2368 297 1366 2272]  paid    6303  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.242  steps  959  intero1 0.376
+959998 REF14_YOKED_MUT   banks [2368 297 1366 2272]  paid    6303  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.242  steps  959  intero1 0.376
+959998 REF14_LIVE_NOMUT  banks [2160 262 1556 2240]  paid    6218  n_ind 24  edges  4.00  vis-edge 0.00  retract 0.00  track 0.205  steps  979  intero1 0.450
+== mutation counts per (seed, arm): (1) trials = settled mutation draws (emit_seq units), port_deferred_count apart; (2) paid mutant spores DEL / ADD; (3) germinated mutant individuals g = 1..3
+959998 REF14_LIVE_MUT    trials     6303  port_deferred_count      0  paid DEL     505 ADD     528  germinated mutants    11
+959998 REF14_OFF_MUT     trials     6303  port_deferred_count      0  paid DEL     505 ADD     528  germinated mutants    11
+959998 REF14_YOKED_MUT   trials     6303  port_deferred_count      0  paid DEL     505 ADD     528  germinated mutants    11
+959998 REF14_LIVE_NOMUT  trials        0  port_deferred_count      0  paid DEL       0 ADD       0  germinated mutants     0  [NOMUT: all 0]
+== checkpoints g = 0, 3 (mean over lineages with individuals: edges, b_const->ctl_d edges, s_d->ctl_d edges / holders, ctl_retract holders, centroid_track_rate)
+g  0 REF14_LIVE_MUT    lineages  1/1  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.327
+g  0 REF14_OFF_MUT     lineages  1/1  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.327
+g  0 REF14_YOKED_MUT   lineages  1/1  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.327
+g  0 REF14_LIVE_NOMUT  lineages  1/1  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.292
+g  3 REF14_LIVE_MUT    lineages  1/1  edges  4.00  b_const->ctl_d 3.79  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.242
+g  3 REF14_OFF_MUT     lineages  1/1  edges  4.00  b_const->ctl_d 3.79  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.242
+g  3 REF14_YOKED_MUT   lineages  1/1  edges  4.00  b_const->ctl_d 3.79  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.242
+g  3 REF14_LIVE_NOMUT  lineages  1/1  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00 (holders 0.00)  retract 0.00  track 0.205
+  g  0 959998 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 4.00  s_d->ctl_d 0.00  retract 0.00  track 0.327
+  g  3 959998 REF14_LIVE_MUT n_ind 24  edges  4.00  b_const->ctl_d 3.79  s_d->ctl_d 0.00  retract 0.00  track 0.242
+mean edges REF14_LIVE_MUT g = 3 over 1 lineages: 4.000  (< 5.0: true)
+== re-evaluation at g = 4 (score = spores paid by up to 24 individuals; track; living steps)
+959998 REEVAL_LIVE      n_ind 24  score   278  track 0.034  steps  12749  probe |T_unique|  6824  E/W/S/N 10/1/0/6813  contrib 24/24  pooled flip 0.000 delta +0.000  ind-mean flip 0.000 delta +0.000
+959998 REEVAL_OFF       n_ind 24  score   278  track 0.034  steps  12749
+959998 REEVAL_YOKED_2D  n_ind 24  score   278  track 0.034  steps  12749
+959998 REEVAL_NOCTL     n_ind 24  score   274  track 0.033  steps  12504
+959998 EVOLVED_OFF      n_ind 24  score   273  track 0.029  steps  12769
+959998 EVOLVED_YOKED    n_ind 24  score   275  track 0.032  steps  12653
+959998 EVOLVED_NOMUT    n_ind 24  score   273  track 0.032  steps  13070
+== representative acquired circuits (final bank bank_3; most frequent child circuits)
+  959998 REF14_LIVE_MUT: 2272 spores, 132 distinct circuits
+    x1222  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x227  [5 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h3->ctl_W(+)
+    x190  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  959998 REF14_OFF_MUT: 2272 spores, 132 distinct circuits
+    x1222  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x227  [5 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h3->ctl_W(+)
+    x190  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  959998 REF14_YOKED_MUT: 2272 spores, 132 distinct circuits
+    x1222  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+    x227  [5 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+) h3->ctl_W(+)
+    x190  [3 edges] b_const->ctl_E(+) b_const->ctl_S(+) b_const->ctl_N(+)
+  959998 REF14_LIVE_NOMUT: 2240 spores, 1 distinct circuits
+    x2240  [4 edges] b_const->ctl_E(+) b_const->ctl_W(+) b_const->ctl_S(+) b_const->ctl_N(+)
+smoke = GS-0 PASS, GS-1 PASS, GS-2 PASS, GS-3 PASS, GS-4 PASS, GS-5 PASS
+verdict = SMOKE_PASS

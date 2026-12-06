@@ -1,0 +1,85 @@
+== S95-1 negative controls (synthetic seed 959998), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+    NOCTL     clean bit-identical true (1000 steps); flipped bit at step 100 found at step 100
+    REF_TRACK clean bit-identical true (522 steps); flipped bit at step 100 found at step 100
+NC-S1   PASS : 1-bit tamper found (core deepcopy reference vs the S95-1 in-place engine, per-step digests)
+    fixture cut (299, 300, 301) (step 21, billed 4): clean true, port true, carrier true, non-lex-min (324, 325, 326) true
+NC-S2   PASS : 2400-bit settlement tamper (port +2^-40, carrier cell_B, non-lex-min triple) refused
+    clean consume true; double true, unregistered true, other arm (12 ordered pairs) true, same generation true, same arm other seed true (also: re-register true, altered content true; after retirement: double true, unconsumed true, new spore of a retired generation true)
+NC-S3   PASS : SporeRegistry refuses double germination, unregistered, other arm (all 12 ordered pairs of the 4 arms), same generation, same arm other seed
+    clean true; edge outside U63 true, hidden->hidden true, duplicate true, unsorted true, weight 2 true, negative weight true; -1 weight refused on all 4 arms true; negative child at settlement true; mutations stay valid REF14 true
+NC-S4   PASS : U_63 structure violations and REF14 positive-weight-only violations (a -1 weight on all 4 arms) refused
+    n_probe_nc 2652, difference 0 -> PASS; leaky block difference 2652 -> INVALID; synthetic n = 0 -> INVALID; synthetic difference 1 -> INVALID
+NC-S5   PASS : OFF block probe NC: T_unique from the pre-block own vision, n_probe_nc > 0 and difference 0; tampered -> INVALID
+    n_probe_nc 1736, difference 0 -> PASS; circuit with vision edges difference 1396 -> INVALID; synthetic n = 0 -> INVALID; synthetic difference 1 -> INVALID
+NC-S6   PASS : Gen 0 no-vision-edge circuit probe NC: n_probe_nc > 0 and difference 0; tampered -> INVALID
+    REF14_OFF_MUT clean violations 0 (steps 1000), leak 999; REEVAL_OFF clean/leak (0, 13412); EVOLVED_OFF clean/leak (0, 13088)
+NC-S7   PASS : OFF own-vision leak detected by the input audit (REF14_OFF_MUT / REEVAL_OFF / EVOLVED_OFF)
+    REF14_YOKED_MUT shift 602; clean violations 0; own-vision leak 884; s_intero replaced 236; REEVAL_YOKED_2D clean/leak/intero (0, 11029, 13436); EVOLVED_YOKED clean/leak/intero (0, 11655, 13995)
+NC-S8   PASS : YOKED-2D own-vision leak and s_intero replacement detected (REF14_YOKED_MUT / REEVAL_YOKED_2D / EVOLVED_YOKED)
+    clean KC violations 0; KC exemption violations 881; P_EDGE exemption refused true
+NC-S9   PASS : b_const edge exemption (KC upkeep or P_EDGE billing) detected
+    7-cell row, q units [1, 1, 1, 1, 1, 1, 1]: remainder pays 4 = n_parent < C_req 5; conservative rule cuts nothing true; lax rule refused true
+NC-S10  PASS : conservative C_req look-ahead deviation (paying n_parent instead of n_parent + 1) refused
+    clean freeze-s95-1/dev/s95-0/refs/params true, fingerprint true, NC record true; freeze-s95-1 predictions sha true, spec sha true, line dropped true, line duplicated true; dev line dropped true, dev sha true; freeze-s95-0 sha true; ref sha (s95_0_core.jl) true, ref 63 hex true; params P_DEL true, probe_min_contrib_ind true
+    fingerprint run true, smoke.out true, GS FAIL true, freeze-s95-1 true, freeze-s95-0 true, freeze-s95-0-dev true, core true; NC record core true, nc true, verdict true, each NC line missing (18 cases) true, each NC line twice (18 cases) true, all 18 missing true, NC-S7 FAIL true, extra NC-S19 true, no script_sha256 true
+    required path swapped for a real file with its real sha (3 freeze files): sha-only check passes true, required sets pass clean true, swap refused true; clean record + appended contradicting verdict refused true, indented true, fail label on another line true
+NC-S11  PASS : freeze (s95-1, s95-0-dev, s95-0), [unchanged_refs], params and smoke.fingerprint tampering refused; NC record: 18 single drops, 18 duplicates, all missing, FAIL, extra NC-S19 refused; a required path swapped for a real file (real sha) and an appended contradicting verdict refused
+    smoke 951001 true, smoke 951016 true, smoke 959101 true, smoke 950001 true, run 959998 true, run 959108 true, run 951017 true, run 950016 true, run 959999 true, run 959004 true, run 950020 true, env 951001 in nc true; allowed pairs true
+    start lock (temporary dirs): created with pid true; existing lock refused true (untouched true); existing s95_1.out refused true; 8 racing starts one winner true (threads 12); production path refused outside run true; out/s95_1.run.lock and out/s95_1.out absent true
+    main_run (temporary dirs): failing gs0f propagates true, no lock / no output true; lock appearing after GS-0 refused true, that lock untouched and no output true
+NC-S12  PASS : seed guard (evaluation / reserve / margin / synthetic / S95-0 seeds) and the exclusive start lock (O_CREAT | O_EXCL); main_run with a failing GS-0 leaves no lock and no output
+    port deferral (slot 11, :port_defer_once): port_deferred_count 1 (clean 0), settlements through settle! 73 (on_settle 73), first settled spore seq 1 at step 22 (clean first cut at step 21), kind DEL == mutate(seq=1) DEL, child == mutate(seq=1) true, != mutate(seq=2) true -> true
+    forward == reverse for 96 individuals true (arms distinct true); 2368 mutation keys, one tag and one (kind, child) each true; NOMUT draws nothing true; arm-keyed tag detected true; g = 1 pick identical across the 3 mutating arms, order-free and non-replacing true
+    boundaries 0.08 / 0.16 true; first-draw rates DEL 0.0798 ADD 0.0808 over 20000 keys true; DEL at 0 edges -> NONE, ADD at 63 edges -> NONE, ADD at 62 edges -> ADD (true); same key redraw identical true; port deferrals in the 96 Gen 0 lives 0
+NC-S13  PASS : 4 arms forward / reverse order bit-identical; S95-1:mut / S95-1:pick arm-independent; p_mut = 0.16 boundaries (0.08 / 0.16), DEL at 0 edges and ADD at 63 edges -> NONE; a port_exact deferral settles later with emit_seq 1 and the seq-1 child
+    d = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, p = 0.00001526 (expected 0.00001526) true
+    d = [1.0, 2.0, 3.0, 4.0, 5.0]                p = 0.03125000 (expected 0.03125000) true
+    d = [1.0, -1.0]                              p = 0.75000000 (expected 0.75000000) true
+    d = [0.0, 0.0, 3.0]                          p = 0.50000000 (expected 0.50000000) true
+    d = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, p = 1.00000000 (expected 1.00000000) true
+    d = [2.0, 2.0, -1.0]                         p = 0.25000000 (expected 0.25000000) true
+    d = [-1.0, -2.0, -3.0]                       p = 1.00000000 (expected 1.00000000) true
+    d = [1.0, 1.0, 1.0, -1.0]                    p = 0.31250000 (expected 0.31250000) true
+    pair tests: 11 wins pass false; median-0 pass false (median 0.0); 16 wins pass true; 12 wins with p = 0.2887 pass false
+    collapse               -> HOLD_GEN0_COLLAPSE
+    collapse+fail          -> HOLD_GEN0_COLLAPSE
+    e2a                    -> HOLD_NO_SPATIAL_GAIN
+    e2a+e3                 -> HOLD_NO_SPATIAL_GAIN
+    e2b                    -> HOLD_NO_SPATIAL_GAIN
+    e2c                    -> HOLD_NO_SPATIAL_GAIN
+    e3a                    -> STAGE_PARTIAL_HOLD [EVOL_GAP_UNPROVEN] (failed: E3a; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    e3ab                   -> STAGE_PARTIAL_HOLD [EVOL_GAP_UNPROVEN] (failed: E3a+E3b; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    e3b+e4a                -> STAGE_PARTIAL_HOLD [EVOL_GAP_UNPROVEN] (failed: E3b; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    e4a                    -> STAGE_PARTIAL_HOLD [NOCTL_NOT_BEATEN] (failed: E4a; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    e4ab                   -> STAGE_PARTIAL_HOLD [NOCTL_NOT_BEATEN] (failed: E4a+E4b; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    e4b                    -> STAGE_PARTIAL_HOLD [NOCTL_NOT_BEATEN] (failed: E4b; re-evaluated individuals REEVAL_LIVE=384, EVOLVED_OFF=380)
+    gen0 3                 -> PHASE2_SPATIAL_PASS
+    insufficient+collapse  -> INVALID [INSUFFICIENT_PROBE_STEPS]
+    invalid                -> INVALID [LEDGER]
+    invalid+collapse       -> INVALID [DETERMINISM]
+    pass                   -> PHASE2_SPATIAL_PASS
+    joint counts on a 6-lineage fixture: n_joint_causal 2 (expected 2), n_joint_all 1 (expected 1)
+NC-S14  PASS : exact one-sided Wilcoxon; overall gate: 6 classes, INVALID > HOLD_GEN0_COLLAPSE, both PARTIAL classes name the failed gates and the re-evaluated individuals
+    layer 1: synthetic Gen 0 world exact_total - bf(RESERVOIR) = 2.727818e-13 (GEN0_TOL = 4 eps(RESERVOIR) = 9.094947e-13) within true; port +2^-30 refused true, B +2^-30 refused true; ledger with self-consistent port tamper true, B tamper true
+    layer 2: clean 4 worlds true (Gen 0 exact capital - RESERVOIR = 2.7278179715040096e-13); carrier +1 ulp true, world total +2^-40 true, Gen 0 capital +2^-44 inside GEN0_TOL true and caught by the recomputation true; batch audit clean true, +2^-44 record flagged true
+NC-S15  PASS : external capital ledger, 2 layers: Gen 0 vs bf(RESERVOIR) (GEN0_TOL = 4 eps) catches +2^-30; the independent recomputation catches +2^-44
+    clean true (same as make_world + placement true); shift by 1 true; across the torus edge clean true, no wrap true; shifted germination inside live! refused true
+NC-S16  PASS : germination placement tampering (shift, torus wrap) detected
+    REEVAL_LIVE: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    REEVAL_OFF: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    REEVAL_YOKED_2D: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    REEVAL_NOCTL: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    EVOLVED_OFF: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    EVOLVED_YOKED: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    EVOLVED_NOMUT: other-arm / extra tail / slot != k / foreign / tail dropped / empty refused (true, true, true, true, true, true)
+    in-place edge replacement after make_snapshot ((6, 10, 1) -> (1, 7, 1) in snap[1] of REF14_LIVE_MUT): clean entry true, legal REF14 circuit true, fixed copy unchanged true, refused on the 4 REF14_LIVE_MUT conditions true, run_reeval refused true; a shared (not deep-copied) expectation would accept it true
+    fixture: bank_0 of 283 spores per arm, snapshots of 24 (expected_len = min(24, bank) true); clean 7 conditions true; shared env / donor / shifts true, another donor detected true
+    expected_len == 0 (extinct source): fixed true, empty accepted on 7 conditions true, a non-empty snapshot refused on 7 true; no fixed snapshot true; wrong generation true; second pick refused true; source table == REEVAL_DEF true
+NC-S17  PASS : run_reeval entry: whole other-arm snapshot, extra tail entry, slot != k, foreign entry, tail entry dropped and empty replacement refused on all 7 conditions; only a legitimate expected_len == 0 is accepted; shared env verified; an in-place edge replacement after make_snapshot refused
+    (1) 199 -> valid false pass false; 200 -> valid true pass true; 0 -> |T_unique|     0  E/W/S/N 0/0/0/0  contrib  0/24  NA [zero_unique_steps] (causes zero/extinct/short: vision_nonunique/extinct) true; 11 valid -> (:INSUFFICIENT, 11, 11) / INVALID [INSUFFICIENT_PROBE_STEPS]; 12 valid + 4 NA -> (true, 12, 12) / PHASE2_SPATIAL_PASS; 12 valid + NA + extinct -> (true, 12, 12)
+    (2) contributors 11 -> false, 12 (+12 non-contributors) -> true; (3) pooled 0.945/0.945 ind-mean 0.083 -> false; (4) ind-mean 0.917 pooled 0.055 -> false; (5) flip 0.25 delta 0.15 -> false, delta exactly 0.20 -> true (Float64 ind-mean 0.2, exact 1//5), delta_ind 1 count short -> false; spec note 3x(1,1)+9x(0,0) -> true; 11 passing of 16 valid -> (false, 16, 11)
+NC-S18  PASS : E2c probe boundaries through the gate functions: valid 11/16 vs 12/16, |T_unique| 199 vs 200, 0 -> NA; contributors 11 vs 12; pooled PASS / ind-mean FAIL; ind-mean PASS / pooled FAIL; flip >= 0.25 with delta < 0.20
+passed 18/18
+script_sha256 run=a8f1b5e597616e44f790603b2e4b359eaeac1cba183eea5052101f736258f615 nc=63b151e13f42bd80baa721b54d4a0c15bee531130cbad4af9250c5250e5a9b9e core=a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db
+verdict = ALL_18_NC_PASS

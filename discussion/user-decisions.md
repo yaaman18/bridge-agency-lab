@@ -347,3 +347,11 @@
   - **`S95-0-3`**: P2-1 dev 関門（新規テスト種子 `959001..959004` 各 1 体 × 1,000 歩、等価辺数 `5/4/4/0` 固定 4 方策、`freeze-s95-0-dev.txt` 凍結後に 1 回限り実行）。`+30%` & `NOCTL < 70%`（`spores_paid`・`centroid_track_rate`［距離 `<= 3.0`］独立適用）に抵触時は評価種子未開封のまま即中止→P2-2 別設計審議へ移行。
   - **`S95-0-4`**: 本試験 `S95-0`（dev 通過時のみ `freeze-s95-0.txt` 凍結、16 評価系統 × 5 腕、`G = 32, T_GEN = 1000, N_POP = 12, p_mut = 0.40`、厳密片側 Wilcoxon `2^{n_nz}` 全列挙＋`>= 12/16`＋中央値差 `> 0`、1 ビット反転 `|T_unique| >= 100 ∧ flip_rate >= 0.25 ∧ delta_dir >= 0.20`＋NC 2 種優先規則、`REF14` 対称 3 再評価＋反転プローブ）。
   - **`S95-0-5`**: 評価 `950001..950016`・dev `959001..959004`（衝突 0・再利用禁止、余白 `950017..950024`・予備 `959005..959008` 未使用）。絶対非変更境界・`phenomenal_claim = :not_certified` 固定、Rust 化・Pi 5 常駐は別途承認待ち。
+
+## 2026-12-05「んじゃあ実装を続けて」（Phase 2 第 2 実験 `S95-1` 純粋進化条件適正化 `D-S95-1-SPATIAL-EVO-OPT.md` r1.1 承認票 `S95-1-1`〜`S95-1-5`）
+- 3 者並列 D-round（2 往復・`BLOCK 0`）で確定した `D-S95-1-SPATIAL-EVO-OPT.md`（r1.1）の承認票 5 点をすべて承認（`decisions-log.md` #97）：
+  - **`S95-1-1`**: 凍結済み `experiments/s95_0_spatial_2d/{s95_0_core.jl, species_aue_2d.toml, port_mapping_contract.toml}` および `core/matter.jl` を 1 バイト非変更継承し、物理 dev は再実施せず新規隔離実験 `experiments/s95_1_spatial_evo_opt/` として構成（同一経路照合は合成種子 `959998` の `smoke` で実施）。
+  - **`S95-1-2`**: 主表現を正重み 14 ノード `REF14`（`U_63`, `w = +1`, 4 腕：`REF14_LIVE_MUT`, `REF14_OFF_MUT`, `REF14_YOKED_MUT`, `REF14_LIVE_NOMUT`）へ一本化し、Gen 0 `CIRCUIT_NOCTL`（視野辺 0 本）および対称 1 辺点変異維持のまま、新規固定数値 **`p_mut = 0.16`（`P_DEL = 0.08, P_ADD = 0.08, NONE = 0.84`）・`G = 96`・`N_POP = 24`・`N_REEVAL = 24`** を採用。
+  - **`S95-1-3`**: 主 3 因果（`E2a`, `E2b`, `E2c`: `PROBE_MIN_STEPS = 200`, `n_contrib_ind >= 12`, 合算＆個体単位平均双方 `flip >= 0.25 ∧ delta_dir >= 0.20`）＋進化腕間 2 条件（`E3a`, `E3b`）＋受動成長突破 2 条件（`E4a: REEVAL_LIVE > REEVAL_NOCTL`, `E4b: REEVAL_LIVE > EVOLVED_NOMUT`）全成立で `PHASE2_SPATIAL_PASS`（優先順：`INVALID > HOLD_GEN0_COLLAPSE > PASS > PARTIAL[NOCTL_NOT_BEATEN] > PARTIAL[EVOL_GAP_UNPROVEN] > HOLD_NO_SPATIAL_GAIN`、同一系統同時成立数 `n_joint_causal < 12/16` 時は集団レベル個別成立へ結論限定）。
+  - **`S95-1-4`**: 仕様書＋予測 TOML 3 者 S-R 後 `experiments/freeze-s95-1.txt`（厳密 2 行 SHA-256）凍結 → 合成種子 `959998` の 18 NC・`smoke`（`G = 4`）・独立 I-R・排他ロック `out/s95_1.run.lock`・代表 1 系統（`951001`, ドナー 97 世代含む `9,481` 世界）単スレッド逆順決定性を経て本番 1 回限り実行。
+  - **`S95-1-5`**: 評価 `951001..951016`（衝突 0・1 回限り消費、余白 `951017..951024`・予備 `959101..959108` 未使用温存）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定（`git commit` / `git push` は完走後別途確認）。
