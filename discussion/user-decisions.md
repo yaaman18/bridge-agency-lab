@@ -363,3 +363,11 @@
   - **`S95-2-3`**: テスト 4 種子 `959201..959204` の 1 回限り dev 確認（変異進化腕非実行・`freeze-s95-2-dev.txt` 凍結・単一厳密整数ヘッドルーム・単段変異子 24 体記述診断）→ 通過後に本試験 4 腕・再評価 8 条件（`REEVAL_ZERO_C6`, `REEVAL_NOCTL_C4` 分離）・8 関門・`n_joint_causal` 報告・非誇張反証規則。
   - **`S95-2-4`**: 仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-2.txt`（厳密 2 行 SHA-256）凍結 → 合成種子 `959997` 全 18 NC・`smoke`・排他ロック `out/s95_2.run.lock`・代表 1 系統 `952001`（`6,401` 世界）逆順決定性監査・`codex-lab` 独立 I-R を経て本番 1 回限り実行。
   - **`S95-2-5`**: dev `959201..959204`・評価 `952001..952016`・合成 `959997`（全作業木衝突 0・1 回限り消費）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-07「承認するよー」（Phase 2b-2 第 4 実験 `S95-2b` 生涯局所可塑性 `D-S95-2b-LIFETIME-PLASTICITY.md` r2.1 承認票 `S95-2b-1`〜`S95-2b-5`）
+- まず `S95-2` 正規成果 24 ファイルを `4880153` で commit & push する指示、および案 1（`S95-2b` 生涯局所可塑性）選択のうえ、3 者並列 D-round（3 往復・`BLOCK 0`）で確定した `D-S95-2b-LIFETIME-PLASTICITY.md`（r2.1）の承認票 5 点をすべて承認（`decisions-log.md` #99）：
+  - **`S95-2b-1`**: `core/{matter,jsmath}.jl`・`s95_0_core.jl`・`port_mapping_contract.toml`・`species_aue_2d.toml`・`s95_2_core.jl`・`species_aue_2d_p2b.toml` を 1 バイト非変更継承し、`experiments/s95_2b_lifetime_plasticity/species_aue_2d_p2b_plast.toml`（`species_id = "AUE-2D-Spatial-P21-ContLin30-Plast3F"`, 起動時全文ハッシュ照合）を新設。
+  - **`S95-2b-2`**: 外付け報酬ゼロ・ダーウィン継承厳守（ラマルク禁止）・純代謝収支 `dm = B_mid - B_pre`（胞子切出し前、`plast_mode != :off && s < 990` のみ累積）・固定課金 `N_COST_PLAST = 8`・ペア開始入力固定 $x_j(s_0)$ Antithetic 対ブロック（`K_HALF = 9`, `K_PAIR = 18`, `N_PAIRS = 55`, `A_PERT = 64`, `M_QSCALE = 65536`, `M_DEADBAND = 1024`, `ETA_STEP = 18`, EMA 廃止）・2400-bit `upkeep_paid_full` ＆ `kc_induced_death` 分離・`head_c2.rs` 4 区分契約（`7/8` fade toward `W_gen`）・`G = 48, N_POP = 24, N_REEVAL = 24` を採用。
+  - **`S95-2b-3`**: dev 4 種子 `959301..959304` 1 回限り確認（`freeze-s95-2b-dev.txt` 凍結・シャッフル反証つき単世代記述診断）→ 通過後に本試験 5 腕・12 再評価条件（同分布 `REEVAL_YOKED_MOD`・`REEVAL_PERT_ONLY` 含む）・`E1` 3 腕拡充・`E2c` 二重通過・9 主関門＋分解診断・非誇張撤退基準。
+  - **`S95-2b-4`**: 仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-2b.txt`（全 18 凍結ファイル照合）凍結 → 合成種子 `959995` 全 22 NC・`smoke`・排他ロック・`codex-lab` 独立 I-R を経て本番 1 回限り実行＋代表 1 系統 `953001` 逆順再比較。
+  - **`S95-2b-5`**: dev `959301..959304`・評価 `953001..953016`・合成 `959995`（衝突 0・1 回限り消費）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。

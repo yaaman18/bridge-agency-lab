@@ -1,0 +1,103 @@
+# S95-2b Phase 2b-2 (CONT_LIN30 + Pair-Start-Fixed Antithetic 3-Factor Lifetime Plasticity)
+# Pre-Registered Dev Predictions & Gate Criteria.
+# Frozen BEFORE running dev seeds 959301..959304 via experiments/freeze-s95-2b-dev.txt.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# Mutation evolution arms are NOT run in dev; no hyperparameter tuning is permitted.
+# Scope of dev pass is strictly limited to the 4 dev seeds 959301..959304.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# D0 (GS-INPLACE correctness, 4-seam contract verification, & zero-drift / fade boundaries):
+#   - `in-place` plasticity engine matches `core/matter.jl` per-step `deepcopy` reference bit-for-bit across all 1000 steps
+#     (physical World, W_soma, pair accumulators, fade/budget/death counters, every spore record) for W = 0 and W_REF_TRACK,
+#     plast_mode in (:live, :yoked_mod, :pert_only, :off), plus synthetic low-B fade case, on synthetic seed 959995.
+#   - Arm execution order reversal produces bit-identical trajectory digests.
+#   - Startup SHA-256 verification checks core/matter.jl, core/jsmath.jl, s95_0_core.jl, port_mapping_contract.toml,
+#     species_aue_2d.toml, s95_2_core.jl, species_aue_2d_p2b.toml, and species_aue_2d_p2b_plast.toml.
+#   - W = 0 pair-start-fixed Antithetic zero-drift test under extreme input trend (h1: x_j = 1, h2: x_j = 0) passes:
+#     d1 - d2 == 9 * sigma for sigma in {+1, -1} and sum of updates over sigma in {+1, -1} == 0 for fixed mod_sign in {+1, -1}.
+# D1 (Physical validity, 2400-bit settlement, & W_0 = 0 (n_cost = 8) Gen 0 non-empty guarantee):
+#   - Total matter conservation `abs(total(w) + exported - total0) < 1e-9` at every step of all dev runs.
+#   - Both `W_ZERO_C8_OFF` (plast_mode = :off) and `W_ZERO_C8_LIVE` (plast_mode = :live) achieve `spores_paid >= 1`
+#     on all 4/4 dev seeds 959301..959304.
+#   - Honest falsification risk: +100% upkeep (0.016 vs 0.008 mu/step) and copy cost (8/128 vs 4/128) vs NOCTL_C4
+#     could suffocate a marginal founder on an unfavorable initial patch direction, causing 0 spores on >= 1 seed.
+# D2 (P2-1 active headroom preservation under +100% cost handicap n_cost = 8 vs n_cost = 4):
+#   - Single strict integer inequality gate over the 4 dev seeds summed:
+#     `S_ref > 0` AND `T_ref > 0` (else immediate STOP_REDESIGN),
+#     AND `10 * S_noctl < 7 * S_ref` AND `10 * T_noctl < 7 * T_ref`,
+#     where `ref = W_REF_TRACK_C8 (n_cost = 8, :off)` and `noctl = NOCTL_C4 (CIRCUIT_NOCTL, n_cost = 4)`.
+#   - Prediction: `PROCEED_SPEC` (honest falsification risk: n_cost = 8 lowers S_ref relative to S95-2 n_cost = 6,
+#     so 10 * S_noctl < 7 * S_ref is a genuine non-trivial physical cost gate).
+# D3 (Single-generation lifetime plasticity descriptive diagnostic + pair-shuffle falsification control, non-tuning):
+#   - Over the 4 dev seeds 959301..959304 at W_0 = 0, n_cost = 8: compare `LIVE_PLAST` (:live),
+#     `SHUF_MOD_PLAST` (same-distribution pair-order shuffle of LIVE_PLAST's mod_seq), `PERT_ONLY` (:pert_only),
+#     and `ZERO_C8` (:off).
+#   - Descriptive forecast (recorded honestly; not a tuning loop and not part of STOP_REDESIGN):
+#     * `nonzero_elig_pair_frac >= 0.50` across the 4 seeds' 55 pairs.
+#     * `nonzero_mod_pair_frac >= 0.40` across the 4 seeds' 55 pairs.
+#     * `live_mean_diag_gt_shuf = true` (mean final diagonal weight W_soma[d,d] higher in LIVE_PLAST than SHUF_MOD_PLAST;
+#       honest risk: 55 pairs in a single generation may be too short for a clear single-gen separation).
+#     * `live_spores_ge_shuf = true` (4-seed total spores of LIVE_PLAST >= SHUF_MOD_PLAST).
+
+[meta]
+experiment = "S95-2b-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S95-2b-LIFETIME-PLASTICITY.md (r2.1)"
+design_doc_sha256 = "fd441f176c10deb1ca6845901558fae48e3a241d27ad2593fe61c035bb66fbb1"
+approval_id = "decisions-log #99 (S95-2b-1..S95-2b-5)"
+species_id = "AUE-2D-Spatial-P21-ContLin30-Plast3F"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "953001..953016"
+
+[unchanged_refs]
+core_matter_jl = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+core_jsmath_jl = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+s95_0_core_jl = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+port_mapping_contract_toml = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+species_aue_2d_toml = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+s95_2_core_jl = "82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9"
+species_aue_2d_p2b_toml = "2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b"
+
+[seeds]
+dev_seeds = [959301, 959302, 959303, 959304]
+reserve_dev_seeds_unused = [959305, 959306, 959307, 959308]
+gs_inplace_synthetic_seed = 959995
+gs_reserve_synthetic_seed = 959994
+
+[representation]
+organ_type = "spatial_cont_lin30_plast3f"
+n_params = 30
+q_scale = 256
+w_max = 1024
+n_cost_plast = 8
+n_cost_noctl = 4
+k_half = 9
+k_pair = 18
+n_pairs = 55
+a_pert = 64
+m_qscale = 65536
+m_deadband = 1024
+eta_step = 18
+fade_num = 7
+fade_den = 8
+
+[gates]
+max_cons_err = 1e-9
+min_zero_c8_off_nonempty_seeds = 4
+min_zero_c8_live_nonempty_seeds = 4
+require_s_ref_positive = true
+require_t_ref_positive = true
+# Strict integer inequalities: 10 * S_noctl < 7 * S_ref and 10 * T_noctl < 7 * T_ref
+headroom_num = 7
+headroom_den = 10
+
+[predicted_verdict]
+d0_gs_inplace = "PASS"
+d1_zero_c8_nonempty = "PASS"
+d2_headroom_c8_vs_c4 = "PASS"
+verdict = "PROCEED_SPEC"
+d3_nonzero_elig_pair_frac_min = 0.50
+d3_nonzero_mod_pair_frac_min = 0.40
+d3_live_mean_diag_gt_shuf = true
+d3_live_spores_ge_shuf = true

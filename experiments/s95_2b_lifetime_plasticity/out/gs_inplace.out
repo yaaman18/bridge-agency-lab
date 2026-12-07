@@ -1,0 +1,73 @@
+== S95-2b GS-INPLACE (synthetic seed 959995 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+contracts: core/matter.jl, core/jsmath.jl, s95_0_core.jl, port_mapping_contract.toml, species_aue_2d.toml, s95_2_core.jl, species_aue_2d_p2b.toml sha256 match
+  species_aue_2d_p2b_plast.toml sha256 d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33 (fields checked)
+config: dev_predictions.toml [representation] / [gates] / [seeds] / [unchanged_refs] / [meta] match the code constants
+  NC: wrong plast sha256, wrong species file and 12 single-field tampers refused, the untouched copy accepted: true
+-- unit tests
+  eval_lin30_vec == S952Core.eval_lin30 (W_ZERO, W_REF_TRACK, pattern W; 32 inputs; Vector and Tuple) PASS
+  W_ZERO: z = 0, c_det = (1,1,1,1,0) on all 32 inputs                            PASS
+  eval_lin30_pert: z' = -1, 0, +1 boundaries on all 5 rows, only row o_star changes PASS
+  eval_lin30_pert rejects o_star 0 / 6 and input 2                               PASS
+  quantize_dm: 1.0 -> 65536, +-100 -> +-64*65536 (clamp), 1.5/2^16 -> 2, 2.5/2^16 -> 2 (ties even), -1.5/2^16 -> -2 PASS
+  mod_from_diff: +-1024 -> 0 (deadband), +1025 -> +1, -1025 -> -1, 0 -> 0        PASS
+  pair_update_delta: odd in mod_sign and in (d1 - d2), == clamp(2 m x (d1 - d2), +-18) PASS
+  fade 7/8 toward W_gen, div toward zero: 7 -> 6, -7 -> -6, +-1 -> 0, 1024/-1024 -> 768, -1024/1024 -> -768 PASS
+  fade_toward_gen! (in place) == fade_toward_gen (tuple), stays in [-1024, 1024] PASS
+  update clamp at the bounds: 1020 + 18 -> 1024, -1020 - 18 -> -1024             PASS
+  NC-P21(1) W = 0: d1 - d2 == 9 sigma for sigma = +1 / -1 on all 5 rows (h1 x = 1, h2 x = 0) PASS
+  NC-P21(1) W = 0, trend h1 x = 1 / h2 x = 0, mod_sign = +1 / -1: sum over sigma of updates == 0 PASS
+  NC-P21(1) control: the old per-step trace sum_s dc(s) x_j(s) drifts (nonzero sum over sigma) PASS
+  upkeep_paid_full_exact: B = KC_LIFE*8 paid, B = KC_LIFE*8 - 2^-1000 short (Float64 cannot see it) PASS
+  classify_post: death > shortfall > budget > updated; :off never fades nor skips PASS
+  NC-P22(2) synthetic: B_pre_kc = 1.4005 >= 0.016, edge cell dies (kc_deaths 1), class :updated (no fade) PASS
+  NC-P22(1)/(4) synthetic: B_pre_kc = 0.015 < 0.016 kills every cell -> FrozenOnDeath outranks the shortfall PASS
+  draw_plast_pair: hand recompute (1000 pairs), all rows reached, sigma balance |sum| <= 100 PASS
+    rows [204, 205, 217, 176, 198], sum sigma 30
+  yoked_mod_shift in 1..54 (2000 slots), hand recompute, never 0                 PASS
+    distinct shifts 54 / 54
+  draw_plast_pair: tag_prefix separates the streams                              PASS
+  row_flippable_counts: W_ZERO -> (32,32,32,32,32); |bias| = 100 rows -> 0       PASS
+env: d = WSWE, center(0) = (10, 12), init body (277, 301, 325)
+-- in-place vs deepcopy reference (all steps, full physical + plasticity state, every spore record)
+   YOKED_MOD replay = W_ZERO_C8_LIVE mod_seq shifted by yoked_mod_shift = 12
+  W_ZERO_C8_OFF                steps  490 spores   9 track   56 applied  0 upd  0 fade 0 skip  0 kcd  4 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_ZERO_C8_LIVE               steps  814 spores   5 track   60 applied 45 upd 30 fade 0 skip  0 kcd  9 mod(+,0,-) (20, 25, 10)  bit_eq true
+  W_ZERO_C8_PERT_ONLY          steps 1000 spores  23 track   56 applied 55 upd  0 fade 0 skip  0 kcd  4 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_ZERO_C8_YOKED_MOD          steps  655 spores  10 track   56 applied 36 upd 18 fade 0 skip  0 kcd  4 mod(+,0,-) (13, 37, 5)  bit_eq true
+  W_REF_TRACK_C8_OFF           steps  538 spores  21 track  129 applied  0 upd  0 fade 0 skip  0 kcd 13 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_REF_TRACK_C8_LIVE          steps  538 spores  21 track  129 applied 29 upd 24 fade 0 skip  0 kcd 13 mod(+,0,-) (12, 31, 12)  bit_eq true
+  W_REF_TRACK_C8_LIVE/YOKEDVIS steps  747 spores  12 track   42 applied 41 upd 37 fade 0 skip  0 kcd 12 mod(+,0,-) (17, 18, 20)  bit_eq true
+  LOWB_INIT_C8_LIVE            steps  596 spores   9 track   40 applied 33 upd 28 fade 0 skip  0 kcd  5 mod(+,0,-) (14, 27, 14)  bit_eq true
+  FADE_INJECT_C8_LIVE          steps  779 spores   5 track   60 applied 43 upd 36 fade 4 skip  0 kcd 11 mod(+,0,-) (23, 18, 14)  bit_eq true
+  BUDGET_INJECT_C8_LIVE        steps  814 spores   5 track   60 applied 45 upd 29 fade 0 skip 11 kcd  9 mod(+,0,-) (20, 25, 10)  bit_eq true
+  B020_INIT_C8_LIVE            steps  375 spores   8 track   40 applied 20 upd 18 fade 0 skip  0 kcd  5 mod(+,0,-) (12, 37, 6)  bit_eq true
+bit_eq all 11 cases = true; settlements verified at 2400 bits in both engines: 128
+-- plasticity semantics on the in-place trajectories
+  identity: :off (W_ZERO, W_REF_TRACK; n_cost 8) == frozen S952Core.run_cont_episode! step digests PASS
+  :off: pair state never touched (p = -1, phase 0, d1 = d2 = M = 0, no pair end, W_soma == W_gen) PASS
+  :pert_only: W_soma == W_gen, 0 updates, mod_seq all 0; (o*, sigma) == :live on the 46 shared pairs PASS
+  NC-P21(1) engine, W = 0 :pert_only: every pair end has d1 - d2 == 9 sigma (55 pairs)   PASS
+  NC-P21(3) s = 990..999: c == c_det, dc == 0, dm not accumulated, W_soma unchanged (10 tail steps) PASS
+  live update == hand recompute on row o* only (x0 fixed at the pair start); W unchanged off pair ends (54 updates) PASS
+  YOKED_MOD: recorded mod_seq == replay on every reached pair, 0 elsewhere               PASS
+  NC-P22(1) B_pre_kc = 0.016 - 2^-1000: FadedOnUpkeepShortfall, 7/8 fade, pair-end update skipped; 0.016 exactly: paid PASS
+    fade steps [201, 202, 205, 410] all alive: true; fades that moved W_soma: 4
+  NC-P22(3) !has_budget: SkippedOnBudget, no fade, no update, pair-end update skipped (11 steps) PASS
+  NC-P22(2) natural: steps with kc_upkeep! deaths and a live body never fade (67 steps)  PASS
+  NC-P22(4) !alive_post: FrozenOnDeath only at the last step, no fade / update / spore (10 dying runs) PASS
+-- arm order reversal on one shared buffer: ["W_ZERO_C8_OFF", "W_ZERO_C8_LIVE", "W_ZERO_C8_PERT_ONLY", "W_REF_TRACK_C8_OFF", "W_REF_TRACK_C8_LIVE", "NOCTL_C4"] vs reverse
+  W_ZERO_C8_OFF          f51e4081c8d547af  steps  490 spores   9  fwd==rev true
+  W_ZERO_C8_LIVE         b15e3d7020395612  steps  814 spores   5  fwd==rev true
+  W_ZERO_C8_PERT_ONLY    6e980ad9145bbb41  steps 1000 spores  23  fwd==rev true
+  W_REF_TRACK_C8_OFF     7c605fcba6fe00fd  steps  538 spores  21  fwd==rev true
+  W_REF_TRACK_C8_LIVE    f9e6b3c104b1c699  steps  538 spores  21  fwd==rev true
+  NOCTL_C4               2797efd9533fdcd1  steps 1000 spores  83  fwd==rev true
+arm_order_reversal_eq = true  (6 arm digests distinct: true)
+-- negative controls
+  NC: one flipped bit of A in the reference at step 406 found at exactly that step: true
+  NC: one flipped bit of W_soma in the reference at step 271 found at that step: true
+  NC: seed guard refuses [959301, 959304, 953001, 953016, 953024, 959305, 959308, 959994, 959997, 959201, 952001, 951001, 950001, 959999, 1600] in gs mode and eval / reserve / GS seeds in dev mode: true
+  NC: engines refuse a bad plast_mode, :yoked_mod without / with a bad replay, replay without :yoked_mod, n_cost 0, vision mismatch, |W| 1025, non-tuple W: true
+max conservation error 3.718e-10 (< 1e-9)
+GS-INPLACE: PASS

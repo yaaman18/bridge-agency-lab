@@ -1,0 +1,149 @@
+== S95-2b dev (CONT_LIN30 + Antithetic 3-factor lifetime plasticity), seeds [959301, 959302, 959303, 959304], julia 1.11.6
+phenomenal_claim = not_certified
+FREEZE OK  experiments/s95_2b_lifetime_plasticity/dev_predictions.toml
+FREEZE OK  experiments/s95_2b_lifetime_plasticity/species_aue_2d_p2b_plast.toml
+FREEZE OK  experiments/s95_2b_lifetime_plasticity/s95_2b_core.jl
+FREEZE OK  experiments/s95_2b_lifetime_plasticity/dev_check.jl
+== S95-2b GS-INPLACE (synthetic seed 959995 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+contracts: core/matter.jl, core/jsmath.jl, s95_0_core.jl, port_mapping_contract.toml, species_aue_2d.toml, s95_2_core.jl, species_aue_2d_p2b.toml sha256 match
+  species_aue_2d_p2b_plast.toml sha256 d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33 (== frozen, fields checked)
+config: dev_predictions.toml [representation] / [gates] / [seeds] / [unchanged_refs] / [meta] match the code constants
+  NC: wrong plast sha256, wrong species file and 12 single-field tampers refused, the untouched copy accepted: true
+-- unit tests
+  eval_lin30_vec == S952Core.eval_lin30 (W_ZERO, W_REF_TRACK, pattern W; 32 inputs; Vector and Tuple) PASS
+  W_ZERO: z = 0, c_det = (1,1,1,1,0) on all 32 inputs                            PASS
+  eval_lin30_pert: z' = -1, 0, +1 boundaries on all 5 rows, only row o_star changes PASS
+  eval_lin30_pert rejects o_star 0 / 6 and input 2                               PASS
+  quantize_dm: 1.0 -> 65536, +-100 -> +-64*65536 (clamp), 1.5/2^16 -> 2, 2.5/2^16 -> 2 (ties even), -1.5/2^16 -> -2 PASS
+  mod_from_diff: +-1024 -> 0 (deadband), +1025 -> +1, -1025 -> -1, 0 -> 0        PASS
+  pair_update_delta: odd in mod_sign and in (d1 - d2), == clamp(2 m x (d1 - d2), +-18) PASS
+  fade 7/8 toward W_gen, div toward zero: 7 -> 6, -7 -> -6, +-1 -> 0, 1024/-1024 -> 768, -1024/1024 -> -768 PASS
+  fade_toward_gen! (in place) == fade_toward_gen (tuple), stays in [-1024, 1024] PASS
+  update clamp at the bounds: 1020 + 18 -> 1024, -1020 - 18 -> -1024             PASS
+  NC-P21(1) W = 0: d1 - d2 == 9 sigma for sigma = +1 / -1 on all 5 rows (h1 x = 1, h2 x = 0) PASS
+  NC-P21(1) W = 0, trend h1 x = 1 / h2 x = 0, mod_sign = +1 / -1: sum over sigma of updates == 0 PASS
+  NC-P21(1) control: the old per-step trace sum_s dc(s) x_j(s) drifts (nonzero sum over sigma) PASS
+  upkeep_paid_full_exact: B = KC_LIFE*8 paid, B = KC_LIFE*8 - 2^-1000 short (Float64 cannot see it) PASS
+  classify_post: death > shortfall > budget > updated; :off never fades nor skips PASS
+  NC-P22(2) synthetic: B_pre_kc = 1.4005 >= 0.016, edge cell dies (kc_deaths 1), class :updated (no fade) PASS
+  NC-P22(1)/(4) synthetic: B_pre_kc = 0.015 < 0.016 kills every cell -> FrozenOnDeath outranks the shortfall PASS
+  draw_plast_pair: hand recompute (1000 pairs), all rows reached, sigma balance |sum| <= 100 PASS
+    rows [204, 205, 217, 176, 198], sum sigma 30
+  yoked_mod_shift in 1..54 (2000 slots), hand recompute, never 0                 PASS
+    distinct shifts 54 / 54
+  draw_plast_pair: tag_prefix separates the streams                              PASS
+  row_flippable_counts: W_ZERO -> (32,32,32,32,32); |bias| = 100 rows -> 0       PASS
+env: d = WSWE, center(0) = (10, 12), init body (277, 301, 325)
+-- in-place vs deepcopy reference (all steps, full physical + plasticity state, every spore record)
+   YOKED_MOD replay = W_ZERO_C8_LIVE mod_seq shifted by yoked_mod_shift = 12
+  W_ZERO_C8_OFF                steps  490 spores   9 track   56 applied  0 upd  0 fade 0 skip  0 kcd  4 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_ZERO_C8_LIVE               steps  814 spores   5 track   60 applied 45 upd 30 fade 0 skip  0 kcd  9 mod(+,0,-) (20, 25, 10)  bit_eq true
+  W_ZERO_C8_PERT_ONLY          steps 1000 spores  23 track   56 applied 55 upd  0 fade 0 skip  0 kcd  4 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_ZERO_C8_YOKED_MOD          steps  655 spores  10 track   56 applied 36 upd 18 fade 0 skip  0 kcd  4 mod(+,0,-) (13, 37, 5)  bit_eq true
+  W_REF_TRACK_C8_OFF           steps  538 spores  21 track  129 applied  0 upd  0 fade 0 skip  0 kcd 13 mod(+,0,-) (0, 55, 0)  bit_eq true
+  W_REF_TRACK_C8_LIVE          steps  538 spores  21 track  129 applied 29 upd 24 fade 0 skip  0 kcd 13 mod(+,0,-) (12, 31, 12)  bit_eq true
+  W_REF_TRACK_C8_LIVE/YOKEDVIS steps  747 spores  12 track   42 applied 41 upd 37 fade 0 skip  0 kcd 12 mod(+,0,-) (17, 18, 20)  bit_eq true
+  LOWB_INIT_C8_LIVE            steps  596 spores   9 track   40 applied 33 upd 28 fade 0 skip  0 kcd  5 mod(+,0,-) (14, 27, 14)  bit_eq true
+  FADE_INJECT_C8_LIVE          steps  779 spores   5 track   60 applied 43 upd 36 fade 4 skip  0 kcd 11 mod(+,0,-) (23, 18, 14)  bit_eq true
+  BUDGET_INJECT_C8_LIVE        steps  814 spores   5 track   60 applied 45 upd 29 fade 0 skip 11 kcd  9 mod(+,0,-) (20, 25, 10)  bit_eq true
+  B020_INIT_C8_LIVE            steps  375 spores   8 track   40 applied 20 upd 18 fade 0 skip  0 kcd  5 mod(+,0,-) (12, 37, 6)  bit_eq true
+bit_eq all 11 cases = true; settlements verified at 2400 bits in both engines: 128
+-- plasticity semantics on the in-place trajectories
+  identity: :off (W_ZERO, W_REF_TRACK; n_cost 8) == frozen S952Core.run_cont_episode! step digests PASS
+  :off: pair state never touched (p = -1, phase 0, d1 = d2 = M = 0, no pair end, W_soma == W_gen) PASS
+  :pert_only: W_soma == W_gen, 0 updates, mod_seq all 0; (o*, sigma) == :live on the 46 shared pairs PASS
+  NC-P21(1) engine, W = 0 :pert_only: every pair end has d1 - d2 == 9 sigma (55 pairs)   PASS
+  NC-P21(3) s = 990..999: c == c_det, dc == 0, dm not accumulated, W_soma unchanged (10 tail steps) PASS
+  live update == hand recompute on row o* only (x0 fixed at the pair start); W unchanged off pair ends (54 updates) PASS
+  YOKED_MOD: recorded mod_seq == replay on every reached pair, 0 elsewhere               PASS
+  NC-P22(1) B_pre_kc = 0.016 - 2^-1000: FadedOnUpkeepShortfall, 7/8 fade, pair-end update skipped; 0.016 exactly: paid PASS
+    fade steps [201, 202, 205, 410] all alive: true; fades that moved W_soma: 4
+  NC-P22(3) !has_budget: SkippedOnBudget, no fade, no update, pair-end update skipped (11 steps) PASS
+  NC-P22(2) natural: steps with kc_upkeep! deaths and a live body never fade (67 steps)  PASS
+  NC-P22(4) !alive_post: FrozenOnDeath only at the last step, no fade / update / spore (10 dying runs) PASS
+-- arm order reversal on one shared buffer: ["W_ZERO_C8_OFF", "W_ZERO_C8_LIVE", "W_ZERO_C8_PERT_ONLY", "W_REF_TRACK_C8_OFF", "W_REF_TRACK_C8_LIVE", "NOCTL_C4"] vs reverse
+  W_ZERO_C8_OFF          f51e4081c8d547af  steps  490 spores   9  fwd==rev true
+  W_ZERO_C8_LIVE         b15e3d7020395612  steps  814 spores   5  fwd==rev true
+  W_ZERO_C8_PERT_ONLY    6e980ad9145bbb41  steps 1000 spores  23  fwd==rev true
+  W_REF_TRACK_C8_OFF     7c605fcba6fe00fd  steps  538 spores  21  fwd==rev true
+  W_REF_TRACK_C8_LIVE    f9e6b3c104b1c699  steps  538 spores  21  fwd==rev true
+  NOCTL_C4               2797efd9533fdcd1  steps 1000 spores  83  fwd==rev true
+arm_order_reversal_eq = true  (6 arm digests distinct: true)
+-- negative controls
+  NC: one flipped bit of A in the reference at step 406 found at exactly that step: true
+  NC: one flipped bit of W_soma in the reference at step 271 found at that step: true
+  NC: seed guard refuses [959301, 959304, 953001, 953016, 953024, 959305, 959308, 959994, 959997, 959201, 952001, 951001, 950001, 959999, 1600] in gs mode and eval / reserve / GS seeds in dev mode: true
+  NC: engines refuse a bad plast_mode, :yoked_mod without / with a bad replay, replay without :yoked_mod, n_cost 0, vision mismatch, |W| 1025, non-tuple W: true
+max conservation error 3.718e-10 (< 1e-9)
+GS-INPLACE: PASS
+
+== per seed x policy (Gen 0, 1 individual, 1000 steps)
+959301 W_ZERO_C8_OFF   spores_paid  93  track_steps  350  steps  930  deferred 0  max_cons_err 3.031e-10  final_digest 9785fff9e6c83a192f7f311efa68c7bf9e52358b2f27613ef65db6646d7b9ae4
+959301 W_ZERO_C8_LIVE  spores_paid 105  track_steps  363  steps  901  deferred 0  max_cons_err 3.554e-10  final_digest 2b7c749ba4cd5a651fb93ec72082baf823a57f12409a842dc12958c84027765e
+959301 W_REF_TRACK_C8  spores_paid 101  track_steps  382  steps  853  deferred 0  max_cons_err 3.467e-10  final_digest a20245a034c18d08785e689aeae6148257ea95a4e33bee71ce60b2da0a950a6d
+959301 NOCTL_C4        spores_paid  90  track_steps  292  steps 1000  deferred 0  max_cons_err 4.175e-10  final_digest 710eb794a5400abdb93ae5ab66bae785f929c9ec218c84b16eacbf095e160724
+959302 W_ZERO_C8_OFF   spores_paid  29  track_steps   57  steps 1000  deferred 0  max_cons_err 4.102e-10  final_digest b6753926feedac7d47f97971395d07a8cf506955f20824889990a682a702b11b
+959302 W_ZERO_C8_LIVE  spores_paid  33  track_steps   77  steps 1000  deferred 0  max_cons_err 4.297e-10  final_digest f34e7f38482133eb40270412071167e65c2aaad229f56bac369d96d76bc98116
+959302 W_REF_TRACK_C8  spores_paid 193  track_steps  723  steps 1000  deferred 0  max_cons_err 4.848e-10  final_digest 50e5906f45df696dfc36c3c00dbb96c845cd613a429b5f3862ceb54366c1d921
+959302 NOCTL_C4        spores_paid  48  track_steps   58  steps 1000  deferred 0  max_cons_err 2.028e-10  final_digest ad7239d66ac3e7c0dbf84585744398065175887ffa4adfce10d7d4e2b10d7b8b
+959303 W_ZERO_C8_OFF   spores_paid   8  track_steps   40  steps  305  deferred 0  max_cons_err 2.433e-11  final_digest 22f201666be16b78d6243aa6eb39d611c6440aa8b935fe48b0a52b93848e7cf2
+959303 W_ZERO_C8_LIVE  spores_paid   7  track_steps   40  steps  389  deferred 0  max_cons_err 1.244e-10  final_digest 755450d0cfc15968f544bce48d4ba2b92b1fb37d5bf077e84052f7ee4eb5eb1f
+959303 W_REF_TRACK_C8  spores_paid  10  track_steps   84  steps  203  deferred 0  max_cons_err 6.662e-11  final_digest a337b95bbe96fa6c64dc865d55e4609deb8380a1732add0a7c258fdd7336f3e0
+959303 NOCTL_C4        spores_paid   7  track_steps   40  steps  563  deferred 0  max_cons_err 1.464e-10  final_digest 9fa8bc3ea3ead09b82bc555a643dec7eb940883d1cfcb6f3023288212e4f0703
+959304 W_ZERO_C8_OFF   spores_paid   9  track_steps   56  steps  490  deferred 0  max_cons_err 1.780e-10  final_digest ecc326d420e0b8ad140c5d2ec2c7e0d5df9b21e76c5c6a4ea634d2fc1e5c12bb
+959304 W_ZERO_C8_LIVE  spores_paid  11  track_steps   40  steps  413  deferred 0  max_cons_err 1.312e-10  final_digest 0b69e88b8a7d498788a36c44a564ff1b2bb3d322d62bcf19abd5b658f3cb1c79
+959304 W_REF_TRACK_C8  spores_paid  21  track_steps  129  steps  538  deferred 0  max_cons_err 1.971e-10  final_digest 5a7824bc0a2608c978801e497cb9cd4b7a0ed4e15b778ffd63d326825c538ff1
+959304 NOCTL_C4        spores_paid  85  track_steps   95  steps 1000  deferred 0  max_cons_err 2.503e-10  final_digest 77e0ab14330976732249cbb0c595b105ddaf416060fe52ca9e8cd54f98e3f1df
+
+== 4-seed totals
+W_ZERO_C8_OFF   spores_paid  139  track_steps   503  max_cons_err 4.102e-10
+W_ZERO_C8_LIVE  spores_paid  156  track_steps   520  max_cons_err 4.297e-10
+W_REF_TRACK_C8  spores_paid  325  track_steps  1318  max_cons_err 4.848e-10
+NOCTL_C4        spores_paid  230  track_steps   485  max_cons_err 4.175e-10
+
+D0 (GS-INPLACE, contracts, conservation 4.848e-10 < 1e-9): PASS
+D1 (spores_paid >= 1 on 4/4 seeds; W_ZERO_C8_OFF [93, 29, 8, 9], W_ZERO_C8_LIVE [105, 33, 7, 11]): PASS
+D2 (S_ref 325 > 0, T_ref 1318 > 0, 10*S_noctl 2300 < 7*S_ref 2275, 10*T_noctl 4850 < 7*T_ref 9226): FAIL
+    descriptive: S_noctl / S_ref = 0.7077, T_noctl / T_ref = 0.3680
+
+== D3 descriptive: single generation, W_0 = 0, n_cost 8, seeds [959301, 959302, 959303, 959304]
+959301 LIVE_PLAST      spores 105 track  363 steps  901 applied 50 upd 49 elig_nz 30 mod(+,0,-) (23, 6, 26) diag +5.00 bias +20.00 retract -48 flippable (9, 4, 32, 2, 10) last_update_pair (48, 43, 42, 46, 47)
+    W_soma_final = [-18, -48, 6, -12, -36, -30, 0, 40, 18, 40, 0, 58, -18, -2, -20, 18, -18, -2, 0, 36, 18, 18, 18, 54, -2, 18, -28, -20, -18, -48]  kc_deaths 5  fade 0  skip 0
+959301 SHUF_MOD_PLAST  spores  82 track  380 steps  885 applied 49 upd 44 elig_nz 33 mod(+,0,-) (20, 11, 24) diag -4.50 bias -9.00 retract +28 flippable (4, 16, 4, 32, 20) last_update_pair (48, 43, 42, 46, 47)
+    W_soma_final = [36, 0, 36, 18, 0, 54, 0, 0, 0, -36, 0, -36, -36, 0, -36, -18, 0, -54, 0, 18, 36, -18, -36, 0, 0, 28, -26, 46, 0, 28]  kc_deaths 6  fade 0  skip 0
+959301 PERT_ONLY       spores  89 track  378 steps  895 applied 49 upd  0 elig_nz 49 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 5  fade 0  skip 0
+959301 ZERO_C8         spores  93 track  350 steps  930 applied  0 upd  0 elig_nz  0 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 4  fade 0  skip 0
+959302 LIVE_PLAST      spores  33 track   77 steps 1000 applied 55 upd 52 elig_nz 28 mod(+,0,-) (26, 3, 26) diag +0.00 bias +20.00 retract -40 flippable (20, 16, 8, 8, 16) last_update_pair (53, 52, 54, 43, 44)
+    W_soma_final = [-54, 18, 0, -36, 0, -18, 4, 18, 0, 44, 8, 26, 0, 36, 0, 36, 0, 36, 0, 36, 0, 36, 18, 36, 0, -22, 0, -40, 14, -40]  kc_deaths 2  fade 0  skip 0
+959302 SHUF_MOD_PLAST  spores  16 track   45 steps 1000 applied 55 upd 52 elig_nz 19 mod(+,0,-) (26, 3, 26) diag +0.00 bias +0.00 retract +0 flippable (12, 8, 8, 8, 32) last_update_pair (53, 52, 54, 43, 44)
+    W_soma_final = [0, -18, 0, -18, -36, -36, 0, -36, 0, -36, -18, -36, 0, 36, 0, 36, 18, 36, 0, 36, 0, 36, 18, 36, 0, 0, 0, 0, -18, 0]  kc_deaths 2  fade 0  skip 0
+959302 PERT_ONLY       spores  32 track   56 steps 1000 applied 55 upd  0 elig_nz 55 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 10  fade 0  skip 0
+959302 ZERO_C8         spores  29 track   57 steps 1000 applied  0 upd  0 elig_nz  0 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 9  fade 0  skip 0
+959303 LIVE_PLAST      spores   7 track   40 steps  389 applied 21 upd 13 elig_nz 16 mod(+,0,-) (7, 42, 6) diag +0.00 bias +9.00 retract +18 flippable (32, 32, 16, 32, 24) last_update_pair (-1, 11, 9, 0, 20)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 18, 18, 0, 0, 0, 36, 18, 36, 0, 0, 0, 0, -18, -18, 0, 0, 0, 18, 36, 18]  kc_deaths 5  fade 0  skip 0
+959303 SHUF_MOD_PLAST  spores   7 track   40 steps  403 applied 22 upd  4 elig_nz 22 mod(+,0,-) (2, 51, 2) diag +0.00 bias +0.00 retract -36 flippable (32, 32, 32, 32, 8) last_update_pair (-1, 11, 9, -1, 20)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 18, 18, 18, 0, 0, 0, -18, -18, -18, 0, 0, 0, 0, 0, 0, 0, 0, -18, -36, -36, -36]  kc_deaths 4  fade 0  skip 0
+959303 PERT_ONLY       spores   7 track   40 steps  403 applied 22 upd  0 elig_nz 22 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 4  fade 0  skip 0
+959303 ZERO_C8         spores   8 track   40 steps  305 applied  0 upd  0 elig_nz  0 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 4  fade 0  skip 0
+959304 LIVE_PLAST      spores  11 track   40 steps  413 applied 22 upd 17 elig_nz 12 mod(+,0,-) (8, 38, 9) diag +4.50 bias +7.50 retract -36 flippable (28, 24, 32, 16, 8) last_update_pair (18, 21, 13, 17, 7)
+    W_soma_final = [0, -18, 0, -18, -18, -18, 0, 0, 0, 18, 36, 18, 0, -6, 0, -6, -6, -6, 0, 36, 0, 18, 0, 36, 0, -36, 0, -36, -18, -36]  kc_deaths 5  fade 0  skip 0
+959304 SHUF_MOD_PLAST  spores   9 track   40 steps  581 applied 32 upd  7 elig_nz 22 mod(+,0,-) (5, 48, 2) diag +0.00 bias +0.50 retract +0 flippable (32, 28, 32, 28, 32) last_update_pair (28, 14, 8, 6, -1)
+    W_soma_final = [0, -16, 0, -16, -16, -16, 0, 18, 0, 18, 18, 18, 0, 18, 0, 18, 0, 18, 0, -18, 0, -18, -18, -18, 0, 0, 0, 0, 0, 0]  kc_deaths 6  fade 0  skip 0
+959304 PERT_ONLY       spores  16 track   40 steps  510 applied 28 upd  0 elig_nz 28 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 6  fade 0  skip 0
+959304 ZERO_C8         spores   9 track   56 steps  490 applied  0 upd  0 elig_nz  0 mod(+,0,-) (0, 55, 0) diag +0.00 bias +0.00 retract +0 flippable (32, 32, 32, 32, 32) last_update_pair (-1, -1, -1, -1, -1)
+    W_soma_final = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  kc_deaths 4  fade 0  skip 0
+D3 4-seed totals: spores LIVE 156 SHUF 114 PERT_ONLY 144 ZERO_C8 139; mean diag LIVE +2.375 SHUF -1.125
+D3 nonzero_elig_pair_frac = 86/220 = 0.3909 (predicted >= 0.50: false); over reached pairs 86/148
+D3 nonzero_mod_pair_frac = 131/220 = 0.5955 (predicted >= 0.40: true); over reached pairs 131/148
+D3 live_mean_diag_gt_shuf = true (predicted true)
+D3 live_spores_ge_shuf = true (predicted true)
+
+verdict = STOP_REDESIGN  [D2: headroom inequality not met]
