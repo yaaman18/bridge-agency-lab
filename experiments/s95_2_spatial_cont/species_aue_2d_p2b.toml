@@ -1,0 +1,22 @@
+species_id = "AUE-2D-Spatial-P21-ContLin30"
+spec_version = "0.2.0"
+derived_from = "AUE-2D-Spatial-P21"
+derived_from_sha256 = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+substrate = "torus_lenia_matter_24x24"
+individual_boundary = "connected_constituents_c_nonzero_plus_port"
+allowed_organ_types = ["spatial_cont_lin30"]
+mapping_spec_hash = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+phenomenal_claim = "not_certified"
+
+[ports]
+inputs = ["s_E", "s_W", "s_S", "s_N", "s_intero"]
+outputs = ["ctl_E", "ctl_W", "ctl_S", "ctl_N", "ctl_retract", "alive", "constituents"]
+
+[budget]
+step_granularity_sec = 10.0
+ops_per_step = 10000
+ops_per_hour = 3600000
+
+[dormancy]
+upkeep_rate_per_slot = 0.001
+max_slots = 4

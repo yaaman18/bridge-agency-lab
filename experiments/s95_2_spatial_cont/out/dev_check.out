@@ -1,0 +1,104 @@
+== S95-2 dev (CONT_LIN30), seeds [959201, 959202, 959203, 959204], julia 1.11.6
+phenomenal_claim = not_certified
+FREEZE OK  experiments/s95_2_spatial_cont/dev_predictions.toml
+FREEZE OK  experiments/s95_2_spatial_cont/species_aue_2d_p2b.toml
+FREEZE OK  experiments/s95_2_spatial_cont/s95_2_core.jl
+FREEZE OK  experiments/s95_2_spatial_cont/dev_check.jl
+== S95-2 GS-INPLACE (synthetic seed 959997 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+contracts: s95_0_core.jl / port_mapping_contract.toml / species_aue_2d.toml sha256 match; species_aue_2d_p2b.toml sha256 2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b (== frozen, fields checked)
+config: dev_predictions.toml [representation] / [gates] / [seeds] match the code constants
+  NC: a wrong expected p2b sha256 is refused: true
+-- unit tests
+  W_ZERO -> (1,1,1,1,0) on all 32 inputs                             PASS
+  W_REF_TRACK == SC.REF_TRACK on all 32 inputs                       PASS
+  W_ZERO == SC.CIRCUIT_NOCTL on all 32 inputs                        PASS
+  z = -1, 0, +1 on all 5 outputs (ctl_1..4 = 0,1,1; ctl_5 = 0,0,1)   PASS
+  extremes: |z| <= 6144 exact (all +1024 / all -1024)                PASS
+  rejects length 29/31, Vector, Int32, |W| = 1025, input 2 / -1      PASS
+  apply_delta clamp: 1024+5 -> 1024, -1024-5 -> -1024, 1000+64 -> 1024, 0+64 -> 64, 0-64 -> -64 PASS
+  U33: u = 4294967291 accepted at attempt 0 (value +16)              PASS
+  U33: u = 4294967292..4294967295 rejected -> attempt 1              PASS
+  U33: u = 0 -> -16, u = 32 -> +16, u = 33 -> -16 (attempt 0)        PASS
+  U5: u = 4294967294 accepted at attempt 0 (row 5)                   PASS
+  U5: u = 4294967295 rejected -> attempt 1 (u = 7 -> row 3)          PASS
+  U5: u = 0 -> row 1, u = 4 -> row 5                                 PASS
+  mutate (400 slots): gate = top bit, unselected 24 entries unchanged, hand recompute PASS
+    mutated 209 / 400, rows [29, 44, 37, 51, 48], max |delta| 58
+  mutate: every row 1..5 reached, mutated share in [0.40, 0.60] (descriptive sanity) PASS
+  mutate clamp at W = +1024 / -1024 (forced, 40 slots each)          PASS
+  mutate deterministic, tag_prefix separates the streams             PASS
+env: d = SWNE, center(0) = (12, 14), init body (300, 301, 302)
+-- in-place vs deepcopy reference (all 1000 steps, full state, every spore record)
+  W_ZERO_C6              steps  719  spores  62  deferred 0  track  245  max_cons_err 1.867e-10  bit_eq true
+  W_REF_TRACK_C6         steps  812  spores  63  deferred 0  track  271  max_cons_err 9.481e-11  bit_eq true
+  W_REF_TRACK_C6/OFF     steps   26  spores   0  deferred 0  track   26  max_cons_err 5.457e-12  bit_eq true
+  W_REF_TRACK_C6/YOKED   steps  312  spores   1  deferred 0  track   40  max_cons_err 9.163e-11  bit_eq true
+bit_eq (W_ZERO_C6, W_REF_TRACK_C6) = true; extra (OFF, YOKED) = true; settlements verified at 2400 bits in both engines: 126; both required arms emit >= 1 spore: true
+-- identity with the frozen S95-0 circuit engine (same Ctl on all 32 inputs, same n_cost)
+  W_ZERO (n_cost 4) == CIRCUIT_NOCTL: true  [4ae429f24968e972 steps 721 spores 69]
+  W_REF_TRACK (n_cost 5) == REF_TRACK: true  [acc96040a299979e steps 980 spores 68]
+-- arm order reversal on one shared buffer: ["W_ZERO_C6", "W_REF_TRACK_C6", "NOCTL_C4"] vs reverse
+  W_ZERO_C6        7f9d17b876a4bb82  steps  719 spores  62  fwd==rev true
+  W_REF_TRACK_C6   6295e4de3f9819b8  steps  812 spores  63  fwd==rev true
+  NOCTL_C4         4ae429f24968e972  steps  721 spores  69  fwd==rev true
+arm_order_reversal_eq = true  (3 arm digests distinct: true)
+-- negative controls
+  NC: one flipped bit of A in the reference at step 405 found at exactly that step: true
+  NC: seed guard refuses 959201/959204/952001/952016/952024/959205/959208 in gs mode: true
+  NC: engine refuses :yoked without input, input without :yoked, n_cost 0: true
+max conservation error 1.867e-10 (< 1e-9)
+GS-INPLACE: PASS
+
+== per seed x policy (Gen 0, 1 individual, 1000 steps)
+959201 W_ZERO_C6       spores_paid  29  track_steps   57  centroid_track_rate 0.0570  steps 1000  deferred 0  max_cons_err 1.376e-10  final_digest b0da817202ad722f06bd067e16bb0ef74c82156b52fd06266c57d44667555054
+959201 W_REF_TRACK_C6  spores_paid 146  track_steps  506  centroid_track_rate 0.5060  steps  768  deferred 0  max_cons_err 2.756e-10  final_digest c80d755087905a642dc9a85bfabe057954f005249a42d89354a71255710ca9ee
+959201 NOCTL_C4        spores_paid  99  track_steps   70  centroid_track_rate 0.0700  steps 1000  deferred 0  max_cons_err 1.160e-10  final_digest 180c39d01c670b7d20884620e165bd89c5db2d7f8966e5b454720262ffeb1d92
+959202 W_ZERO_C6       spores_paid  13  track_steps   40  centroid_track_rate 0.0400  steps  513  deferred 0  max_cons_err 1.114e-10  final_digest 9b98e87d0178c08aa2e617fe0077f5f549c19ec55d50aae5c21cc6bf93ddd9b6
+959202 W_REF_TRACK_C6  spores_paid  14  track_steps   77  centroid_track_rate 0.0770  steps  835  deferred 0  max_cons_err 3.113e-10  final_digest c180e03fe0862afc8dbae5476b2064de0a6720e3fa00da37b461b9f54a04feb3
+959202 NOCTL_C4        spores_paid   7  track_steps   40  centroid_track_rate 0.0400  steps  563  deferred 0  max_cons_err 1.439e-10  final_digest 6dc6c699cd40b9d896577fa5baacc6788c5c13e9e6f8ae7f80bb2f3ee0e97b56
+959203 W_ZERO_C6       spores_paid  13  track_steps   57  centroid_track_rate 0.0570  steps  561  deferred 0  max_cons_err 1.201e-10  final_digest 232a7740d984a6f8d08dba42b11f03ac98a77f4326544040694267398039acb7
+959203 W_REF_TRACK_C6  spores_paid 141  track_steps  418  centroid_track_rate 0.4180  steps 1000  deferred 0  max_cons_err 4.070e-10  final_digest df9569b44e04e5f9f0516d8ee4b191442417eb1bf878189054cfc7b18c9874f9
+959203 NOCTL_C4        spores_paid  22  track_steps   58  centroid_track_rate 0.0580  steps  660  deferred 0  max_cons_err 1.235e-10  final_digest 32992b49f36ec776f5dc26632afa848f2980e5dc29878cd134309b4fd3655a43
+959204 W_ZERO_C6       spores_paid  97  track_steps  307  centroid_track_rate 0.3070  steps 1000  deferred 0  max_cons_err 2.260e-10  final_digest c629a8cca846316c9f79ace04665095e677c1027995c508d1a7f570778abf1d2
+959204 W_REF_TRACK_C6  spores_paid 211  track_steps  786  centroid_track_rate 0.7860  steps 1000  deferred 0  max_cons_err 2.897e-10  final_digest e34d1f4d0631cb193e922f508d35ce9b309e2b56fea81887244a392601d73683
+959204 NOCTL_C4        spores_paid 179  track_steps  334  centroid_track_rate 0.3340  steps 1000  deferred 0  max_cons_err 1.482e-10  final_digest ad9fa0a9c38886e6b9687ff6796afb12bd0af192c87da1b4c12c9b87cd00bc19
+
+== 4-seed totals
+W_ZERO_C6       spores_paid  152  track_steps   461  centroid_track_rate 0.1153  max_cons_err 2.260e-10
+W_REF_TRACK_C6  spores_paid  512  track_steps  1787  centroid_track_rate 0.4467  max_cons_err 4.070e-10
+NOCTL_C4        spores_paid  307  track_steps   502  centroid_track_rate 0.1255  max_cons_err 1.482e-10
+
+D0 (GS-INPLACE, contracts, conservation 4.070e-10 < 1e-9): PASS
+D1 (W_ZERO_C6 spores_paid >= 1 on 4/4 seeds; per seed [29, 13, 13, 97]): PASS
+D2 (S_ref 512 > 0, T_ref 1787 > 0, 10*S_noctl 3070 < 7*S_ref 3584, 10*T_noctl 5020 < 7*T_ref 12509): PASS
+    descriptive: S_noctl / S_ref = 0.5996, T_noctl / T_ref = 0.2809; W_ZERO_C6 / NOCTL_C4 spores = 0.4951
+
+== D3 descriptive: 24 forced 1-row mutants of W_ZERO (tag S95-2:dev_diag, seed 959201, g 0, emit_seq 1), n_cost 6, live
+  slot  1 row 5  row W = [-9, -35, -22, 43, -29, -32]  all4_on_at_zero_vis true   spores_paid  29  steps 1000  heads_differing_from_W0    0  distinct_outputs 1
+  slot  2 row 1  row W = [0, -43, 40, -35, 23, -19]  all4_on_at_zero_vis false  spores_paid  36  steps 1000  heads_differing_from_W0  971  distinct_outputs 2
+  slot  3 row 1  row W = [12, -14, 19, 13, 25, 18]  all4_on_at_zero_vis true   spores_paid  29  steps 1000  heads_differing_from_W0    0  distinct_outputs 1
+  slot  4 row 1  row W = [-17, 1, -17, -17, 17, -4]  all4_on_at_zero_vis false  spores_paid  27  steps 1000  heads_differing_from_W0  887  distinct_outputs 2
+  slot  5 row 4  row W = [1, -9, 13, 3, -7, -35]  all4_on_at_zero_vis false  spores_paid   6  steps  613  heads_differing_from_W0  613  distinct_outputs 1
+  slot  6 row 1  row W = [-28, -7, -14, -11, 15, -13]  all4_on_at_zero_vis false  spores_paid  36  steps 1000  heads_differing_from_W0  999  distinct_outputs 2
+  slot  7 row 5  row W = [20, 13, -24, 1, -20, -26]  all4_on_at_zero_vis true   spores_paid  29  steps 1000  heads_differing_from_W0    0  distinct_outputs 1
+  slot  8 row 1  row W = [-20, -7, 23, -6, -26, -5]  all4_on_at_zero_vis false  spores_paid  37  steps 1000  heads_differing_from_W0  941  distinct_outputs 2
+  slot  9 row 3  row W = [-17, -24, -35, -9, 13, -7]  all4_on_at_zero_vis false  spores_paid   7  steps  574  heads_differing_from_W0  573  distinct_outputs 2
+  slot 10 row 3  row W = [-2, 5, 34, -47, 33, 3]  all4_on_at_zero_vis true   spores_paid   8  steps  443  heads_differing_from_W0  359  distinct_outputs 2
+  slot 11 row 3  row W = [-14, -29, -7, 14, 18, 20]  all4_on_at_zero_vis true   spores_paid   9  steps  463  heads_differing_from_W0  280  distinct_outputs 2
+  slot 12 row 4  row W = [0, 4, 11, -6, 15, -26]  all4_on_at_zero_vis false  spores_paid   6  steps  613  heads_differing_from_W0  613  distinct_outputs 1
+  slot 13 row 3  row W = [-14, 0, -2, 26, -26, 34]  all4_on_at_zero_vis true   spores_paid  29  steps 1000  heads_differing_from_W0    0  distinct_outputs 1
+  slot 14 row 3  row W = [-22, 25, 36, 18, -23, 31]  all4_on_at_zero_vis true   spores_paid  29  steps 1000  heads_differing_from_W0    0  distinct_outputs 1
+  slot 15 row 2  row W = [42, 31, -5, 1, 22, -40]  all4_on_at_zero_vis false  spores_paid  10  steps  472  heads_differing_from_W0  177  distinct_outputs 2
+  slot 16 row 2  row W = [29, -46, 18, -1, 1, -12]  all4_on_at_zero_vis false  spores_paid   9  steps  531  heads_differing_from_W0  531  distinct_outputs 1
+  slot 17 row 2  row W = [0, -10, 44, -3, -12, 17]  all4_on_at_zero_vis true   spores_paid  28  steps 1000  heads_differing_from_W0  709  distinct_outputs 2
+  slot 18 row 2  row W = [-18, -11, -20, 13, 12, 3]  all4_on_at_zero_vis true   spores_paid  11  steps  378  heads_differing_from_W0   87  distinct_outputs 2
+  slot 19 row 2  row W = [-14, 0, -21, -24, -15, -11]  all4_on_at_zero_vis false  spores_paid   9  steps  531  heads_differing_from_W0  531  distinct_outputs 1
+  slot 20 row 2  row W = [9, -28, 1, 11, 7, 5]  all4_on_at_zero_vis true   spores_paid   9  steps  531  heads_differing_from_W0  530  distinct_outputs 2
+  slot 21 row 1  row W = [-24, -23, 21, 4, -8, -7]  all4_on_at_zero_vis false  spores_paid  36  steps 1000  heads_differing_from_W0 1000  distinct_outputs 1
+  slot 22 row 2  row W = [4, -10, -34, -15, -15, -38]  all4_on_at_zero_vis false  spores_paid   9  steps  531  heads_differing_from_W0  531  distinct_outputs 1
+  slot 23 row 1  row W = [4, 10, 0, 19, -21, -4]  all4_on_at_zero_vis false  spores_paid  25  steps 1000  heads_differing_from_W0  217  distinct_outputs 2
+  slot 24 row 4  row W = [-2, 18, -22, -8, -22, 19]  all4_on_at_zero_vis false  spores_paid  28  steps 1000  heads_differing_from_W0  169  distinct_outputs 2
+D3 all4_on_at_zero_vis 10/24 = 0.417 (predicted range [0.45, 0.75]); differing-head mutants 19/24 = 0.792 (predicted ~0.15..0.60); spore emitters 24/24 (predicted >= 16); rows [7, 7, 5, 3, 2]
+
+verdict = PROCEED_SPEC

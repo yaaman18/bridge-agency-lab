@@ -1,0 +1,169 @@
+# S95-2 Phase 2b (CONT_LIN30, Option 2A) Pre-Registered Predictions (r1)
+# Frozen BEFORE Stage-I implementation / running evaluation seeds 952001..952016 via experiments/freeze-s95-2.txt.
+# Modifying predictions or thresholds after seeing results is a strict BLOCK.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (11 primary labels: E0, E1, E2a..E2c, E3a..E3b, E4a..E4c, verdict + 2 secondary labels) ===
+# E0 (Integrity, per-world conservation < 1e-9, 2400-bit settlement, ledger 2-layer check, 4-seam contracts, 18 NC, all 16 freezes, determinism):
+#   - Predicted PASS: all 64 lineage runs (16 seeds x 4 arms, G=64, N_POP=24), 1,040 donors, and 128 reeval runs
+#     (16 seeds x 8 conds, N_REEVAL=24; up to 102,416 worlds + 6,401 reversed det worlds = up to 108,817 worlds) valid &
+#     finite; per-world conservation max error < 1e-9; Gen 0 capital within 4*eps(RESERVOIR) of bf(RESERVOIR) and full
+#     external capital ledger exact match; illegal zero-cost spores == 0; 18/18 NC pass (exact tab-delimited 18 lines +
+#     ALL_18_NC_PASS); 4-seam startup hashes & all 16 frozen files (38 entries) match; representative single-thread
+#     reversed determinism on seed 952001 (verified reversed visit order + exact key-set, world-count, per-world digest match).
+# E1 (No Gen 0 collapse):
+#   - Predicted PASS: `CONT_LIVE_MUT` Gen 0 empty-bank count < 4/16 (dev observed 4/4 non-empty with W_ZERO_C6).
+# E2a (Primary causal gate 1: REEVAL_LIVE > REEVAL_OFF on CONT_LIVE_MUT final population, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Basis: W_0 = 0 sits directly on the z = 0 decision boundary and 1-row 6-entry Irwin-Hall perturbation lets a single
+#     mutation step enter the directional tracking quadrant (dev D3 already produced 4/24 single-step mutants outscoring
+#     W_ZERO_C6 by +24..+28%), eliminating S95-1's 2-step discrete lock-in valley.
+#   - Falsification risk: non-directional bias/intero tuning or 50% mutation load may still let OFF rival LIVE on >= 5/16 seeds.
+# E2b (Primary causal gate 2: REEVAL_LIVE > REEVAL_YOKED_2D on CONT_LIVE_MUT final population, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: non-directional vision-gating or residual donor correlation may let YOKED-2D rival LIVE on >= 5/16 seeds.
+# E2c (Primary causal gate 3: 1-bit vision-flip intervention on REEVAL_LIVE, g=64):
+#   - Predicted PASS: non-extinct probe shortfall lineages <= 4/16 (so INVALID [INSUFFICIENT_PROBE_STEPS] is NOT triggered;
+#     legitimate physical extinction `:extinct` counts as E2c FAIL, never INVALID) AND >= 12/16 lineages passing
+#     |T_unique| >= 200 & n_contrib_ind >= 12 & both pooled and per-individual-mean exact Rational{BigInt} thresholds
+#     (flip >= 1//4 & delta_dir >= 1//5). Saturated non-flipping steps stay in the denominator; s_intero & other vision bits fixed.
+#   - Falsification risk: partial directional evolution (only 1-2 axes tracked) or high cross-axis weight interference may keep
+#     delta_dir < 1//5 on >= 5/16 seeds.
+# E3a (Evolutionary arm contrast 1: REEVAL_LIVE > EVOLVED_OFF, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: EVOLVED_OFF may optimize pure interoceptive/retract control on fixed n_cost = 6 and rival LIVE.
+# E3b (Evolutionary arm contrast 2: REEVAL_LIVE > EVOLVED_YOKED, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: EVOLVED_YOKED may suppress vision weights back near W=0 + intero control and rival noisy LIVE lineages.
+# E4a (Passive-growth breakthrough with +50% cost handicap: REEVAL_LIVE > REEVAL_NOCTL_C4, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Basis: dev D2 proved W_REF_TRACK (n_cost=6) beats NOCTL_C4 (n_cost=4) by 512 vs 307 (10*307 < 7*512).
+#   - Falsification risk (SUBSTANTIAL, stated honestly): dev showed W_ZERO_C6 produces only 49.5% of NOCTL_C4 (152 vs 307)
+#     due to the +50% upkeep/copy handicap. Partial spatial tracking without strong ctl_retract may clear E2a..E2c and E4c
+#     while falling short of low-cost NOCTL_C4 (triggering STAGE_PARTIAL_HOLD [NOCTL_NOT_BEATEN]).
+# E4b (Same-cost 64-gen no-mutation baseline: REEVAL_LIVE > EVOLVED_NOMUT, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Falsification risk: 50% mutation load in LIVE may erode gains relative to zero-load EVOLVED_NOMUT on weak-tracking seeds.
+# E4c (Same-body, same-cost-6 pure control gain: REEVAL_LIVE > REEVAL_ZERO_C6, g=64):
+#   - Predicted PASS: wins >= 12/16, median_diff > 0, exact one-sided Wilcoxon p < 0.05.
+#   - Basis: isolates pure control gain with zero cost handicap and identical germinated bodies.
+#
+# Overall verdict & secondary diagnostic predictions (recorded separately from the 11 primary labels):
+#   - verdict = "PHASE2_SPATIAL_PASS" (all 8 behavioral/breakthrough gates + E0/E1 pass).
+#   - n_joint_causal_min = 12 (same-lineage simultaneous pass of E2a & E2b & E2c on >= 12/16 seeds).
+#   - mean_diag_w_g63_gt_zero = true (equal-lineage grand mean over non-extinct CONT_LIVE_MUT lineages at g=63 of per-lineage
+#     mean diagonal vision weight (W[1,1]+W[2,2]+W[3,3]+W[4,4])//4 is strictly > 0; if all 16 lineages are extinct, NA & MISS).
+
+[meta]
+experiment = "S95-2"
+spec_file = "discussion/specs/S95-2-draft-spatial-cont.md"
+design_doc = "discussion/notes/D-S95-2-SPATIAL-CONTINUOUS.md"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md"
+approval_id = "decisions-log #98 (S95-2-1..S95-2-5)"
+species_id = "AUE-2D-Spatial-P21-ContLin30"
+inherited_dev_freeze = "experiments/freeze-s95-2-dev.txt"
+inherited_dev_out_sha256 = "331ccbf0bb35d386264128a9a249efdf3fe424e6f0e17d15e0f95ee535b64384"
+phenomenal_claim = "not_certified"
+
+[unchanged_refs]
+"core/matter.jl" = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+"core/jsmath.jl" = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+"rust/onelife-trm/src/spec.rs" = "cca8c1d3e291cee2994e9253dc7d02a348663fa4a94374360e36df7979df374e"
+"rust/onelife-trm/src/bed.rs" = "679c4a2b1ca800bab4b561dcdf608c5ebfe90823489fdfb62eeba2f8ba72235e"
+"experiments/s92_common/spore_bed_common.jl" = "9094d2b895db287a11680d8f39733520b3731df9fd1a72a4d588ab33bd118c8c"
+"experiments/s92_common/nc_common.jl" = "ca5814951c88358b5a5e6a34cd7fc17a1ab3aca804011cd8252e657ba6be2098"
+"experiments/s95_0_spatial_2d/s95_0_core.jl" = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+"experiments/s95_0_spatial_2d/port_mapping_contract.toml" = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+"experiments/s95_0_spatial_2d/species_aue_2d.toml" = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+"experiments/s95_2_spatial_cont/species_aue_2d_p2b.toml" = "2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b"
+"experiments/s95_2_spatial_cont/s95_2_core.jl" = "82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9"
+"experiments/s95_2_spatial_cont/dev_predictions.toml" = "324051729a227ee40b63c54e0754df4f91d2564fe2ca7e5289e5720ed45384a1"
+"experiments/s95_2_spatial_cont/dev_check.jl" = "3e980d231d9babb613297323b8564203fe729832ae2646e94ec8900f9899e58e"
+"discussion/notes/D-S95-2-SPATIAL-CONTINUOUS.md" = "bb4157e8b3f5f142085ebaacef9e6d8be276c73057d4248d82ea5a5f5d16ffad"
+
+[seeds]
+eval_seeds = [952001, 952002, 952003, 952004, 952005, 952006, 952007, 952008, 952009, 952010, 952011, 952012, 952013, 952014, 952015, 952016]
+eval_margin_unused = [952017, 952018, 952019, 952020, 952021, 952022, 952023, 952024]
+det_rep_seeds = [952001]
+dev_seeds_consumed = [959201, 959202, 959203, 959204]
+reserve_test_seeds_unused = [959205, 959206, 959207, 959208]
+smoke_synthetic_seed = 959997
+smoke_reserve_unused = [959996]
+
+[params]
+G = 64
+T_GEN = 1000
+N_POP = 24
+N_REEVAL = 24
+REEVAL_GEN = 64
+SMOKE_G = 4
+SMOKE_REEVAL_GEN = 4
+REP = "CONT_LIN30"
+N_PARAMS = 30
+N_OUT = 5
+N_IN = 6
+Q_SCALE = 256
+W_MAX = 1024
+N_COST_CONT = 6
+N_COST_NOCTL = 4
+P_MUT = 0.50
+U5_LIMIT = 4294967295
+U33_LIMIT = 4294967292
+IH_K = 4
+IH_HALF_SPAN = 16
+RESERVOIR = 2000.0
+T_SEG = 250
+T_MOVE = 20
+PATCH_SRC_SCALE = 1.5
+INIT_OFFSET = 2
+R_SENSE = 6
+INTERO_THETA_A = 0.09
+KC_LIFE = 0.002
+P_EDGE = 0.0078125
+K_CELLS = 3
+K_REM_MIN = 4
+BIGPREC = 2400
+YOKED_SHIFT_MIN = 250
+YOKED_SHIFT_SPAN = 501
+TRACK_CHEB = 3.0
+CHECKPOINT_GENS = [0, 8, 16, 32, 48, 63]
+
+[arms]
+names = ["CONT_LIVE_MUT", "CONT_OFF_MUT", "CONT_YOKED_MUT", "CONT_LIVE_NOMUT"]
+reeval_names = ["REEVAL_LIVE", "REEVAL_OFF", "REEVAL_YOKED_2D", "REEVAL_ZERO_C6", "REEVAL_NOCTL_C4", "EVOLVED_OFF", "EVOLVED_YOKED", "EVOLVED_NOMUT"]
+
+[gates]
+max_gen0_collapse = 3
+min_wins = 12
+n_eval = 16
+wilcoxon_alpha = 0.05
+min_median_diff_strict_gt = 0.0
+probe_min_steps = 200
+probe_max_nonextinct_shortfall = 4
+probe_min_contrib_ind = 12
+probe_min_flip_num = 1
+probe_min_flip_den = 4
+probe_min_delta_num = 1
+probe_min_delta_den = 5
+probe_require_both_pooled_and_ind_mean = true
+probe_min_pass_lineages = 12
+gs5_max_mean_abs_r = 0.50
+nc_count = 18
+max_cons_err_per_world = 1e-9
+
+[predictions]
+E0 = "PASS"
+E1 = "PASS"
+E2a = "PASS"
+E2b = "PASS"
+E2c = "PASS"
+E3a = "PASS"
+E3b = "PASS"
+E4a = "PASS"
+E4b = "PASS"
+E4c = "PASS"
+verdict = "PHASE2_SPATIAL_PASS"
+
+[secondary_predictions]
+n_joint_causal_min = 12
+mean_diag_w_g63_gt_zero = true

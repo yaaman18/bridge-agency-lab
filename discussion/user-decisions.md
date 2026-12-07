@@ -355,3 +355,11 @@
   - **`S95-1-3`**: 主 3 因果（`E2a`, `E2b`, `E2c`: `PROBE_MIN_STEPS = 200`, `n_contrib_ind >= 12`, 合算＆個体単位平均双方 `flip >= 0.25 ∧ delta_dir >= 0.20`）＋進化腕間 2 条件（`E3a`, `E3b`）＋受動成長突破 2 条件（`E4a: REEVAL_LIVE > REEVAL_NOCTL`, `E4b: REEVAL_LIVE > EVOLVED_NOMUT`）全成立で `PHASE2_SPATIAL_PASS`（優先順：`INVALID > HOLD_GEN0_COLLAPSE > PASS > PARTIAL[NOCTL_NOT_BEATEN] > PARTIAL[EVOL_GAP_UNPROVEN] > HOLD_NO_SPATIAL_GAIN`、同一系統同時成立数 `n_joint_causal < 12/16` 時は集団レベル個別成立へ結論限定）。
   - **`S95-1-4`**: 仕様書＋予測 TOML 3 者 S-R 後 `experiments/freeze-s95-1.txt`（厳密 2 行 SHA-256）凍結 → 合成種子 `959998` の 18 NC・`smoke`（`G = 4`）・独立 I-R・排他ロック `out/s95_1.run.lock`・代表 1 系統（`951001`, ドナー 97 世代含む `9,481` 世界）単スレッド逆順決定性を経て本番 1 回限り実行。
   - **`S95-1-5`**: 評価 `951001..951016`（衝突 0・1 回限り消費、余白 `951017..951024`・予備 `959101..959108` 未使用温存）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定（`git commit` / `git push` は完走後別途確認）。
+
+## 2026-12-06「承認するから進めて」（Phase 2b 第 3 実験 `S95-2` 低次元連続重み表現 `CONT_LIN30` `D-S95-2-SPATIAL-CONTINUOUS.md` r1.1 承認票 `S95-2-1`〜`S95-2-5`）
+- 3 者並列 D-round（2 往復・`BLOCK 0`）で確定した `D-S95-2-SPATIAL-CONTINUOUS.md`（r1.1）の承認票 5 点をすべて承認（`decisions-log.md` #98）：
+  - **`S95-2-1`**: 凍結済み `core/matter.jl`・`s95_0_core.jl`・`port_mapping_contract.toml`・`species_aue_2d.toml` を 1 バイト非変更継承し、`experiments/s95_2_spatial_cont/species_aue_2d_p2b.toml`（`species_id = "AUE-2D-Spatial-P21-ContLin30"`, 起動時全文ハッシュ照合）を新設。
+  - **`S95-2-2`**: 案 2A（純連続重み進化 4 腕単独、外付け報酬・生涯可塑性なし）および新規固定数値 **`CONT_LIN30`（`Int16` `q8` 30 パラメータ、`W_max = 1024`, `W_0 = 0`, `N_COST_CONT = 6`, `p_mut = 0.50`, 1 出力行 6 成分一様選択＋厳密拒否サンプリング Irwin-Hall 4 変数和［`U5_LIMIT = 4294967295`, `U33_LIMIT = 4294967292`, 各抽選独立 `attempt`］, `G = 64, N_POP = 24, N_REEVAL = 24`）** を採用。
+  - **`S95-2-3`**: テスト 4 種子 `959201..959204` の 1 回限り dev 確認（変異進化腕非実行・`freeze-s95-2-dev.txt` 凍結・単一厳密整数ヘッドルーム・単段変異子 24 体記述診断）→ 通過後に本試験 4 腕・再評価 8 条件（`REEVAL_ZERO_C6`, `REEVAL_NOCTL_C4` 分離）・8 関門・`n_joint_causal` 報告・非誇張反証規則。
+  - **`S95-2-4`**: 仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-2.txt`（厳密 2 行 SHA-256）凍結 → 合成種子 `959997` 全 18 NC・`smoke`・排他ロック `out/s95_2.run.lock`・代表 1 系統 `952001`（`6,401` 世界）逆順決定性監査・`codex-lab` 独立 I-R を経て本番 1 回限り実行。
+  - **`S95-2-5`**: dev `959201..959204`・評価 `952001..952016`・合成 `959997`（全作業木衝突 0・1 回限り消費）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。

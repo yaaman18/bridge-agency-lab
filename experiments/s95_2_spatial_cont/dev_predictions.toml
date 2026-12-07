@@ -1,0 +1,86 @@
+# S95-2 Phase 2b (CONT_LIN30) Pre-Registered Dev Predictions & Gate Criteria
+# Frozen BEFORE running dev seeds 959201..959204 via experiments/freeze-s95-2-dev.txt.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# Mutation evolution arms are NOT run in dev; no hyperparameter tuning is permitted.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# D0 (GS-INPLACE correctness & 4-seam contract verification):
+#   - `in-place` CONT_LIN30 engine matches `core/matter.jl` per-step `deepcopy` reference bit-for-bit across all 1000 steps
+#     for both W = 0 (n_cost = 6) and W_REF_TRACK (n_cost = 6) on synthetic seed 959997.
+#   - Arm execution order reversal produces bit-identical trajectory digests for all dev arms.
+#   - `species_aue_2d_p2b.toml` passes startup full-file SHA-256, species_id = "AUE-2D-Spatial-P21-ContLin30",
+#     derived_from_sha256 (matching frozen species_aue_2d.toml), mapping_spec_hash (matching frozen
+#     port_mapping_contract.toml), and frozen s95_0_core.jl SHA-256 checks.
+# D1 (Physical validity, 2400-bit settlement, & W = 0 (n_cost = 6) Gen 0 non-empty guarantee):
+#   - Total matter conservation `abs(total(w) + exported - total0) < 1e-9` at every step of all dev runs.
+#   - All settlements pass frozen SC.verify_settlement (2400-bit MPFR exact debit/port/conservation).
+#   - `W_ZERO_C6` (W = 0, n_cost = 6) achieves `spores_paid >= 1` on all 4/4 dev seeds 959201..959204
+#     (non-empty Gen 0 bank guarantee under +50% fixed upkeep/copy cost vs NOCTL_C4).
+#   - Honest falsification risk: +50% upkeep (0.012 vs 0.008 mu/step) and copy cost (6/128 vs 4/128) could
+#     suffocate marginal 3-cell founders on an unfavorable initial patch direction, yielding 0 spores on >= 1 seed.
+# D2 (P2-1 active headroom preservation under +50% cost handicap):
+#   - Single strict integer inequality gate (no rounded inverse ratio):
+#     over the 4 dev seeds summed, `S_ref > 0` and `T_ref > 0` (else immediate STOP_REDESIGN),
+#     AND `10 * S_noctl < 7 * S_ref` AND `10 * T_noctl < 7 * T_ref`,
+#     where `ref = W_REF_TRACK (n_cost = 6)` and `noctl = CIRCUIT_NOCTL (n_cost = 4)`.
+#   - Prediction: `PROCEED_SPEC` (expected ratio S_noctl / S_ref in [0.35, 0.60], T_noctl / T_ref in [0.10, 0.35]).
+# D3 (Single-step 1-row-perturbed mutant 24-body descriptive diagnostic on seed 959201, non-tuning):
+#   - 24 single-step mutants generated from W = 0 via forced 1-row 6-entry Irwin-Hall perturbation
+#     (tag "S95-2:dev_diag", U5_LIMIT = 4294967295, U33_LIMIT = 4294967292, independent attempt = 0, 1, ...).
+#   - Descriptive forecast (recorded honestly; not a tuning loop and not part of STOP_REDESIGN):
+#     * Fraction keeping all 4 direction outputs ON under zero vision (all_4_on_at_zero_vis): ~0.45..0.75
+#       (theoretical expectation: 1/5 row-5 + 4/5 * ~0.511 ≈ 0.609).
+#     * Fraction exhibiting nonzero vision-response steps (at least 1 living head where output differs from W=0):
+#       ~0.15..0.60.
+#     * Non-zero spore emitters among the 24 single-step mutants: >= 16/24.
+
+[meta]
+experiment = "S95-2-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S95-2-SPATIAL-CONTINUOUS.md (r1.1)"
+approval_id = "decisions-log #98 (S95-2-1..S95-2-5)"
+species_id = "AUE-2D-Spatial-P21-ContLin30"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "952001..952016"
+
+[unchanged_refs]
+s95_0_core_jl = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+port_mapping_contract_toml = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+species_aue_2d_toml = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+
+[seeds]
+dev_seeds = [959201, 959202, 959203, 959204]
+reserve_dev_seeds_unused = [959205, 959206, 959207, 959208]
+gs_inplace_synthetic_seed = 959997
+diag_seed = 959201
+
+[representation]
+organ_type = "spatial_cont_lin30"
+n_params = 30
+q_scale = 256
+w_max = 1024
+n_cost_cont = 6
+n_cost_noctl = 4
+u5_limit = 4294967295
+u33_limit = 4294967292
+ih_k = 4
+ih_half_span = 16
+
+[gates]
+max_cons_err = 1e-9
+min_zero_c6_nonempty_seeds = 4
+require_s_ref_positive = true
+require_t_ref_positive = true
+# Strict integer inequalities: 10 * S_noctl < 7 * S_ref and 10 * T_noctl < 7 * T_ref
+headroom_num = 7
+headroom_den = 10
+diag_n_mutants = 24
+
+[predicted_verdict]
+d0_gs_inplace = "PASS"
+d1_zero_c6_nonempty = "PASS"
+d2_headroom_c6_vs_c4 = "PASS"
+verdict = "PROCEED_SPEC"
+d3_diag_all4_on_range = [0.45, 0.75]
+d3_diag_nonempty_min = 16

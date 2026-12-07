@@ -1,0 +1,45 @@
+== S95-2 GS-INPLACE (synthetic seed 959997 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+contracts: s95_0_core.jl / port_mapping_contract.toml / species_aue_2d.toml sha256 match; species_aue_2d_p2b.toml sha256 2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b (fields checked)
+config: dev_predictions.toml [representation] / [gates] / [seeds] match the code constants
+  NC: a wrong expected p2b sha256 is refused: true
+-- unit tests
+  W_ZERO -> (1,1,1,1,0) on all 32 inputs                             PASS
+  W_REF_TRACK == SC.REF_TRACK on all 32 inputs                       PASS
+  W_ZERO == SC.CIRCUIT_NOCTL on all 32 inputs                        PASS
+  z = -1, 0, +1 on all 5 outputs (ctl_1..4 = 0,1,1; ctl_5 = 0,0,1)   PASS
+  extremes: |z| <= 6144 exact (all +1024 / all -1024)                PASS
+  rejects length 29/31, Vector, Int32, |W| = 1025, input 2 / -1      PASS
+  apply_delta clamp: 1024+5 -> 1024, -1024-5 -> -1024, 1000+64 -> 1024, 0+64 -> 64, 0-64 -> -64 PASS
+  U33: u = 4294967291 accepted at attempt 0 (value +16)              PASS
+  U33: u = 4294967292..4294967295 rejected -> attempt 1              PASS
+  U33: u = 0 -> -16, u = 32 -> +16, u = 33 -> -16 (attempt 0)        PASS
+  U5: u = 4294967294 accepted at attempt 0 (row 5)                   PASS
+  U5: u = 4294967295 rejected -> attempt 1 (u = 7 -> row 3)          PASS
+  U5: u = 0 -> row 1, u = 4 -> row 5                                 PASS
+  mutate (400 slots): gate = top bit, unselected 24 entries unchanged, hand recompute PASS
+    mutated 209 / 400, rows [29, 44, 37, 51, 48], max |delta| 58
+  mutate: every row 1..5 reached, mutated share in [0.40, 0.60] (descriptive sanity) PASS
+  mutate clamp at W = +1024 / -1024 (forced, 40 slots each)          PASS
+  mutate deterministic, tag_prefix separates the streams             PASS
+env: d = SWNE, center(0) = (12, 14), init body (300, 301, 302)
+-- in-place vs deepcopy reference (all 1000 steps, full state, every spore record)
+  W_ZERO_C6              steps  719  spores  62  deferred 0  track  245  max_cons_err 1.867e-10  bit_eq true
+  W_REF_TRACK_C6         steps  812  spores  63  deferred 0  track  271  max_cons_err 9.481e-11  bit_eq true
+  W_REF_TRACK_C6/OFF     steps   26  spores   0  deferred 0  track   26  max_cons_err 5.457e-12  bit_eq true
+  W_REF_TRACK_C6/YOKED   steps  312  spores   1  deferred 0  track   40  max_cons_err 9.163e-11  bit_eq true
+bit_eq (W_ZERO_C6, W_REF_TRACK_C6) = true; extra (OFF, YOKED) = true; settlements verified at 2400 bits in both engines: 126; both required arms emit >= 1 spore: true
+-- identity with the frozen S95-0 circuit engine (same Ctl on all 32 inputs, same n_cost)
+  W_ZERO (n_cost 4) == CIRCUIT_NOCTL: true  [4ae429f24968e972 steps 721 spores 69]
+  W_REF_TRACK (n_cost 5) == REF_TRACK: true  [acc96040a299979e steps 980 spores 68]
+-- arm order reversal on one shared buffer: ["W_ZERO_C6", "W_REF_TRACK_C6", "NOCTL_C4"] vs reverse
+  W_ZERO_C6        7f9d17b876a4bb82  steps  719 spores  62  fwd==rev true
+  W_REF_TRACK_C6   6295e4de3f9819b8  steps  812 spores  63  fwd==rev true
+  NOCTL_C4         4ae429f24968e972  steps  721 spores  69  fwd==rev true
+arm_order_reversal_eq = true  (3 arm digests distinct: true)
+-- negative controls
+  NC: one flipped bit of A in the reference at step 405 found at exactly that step: true
+  NC: seed guard refuses 959201/959204/952001/952016/952024/959205/959208 in gs mode: true
+  NC: engine refuses :yoked without input, input without :yoked, n_cost 0: true
+max conservation error 1.867e-10 (< 1e-9)
+GS-INPLACE: PASS
