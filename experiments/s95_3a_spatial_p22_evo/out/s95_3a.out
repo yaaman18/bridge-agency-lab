@@ -1,0 +1,466 @@
+== S95-3a run (evaluation seeds 956001..956016, G = 64, N_POP = 24, re-evaluation g = 64 from bank_63, N_REEVAL = 24, 9 + 1 conditions), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 20 freeze files 53/53 OK (required path sets; S953aCore.verify_existing_freezes! 18/48), [unchanged_refs] 21/21 OK (== code constants), 4 seam contracts (S953aCore.verify_contracts!: 13 unchanged + P22 mapping / species + organ type) OK, predictions.toml (8 sections, every key) == script constants, neg_controls.out exactly 23 non-empty lines (22 NC-<id>\tPASS lines, each id once, + ALL_22_NC_PASS) with matching script_sha256
+GS-0 smoke.fingerprint: all 11 keys recomputed and equal (julia_version, arch, os, 8 file sha256 incl. smoke.out)
+start record s95_3a.run.lock created (exclusive; never removed)
+main run (threaded):
+  vision donors 1040 (44.3 s)
+  lineages 64 (663.7 s)
+  self-move donors 384 (671.8 s)
+  re-evaluations 160 (693.3 s)
+main run (threaded) 693.3 s
+E0 spore settlements 3965454 (2400-bit verified by the frozen try_spore!; normal 3965454, illegal zero charge 0, illegal billing 0), moves 5248539 (2400-bit verified by the frozen move_main_comp_conserved!; illegal zero-cost moves 0), worlds 102125 (+ 1040 vision donors, 384 self-move donors), max per-world conservation error 4.566e-10 (< 1e-9), Gen 0 worlds (incl. donor starts / restarts) 4909 max |capital - bf(RESERVOIR)| 2.728e-13 (< 9.095e-13), external capital ledger 102125 worlds + 3373 donor worlds (= 1 + restarts each, expected 3373) exact (2 layers) true, KC / billing / input audit violations 0 / 0 / 0
+execution slots 103549 (<= 103568), donor worlds incl. restarts 3373 (counted apart from the slots)
+determinism re-run (seed 956001, single thread, reversed):
+  vision donors 65 (15.4 s)
+  lineages 4 (198.8 s)
+  self-move donors 24 (201.1 s)
+  re-evaluations 10 (209.7 s)
+determinism (seed 956001 only, single thread, reversed; 209.9 s): compared keys 6856 vs 6856 (key set equal true, count equal true, differing 0; execution slots 6473 vs 6473 (<= 6473), donor worlds incl. restarts 163 vs 163), lineage digests true, re-evaluation digests true; visit logs: forward (threaded dispatch) canonical true, reversed == exact 4-axis reversal true (lineage 6144 / generation calls 256 / condition 240 / vision donor 65 / self-move donor 24 visits), differs true
+E0 runtime probe NCs: NC_PROBE_LIVE_EQ_BASE [REEVAL_LIVE] PASS; NC_PROBE_CONST_W_ZERO PASS (REEVAL_LIVE :extinct 0/16, N_live_total 87010, differences 0; Gen 0 P22_LIVE_MUT n 49896 differences 0; Gen 0 P22_LIVE_NOMUT n_const_zero 49896 flip 0 dsum 0 dir_score != 0 0)
+E1 P22_LIVE_MUT Gen 0 empty banks: 0/16 (collapse at >= 4)
+S_cond REEVAL_LIVE         [2074, 584, 925, 3770, 2950, 2505, 2151, 1371, 4386, 3681, 2174, 2658, 4023, 4067, 3673, 1515]
+S_cond REEVAL_OFF          [1508, 152, 793, 197, 185, 390, 4, 340, 10, 1487, 1568, 387, 1219, 190, 623, 137]
+S_cond REEVAL_YOKED_2D     [125, 133, 8, 18, 0, 177, 4, 95, 35, 77, 57, 34, 3, 5, 3, 142]
+S_cond REEVAL_YOKED_MOVE   [937, 329, 606, 291, 108, 471, 260, 168, 384, 295, 789, 361, 446, 359, 357, 79]
+S_cond REEVAL_ZERO_C6      [1632, 388, 1598, 140, 437, 364, 399, 231, 473, 142, 1564, 387, 1483, 1684, 396, 125]
+S_cond REEVAL_NOCTL_C4     [1692, 446, 1642, 142, 483, 505, 432, 261, 473, 143, 1694, 352, 1592, 1727, 281, 144]
+S_cond EVOLVED_OFF         [1134, 288, 1605, 858, 578, 114, 379, 186, 400, 75, 1601, 375, 1346, 1093, 181, 138]
+S_cond EVOLVED_YOKED       [1361, 550, 1488, 198, 423, 270, 346, 287, 718, 635, 1334, 338, 867, 1137, 651, 193]
+S_cond EVOLVED_NOMUT       [1780, 399, 1630, 128, 382, 217, 476, 182, 394, 121, 1646, 436, 1788, 1696, 347, 133]
+S_cond EVOLVED_OFF_IN_LIVE [68, 292, 1605, 26, 255, 28, 256, 97, 386, 123, 1559, 118, 1047, 1691, 194, 237]  [auxiliary, outside the gates]
+E2a REEVAL_LIVE > REEVAL_OFF        wins 16/16  median_diff +2170.50  p 0.000015  -> PASS
+E2b REEVAL_LIVE > REEVAL_YOKED_2D   wins 16/16  median_diff +2476.00  p 0.000015  -> PASS
+E2c probe: valid 16/16, :extinct 0/16 (E2c lineage FAIL, not INVALID), non-extinct shortfall 0/16 (survival_steps 0, vision_nonunique 0; INVALID at >= 5), passing 4/16 -> FAIL
+    956001 N_k  4218  E/W/S/N 507/1892/1487/332  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 80/703 (0.1138) delta 131/1406 (0.0932)  ind-mean flip 2713832257232363110441806623/19463067189013709051638848000 (0.1394) delta 97342189830907168795918201/846220312565813437027776000 (0.1150)  intero0 n 2349 flip 0.1933 delta 0.1562 | intero1 n 1869 flip 0.0139 delta 0.0139  -> fail
+    956002 N_k  2834  E/W/S/N 1996/491/102/245  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 20)  [valid]  pooled flip 549/2834 (0.1937) delta -319/2834 (-0.1126)  ind-mean flip 9499845413989841803/31926362744474352000 (0.2976) delta -54083231360703121/469505334477564000 (-0.1152)  intero0 n 922 flip 0.5879 delta -0.3536 | intero1 n 1912 flip 0.0037 delta 0.0037  -> fail
+    956003 N_k  3502  E/W/S/N 1080/10/2053/359  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 20)  [valid]  pooled flip 200/1751 (0.1142) delta 162/1751 (0.0925)  ind-mean flip 2464563455929/16273734881040 (0.1514) delta 8121301094131/65094939524160 (0.1248)  intero0 n 2099 flip 0.1906 delta 0.1544 | intero1 n 1403 flip 0.0000 delta 0.0000  -> fail
+    956004 N_k  3247  E/W/S/N 1147/506/106/1488  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 22)  [valid]  pooled flip 2348/3247 (0.7231) delta 1633/3247 (0.5029)  ind-mean flip 7970008303122124286051/10919444975560221408000 (0.7299) delta 293088687547661879786779873/549864641842789230235278000 (0.5330)  intero0 n 2636 flip 0.7807 delta 0.6039 | intero1 n 611 flip 0.4746 delta 0.0671  -> pass
+    956005 N_k  4627  E/W/S/N 1076/189/3117/245  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 13)  [valid]  pooled flip 2074/4627 (0.4482) delta 613/4627 (0.1325)  ind-mean flip 1672047932694883426583895377677181/3535580982608485656351458464512000 (0.4729) delta 404128691695571786556984162749/2536284779489587988774360448000 (0.1593)  intero0 n 4026 flip 0.4061 delta 0.0832 | intero1 n 601 flip 0.7304 delta 0.4626  -> fail
+    956006 N_k  8292  E/W/S/N 665/55/843/6729  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 7)  [valid]  pooled flip 146/691 (0.2113) delta -667/8292 (-0.0804)  ind-mean flip 526084295592220471835207/1632369461254297027891200 (0.3223) delta -47148240516213099273397/357080819649377474851200 (-0.1320)  intero0 n 7513 flip 0.1617 delta -0.1127 | intero1 n 779 flip 0.6893 delta 0.2311  -> fail
+    956007 N_k  6117  E/W/S/N 770/4191/877/279  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 11)  [valid]  pooled flip 2029/2039 (0.9951) delta 884/2039 (0.4335)  ind-mean flip 125/136 (0.9191) delta 3534267901608870207239527/108985520371019964130107792 (0.0324)  intero0 n 5101 flip 1.0000 delta 0.5799 | intero1 n 1016 flip 0.9705 delta -0.3012  -> fail
+    956008 N_k  5174  E/W/S/N 559/2648/1614/353  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 15)  [valid]  pooled flip 262/2587 (0.1013) delta -141/5174 (-0.0273)  ind-mean flip 5554309494576578441443240847/52861837312639316572268898240 (0.1051) delta -157625711/4393781280 (-0.0359)  intero0 n 2714 flip 0.1371 delta 0.0041 | intero1 n 2460 flip 0.0618 delta -0.0618  -> fail
+    956009 N_k  4899  E/W/S/N 765/106/3394/634  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 4204/4899 (0.8581) delta 3823/4899 (0.7804)  ind-mean flip 1863339726427249053/2083368897399389600 (0.8944) delta 13689761438672630401186897/16602958420142597149046400 (0.8245)  intero0 n 4689 flip 0.8699 delta 0.8104 | intero1 n 210 flip 0.5952 delta 0.1095  -> pass
+    956010 N_k  4216  E/W/S/N 1527/69/229/2391  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 15)  [valid]  pooled flip 897/2108 (0.4255) delta 149/2108 (0.0707)  ind-mean flip 93764482852284223159589269760051/197084296374170950360057050259200 (0.4758) delta 254377894659726738712755137267347/2759180149238393305040798703628800 (0.0922)  intero0 n 3909 flip 0.4257 delta 0.0729 | intero1 n 307 flip 0.4235 delta 0.0423  -> fail
+    956011 N_k  5899  E/W/S/N 1333/303/1504/2759  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 855/5899 (0.1449) delta -6/5899 (-0.0010)  ind-mean flip 56142394125611680889950744883/435880878214313383619821743375 (0.1288) delta 755467836362403476453084063/716962939866534163711108662000 (0.0011)  intero0 n 5118 flip 0.0172 delta 0.0143 | intero1 n 781 flip 0.9821 delta -0.1012  -> fail
+    956012 N_k  8305  E/W/S/N 209/547/27/7522  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 8)  [valid]  pooled flip 233/8305 (0.0281) delta 118/8305 (0.0142)  ind-mean flip 6914235212986288524790704409943/25035477852107224980961921666800 (0.2762) delta -260225972439600149241673204909/1564717365756701561310120104175 (-0.1663)  intero0 n 7952 flip 0.0055 delta 0.0031 | intero1 n 353 flip 0.5354 delta 0.2635  -> fail
+    956013 N_k  7967  E/W/S/N 327/444/661/6535  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 3283/7967 (0.4121) delta 2436/7967 (0.3058)  ind-mean flip 58650955629049892093/90943463144103055200 (0.6449) delta 81973870070088073865461/169336728374319888782400 (0.4841)  intero0 n 7315 flip 0.3893 delta 0.3152 | intero1 n 652 flip 0.6672 delta 0.1994  -> pass
+    956014 N_k  5462  E/W/S/N 3031/695/882/854  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 16)  [valid]  pooled flip 3371/5462 (0.6172) delta 2335/5462 (0.4275)  ind-mean flip 454368278643819066518420828881/769181008918180352341794186240 (0.5907) delta 1378194257776944524388636613/4122084720890569948241126400 (0.3343)  intero0 n 5023 flip 0.6259 delta 0.4557 | intero1 n 439 flip 0.5171 delta 0.1048  -> pass
+    956015 N_k  5912  E/W/S/N 291/1259/4207/155  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 6)  [valid]  pooled flip 885/1478 (0.5988) delta 291/2956 (0.0984)  ind-mean flip 2480494183490679754369443806651/3851977379789628216677303208000 (0.6440) delta 3870177877998936514807437277733/46223728557475538600127638496000 (0.0837)  intero0 n 5595 flip 0.6021 delta 0.0806 | intero1 n 317 flip 0.5394 delta 0.4132  -> fail
+    956016 N_k  6339  E/W/S/N 503/1644/1719/2473  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 6)  [valid]  pooled flip 3569/6339 (0.5630) delta 182/2113 (0.0861)  ind-mean flip 8601835651053313457726466939111603407/15576900733410874401707638713965260800 (0.5522) delta 31129487330163572364101378075435228237/358268716868450111239275690421200998400 (0.0869)  intero0 n 3174 flip 0.3075 delta 0.1178 | intero1 n 3165 flip 0.8193 delta 0.0543  -> fail
+E2d REEVAL_LIVE > REEVAL_YOKED_MOVE wins 16/16  median_diff +2165.50  p 0.000015  -> PASS
+E3a REEVAL_LIVE > EVOLVED_OFF       wins 15/16  median_diff +2327.50  p 0.000076  -> PASS
+E3b REEVAL_LIVE > EVOLVED_YOKED     wins 15/16  median_diff +2277.50  p 0.000046  -> PASS
+E4a REEVAL_LIVE > REEVAL_NOCTL_C4   wins 15/16  median_diff +2153.00  p 0.000107  -> PASS
+E4b REEVAL_LIVE > EVOLVED_NOMUT     wins 15/16  median_diff +2228.50  p 0.000107  -> PASS
+E4c REEVAL_LIVE > REEVAL_ZERO_C6    wins 15/16  median_diff +2206.00  p 0.000107  -> PASS
+n_joint_causal (same lineage d_E2a > 0, d_E2b > 0, E2c lineage pass, d_E2d > 0) = 4/16; n_joint_all (and d > 0 on E3a, E3b, E4a, E4b, E4c) = 4/16
+re-evaluated individuals per condition: REEVAL_LIVE 384, REEVAL_OFF 384, REEVAL_YOKED_2D 384, REEVAL_YOKED_MOVE 384, REEVAL_ZERO_C6 384, REEVAL_NOCTL_C4 384, EVOLVED_OFF 384, EVOLVED_YOKED 384, EVOLVED_NOMUT 384, EVOLVED_OFF_IN_LIVE 384
+== predictions (frozen) vs observed
+  E0      predicted PASS observed PASS -> HIT
+  E1      predicted PASS observed PASS -> HIT
+  E2a     predicted PASS observed PASS -> HIT
+  E2b     predicted PASS observed PASS -> HIT
+  E2c     predicted PASS observed FAIL -> MISS
+  E2d     predicted PASS observed PASS -> HIT
+  E3a     predicted PASS observed PASS -> HIT
+  E3b     predicted PASS observed PASS -> HIT
+  E4a     predicted PASS observed PASS -> HIT
+  E4b     predicted PASS observed PASS -> HIT
+  E4c     predicted PASS observed PASS -> HIT
+  verdict predicted PHASE2_SPATIAL_PASS observed HOLD_NO_SPATIAL_GAIN -> MISS
+  secondary n_joint_causal_min predicted >= 12 observed 4 -> MISS
+  secondary mean_diag_w_g63_gt_zero predicted true observed grand_mean_diag_w_g63 = 7649/512 (14.9395) over K_alive = 16 (> 0: true; pool 7649/512 (14.9395)) -> HIT
+  n_joint_causal < 12/16: conclusions are restricted to population-level individual gate passes
+determinism was measured on the representative seed 956001 only
+GS-5 / YOKED-2D audit:
+  vision donor (956001, g  0): restarts 0  moves 958  ON E/W/S/N 0.504 0.513 0.442 0.497  runlen 1.3 1.4 1.2 1.3
+  vision donor (956001, g  1): restarts 0  moves 945  ON E/W/S/N 0.433 0.453 0.513 0.561  runlen 1.2 1.2 1.4 1.5
+  vision donor (956001, g 64): restarts 0  moves 957  ON E/W/S/N 0.450 0.440 0.509 0.567  runlen 1.2 1.1 1.2 1.5
+  shifts: 24960 slots, min 250 max 750 (range [250, 750]: range_ok = true)
+  residual corr(shifted donor, donor) mean|r| 0.0362 over 99840 streams (< 0.50: true); corr(yoked input, own vision) mean|r| 0.0630 over 5286 (< 0.50: true)
+== lineages (bank sizes per generation; spores paid over all generations; final generation g = 63: mean ||W||_1, diag, brake bias W[5,6], track, steps)
+956001 P22_LIVE_MUT    banks [288 193 546 232 .. 1651 1152 2496]  paid   63647  n_ind 24  ||W||_1   912.2  diag  +15.20  W[5,6]  +21.75  track 0.557  steps  785
+956001 P22_OFF_MUT     banks [288 186 534 546 .. 1646 1552 339]  paid   51169  n_ind 24  ||W||_1  1017.5  diag   -0.64  W[5,6]  -18.42  track 0.120  steps  241
+956001 P22_YOKED_MUT   banks [288 186 440 368 .. 476 1142 377]  paid   39559  n_ind 24  ||W||_1   453.2  diag   +5.72  W[5,6]  +21.25  track 0.104  steps  193
+956001 P22_LIVE_NOMUT  banks [288 198 307 268 .. 584 1433 434]  paid   44383  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.132  steps  284
+956002 P22_LIVE_MUT    banks [1632 146 1135 242 .. 818 1064 685]  paid   58990  n_ind 24  ||W||_1   607.5  diag  +16.99  W[5,6]   -4.71  track 0.164  steps  318
+956002 P22_OFF_MUT     banks [1632 294 1225 117 .. 1354 1049 121]  paid   47611  n_ind 24  ||W||_1   659.7  diag  -11.29  W[5,6]  +19.33  track 0.036  steps  116
+956002 P22_YOKED_MUT   banks [1632 104 1317 200 .. 1420 818 241]  paid   42465  n_ind 24  ||W||_1   733.0  diag   +5.08  W[5,6]  -17.92  track 0.086  steps  187
+956002 P22_LIVE_NOMUT  banks [1632 127 1400 281 .. 1613 1533 211]  paid   39639  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.077  steps  211
+956003 P22_LIVE_MUT    banks [288 484 975 792 .. 560 1647 2878]  paid   67366  n_ind 24  ||W||_1   684.1  diag  -15.95  W[5,6]   +3.54  track 0.613  steps  728
+956003 P22_OFF_MUT     banks [288 302 1495 628 .. 439 116 257]  paid   34699  n_ind 24  ||W||_1   445.0  diag   +6.98  W[5,6]  +40.08  track 0.096  steps  258
+956003 P22_YOKED_MUT   banks [288 289 1542 723 .. 361 148 227]  paid   34468  n_ind 24  ||W||_1   697.7  diag   -8.29  W[5,6]  +66.62  track 0.077  steps  212
+956003 P22_LIVE_NOMUT  banks [288 362 1548 680 .. 400 130 232]  paid   35308  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.086  steps  217
+956004 P22_LIVE_MUT    banks [288 1150 565 1384 .. 3489 3697 3836]  paid  139467  n_ind 24  ||W||_1   511.2  diag  +16.66  W[5,6]   -8.50  track 0.880  steps  929
+956004 P22_OFF_MUT     banks [288 1224 449 1475 .. 372 2376 1098]  paid   35689  n_ind 24  ||W||_1   534.0  diag  -11.70  W[5,6]  +27.88  track 0.242  steps  415
+956004 P22_YOKED_MUT   banks [288 1069 337 1515 .. 193 711 166]  paid   25118  n_ind 24  ||W||_1   638.5  diag  +12.65  W[5,6]  +26.17  track 0.051  steps  173
+956004 P22_LIVE_NOMUT  banks [288 1409 434 1597 .. 438 1719 134]  paid   31865  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.047  steps  172
+956005 P22_LIVE_MUT    banks [1704 366 123 1576 .. 1238 3903 4398]  paid  132669  n_ind 24  ||W||_1   668.8  diag  +31.30  W[5,6]   -5.67  track 0.917  steps  944
+956005 P22_OFF_MUT     banks [1704 447 119 1782 .. 881 1694 1348]  paid   64072  n_ind 24  ||W||_1   733.6  diag   -2.95  W[5,6]  +13.25  track 0.329  steps  438
+956005 P22_YOKED_MUT   banks [1704 382 139 1306 .. 1387 690 463]  paid   46127  n_ind 24  ||W||_1   830.9  diag   -7.68  W[5,6]  +17.17  track 0.138  steps  274
+956005 P22_LIVE_NOMUT  banks [1704 522 128 1860 .. 1391 537 230]  paid   42958  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.082  steps  225
+956006 P22_LIVE_MUT    banks [192 157 178 577 .. 1980 2553 3853]  paid  106948  n_ind 24  ||W||_1   550.0  diag  +18.80  W[5,6]   +1.42  track 0.787  steps  933
+956006 P22_OFF_MUT     banks [192 157 178 643 .. 1476 2717 133]  paid   43593  n_ind 24  ||W||_1   340.5  diag   -9.72  W[5,6]  -11.04  track 0.038  steps  125
+956006 P22_YOKED_MUT   banks [192 152 160 445 .. 995 2299 807]  paid   44198  n_ind 24  ||W||_1   716.2  diag  +19.41  W[5,6]  -34.00  track 0.202  steps  337
+956006 P22_LIVE_NOMUT  banks [192 167 253 761 .. 1513 1709 802]  paid   42062  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.213  steps  376
+956007 P22_LIVE_MUT    banks [288 117 190 1394 .. 3169 2520 2149]  paid  109876  n_ind 24  ||W||_1   825.5  diag   +1.20  W[5,6]  -22.96  track 0.426  steps  615
+956007 P22_OFF_MUT     banks [288 117 234 1533 .. 170 228 339]  paid   41060  n_ind 24  ||W||_1   740.2  diag   +1.17  W[5,6]  +13.00  track 0.109  steps  259
+956007 P22_YOKED_MUT   banks [288 118 214 1312 .. 786 296 413]  paid   29315  n_ind 24  ||W||_1   607.5  diag  +22.07  W[5,6]  -26.00  track 0.102  steps  168
+956007 P22_LIVE_NOMUT  banks [288 122 285 1634 .. 132 230 588]  paid   33998  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.208  steps  341
+956008 P22_LIVE_MUT    banks [288 165 371 323 .. 1063 2728 639]  paid   40885  n_ind 24  ||W||_1   739.4  diag  +11.49  W[5,6]  -47.58  track 0.164  steps  302
+956008 P22_OFF_MUT     banks [288 162 513 440 .. 1276 2981 93]  paid   41282  n_ind 24  ||W||_1   561.5  diag   +5.56  W[5,6]  -89.75  track 0.033  steps  103
+956008 P22_YOKED_MUT   banks [288 162 465 314 .. 920 1364 332]  paid   43024  n_ind 24  ||W||_1   720.1  diag  -30.91  W[5,6]  +20.29  track 0.097  steps  215
+956008 P22_LIVE_NOMUT  banks [288 202 592 399 .. 1416 1777 243]  paid   35151  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.082  steps  231
+956009 P22_LIVE_MUT    banks [288 1218 174 1712 .. 3792 3932 3718]  paid  178202  n_ind 24  ||W||_1   584.8  diag  +27.15  W[5,6]   +0.83  track 0.774  steps  799
+956009 P22_OFF_MUT     banks [288 1156 168 1980 .. 400 1242 282]  paid   37885  n_ind 24  ||W||_1   767.8  diag   -9.70  W[5,6]  +19.04  track 0.079  steps  173
+956009 P22_YOKED_MUT   banks [288 1032 137 1082 .. 589 776 565]  paid   48130  n_ind 24  ||W||_1   653.8  diag  +22.58  W[5,6]  +24.62  track 0.149  steps  273
+956009 P22_LIVE_NOMUT  banks [288 1332 152 1703 .. 492 126 685]  paid   39182  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.268  steps  413
+956010 P22_LIVE_MUT    banks [1704 153 171 403 .. 3165 2675 3590]  paid  123802  n_ind 24  ||W||_1   731.0  diag   +7.75  W[5,6]  -64.62  track 0.828  steps  940
+956010 P22_OFF_MUT     banks [1704 147 163 317 .. 66 346 394]  paid   47896  n_ind 24  ||W||_1   662.8  diag   -8.08  W[5,6]   -4.50  track 0.145  steps  272
+956010 P22_YOKED_MUT   banks [1704 149 171 247 .. 185 583 343]  paid   41317  n_ind 24  ||W||_1   691.9  diag  +14.25  W[5,6]  +19.00  track 0.098  steps  185
+956010 P22_LIVE_NOMUT  banks [1704 135 262 189 .. 133 226 451]  paid   40367  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.135  steps  287
+956011 P22_LIVE_MUT    banks [288 472 654 90 .. 2061 3763 1736]  paid   62634  n_ind 24  ||W||_1  1105.5  diag   +7.94  W[5,6]  +54.83  track 0.416  steps  523
+956011 P22_OFF_MUT     banks [288 429 636 146 .. 155 1098 372]  paid   40678  n_ind 24  ||W||_1  1141.1  diag   -6.18  W[5,6]  +40.83  track 0.122  steps  261
+956011 P22_YOKED_MUT   banks [288 425 572 258 .. 131 615 496]  paid   30784  n_ind 24  ||W||_1   674.6  diag   -3.20  W[5,6]   -5.42  track 0.148  steps  330
+956011 P22_LIVE_NOMUT  banks [288 442 857 126 .. 119 1531 412]  paid   36368  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.135  steps  302
+956012 P22_LIVE_MUT    banks [1320 282 1338 1217 .. 2706 2578 864]  paid   84104  n_ind 24  ||W||_1   683.8  diag  +17.76  W[5,6]  +34.83  track 0.216  steps  338
+956012 P22_OFF_MUT     banks [1320 301 1208 1162 .. 399 286 476]  paid   48050  n_ind 24  ||W||_1   420.5  diag  -12.81  W[5,6]  -18.79  track 0.155  steps  326
+956012 P22_YOKED_MUT   banks [1320 299 1242 1143 .. 203 247 303]  paid   43519  n_ind 24  ||W||_1   860.9  diag  -12.19  W[5,6]   +9.79  track 0.113  steps  175
+956012 P22_LIVE_NOMUT  banks [1320 301 1485 1388 .. 419 513 467]  paid   50287  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.171  steps  338
+956013 P22_LIVE_MUT    banks [288 231 1086 1260 .. 3773 3637 3203]  paid  124116  n_ind 24  ||W||_1   573.0  diag  +14.90  W[5,6]  -23.25  track 0.722  steps  821
+956013 P22_OFF_MUT     banks [288 231 1059 1604 .. 1156 884 544]  paid   37744  n_ind 24  ||W||_1   581.0  diag  -15.39  W[5,6]   +6.54  track 0.137  steps  234
+956013 P22_YOKED_MUT   banks [288 211 1330 1649 .. 827 559 507]  paid   37198  n_ind 24  ||W||_1   350.2  diag   -2.52  W[5,6]  -71.38  track 0.127  steps  227
+956013 P22_LIVE_NOMUT  banks [288 180 1686 1767 .. 1489 143 401]  paid   35055  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.120  steps  291
+956014 P22_LIVE_MUT    banks [768 336 109 396 .. 4044 4513 4133]  paid  167540  n_ind 24  ||W||_1   660.2  diag  +20.30  W[5,6]   -8.17  track 0.877  steps  884
+956014 P22_OFF_MUT     banks [768 321 134 413 .. 304 1391 2673]  paid   48429  n_ind 24  ||W||_1   840.8  diag  -16.34  W[5,6]  +10.04  track 0.719  steps  879
+956014 P22_YOKED_MUT   banks [768 326 119 303 .. 199 239 286]  paid   36742  n_ind 24  ||W||_1   629.7  diag  +27.50  W[5,6]   +9.58  track 0.085  steps  162
+956014 P22_LIVE_NOMUT  banks [768 344 119 429 .. 276 361 233]  paid   34372  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.085  steps  223
+956015 P22_LIVE_MUT    banks [192 191 1165 533 .. 2975 3558 2374]  paid  138021  n_ind 24  ||W||_1   741.1  diag  +35.78  W[5,6]   -0.62  track 0.502  steps  613
+956015 P22_OFF_MUT     banks [192 184 1062 216 .. 400 1413 387]  paid   48461  n_ind 24  ||W||_1   746.5  diag   -9.85  W[5,6]  +16.33  track 0.095  steps  188
+956015 P22_YOKED_MUT   banks [192 177 1189 196 .. 169 952 837]  paid   46842  n_ind 24  ||W||_1   597.5  diag   +8.48  W[5,6]  +21.67  track 0.191  steps  347
+956015 P22_LIVE_NOMUT  banks [192 166 1425 247 .. 196 124 410]  paid   31255  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.128  steps  269
+956016 P22_LIVE_MUT    banks [288 326 441 100 .. 1508 1492 1656]  paid   47913  n_ind 24  ||W||_1   722.3  diag  +11.77  W[5,6]  +11.50  track 0.340  steps  553
+956016 P22_OFF_MUT     banks [288 326 594 133 .. 1255 1472 1448]  paid   37403  n_ind 24  ||W||_1   525.6  diag  +16.01  W[5,6]   +3.42  track 0.293  steps  465
+956016 P22_YOKED_MUT   banks [288 330 408 136 .. 1476 1438 1322]  paid   35989  n_ind 24  ||W||_1   581.6  diag   +4.86  W[5,6]  +52.33  track 0.271  steps  411
+956016 P22_LIVE_NOMUT  banks [288 354 601 136 .. 1393 1395 1405]  paid   39261  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.281  steps  444
+== mutation counts per (seed, arm): (1) settled emit_seq draws (port_deferred_count apart); (2) mutated spores (rows 1..5); (3) germinated mutant individuals g = 1..63
+956001 P22_LIVE_MUT    paid   63647  trials   63647  port_deferred_count      0  mutated   15787 rows (3269, 3168, 3166, 3109, 3075)  germinated mutants   387
+956001 P22_OFF_MUT     paid   51169  trials   51169  port_deferred_count      0  mutated   12688 rows (2639, 2555, 2506, 2522, 2466)  germinated mutants   391
+956001 P22_YOKED_MUT   paid   39559  trials   39559  port_deferred_count      0  mutated    9769 rows (2053, 1990, 1922, 1919, 1885)  germinated mutants   370
+956001 P22_LIVE_NOMUT  paid   44383  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956002 P22_LIVE_MUT    paid   58990  trials   58990  port_deferred_count      0  mutated   14744 rows (2987, 2941, 2908, 3029, 2879)  germinated mutants   369
+956002 P22_OFF_MUT     paid   47611  trials   47611  port_deferred_count      0  mutated   11884 rows (2338, 2409, 2363, 2456, 2318)  germinated mutants   395
+956002 P22_YOKED_MUT   paid   42465  trials   42465  port_deferred_count      0  mutated   10577 rows (2082, 2151, 2125, 2183, 2036)  germinated mutants   353
+956002 P22_LIVE_NOMUT  paid   39639  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956003 P22_LIVE_MUT    paid   67366  trials   67366  port_deferred_count      0  mutated   17008 rows (3384, 3483, 3341, 3427, 3373)  germinated mutants   369
+956003 P22_OFF_MUT     paid   34699  trials   34699  port_deferred_count      0  mutated    8666 rows (1688, 1741, 1732, 1778, 1727)  germinated mutants   346
+956003 P22_YOKED_MUT   paid   34468  trials   34468  port_deferred_count      0  mutated    8639 rows (1631, 1757, 1748, 1779, 1724)  germinated mutants   348
+956003 P22_LIVE_NOMUT  paid   35308  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956004 P22_LIVE_MUT    paid  139467  trials  139467  port_deferred_count      0  mutated   34648 rows (6840, 6949, 6864, 7032, 6963)  germinated mutants   359
+956004 P22_OFF_MUT     paid   35689  trials   35689  port_deferred_count      0  mutated    8834 rows (1717, 1741, 1755, 1799, 1822)  germinated mutants   351
+956004 P22_YOKED_MUT   paid   25118  trials   25118  port_deferred_count      0  mutated    6353 rows (1253, 1231, 1268, 1287, 1314)  germinated mutants   394
+956004 P22_LIVE_NOMUT  paid   31865  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956005 P22_LIVE_MUT    paid  132669  trials  132669  port_deferred_count      0  mutated   33284 rows (6590, 6659, 6621, 6788, 6626)  germinated mutants   397
+956005 P22_OFF_MUT     paid   64072  trials   64072  port_deferred_count      0  mutated   16075 rows (3144, 3222, 3194, 3296, 3219)  germinated mutants   388
+956005 P22_YOKED_MUT   paid   46127  trials   46127  port_deferred_count      0  mutated   11577 rows (2235, 2339, 2262, 2406, 2335)  germinated mutants   386
+956005 P22_LIVE_NOMUT  paid   42958  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956006 P22_LIVE_MUT    paid  106948  trials  106948  port_deferred_count      0  mutated   26774 rows (5358, 5437, 5390, 5356, 5233)  germinated mutants   371
+956006 P22_OFF_MUT     paid   43593  trials   43593  port_deferred_count      0  mutated   10850 rows (2192, 2189, 2265, 2139, 2065)  germinated mutants   375
+956006 P22_YOKED_MUT   paid   44198  trials   44198  port_deferred_count      0  mutated   10994 rows (2199, 2233, 2260, 2157, 2145)  germinated mutants   422
+956006 P22_LIVE_NOMUT  paid   42062  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956007 P22_LIVE_MUT    paid  109876  trials  109876  port_deferred_count      0  mutated   27717 rows (5643, 5592, 5582, 5518, 5382)  germinated mutants   396
+956007 P22_OFF_MUT     paid   41060  trials   41060  port_deferred_count      0  mutated   10334 rows (2085, 2084, 2097, 2078, 1990)  germinated mutants   376
+956007 P22_YOKED_MUT   paid   29315  trials   29315  port_deferred_count      0  mutated    7404 rows (1534, 1505, 1461, 1491, 1413)  germinated mutants   358
+956007 P22_LIVE_NOMUT  paid   33998  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956008 P22_LIVE_MUT    paid   40885  trials   40885  port_deferred_count      0  mutated   10299 rows (2050, 2003, 2043, 2091, 2112)  germinated mutants   356
+956008 P22_OFF_MUT     paid   41282  trials   41282  port_deferred_count      0  mutated   10325 rows (2073, 2015, 2059, 2146, 2032)  germinated mutants   338
+956008 P22_YOKED_MUT   paid   43024  trials   43024  port_deferred_count      0  mutated   10885 rows (2166, 2129, 2154, 2262, 2174)  germinated mutants   364
+956008 P22_LIVE_NOMUT  paid   35151  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956009 P22_LIVE_MUT    paid  178202  trials  178202  port_deferred_count      0  mutated   44607 rows (9029, 8865, 8987, 8959, 8767)  germinated mutants   342
+956009 P22_OFF_MUT     paid   37885  trials   37885  port_deferred_count      0  mutated    9496 rows (1911, 1871, 1944, 1914, 1856)  germinated mutants   398
+956009 P22_YOKED_MUT   paid   48130  trials   48130  port_deferred_count      0  mutated   11931 rows (2421, 2404, 2405, 2330, 2371)  germinated mutants   370
+956009 P22_LIVE_NOMUT  paid   39182  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956010 P22_LIVE_MUT    paid  123802  trials  123802  port_deferred_count      0  mutated   31177 rows (6320, 6370, 6206, 6141, 6140)  germinated mutants   381
+956010 P22_OFF_MUT     paid   47896  trials   47896  port_deferred_count      0  mutated   12031 rows (2419, 2402, 2419, 2346, 2445)  germinated mutants   380
+956010 P22_YOKED_MUT   paid   41317  trials   41317  port_deferred_count      0  mutated   10415 rows (2095, 2116, 2020, 2073, 2111)  germinated mutants   387
+956010 P22_LIVE_NOMUT  paid   40367  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956011 P22_LIVE_MUT    paid   62634  trials   62634  port_deferred_count      0  mutated   15780 rows (3199, 3149, 3137, 3134, 3161)  germinated mutants   374
+956011 P22_OFF_MUT     paid   40678  trials   40678  port_deferred_count      0  mutated   10171 rows (2030, 2090, 2039, 2024, 1988)  germinated mutants   373
+956011 P22_YOKED_MUT   paid   30784  trials   30784  port_deferred_count      0  mutated    7701 rows (1515, 1567, 1509, 1572, 1538)  germinated mutants   342
+956011 P22_LIVE_NOMUT  paid   36368  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956012 P22_LIVE_MUT    paid   84104  trials   84104  port_deferred_count      0  mutated   20930 rows (4168, 4149, 4131, 4235, 4247)  germinated mutants   398
+956012 P22_OFF_MUT     paid   48050  trials   48050  port_deferred_count      0  mutated   12075 rows (2375, 2450, 2347, 2418, 2485)  germinated mutants   389
+956012 P22_YOKED_MUT   paid   43519  trials   43519  port_deferred_count      0  mutated   10846 rows (2186, 2120, 2131, 2197, 2212)  germinated mutants   382
+956012 P22_LIVE_NOMUT  paid   50287  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956013 P22_LIVE_MUT    paid  124116  trials  124116  port_deferred_count      0  mutated   30954 rows (6156, 6289, 6165, 6250, 6094)  germinated mutants   382
+956013 P22_OFF_MUT     paid   37744  trials   37744  port_deferred_count      0  mutated    9523 rows (1842, 1921, 1967, 1870, 1923)  germinated mutants   354
+956013 P22_YOKED_MUT   paid   37198  trials   37198  port_deferred_count      0  mutated    9316 rows (1862, 1856, 1881, 1884, 1833)  germinated mutants   361
+956013 P22_LIVE_NOMUT  paid   35055  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956014 P22_LIVE_MUT    paid  167540  trials  167540  port_deferred_count      0  mutated   41968 rows (8443, 8353, 8436, 8394, 8342)  germinated mutants   366
+956014 P22_OFF_MUT     paid   48429  trials   48429  port_deferred_count      0  mutated   12051 rows (2449, 2350, 2465, 2370, 2417)  germinated mutants   370
+956014 P22_YOKED_MUT   paid   36742  trials   36742  port_deferred_count      0  mutated    9171 rows (1940, 1829, 1847, 1773, 1782)  germinated mutants   389
+956014 P22_LIVE_NOMUT  paid   34372  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956015 P22_LIVE_MUT    paid  138021  trials  138021  port_deferred_count      0  mutated   34671 rows (6796, 6828, 7150, 7038, 6859)  germinated mutants   392
+956015 P22_OFF_MUT     paid   48461  trials   48461  port_deferred_count      0  mutated   12165 rows (2425, 2456, 2438, 2451, 2395)  germinated mutants   374
+956015 P22_YOKED_MUT   paid   46842  trials   46842  port_deferred_count      0  mutated   11754 rows (2380, 2250, 2393, 2401, 2330)  germinated mutants   383
+956015 P22_LIVE_NOMUT  paid   31255  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+956016 P22_LIVE_MUT    paid   47913  trials   47913  port_deferred_count      0  mutated   11968 rows (2530, 2368, 2375, 2301, 2394)  germinated mutants   360
+956016 P22_OFF_MUT     paid   37403  trials   37403  port_deferred_count      0  mutated    9211 rows (1886, 1816, 1885, 1787, 1837)  germinated mutants   377
+956016 P22_YOKED_MUT   paid   35989  trials   35989  port_deferred_count      0  mutated    8859 rows (1840, 1750, 1804, 1688, 1777)  germinated mutants   380
+956016 P22_LIVE_NOMUT  paid   39261  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+== checkpoints g = 0, 8, 16, 32, 48, 63 (lineage-equal means over lineages with individuals; diag also as the all-individual pool mean; ||W||_1 in integer units and q8 = /256)
+g  0 P22_LIVE_MUT    lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.197  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_OFF_MUT     lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.197  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_YOKED_MUT   lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.197  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.197  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  8 P22_LIVE_MUT    lineages 16/16  ||W||_1   133.7 (q8  0.522)  diag   +2.91 (pool   +2.91)  |offdiag|   3.92  dir bias   +0.20  W[5,6]   -0.09  sat 0.0000  track 0.204  move success 0.9974 (19399/19450)  immediate reversal 0.0561 (930/16565)
+g  8 P22_OFF_MUT     lineages 16/16  ||W||_1   145.4 (q8  0.568)  diag   -0.08 (pool   -0.08)  |offdiag|   4.59  dir bias   +2.84  W[5,6]   +5.05  sat 0.0000  track 0.207  move success 0.9947 (15904/15988)  immediate reversal 0.0367 (513/13982)
+g  8 P22_YOKED_MUT   lineages 16/16  ||W||_1   116.3 (q8  0.454)  diag   +0.90 (pool   +0.90)  |offdiag|   2.74  dir bias   +3.00  W[5,6]   +0.76  sat 0.0000  track 0.185  move success 0.9965 (16146/16202)  immediate reversal 0.0346 (381/11025)
+g  8 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.235  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g 16 P22_LIVE_MUT    lineages 16/16  ||W||_1   290.3 (q8  1.134)  diag   +4.88 (pool   +4.88)  |offdiag|   8.49  dir bias   +2.60  W[5,6]   -1.73  sat 0.0000  track 0.194  move success 0.9978 (17440/17478)  immediate reversal 0.1507 (1816/12053)
+g 16 P22_OFF_MUT     lineages 16/16  ||W||_1   242.5 (q8  0.947)  diag   -0.78 (pool   -0.78)  |offdiag|   7.42  dir bias   +2.94  W[5,6]   +9.67  sat 0.0000  track 0.129  move success 0.9952 (17069/17152)  immediate reversal 0.0000 (0/14823)
+g 16 P22_YOKED_MUT   lineages 16/16  ||W||_1   216.2 (q8  0.844)  diag   +1.38 (pool   +1.38)  |offdiag|   4.75  dir bias   +2.69  W[5,6]   +6.15  sat 0.0000  track 0.111  move success 0.9908 (6557/6618)  immediate reversal 0.0021 (6/2914)
+g 16 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.100  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g 32 P22_LIVE_MUT    lineages 16/16  ||W||_1   503.0 (q8  1.965)  diag   +9.91 (pool   +9.91)  |offdiag|  16.69  dir bias   +1.48  W[5,6]   -1.19  sat 0.0000  track 0.389  move success 0.9993 (43221/43253)  immediate reversal 0.3353 (9820/29284)
+g 32 P22_OFF_MUT     lineages 16/16  ||W||_1   398.4 (q8  1.556)  diag   -3.01 (pool   -3.01)  |offdiag|  11.93  dir bias   +7.41  W[5,6]   +6.74  sat 0.0000  track 0.217  move success 0.9959 (24380/24481)  immediate reversal 0.0000 (0/20506)
+g 32 P22_YOKED_MUT   lineages 16/16  ||W||_1   375.1 (q8  1.465)  diag   +1.98 (pool   +1.98)  |offdiag|   9.69  dir bias   +7.25  W[5,6]   +8.59  sat 0.0000  track 0.116  move success 0.9936 (7583/7632)  immediate reversal 0.0092 (30/3267)
+g 32 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.123  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g 48 P22_LIVE_MUT    lineages 16/16  ||W||_1   623.8 (q8  2.437)  diag  +11.84 (pool  +11.84)  |offdiag|  21.04  dir bias   +2.35  W[5,6]   -2.47  sat 0.0000  track 0.511  move success 0.9996 (69609/69640)  immediate reversal 0.3437 (17235/50142)
+g 48 P22_OFF_MUT     lineages 16/16  ||W||_1   570.8 (q8  2.230)  diag   -4.90 (pool   -4.90)  |offdiag|  18.21  dir bias  +10.15  W[5,6]   +4.87  sat 0.0000  track 0.153  move success 0.9920 (15072/15193)  immediate reversal 0.0000 (0/12167)
+g 48 P22_YOKED_MUT   lineages 16/16  ||W||_1   523.0 (q8  2.043)  diag   +5.22 (pool   +5.22)  |offdiag|  14.17  dir bias   +8.55  W[5,6]   +5.74  sat 0.0000  track 0.130  move success 0.9928 (5766/5808)  immediate reversal 0.1850 (298/1611)
+g 48 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.157  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g 63 P22_LIVE_MUT    lineages 16/16  ||W||_1   706.3 (q8  2.759)  diag  +14.94 (pool  +14.94)  |offdiag|  23.19  dir bias   +5.37  W[5,6]   -3.59  sat 0.0000  track 0.574  move success 0.9997 (64107/64129)  immediate reversal 0.4503 (19592/43512)
+g 63 P22_OFF_MUT     lineages 16/16  ||W||_1   669.9 (q8  2.617)  diag   -5.31 (pool   -5.31)  |offdiag|  21.41  dir bias  +11.76  W[5,6]   +4.20  sat 0.0000  track 0.172  move success 0.9924 (17741/17877)  immediate reversal 0.0000 (0/14335)
+g 63 P22_YOKED_MUT   lineages 16/16  ||W||_1   652.3 (q8  2.548)  diag   +4.86 (pool   +4.86)  |offdiag|  18.63  dir bias  +10.75  W[5,6]   +8.36  sat 0.0000  track 0.127  move success 0.9896 (4872/4923)  immediate reversal 0.0321 (21/654)
+g 63 P22_LIVE_NOMUT  lineages 16/16  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.141  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+mean_diag_w_g63 (P22_LIVE_MUT, g = 63): equal-lineage 7649/512 (14.9395) over K_alive = 16; all-individual pool 7649/512 (14.9395)
+== re-evaluation at g = 64 (S_cond = spores paid by up to 24 individuals; per-individual mean; track; living steps; moves)
+956001 REEVAL_LIVE         n_ind 24  S_cond  2074  mean 86.417  track 0.466  steps  16026  moves    684  probe N_k  4218  E/W/S/N 507/1892/1487/332  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 80/703 (0.1138) delta 131/1406 (0.0932)  ind-mean flip 2713832257232363110441806623/19463067189013709051638848000 (0.1394) delta 97342189830907168795918201/846220312565813437027776000 (0.1150)  intero0 n 2349 flip 0.1933 delta 0.1562 | intero1 n 1869 flip 0.0139 delta 0.0139
+956001 REEVAL_OFF          n_ind 24  S_cond  1508  mean 62.833  track 0.322  steps  11148  moves     11
+956001 REEVAL_YOKED_2D     n_ind 24  S_cond   125  mean 5.208  track 0.038  steps   2041  moves    349
+956001 REEVAL_YOKED_MOVE   n_ind 24  S_cond   937  mean 39.042  track 0.205  steps   7307  moves    345
+956001 REEVAL_ZERO_C6      n_ind 24  S_cond  1632  mean 68.000  track 0.349  steps  11923  moves      0
+956001 REEVAL_NOCTL_C4     n_ind 24  S_cond  1692  mean 70.500  track 0.340  steps  11836  moves      0
+956001 EVOLVED_OFF         n_ind 24  S_cond  1134  mean 47.250  track 0.262  steps   9394  moves   2043
+956001 EVOLVED_YOKED       n_ind 24  S_cond  1361  mean 56.708  track 0.263  steps  10591  moves    397
+956001 EVOLVED_NOMUT       n_ind 24  S_cond  1780  mean 74.167  track 0.354  steps  11852  moves      0
+956001 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond    68  mean 2.833  track 0.017  steps   1164  moves    375  [auxiliary, outside the gates]
+956002 REEVAL_LIVE         n_ind 24  S_cond   584  mean 24.333  track 0.140  steps   7838  moves    196  probe N_k  2834  E/W/S/N 1996/491/102/245  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 20)  [valid]  pooled flip 549/2834 (0.1937) delta -319/2834 (-0.1126)  ind-mean flip 9499845413989841803/31926362744474352000 (0.2976) delta -54083231360703121/469505334477564000 (-0.1152)  intero0 n 922 flip 0.5879 delta -0.3536 | intero1 n 1912 flip 0.0037 delta 0.0037
+956002 REEVAL_OFF          n_ind 24  S_cond   152  mean 6.333  track 0.076  steps   4595  moves    215
+956002 REEVAL_YOKED_2D     n_ind 24  S_cond   133  mean 5.542  track 0.049  steps   2394  moves    283
+956002 REEVAL_YOKED_MOVE   n_ind 24  S_cond   329  mean 13.708  track 0.099  steps   5231  moves    128
+956002 REEVAL_ZERO_C6      n_ind 24  S_cond   388  mean 16.167  track 0.130  steps   6887  moves      0
+956002 REEVAL_NOCTL_C4     n_ind 24  S_cond   446  mean 18.583  track 0.141  steps   7423  moves      0
+956002 EVOLVED_OFF         n_ind 24  S_cond   288  mean 12.000  track 0.082  steps   4136  moves   1427
+956002 EVOLVED_YOKED       n_ind 24  S_cond   550  mean 22.917  track 0.165  steps   7353  moves    188
+956002 EVOLVED_NOMUT       n_ind 24  S_cond   399  mean 16.625  track 0.129  steps   6836  moves      0
+956002 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   292  mean 12.167  track 0.094  steps   4346  moves    353  [auxiliary, outside the gates]
+956003 REEVAL_LIVE         n_ind 24  S_cond   925  mean 38.542  track 0.241  steps   9936  moves    378  probe N_k  3502  E/W/S/N 1080/10/2053/359  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 20)  [valid]  pooled flip 200/1751 (0.1142) delta 162/1751 (0.0925)  ind-mean flip 2464563455929/16273734881040 (0.1514) delta 8121301094131/65094939524160 (0.1248)  intero0 n 2099 flip 0.1906 delta 0.1544 | intero1 n 1403 flip 0.0000 delta 0.0000
+956003 REEVAL_OFF          n_ind 24  S_cond   793  mean 33.042  track 0.197  steps   7677  moves     58
+956003 REEVAL_YOKED_2D     n_ind 24  S_cond     8  mean 0.333  track 0.020  steps   1691  moves    241
+956003 REEVAL_YOKED_MOVE   n_ind 24  S_cond   606  mean 25.250  track 0.131  steps   5017  moves    234
+956003 REEVAL_ZERO_C6      n_ind 24  S_cond  1598  mean 66.583  track 0.373  steps  12791  moves      0
+956003 REEVAL_NOCTL_C4     n_ind 24  S_cond  1642  mean 68.417  track 0.343  steps  12796  moves      0
+956003 EVOLVED_OFF         n_ind 24  S_cond  1605  mean 66.875  track 0.339  steps  12120  moves      0
+956003 EVOLVED_YOKED       n_ind 24  S_cond  1488  mean 62.000  track 0.329  steps  11632  moves      7
+956003 EVOLVED_NOMUT       n_ind 24  S_cond  1630  mean 67.917  track 0.345  steps  12659  moves      0
+956003 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond  1605  mean 66.875  track 0.339  steps  12120  moves      0  [auxiliary, outside the gates]
+956004 REEVAL_LIVE         n_ind 24  S_cond  3770  mean 157.083  track 0.813  steps  21215  moves   4826  probe N_k  3247  E/W/S/N 1147/506/106/1488  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 22)  [valid]  pooled flip 2348/3247 (0.7231) delta 1633/3247 (0.5029)  ind-mean flip 7970008303122124286051/10919444975560221408000 (0.7299) delta 293088687547661879786779873/549864641842789230235278000 (0.5330)  intero0 n 2636 flip 0.7807 delta 0.6039 | intero1 n 611 flip 0.4746 delta 0.0671
+956004 REEVAL_OFF          n_ind 24  S_cond   197  mean 8.208  track 0.053  steps   4479  moves   2306
+956004 REEVAL_YOKED_2D     n_ind 24  S_cond    18  mean 0.750  track 0.015  steps   1399  moves   1150
+956004 REEVAL_YOKED_MOVE   n_ind 24  S_cond   291  mean 12.125  track 0.078  steps   4673  moves    607
+956004 REEVAL_ZERO_C6      n_ind 24  S_cond   140  mean 5.833  track 0.047  steps   4176  moves      0
+956004 REEVAL_NOCTL_C4     n_ind 24  S_cond   142  mean 5.917  track 0.048  steps   4497  moves      0
+956004 EVOLVED_OFF         n_ind 24  S_cond   858  mean 35.750  track 0.202  steps   8704  moves   1544
+956004 EVOLVED_YOKED       n_ind 24  S_cond   198  mean 8.250  track 0.061  steps   4174  moves     85
+956004 EVOLVED_NOMUT       n_ind 24  S_cond   128  mean 5.333  track 0.044  steps   4021  moves      0
+956004 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond    26  mean 1.083  track 0.012  steps    970  moves    382  [auxiliary, outside the gates]
+956005 REEVAL_LIVE         n_ind 24  S_cond  2950  mean 122.917  track 0.659  steps  18804  moves   2723  probe N_k  4627  E/W/S/N 1076/189/3117/245  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 13)  [valid]  pooled flip 2074/4627 (0.4482) delta 613/4627 (0.1325)  ind-mean flip 1672047932694883426583895377677181/3535580982608485656351458464512000 (0.4729) delta 404128691695571786556984162749/2536284779489587988774360448000 (0.1593)  intero0 n 4026 flip 0.4061 delta 0.0832 | intero1 n 601 flip 0.7304 delta 0.4626
+956005 REEVAL_OFF          n_ind 24  S_cond   185  mean 7.708  track 0.055  steps   2769  moves    745
+956005 REEVAL_YOKED_2D     n_ind 24  S_cond     0  mean 0.000  track 0.005  steps    647  moves    480
+956005 REEVAL_YOKED_MOVE   n_ind 24  S_cond   108  mean 4.500  track 0.037  steps   2263  moves    452
+956005 REEVAL_ZERO_C6      n_ind 24  S_cond   437  mean 18.208  track 0.133  steps   6792  moves      0
+956005 REEVAL_NOCTL_C4     n_ind 24  S_cond   483  mean 20.125  track 0.143  steps   6994  moves      0
+956005 EVOLVED_OFF         n_ind 24  S_cond   578  mean 24.083  track 0.194  steps   7162  moves   1985
+956005 EVOLVED_YOKED       n_ind 24  S_cond   423  mean 17.625  track 0.129  steps   6403  moves      0
+956005 EVOLVED_NOMUT       n_ind 24  S_cond   382  mean 15.917  track 0.117  steps   6097  moves      0
+956005 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   255  mean 10.625  track 0.093  steps   6268  moves   4599  [auxiliary, outside the gates]
+956006 REEVAL_LIVE         n_ind 24  S_cond  2505  mean 104.375  track 0.630  steps  17525  moves   2943  probe N_k  8292  E/W/S/N 665/55/843/6729  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 7)  [valid]  pooled flip 146/691 (0.2113) delta -667/8292 (-0.0804)  ind-mean flip 526084295592220471835207/1632369461254297027891200 (0.3223) delta -47148240516213099273397/357080819649377474851200 (-0.1320)  intero0 n 7513 flip 0.1617 delta -0.1127 | intero1 n 779 flip 0.6893 delta 0.2311
+956006 REEVAL_OFF          n_ind 24  S_cond   390  mean 16.250  track 0.132  steps   6761  moves    418
+956006 REEVAL_YOKED_2D     n_ind 24  S_cond   177  mean 7.375  track 0.055  steps   2212  moves    657
+956006 REEVAL_YOKED_MOVE   n_ind 24  S_cond   471  mean 19.625  track 0.146  steps   6446  moves   1461
+956006 REEVAL_ZERO_C6      n_ind 24  S_cond   364  mean 15.167  track 0.127  steps   7069  moves      0
+956006 REEVAL_NOCTL_C4     n_ind 24  S_cond   505  mean 21.042  track 0.155  steps   8256  moves      0
+956006 EVOLVED_OFF         n_ind 24  S_cond   114  mean 4.750  track 0.042  steps   3372  moves    890
+956006 EVOLVED_YOKED       n_ind 24  S_cond   270  mean 11.250  track 0.094  steps   5342  moves    254
+956006 EVOLVED_NOMUT       n_ind 24  S_cond   217  mean 9.042  track 0.080  steps   5301  moves      0
+956006 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond    28  mean 1.167  track 0.015  steps   1176  moves    334  [auxiliary, outside the gates]
+956007 REEVAL_LIVE         n_ind 24  S_cond  2151  mean 89.625  track 0.447  steps  13270  moves   2192  probe N_k  6117  E/W/S/N 770/4191/877/279  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 11)  [valid]  pooled flip 2029/2039 (0.9951) delta 884/2039 (0.4335)  ind-mean flip 125/136 (0.9191) delta 3534267901608870207239527/108985520371019964130107792 (0.0324)  intero0 n 5101 flip 1.0000 delta 0.5799 | intero1 n 1016 flip 0.9705 delta -0.3012
+956007 REEVAL_OFF          n_ind 24  S_cond     4  mean 0.167  track 0.041  steps   3526  moves    198
+956007 REEVAL_YOKED_2D     n_ind 24  S_cond     4  mean 0.167  track 0.006  steps    687  moves    493
+956007 REEVAL_YOKED_MOVE   n_ind 24  S_cond   260  mean 10.833  track 0.073  steps   3337  moves    678
+956007 REEVAL_ZERO_C6      n_ind 24  S_cond   399  mean 16.625  track 0.128  steps   6628  moves      0
+956007 REEVAL_NOCTL_C4     n_ind 24  S_cond   432  mean 18.000  track 0.132  steps   7568  moves      0
+956007 EVOLVED_OFF         n_ind 24  S_cond   379  mean 15.792  track 0.124  steps   6607  moves     18
+956007 EVOLVED_YOKED       n_ind 24  S_cond   346  mean 14.417  track 0.088  steps   3649  moves    515
+956007 EVOLVED_NOMUT       n_ind 24  S_cond   476  mean 19.833  track 0.160  steps   7329  moves      0
+956007 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   256  mean 10.667  track 0.097  steps   4721  moves    182  [auxiliary, outside the gates]
+956008 REEVAL_LIVE         n_ind 24  S_cond  1371  mean 57.125  track 0.366  steps  12454  moves    745  probe N_k  5174  E/W/S/N 559/2648/1614/353  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 15)  [valid]  pooled flip 262/2587 (0.1013) delta -141/5174 (-0.0273)  ind-mean flip 5554309494576578441443240847/52861837312639316572268898240 (0.1051) delta -157625711/4393781280 (-0.0359)  intero0 n 2714 flip 0.1371 delta 0.0041 | intero1 n 2460 flip 0.0618 delta -0.0618
+956008 REEVAL_OFF          n_ind 24  S_cond   340  mean 14.167  track 0.111  steps   5827  moves    154
+956008 REEVAL_YOKED_2D     n_ind 24  S_cond    95  mean 3.958  track 0.031  steps   1571  moves    396
+956008 REEVAL_YOKED_MOVE   n_ind 24  S_cond   168  mean 7.000  track 0.060  steps   3588  moves    195
+956008 REEVAL_ZERO_C6      n_ind 24  S_cond   231  mean 9.625  track 0.086  steps   5216  moves      0
+956008 REEVAL_NOCTL_C4     n_ind 24  S_cond   261  mean 10.875  track 0.088  steps   5732  moves      0
+956008 EVOLVED_OFF         n_ind 24  S_cond   186  mean 7.750  track 0.056  steps   3496  moves    931
+956008 EVOLVED_YOKED       n_ind 24  S_cond   287  mean 11.958  track 0.085  steps   4918  moves    207
+956008 EVOLVED_NOMUT       n_ind 24  S_cond   182  mean 7.583  track 0.072  steps   5385  moves      0
+956008 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond    97  mean 4.042  track 0.041  steps   2671  moves    478  [auxiliary, outside the gates]
+956009 REEVAL_LIVE         n_ind 24  S_cond  4386  mean 182.750  track 0.935  steps  24000  moves   6724  probe N_k  4899  E/W/S/N 765/106/3394/634  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 4204/4899 (0.8581) delta 3823/4899 (0.7804)  ind-mean flip 1863339726427249053/2083368897399389600 (0.8944) delta 13689761438672630401186897/16602958420142597149046400 (0.8245)  intero0 n 4689 flip 0.8699 delta 0.8104 | intero1 n 210 flip 0.5952 delta 0.1095
+956009 REEVAL_OFF          n_ind 24  S_cond    10  mean 0.417  track 0.025  steps   2191  moves    262
+956009 REEVAL_YOKED_2D     n_ind 24  S_cond    35  mean 1.458  track 0.022  steps   1383  moves   1017
+956009 REEVAL_YOKED_MOVE   n_ind 24  S_cond   384  mean 16.000  track 0.095  steps   4301  moves    981
+956009 REEVAL_ZERO_C6      n_ind 24  S_cond   473  mean 19.708  track 0.139  steps   7151  moves      0
+956009 REEVAL_NOCTL_C4     n_ind 24  S_cond   473  mean 19.708  track 0.139  steps   6925  moves      0
+956009 EVOLVED_OFF         n_ind 24  S_cond   400  mean 16.667  track 0.104  steps   5749  moves   1828
+956009 EVOLVED_YOKED       n_ind 24  S_cond   718  mean 29.917  track 0.179  steps   7978  moves    457
+956009 EVOLVED_NOMUT       n_ind 24  S_cond   394  mean 16.417  track 0.120  steps   6289  moves      0
+956009 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   386  mean 16.083  track 0.116  steps   5667  moves    234  [auxiliary, outside the gates]
+956010 REEVAL_LIVE         n_ind 24  S_cond  3681  mean 153.375  track 0.777  steps  21818  moves   2907  probe N_k  4216  E/W/S/N 1527/69/229/2391  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 15)  [valid]  pooled flip 897/2108 (0.4255) delta 149/2108 (0.0707)  ind-mean flip 93764482852284223159589269760051/197084296374170950360057050259200 (0.4758) delta 254377894659726738712755137267347/2759180149238393305040798703628800 (0.0922)  intero0 n 3909 flip 0.4257 delta 0.0729 | intero1 n 307 flip 0.4235 delta 0.0423
+956010 REEVAL_OFF          n_ind 24  S_cond  1487  mean 61.958  track 0.339  steps  13409  moves   2096
+956010 REEVAL_YOKED_2D     n_ind 24  S_cond    77  mean 3.208  track 0.031  steps   1579  moves   1062
+956010 REEVAL_YOKED_MOVE   n_ind 24  S_cond   295  mean 12.292  track 0.087  steps   4289  moves    565
+956010 REEVAL_ZERO_C6      n_ind 24  S_cond   142  mean 5.917  track 0.044  steps   3959  moves      0
+956010 REEVAL_NOCTL_C4     n_ind 24  S_cond   143  mean 5.958  track 0.045  steps   4327  moves      0
+956010 EVOLVED_OFF         n_ind 24  S_cond    75  mean 3.125  track 0.032  steps   2869  moves    669
+956010 EVOLVED_YOKED       n_ind 24  S_cond   635  mean 26.458  track 0.131  steps   8304  moves    659
+956010 EVOLVED_NOMUT       n_ind 24  S_cond   121  mean 5.042  track 0.042  steps   3887  moves      0
+956010 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   123  mean 5.125  track 0.046  steps   3905  moves     27  [auxiliary, outside the gates]
+956011 REEVAL_LIVE         n_ind 24  S_cond  2174  mean 90.583  track 0.468  steps  17857  moves   1347  probe N_k  5899  E/W/S/N 1333/303/1504/2759  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 855/5899 (0.1449) delta -6/5899 (-0.0010)  ind-mean flip 56142394125611680889950744883/435880878214313383619821743375 (0.1288) delta 755467836362403476453084063/716962939866534163711108662000 (0.0011)  intero0 n 5118 flip 0.0172 delta 0.0143 | intero1 n 781 flip 0.9821 delta -0.1012
+956011 REEVAL_OFF          n_ind 24  S_cond  1568  mean 65.333  track 0.337  steps  12451  moves    323
+956011 REEVAL_YOKED_2D     n_ind 24  S_cond    57  mean 2.375  track 0.017  steps   1036  moves    444
+956011 REEVAL_YOKED_MOVE   n_ind 24  S_cond   789  mean 32.875  track 0.167  steps   6167  moves    701
+956011 REEVAL_ZERO_C6      n_ind 24  S_cond  1564  mean 65.167  track 0.340  steps  12333  moves      0
+956011 REEVAL_NOCTL_C4     n_ind 24  S_cond  1694  mean 70.583  track 0.372  steps  13006  moves      0
+956011 EVOLVED_OFF         n_ind 24  S_cond  1601  mean 66.708  track 0.354  steps  12576  moves     67
+956011 EVOLVED_YOKED       n_ind 24  S_cond  1334  mean 55.583  track 0.284  steps  11294  moves    108
+956011 EVOLVED_NOMUT       n_ind 24  S_cond  1646  mean 68.583  track 0.357  steps  12553  moves      0
+956011 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond  1559  mean 64.958  track 0.337  steps  11785  moves    106  [auxiliary, outside the gates]
+956012 REEVAL_LIVE         n_ind 24  S_cond  2658  mean 110.750  track 0.612  steps  16419  moves   1110  probe N_k  8305  E/W/S/N 209/547/27/7522  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 8)  [valid]  pooled flip 233/8305 (0.0281) delta 118/8305 (0.0142)  ind-mean flip 6914235212986288524790704409943/25035477852107224980961921666800 (0.2762) delta -260225972439600149241673204909/1564717365756701561310120104175 (-0.1663)  intero0 n 7952 flip 0.0055 delta 0.0031 | intero1 n 353 flip 0.5354 delta 0.2635
+956012 REEVAL_OFF          n_ind 24  S_cond   387  mean 16.125  track 0.113  steps   6664  moves      0
+956012 REEVAL_YOKED_2D     n_ind 24  S_cond    34  mean 1.417  track 0.023  steps   1443  moves    626
+956012 REEVAL_YOKED_MOVE   n_ind 24  S_cond   361  mean 15.042  track 0.108  steps   6371  moves    483
+956012 REEVAL_ZERO_C6      n_ind 24  S_cond   387  mean 16.125  track 0.113  steps   6664  moves      0
+956012 REEVAL_NOCTL_C4     n_ind 24  S_cond   352  mean 14.667  track 0.115  steps   6520  moves      0
+956012 EVOLVED_OFF         n_ind 24  S_cond   375  mean 15.625  track 0.112  steps   6043  moves    360
+956012 EVOLVED_YOKED       n_ind 24  S_cond   338  mean 14.083  track 0.111  steps   4955  moves    754
+956012 EVOLVED_NOMUT       n_ind 24  S_cond   436  mean 18.167  track 0.138  steps   6796  moves      0
+956012 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   118  mean 4.917  track 0.040  steps   3295  moves    194  [auxiliary, outside the gates]
+956013 REEVAL_LIVE         n_ind 24  S_cond  4023  mean 167.625  track 0.915  steps  23290  moves   7129  probe N_k  7967  E/W/S/N 327/444/661/6535  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 12)  [valid]  pooled flip 3283/7967 (0.4121) delta 2436/7967 (0.3058)  ind-mean flip 58650955629049892093/90943463144103055200 (0.6449) delta 81973870070088073865461/169336728374319888782400 (0.4841)  intero0 n 7315 flip 0.3893 delta 0.3152 | intero1 n 652 flip 0.6672 delta 0.1994
+956013 REEVAL_OFF          n_ind 24  S_cond  1219  mean 50.792  track 0.300  steps  10439  moves   2117
+956013 REEVAL_YOKED_2D     n_ind 24  S_cond     3  mean 0.125  track 0.006  steps    735  moves    566
+956013 REEVAL_YOKED_MOVE   n_ind 24  S_cond   446  mean 18.583  track 0.114  steps   4592  moves   1590
+956013 REEVAL_ZERO_C6      n_ind 24  S_cond  1483  mean 61.792  track 0.322  steps  11649  moves      0
+956013 REEVAL_NOCTL_C4     n_ind 24  S_cond  1592  mean 66.333  track 0.328  steps  12265  moves      0
+956013 EVOLVED_OFF         n_ind 24  S_cond  1346  mean 56.083  track 0.275  steps  10322  moves   1449
+956013 EVOLVED_YOKED       n_ind 24  S_cond   867  mean 36.125  track 0.186  steps   6984  moves    965
+956013 EVOLVED_NOMUT       n_ind 24  S_cond  1788  mean 74.500  track 0.415  steps  13987  moves      0
+956013 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond  1047  mean 43.625  track 0.237  steps   8675  moves    443  [auxiliary, outside the gates]
+956014 REEVAL_LIVE         n_ind 24  S_cond  4067  mean 169.458  track 0.862  steps  21319  moves  12290  probe N_k  5462  E/W/S/N 3031/695/882/854  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 16)  [valid]  pooled flip 3371/5462 (0.6172) delta 2335/5462 (0.4275)  ind-mean flip 454368278643819066518420828881/769181008918180352341794186240 (0.5907) delta 1378194257776944524388636613/4122084720890569948241126400 (0.3343)  intero0 n 5023 flip 0.6259 delta 0.4557 | intero1 n 439 flip 0.5171 delta 0.1048
+956014 REEVAL_OFF          n_ind 24  S_cond   190  mean 7.917  track 0.048  steps   2695  moves    839
+956014 REEVAL_YOKED_2D     n_ind 24  S_cond     5  mean 0.208  track 0.008  steps    912  moves    633
+956014 REEVAL_YOKED_MOVE   n_ind 24  S_cond   359  mean 14.958  track 0.098  steps   3851  moves   1909
+956014 REEVAL_ZERO_C6      n_ind 24  S_cond  1684  mean 70.167  track 0.345  steps  11545  moves      0
+956014 REEVAL_NOCTL_C4     n_ind 24  S_cond  1727  mean 71.958  track 0.346  steps  12223  moves      0
+956014 EVOLVED_OFF         n_ind 24  S_cond  1093  mean 45.542  track 0.245  steps   8512  moves   1794
+956014 EVOLVED_YOKED       n_ind 24  S_cond  1137  mean 47.375  track 0.229  steps   8161  moves    372
+956014 EVOLVED_NOMUT       n_ind 24  S_cond  1696  mean 70.667  track 0.346  steps  11580  moves      0
+956014 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond  1691  mean 70.458  track 0.388  steps  12753  moves    535  [auxiliary, outside the gates]
+956015 REEVAL_LIVE         n_ind 24  S_cond  3673  mean 153.042  track 0.776  steps  19869  moves  11782  probe N_k  5912  E/W/S/N 291/1259/4207/155  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 6)  [valid]  pooled flip 885/1478 (0.5988) delta 291/2956 (0.0984)  ind-mean flip 2480494183490679754369443806651/3851977379789628216677303208000 (0.6440) delta 3870177877998936514807437277733/46223728557475538600127638496000 (0.0837)  intero0 n 5595 flip 0.6021 delta 0.0806 | intero1 n 317 flip 0.5394 delta 0.4132
+956015 REEVAL_OFF          n_ind 24  S_cond   623  mean 25.958  track 0.176  steps  10687  moves   6356
+956015 REEVAL_YOKED_2D     n_ind 24  S_cond     3  mean 0.125  track 0.008  steps    732  moves    535
+956015 REEVAL_YOKED_MOVE   n_ind 24  S_cond   357  mean 14.875  track 0.098  steps   4515  moves   1468
+956015 REEVAL_ZERO_C6      n_ind 24  S_cond   396  mean 16.500  track 0.123  steps   5905  moves      0
+956015 REEVAL_NOCTL_C4     n_ind 24  S_cond   281  mean 11.708  track 0.095  steps   6102  moves      0
+956015 EVOLVED_OFF         n_ind 24  S_cond   181  mean 7.542  track 0.053  steps   3251  moves   1437
+956015 EVOLVED_YOKED       n_ind 24  S_cond   651  mean 27.125  track 0.151  steps   6115  moves    460
+956015 EVOLVED_NOMUT       n_ind 24  S_cond   347  mean 14.458  track 0.121  steps   6000  moves      0
+956015 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   194  mean 8.083  track 0.075  steps   4742  moves     67  [auxiliary, outside the gates]
+956016 REEVAL_LIVE         n_ind 24  S_cond  1515  mean 63.125  track 0.322  steps  15217  moves   4727  probe N_k  6339  E/W/S/N 503/1644/1719/2473  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 6)  [valid]  pooled flip 3569/6339 (0.5630) delta 182/2113 (0.0861)  ind-mean flip 8601835651053313457726466939111603407/15576900733410874401707638713965260800 (0.5522) delta 31129487330163572364101378075435228237/358268716868450111239275690421200998400 (0.0869)  intero0 n 3174 flip 0.3075 delta 0.1178 | intero1 n 3165 flip 0.8193 delta 0.0543
+956016 REEVAL_OFF          n_ind 24  S_cond   137  mean 5.708  track 0.041  steps   2446  moves    546
+956016 REEVAL_YOKED_2D     n_ind 24  S_cond   142  mean 5.917  track 0.037  steps   2355  moves    766
+956016 REEVAL_YOKED_MOVE   n_ind 24  S_cond    79  mean 3.292  track 0.034  steps   3182  moves   1750
+956016 REEVAL_ZERO_C6      n_ind 24  S_cond   125  mean 5.208  track 0.043  steps   3821  moves      0
+956016 REEVAL_NOCTL_C4     n_ind 24  S_cond   144  mean 6.000  track 0.043  steps   4312  moves      0
+956016 EVOLVED_OFF         n_ind 24  S_cond   138  mean 5.750  track 0.045  steps   3778  moves      0
+956016 EVOLVED_YOKED       n_ind 24  S_cond   193  mean 8.042  track 0.066  steps   4470  moves     84
+956016 EVOLVED_NOMUT       n_ind 24  S_cond   133  mean 5.542  track 0.048  steps   4361  moves      0
+956016 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond   237  mean 9.875  track 0.073  steps   4671  moves    207  [auxiliary, outside the gates]
+== REEVAL_YOKED_MOVE disclosure
+  956001 donors 24: restarts total 74, with restarts >= 1: 9 | LIVE cmd rate 0.0427 move rate 0.0427 L1 0/1/2 (15342, 309, 375) | YOKED_MOVE cmd rate 0.0472 move rate 0.0472 L1 0/1/2 (6962, 203, 142) | mean L1 diff -0.0006 | r_move 1.1062
+  956002 donors 24: restarts total 162, with restarts >= 1: 24 | LIVE cmd rate 0.0250 move rate 0.0250 L1 0/1/2 (7642, 153, 43) | YOKED_MOVE cmd rate 0.0247 move rate 0.0245 L1 0/1/2 (5102, 88, 41) | mean L1 diff -0.0020 | r_move 0.9785
+  956003 donors 24: restarts total 106, with restarts >= 1: 12 | LIVE cmd rate 0.0380 move rate 0.0380 L1 0/1/2 (9558, 369, 9) | YOKED_MOVE cmd rate 0.0468 move rate 0.0466 L1 0/1/2 (4782, 218, 17) | mean L1 diff -0.0113 | r_move 1.2260
+  956004 donors 24: restarts total 89, with restarts >= 1: 7 | LIVE cmd rate 0.2275 move rate 0.2275 L1 0/1/2 (16389, 4016, 810) | YOKED_MOVE cmd rate 0.1301 move rate 0.1299 L1 0/1/2 (4065, 472, 136) | mean L1 diff +0.1064 | r_move 0.5710
+  956005 donors 24: restarts total 74, with restarts >= 1: 6 | LIVE cmd rate 0.1449 move rate 0.1448 L1 0/1/2 (16080, 2249, 475) | YOKED_MOVE cmd rate 0.2024 move rate 0.1997 L1 0/1/2 (1805, 364, 94) | mean L1 diff -0.0738 | r_move 1.3793
+  956006 donors 24: restarts total 148, with restarts >= 1: 8 | LIVE cmd rate 0.1680 move rate 0.1679 L1 0/1/2 (14580, 2706, 239) | YOKED_MOVE cmd rate 0.2271 move rate 0.2267 L1 0/1/2 (4982, 1410, 54) | mean L1 diff -0.0538 | r_move 1.3497
+  956007 donors 24: restarts total 33, with restarts >= 1: 22 | LIVE cmd rate 0.1656 move rate 0.1652 L1 0/1/2 (11073, 1865, 332) | YOKED_MOVE cmd rate 0.2047 move rate 0.2032 L1 0/1/2 (2654, 577, 106) | mean L1 diff -0.0459 | r_move 1.2300
+  956008 donors 24: restarts total 132, with restarts >= 1: 24 | LIVE cmd rate 0.0598 move rate 0.0598 L1 0/1/2 (11709, 739, 6) | YOKED_MOVE cmd rate 0.0543 move rate 0.0543 L1 0/1/2 (3393, 177, 18) | mean L1 diff +0.0009 | r_move 0.9085
+  956009 donors 24: restarts total 12, with restarts >= 1: 1 | LIVE cmd rate 0.2802 move rate 0.2802 L1 0/1/2 (17276, 4887, 1837) | YOKED_MOVE cmd rate 0.2292 move rate 0.2281 L1 0/1/2 (3315, 686, 300) | mean L1 diff +0.0577 | r_move 0.8141
+  956010 donors 24: restarts total 63, with restarts >= 1: 3 | LIVE cmd rate 0.1332 move rate 0.1332 L1 0/1/2 (18911, 2454, 453) | YOKED_MOVE cmd rate 0.1327 move rate 0.1317 L1 0/1/2 (3720, 372, 197) | mean L1 diff -0.0246 | r_move 0.9887
+  956011 donors 24: restarts total 37, with restarts >= 1: 3 | LIVE cmd rate 0.0755 move rate 0.0754 L1 0/1/2 (16509, 966, 382) | YOKED_MOVE cmd rate 0.1138 move rate 0.1137 L1 0/1/2 (5465, 563, 139) | mean L1 diff -0.0395 | r_move 1.5069
+  956012 donors 24: restarts total 504, with restarts >= 1: 24 | LIVE cmd rate 0.0677 move rate 0.0676 L1 0/1/2 (15307, 802, 310) | YOKED_MOVE cmd rate 0.0758 move rate 0.0758 L1 0/1/2 (5888, 483, 0) | mean L1 diff +0.0108 | r_move 1.1214
+  956013 donors 24: restarts total 0, with restarts >= 1: 0 | LIVE cmd rate 0.3061 move rate 0.3061 L1 0/1/2 (16161, 4656, 2473) | YOKED_MOVE cmd rate 0.3471 move rate 0.3463 L1 0/1/2 (2998, 1237, 357) | mean L1 diff -0.0126 | r_move 1.1312
+  956014 donors 24: restarts total 33, with restarts >= 1: 2 | LIVE cmd rate 0.5765 move rate 0.5765 L1 0/1/2 (9029, 8787, 3503) | YOKED_MOVE cmd rate 0.4996 move rate 0.4957 L1 0/1/2 (1927, 1359, 565) | mean L1 diff +0.0945 | r_move 0.8599
+  956015 donors 24: restarts total 43, with restarts >= 1: 9 | LIVE cmd rate 0.5930 move rate 0.5930 L1 0/1/2 (8087, 10577, 1205) | YOKED_MOVE cmd rate 0.3260 move rate 0.3251 L1 0/1/2 (3043, 1285, 187) | mean L1 diff +0.2862 | r_move 0.5483
+  956016 donors 24: restarts total 439, with restarts >= 1: 24 | LIVE cmd rate 0.3110 move rate 0.3106 L1 0/1/2 (10485, 4461, 271) | YOKED_MOVE cmd rate 0.5522 move rate 0.5500 L1 0/1/2 (1425, 1657, 100) | mean L1 diff -0.2548 | r_move 1.7704
+  r_move NA [zero_rate_or_steps] excluded: 0
+  E2d sensitivity (r_move in [0.8, 1.25], 10 lineages [956001, 956002, 956003, 956007, 956008, 956009, 956010, 956012, 956013, 956014]): wins 10/10, median diff +2094.00, Wilcoxon p 0.000977 (reference only)
+== cost decomposition
+  REEVAL_ZERO_C6 - REEVAL_NOCTL_C4 per lineage: [-60, -58, -44, -2, -46, -141, -33, -30, 0, -1, -130, 35, -109, -43, 115, -19]; sums 11443 vs 12009 (difference -566)
+  EVOLVED_NOMUT / REEVAL_NOCTL_C4 (sums over the 16 lineages): 11755//12009 = 0.9788 (numerator 11755, denominator 12009); per lineage EVOLVED_NOMUT [1780, 399, 1630, 128, 382, 217, 476, 182, 394, 121, 1646, 436, 1788, 1696, 347, 133], REEVAL_NOCTL_C4 [1692, 446, 1642, 142, 483, 505, 432, 261, 473, 143, 1694, 352, 1592, 1727, 281, 144], difference [88, -47, -12, -14, -101, -288, 44, -79, -79, -22, -48, 84, 196, -31, 66, -11]
+== representative final weights (bank_63; most frequent child weights, rows o = 1..5: s_E,s_W,s_S,s_N,s_intero,1)
+  956001 P22_LIVE_MUT: 2496 spores, 640 distinct weight vectors
+    x436  [47,12,6,1,7,-18 | -37,18,3,41,10,8 | 19,0,-27,-27,-40,23 | -5,20,-36,32,-35,77 | -49,106,78,-70,9,11]
+    x293  [47,12,6,1,7,-18 | -35,4,-20,41,39,3 | 19,0,-27,-27,-40,23 | -5,20,-36,32,-35,77 | -49,106,78,-70,9,11]
+    x115  [41,22,-6,-12,19,-4 | -48,13,-46,70,-16,-59 | 41,15,-14,-39,-44,9 | 16,34,-19,10,-26,57 | -31,95,81,-74,-28,51]
+  956001 P22_OFF_MUT: 339 spores, 95 distinct weight vectors
+    x56  [-26,82,-23,-12,-45,24 | 3,-20,-61,-42,2,72 | -19,-51,57,-90,91,11 | -34,-11,54,-8,42,34 | 18,-50,-30,8,-30,-21]
+    x47  [-26,82,-23,-12,-45,24 | 13,-26,-71,-39,0,76 | -19,-51,57,-90,91,11 | -34,-11,54,-8,42,34 | 18,-50,-30,8,-30,-21]
+    x24  [-26,82,-23,-12,-45,24 | 3,-20,-61,-42,2,72 | 6,-46,71,-107,82,38 | -34,-11,54,-8,42,34 | 18,-50,-30,8,-30,-21]
+  956001 P22_YOKED_MUT: 377 spores, 95 distinct weight vectors
+    x90  [-6,4,5,-5,28,55 | 0,0,0,0,0,0 | -20,-7,24,-4,-13,24 | 0,0,0,0,0,0 | 49,-4,49,-114,0,22]
+    x57  [-6,4,5,-5,28,55 | 0,0,0,0,0,0 | -2,-7,42,7,-12,30 | 0,0,0,0,0,0 | 49,-4,49,-114,0,22]
+    x23  [-6,4,5,-5,28,55 | 0,0,0,0,0,0 | -20,-7,24,-4,-13,24 | 0,0,0,0,0,0 | 50,8,32,-100,9,32]
+  956001 P22_LIVE_NOMUT: 434 spores, 1 distinct weight vectors
+    x434  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+  956002 P22_LIVE_MUT: 685 spores, 179 distinct weight vectors
+    x198  [41,-3,55,-24,-5,23 | 15,26,-9,4,9,-14 | 16,-7,25,-6,-49,-11 | -2,35,-5,-18,1,41 | 27,-8,25,-8,15,-1]
+  956003 P22_LIVE_MUT: 2878 spores, 756 distinct weight vectors
+    x625  [-83,-14,-27,-42,3,-6 | -52,55,-3,-40,-9,35 | -41,31,-52,18,-11,-4 | 7,13,-2,11,1,1 | -1,-9,30,-13,13,6]
+  956004 P22_LIVE_MUT: 3836 spores, 974 distinct weight vectors
+    x927  [22,-17,18,-10,40,16 | -29,1,-5,-10,-20,56 | 71,1,15,-17,4,7 | 8,-7,-8,23,-2,-9 | -12,3,-29,-19,0,-7]
+  956005 P22_LIVE_MUT: 4398 spores, 1092 distinct weight vectors
+    x927  [26,5,-14,-12,6,-22 | -23,71,-36,2,24,-31 | 46,45,18,-57,-38,9 | 33,-4,64,43,22,3 | -6,-12,-1,-8,-5,-9]
+  956006 P22_LIVE_MUT: 3853 spores, 1042 distinct weight vectors
+    x793  [38,17,27,-17,14,-18 | 0,29,25,-6,-10,-1 | -11,18,-3,-3,-15,-2 | -3,-36,23,22,-27,17 | 18,-23,9,12,-35,2]
+  956007 P22_LIVE_MUT: 2149 spores, 539 distinct weight vectors
+    x1038  [-51,-34,-8,15,-27,40 | 48,20,-38,-5,56,-13 | -33,-18,-40,-14,-45,9 | 24,10,43,63,7,-32 | 28,10,34,2,-38,-23]
+  956008 P22_LIVE_MUT: 639 spores, 148 distinct weight vectors
+    x281  [-12,51,37,-21,-21,3 | -51,31,25,-1,-44,35 | -7,-17,17,-13,-18,29 | 0,0,0,0,0,0 | -64,85,14,0,43,-47]
+  956009 P22_LIVE_MUT: 3718 spores, 971 distinct weight vectors
+    x1052  [10,-3,-37,39,30,-2 | -65,42,-5,26,14,-4 | 4,-5,24,-11,-1,-3 | 36,6,30,23,-95,11 | 0,0,0,0,0,0]
+  956010 P22_LIVE_MUT: 3590 spores, 912 distinct weight vectors
+    x628  [7,-18,-14,25,9,8 | 9,23,-17,52,-29,32 | -48,24,13,5,-44,14 | -16,1,-55,-5,-13,40 | -19,29,78,1,-66,-90]
+  956011 P22_LIVE_MUT: 1736 spores, 435 distinct weight vectors
+    x372  [-67,-60,-85,-23,-12,58 | -14,47,-25,24,13,9 | -4,-27,9,-22,-25,19 | -8,7,-10,43,-14,3 | 42,-127,38,39,-141,62]
+  956012 P22_LIVE_MUT: 864 spores, 222 distinct weight vectors
+    x303  [-1,11,6,27,-10,-1 | -26,61,5,-3,45,9 | -5,-9,17,0,-73,-5 | 32,10,-26,-4,22,-14 | -21,24,-80,-35,-2,6]
+  956013 P22_LIVE_MUT: 3203 spores, 849 distinct weight vectors
+    x856  [13,-27,12,-7,22,-3 | 37,36,38,15,44,-56 | -30,4,-11,-37,-2,11 | -10,-13,-4,12,26,0 | -15,-12,-7,-22,-12,-15]
+  956014 P22_LIVE_MUT: 4133 spores, 1008 distinct weight vectors
+    x779  [89,13,26,-58,31,-48 | -33,-7,10,-43,-81,23 | 4,5,0,-24,17,2 | -32,35,-4,10,-19,23 | 3,-2,-27,-3,-14,-6]
+  956015 P22_LIVE_MUT: 2374 spores, 638 distinct weight vectors
+    x316  [58,-11,25,-5,-47,-19 | -61,12,40,14,21,4 | -32,-32,40,-66,7,37 | 3,34,-5,38,39,21 | 0,0,0,0,0,0]
+  956016 P22_LIVE_MUT: 1656 spores, 415 distinct weight vectors
+    x272  [-17,-33,-52,56,-19,-67 | -3,4,-46,-8,15,-9 | -2,-32,24,-4,29,-62 | -45,-18,76,20,23,-3 | 0,0,0,0,0,0]
+verdict = HOLD_NO_SPATIAL_GAIN (failed: E2c)

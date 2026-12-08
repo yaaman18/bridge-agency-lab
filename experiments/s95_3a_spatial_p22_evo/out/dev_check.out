@@ -1,0 +1,191 @@
+== S95-3a dev (P2-2 x CONT_LIN30 n_cost 6, plasticity off), seeds [959605, 959606, 959607, 959608], julia 1.11.6
+phenomenal_claim = not_certified
+FREEZE OK  experiments/s95_3a_spatial_p22_evo/dev_predictions.toml
+FREEZE OK  experiments/s95_3a_spatial_p22_evo/s95_3a_core.jl
+FREEZE OK  experiments/s95_3a_spatial_p22_evo/dev_check.jl
+FREEZE OK  18 existing freeze files, 48 entries (+ freeze-s95-3a-dev.txt 3/3)
+== S95-3a GS-INPLACE (synthetic seed 959988 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+-- 1. 13 unchanged files, 18 existing freezes, dev_predictions.toml, Lean, tamper tests
+  OK  00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca  core/matter.jl
+  OK  65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1  core/jsmath.jl
+  OK  a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db  experiments/s95_0_spatial_2d/s95_0_core.jl
+  OK  c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee  experiments/s95_0_spatial_2d/port_mapping_contract.toml
+  OK  1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a  experiments/s95_0_spatial_2d/species_aue_2d.toml
+  OK  82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9  experiments/s95_2_spatial_cont/s95_2_core.jl
+  OK  2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b  experiments/s95_2_spatial_cont/species_aue_2d_p2b.toml
+  OK  f5b3e4f74147833405c82fb3458ac11c571241ce4de98303c7b8c7b43261ab29  experiments/s95_2b_lifetime_plasticity/s95_2b_core.jl
+  OK  d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33  experiments/s95_2b_lifetime_plasticity/species_aue_2d_p2b_plast.toml
+  OK  50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca  formal/SpatialMoveConserved.lean
+  OK  9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4  experiments/s95_3_spatial_p22/port_mapping_contract_p22.toml
+  OK  d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8  experiments/s95_3_spatial_p22/species_aue_2d_p22.toml
+  OK  3cfd250ac1383398a6d053f24b560e14c33a1ea2ce84f7cfb217d081129a3108  experiments/s95_3_spatial_p22/s95_3_core.jl
+  existing freezes: 18 files, 48 entries OK
+  13 unchanged files sha256 + S953Core.verify_contracts! + organ type spatial_p22_cont_lin30 allowed; 18 freezes / 48 entries PASS
+  config: dev_predictions.toml (all 6 sections, exact keys) == code constants, design doc sha256 65bc10abee631332...     PASS
+  lean: formal/SpatialMoveConserved.lean sha256 + 5 theorems, no sorry / admit / axiom                                   PASS
+  tamper: each of the 13 expected sha256 replaced by 0^64 -> CONTRACT (13/13); 12 refs -> CONTRACT                       PASS
+  tamper: species without spatial_p22_cont_lin30 -> CONTRACT; the real species accepted                                  PASS
+  tamper: a freeze sha flipped / path swapped -> FREEZE; 17 files -> FREEZE; an extra entry (49) -> FREEZE; untouched OK PASS
+  tamper: dev_predictions copies with n_cost_cont 8 / p_mut_shift_bits 31 / extra key / design sha 0^64 / dev seed changed -> CONFIG PASS
+  tamper: Lean with a wrong expected sha / another .lean file -> LEAN                                                    PASS
+-- 2. the self-contained donor environment (tag S95-3a:donor_patch_dir)
+  g 0: donor dirs NWNS  main dirs EWNS
+  g 1: donor dirs SESE  main dirs WNES
+  g 2: donor dirs ESES  main dirs ENWN
+  g 3: donor dirs SENW  main dirs SWNW
+  donor tag S95-3a:donor_patch_dir != S95-0:patch_dir; derive_u32 words differ on (seed, g, k) for g 0..64, k 0..3       PASS
+  donor_patch_dirs == hand recomputation from the donor tag only; consecutive directions differ (g 0..64)                PASS
+  donor env != main env on seed 959988: dirs differ in 65 / 65 generations, patch paths in 65 / 65 (>= 2 required)       PASS
+  make_donor_env_p22 == SC.Env(seed, g, dirs, patch_centers_p22(dirs), sites), independent of make_env_p22 calls; main env as donor detected PASS
+  yoked_shift_3a in [250, 750] and from tag S95-3a:yoked_shift (!= S95-0 / S95-3 shift words)                            PASS
+-- 3. mutate_lin30_3a (p_mut = 1/4)
+  mut gate: mutated == ((u_gate >> 30) == 0) on 1000 trials (tag S95-3a:mut_gate); 253 / 1000 mutated (1/4 -> 250, in [190, 310]) PASS
+  mutated child == S952Core.mutate_lin30(force, tag_prefix S95-3a) (row from S95-3a:mut_row); unmutated returns the parent PASS
+  non-selected rows unchanged on every mutated child                                                                     PASS
+  gate boundary: u < 2^30 (k=11) mutates; 2^30 <= u < 2^31 (k=4, p=1/2 would mutate) and u >= 2^31 (k=1) do not          PASS
+  +-1024 clamp: all-1024 / all-(-1024) parents stay in range, selected row == clamp(W + d) (d > 0 and d < 0 both seen)   PASS
+  validate_lin30: a parent with 1025 is refused (gated and forced)                                                       PASS
+  tag independence: S95-3a vs S95-2 vs S95-3a:dev_diag gate words and forced children differ (200 draws, 0 / 0 equal)    PASS
+-- 4. P2-2 axis-aligned 1-bit vision flip probe
+  proj_dir: E (1,0) -> 1, W (-1,0) -> 1, S (0,1) -> 1, N (0,-1) -> 1; opposite -> -1; orthogonal -> 0; d = 5 refused     PASS
+  unique_vis_dir: the single 1 among the 4 vision bits (intero ignored), else 0, on all 32 inputs; input 2 refused       PASS
+  non-unique inputs -> (unique false, flip 0, dir_score 0, y (0,0), y_flip (0,0)) for any W                              PASS
+  W_ZERO: flip 0, dir_score 0 on all 8 unique inputs (y = y_flip = (0, 0))                                               PASS
+  W_REF_TRACK_P22: all 4 axes, intero 0/1: y = DIRS[d*], y_flip = (0,0), flip 1, dir_score +1                            PASS
+  brake (ctl_5 = 1): E bit flip turns north (0,-1) into brake stop (0,0): flip 1, dir_score 0 (orthogonal, not axis-aligned) PASS
+  anti-tracking (W[d,d] = -256, bias +128): moves away from d*, flip 1, dir_score -1 on all 4 axes                       PASS
+  aggregate: [(4,2,1), (0,0,0), (6,6,-3)] -> N 10, contrib 2, flip_pooled 4/5, delta_pooled -1/5, flip_ind 3/4, delta_ind -1/8 (Rational{BigInt}) PASS
+  aggregate: no T_unique head -> N 0, contrib 0, all quotients nothing; empty bank likewise; large counts exact          PASS
+  aggregate: malformed stats refused (nflip > n, |dsum| > nflip, n < 0)                                                  PASS
+  probe_heads_p22: hand heads -> n 2, nflip 2, dsum 2, 0 mismatches; a wrong recorded command -> 1 mismatch              PASS
+-- 5. in-place vs deepcopy reference on seed 959988 (all steps, World, move records, spore records)
+  env (P22): d = EWNS, center(0) = (13, 12); donor env d = NWNS, center(0) = (12, 11)
+  VISION_DONOR (REF, C6)         restarts 0 heads 1000 spores 197 moves 956  in-place == ref true
+  SELF_MOVE_DONOR (REF, C6)      restarts 0 heads 1000 spores 197 moves 956  in-place == ref true
+  SELF_MOVE_DONOR (W_ZERO, C6)   restarts 21 heads 1000 spores   8 moves   0  in-place == ref true
+  3 donors (vision REF, self-move REF, self-move W_ZERO) in-place == deepcopy, 1000 heads each                           PASS
+  vision donor == self-move donor for the same W (REF): same vel / vis / restarts; W_ZERO donor commands only (0, 0)     PASS
+  yoked_shift_3a(959988, 0, 1) = 508
+  MUT1_C6: mutate_lin30_3a(W_ZERO, 959988, 0, 1, 1; force) row 4 = [0, 11, 8, 6, 6, -36]
+  W_ZERO_C6     steps  434 spores  35 track  274 moves   0 cmd   0 coll  0 en   0 port 0 multi  21 rev   0/  0  bit_eq true
+  REF_C6        steps 1000 spores 195 track 1000 moves 964 cmd 964 coll  0 en   0 port 0 multi   0 rev 555/889  bit_eq true
+  NOCTL_C4      steps  251 spores  11 track  100 moves   0 cmd   0 coll  0 en   0 port 0 multi   0 rev   0/  0  bit_eq true
+  OFF_C6        steps  434 spores  35 track  274 moves   0 cmd   0 coll  0 en   0 port 0 multi  21 rev   0/  0  bit_eq true
+  YOKED2D_C6    steps   78 spores   4 track   41 moves  72 cmd  74 coll  0 en   2 port 0 multi   8 rev  48/ 67  bit_eq true
+  YOKEDMOVE_C6  steps   78 spores   4 track   41 moves  72 cmd  74 coll  0 en   2 port 0 multi   8 rev  48/ 67  bit_eq true
+  MUT1_C6       steps  149 spores   1 track   17 moves 149 cmd 149 coll  0 en   0 port 0 multi   0 rev   0/141  bit_eq true
+  bit_eq: 6 conditions + 1 single-step mutant, in-place == deepcopy on every step (687 spore / 3169 move 2400-bit settlements incl. donors) PASS
+-- semantics on the trajectories
+  W_ZERO_C6 / NOCTL_C4 / OFF_C6 never command a move (vel_used all (0, 0), 0 moves); NOCTL_C4 = (W_ZERO, n_cost 4, :live, :off) as S95-3 PASS
+  OFF_C6: vision bits fed all 0; YOKED2D_C6: vision bits fed == donor vis[(s + shift) % 1000]                            PASS
+  YOKEDMOVE_C6: vel_used[s] == self-move donor vel[(s + shift) % 1000] (paid on the receiver's body); REF_C6 vel_used == vel_cmd PASS
+  probe on trajectories: W_ZERO_C6 n 127 flip 0 dsum 0; REF_C6 n 171 flip 171 dsum 171; MUT1_C6 n 78 flip 0 dsum 0
+  probe on trajectories: y == engine command on every T_unique head (0 mismatches, 3 runs); W_ZERO 0/0; REF flip = delta = 1 PASS
+-- arm order reversal on one shared buffer
+  W_ZERO_C6     807ef24b506b2178  steps  434 spores  35 moves   0  fwd==rev true
+  REF_C6        6ba95150b35dfcbb  steps 1000 spores 195 moves 964  fwd==rev true
+  NOCTL_C4      ee9838a4557d07ec  steps  251 spores  11 moves   0  fwd==rev true
+  OFF_C6        b34156a7f8f9a76d  steps  434 spores  35 moves   0  fwd==rev true
+  YOKED2D_C6    69625303cee898b5  steps   78 spores   4 moves  72  fwd==rev true
+  YOKEDMOVE_C6  98cc8f1afa93c0c7  steps   78 spores   4 moves  72  fwd==rev true
+  MUT1_C6       4d2061214d70c63e  steps  149 spores   1 moves 149  fwd==rev true
+  arm order reversal: 7 runs forward vs reverse on one buffer, step digests identical                                    PASS
+-- negative controls
+  NC: one ulp of B in the reference at step 499 found at exactly that step                                               PASS
+  NC: a same-total allocation swap in the reference move record at step 1 found at that step                             PASS
+  NC: a self-move donor with one command changed is not equal to the reference donor                                     PASS
+  NC: seed guard refuses consumed S95-3 / eval / margin / earlier / main-series seeds and dev seeds in gs mode; GS / eval seeds in dev mode PASS
+max conservation error 3.336e-10 (< 1e-9)
+  conservation: max |total + exported - total0| < 1e-9 over all runs                                                     PASS
+checks: 44 total, 44 PASS, 0 FAIL
+GS-INPLACE: PASS
+receiver 959605: vision donor restarts 0, self-move donor restarts 0, yoked_shift 373
+receiver 959606: vision donor restarts 0, self-move donor restarts 0, yoked_shift 575
+receiver 959607: vision donor restarts 0, self-move donor restarts 0, yoked_shift 570
+receiver 959608: vision donor restarts 0, self-move donor restarts 0, yoked_shift 436
+
+== per seed x condition (Gen 0, 1 individual, 1000 steps)
+959605 W_ZERO_C6     spores_paid  71  track_steps  353  steps  478  deferred 0  moves   0  max_cons_err 8.799e-11  final_digest 4bd13e0da39d800eb29ee3c79ba2f268aef042093873c306b602cef5349c37ba
+959605 REF_C6        spores_paid 199  track_steps 1000  steps 1000  deferred 0  moves 928  max_cons_err 3.256e-10  final_digest 74d14b41123b26fe2c1ea6a744bc2ff2033ae4d3aa8e38a125111b2f1d15d72d
+959605 NOCTL_C4      spores_paid  71  track_steps  284  steps  417  deferred 0  moves   0  max_cons_err 1.576e-10  final_digest 3e4be1e22dc15c91d7ed8753e000157f5e6ea40ec5a9f076d2e80e82b3befa42
+959605 OFF_C6        spores_paid  71  track_steps  353  steps  478  deferred 0  moves   0  max_cons_err 8.799e-11  final_digest 4bd13e0da39d800eb29ee3c79ba2f268aef042093873c306b602cef5349c37ba
+959605 YOKED2D_C6    spores_paid   0  track_steps   16  steps   36  deferred 0  moves  35  max_cons_err 2.001e-11  final_digest 3302a751fcec7378a660300ae6e9b7bc9bf19239cb6ab7a5dd6959f238e3a294
+959605 YOKEDMOVE_C6  spores_paid   0  track_steps   16  steps   36  deferred 0  moves  35  max_cons_err 2.001e-11  final_digest 3302a751fcec7378a660300ae6e9b7bc9bf19239cb6ab7a5dd6959f238e3a294
+959606 W_ZERO_C6     spores_paid   8  track_steps   49  steps  142  deferred 0  moves   0  max_cons_err 5.252e-11  final_digest 219943612db3b34efcf1f65f23d2e08d3e3cde5528e0e07ab0298b145e30f1bb
+959606 REF_C6        spores_paid 196  track_steps 1000  steps 1000  deferred 0  moves 972  max_cons_err 2.283e-10  final_digest 5b6039bf4c67ac67d02a26f868554b1b13340232c104ef5afe1677883a963377
+959606 NOCTL_C4      spores_paid   9  track_steps   50  steps  167  deferred 0  moves   0  max_cons_err 2.797e-11  final_digest 274558661d46c52f3cd6dda0b37886f9876fece66dacd6cfe4ec2f1f1fa58033
+959606 OFF_C6        spores_paid   8  track_steps   49  steps  142  deferred 0  moves   0  max_cons_err 5.252e-11  final_digest 219943612db3b34efcf1f65f23d2e08d3e3cde5528e0e07ab0298b145e30f1bb
+959606 YOKED2D_C6    spores_paid  29  track_steps  212  steps  312  deferred 0  moves 297  max_cons_err 7.685e-11  final_digest 235d49440a501a5024da955b167a43098315e69bbe1ea28e976f96af86b7c608
+959606 YOKEDMOVE_C6  spores_paid  29  track_steps  212  steps  312  deferred 0  moves 297  max_cons_err 7.685e-11  final_digest 235d49440a501a5024da955b167a43098315e69bbe1ea28e976f96af86b7c608
+959607 W_ZERO_C6     spores_paid  68  track_steps  524  steps  757  deferred 0  moves   0  max_cons_err 9.049e-11  final_digest ead66fa62200f455c4f09cf5ec4be5f1cb2178818a15fe1d2a5143ce3459190d
+959607 REF_C6        spores_paid 197  track_steps 1000  steps 1000  deferred 0  moves 939  max_cons_err 3.283e-10  final_digest e2b68ae484ee8b5d2cd8e60ba8f44478d148c0a4f7b1d7c25c4e8974e417a313
+959607 NOCTL_C4      spores_paid  11  track_steps  100  steps  251  deferred 0  moves   0  max_cons_err 4.979e-11  final_digest 247a2bf027b30d972471e7924e466a3e38cc5f64fcc813f09982edc40093462b
+959607 OFF_C6        spores_paid  68  track_steps  524  steps  757  deferred 0  moves   0  max_cons_err 9.049e-11  final_digest ead66fa62200f455c4f09cf5ec4be5f1cb2178818a15fe1d2a5143ce3459190d
+959607 YOKED2D_C6    spores_paid  15  track_steps  105  steps  118  deferred 0  moves 109  max_cons_err 7.344e-11  final_digest 4ede285a016f0f495291368871c8df9d638cfa960d1628712c9e509428fb9bd3
+959607 YOKEDMOVE_C6  spores_paid  15  track_steps  105  steps  118  deferred 0  moves 109  max_cons_err 7.344e-11  final_digest 4ede285a016f0f495291368871c8df9d638cfa960d1628712c9e509428fb9bd3
+959608 W_ZERO_C6     spores_paid  55  track_steps  459  steps  651  deferred 0  moves   0  max_cons_err 8.140e-11  final_digest 07d22de0746adbe86172ff3f41c3bc695bb8be1fdb9f74f836e4484e703ae210
+959608 REF_C6        spores_paid 197  track_steps 1000  steps 1000  deferred 0  moves 946  max_cons_err 3.824e-10  final_digest f4f47cd378a6b09b90de70d4d1f51cbd7edf73e36e56b03723ff8d30c0299651
+959608 NOCTL_C4      spores_paid  11  track_steps  100  steps  251  deferred 0  moves   0  max_cons_err 4.979e-11  final_digest 247a2bf027b30d972471e7924e466a3e38cc5f64fcc813f09982edc40093462b
+959608 OFF_C6        spores_paid  55  track_steps  459  steps  651  deferred 0  moves   0  max_cons_err 8.140e-11  final_digest 07d22de0746adbe86172ff3f41c3bc695bb8be1fdb9f74f836e4484e703ae210
+959608 YOKED2D_C6    spores_paid   9  track_steps   75  steps  134  deferred 0  moves 131  max_cons_err 6.571e-11  final_digest 36c5f1f6c5d81909f078c5e57de00b803bb41daa9067f0c7ccd7723975c3e9e3
+959608 YOKEDMOVE_C6  spores_paid   9  track_steps   75  steps  134  deferred 0  moves 131  max_cons_err 6.571e-11  final_digest 36c5f1f6c5d81909f078c5e57de00b803bb41daa9067f0c7ccd7723975c3e9e3
+
+== 4-seed totals
+W_ZERO_C6     spores_paid  202  track_steps  1385  max_cons_err 9.049e-11
+REF_C6        spores_paid  789  track_steps  4000  max_cons_err 3.824e-10
+NOCTL_C4      spores_paid  102  track_steps   534  max_cons_err 1.576e-10
+OFF_C6        spores_paid  202  track_steps  1385  max_cons_err 9.049e-11
+YOKED2D_C6    spores_paid   53  track_steps   408  max_cons_err 7.685e-11
+YOKEDMOVE_C6  spores_paid   53  track_steps   408  max_cons_err 7.685e-11
+D2 vs NOCTL_C4      S_ctrl  102 T_ctrl   534 | S_ref  789 T_ref  4000 | 10*S_c 1020 < 7*S_ref 5523, 10*T_c 5340 < 7*T_ref 28000 | seed wins S 4/4 T 4/4 -> PASS
+D2 vs OFF_C6        S_ctrl  202 T_ctrl  1385 | S_ref  789 T_ref  4000 | S_c < S_ref, T_c < T_ref | seed wins S 4/4 T 4/4 -> PASS
+D2 vs YOKED2D_C6    S_ctrl   53 T_ctrl   408 | S_ref  789 T_ref  4000 | S_c < S_ref, T_c < T_ref | seed wins S 4/4 T 4/4 -> PASS
+D2 vs YOKEDMOVE_C6  S_ctrl   53 T_ctrl   408 | S_ref  789 T_ref  4000 | S_c < S_ref, T_c < T_ref | seed wins S 4/4 T 4/4 -> PASS
+
+D0 (13 unchanged files, 18 freezes 48/48, freeze-s95-3a-dev 3/3, GS-INPLACE, 2400-bit move / spore settlements, conservation 3.824e-10 < 1e-9): PASS
+D1 (W_ZERO_C6 spores_paid >= 1 on 4/4 seeds; [71, 8, 68, 55]): PASS
+D2 (REF_C6 vs NOCTL_C4, OFF_C6, YOKED2D_C6, YOKEDMOVE_C6; S_ref > 0 and T_ref > 0: true): PASS
+
+== D3.1 REF_C6 movement diagnostics (patch-static pairs: t % 20 != 0)
+959605 REF_C6 heads 1000 cmd  928 moves  928 (rate 1.0000) coll   0 energy   0 port 0 units  8905 multi_comp   0 N_consec  838 N_rev  518 rev_rate 0.6181
+    size buckets (<=4, 5..8, >=9): cmd [192, 732, 4] moved [192, 732, 4] coll [0, 0, 0] energy [0, 0, 0] port [0, 0, 0]; ctl ON (E,W,S,N,5) [441, 439, 506, 556, 0]
+959606 REF_C6 heads 1000 cmd  972 moves  972 (rate 1.0000) coll   0 energy   0 port 0 units  9649 multi_comp   0 N_consec  906 N_rev  618 rev_rate 0.6821
+    size buckets (<=4, 5..8, >=9): cmd [209, 758, 5] moved [209, 758, 5] coll [0, 0, 0] energy [0, 0, 0] port [0, 0, 0]; ctl ON (E,W,S,N,5) [489, 468, 472, 541, 0]
+959607 REF_C6 heads 1000 cmd  939 moves  939 (rate 1.0000) coll   0 energy   0 port 0 units  8722 multi_comp   0 N_consec  853 N_rev  537 rev_rate 0.6295
+    size buckets (<=4, 5..8, >=9): cmd [189, 747, 3] moved [189, 747, 3] coll [0, 0, 0] energy [0, 0, 0] port [0, 0, 0]; ctl ON (E,W,S,N,5) [500, 459, 467, 536, 0]
+959608 REF_C6 heads 1000 cmd  946 moves  946 (rate 1.0000) coll   0 energy   0 port 0 units  8748 multi_comp   0 N_consec  866 N_rev  526 rev_rate 0.6074
+    size buckets (<=4, 5..8, >=9): cmd [203, 739, 4] moved [203, 739, 4] coll [0, 0, 0] energy [0, 0, 0] port [0, 0, 0]; ctl ON (E,W,S,N,5) [469, 467, 475, 516, 0]
+donors for 959605: vision donor restarts 0 (moves 954, spores 198); self-move donor restarts 0 (moves 954); shift 373
+donors for 959606: vision donor restarts 0 (moves 968, spores 195); self-move donor restarts 0 (moves 968); shift 575
+donors for 959607: vision donor restarts 0 (moves 963, spores 196); self-move donor restarts 0 (moves 963); shift 570
+donors for 959608: vision donor restarts 0 (moves 971, spores 198); self-move donor restarts 0 (moves 971); shift 436
+
+== D3.2 single-step 1-row mutants (24 on seed 959605, W_0 = 0, n_cost 6, tag S95-3a:dev_diag)
+  mutant  1 row 1 spores   0 track   15 steps  141 moves   6  row = [-8, 4, -8, -3, 49, -16]
+  mutant  2 row 5 spores  71 track  353 steps  478 moves   0  row = [-13, 0, -2, -20, 22, 26]
+  mutant  3 row 3 spores  71 track  353 steps  478 moves   0  row = [-4, 6, 16, 20, -1, 16]
+  mutant  4 row 1 spores   1 track   18 steps  149 moves 148  row = [32, 19, -27, -3, -31, -31]
+  mutant  5 row 3 spores  91 track  514 steps  694 moves  34  row = [-3, -16, 22, 6, -15, 2]
+  mutant  6 row 4 spores  63 track  297 steps  742 moves 187  row = [-3, 18, -6, -22, -9, 10]
+  mutant  7 row 4 spores  62 track  298 steps  363 moves   8  row = [-18, -17, -9, 44, -28, -10]
+  mutant  8 row 5 spores  71 track  353 steps  478 moves   0  row = [-16, -1, -2, -3, -20, -44]
+  mutant  9 row 4 spores  20 track  189 steps  366 moves  20  row = [-14, -11, 36, -19, 2, 24]
+  mutant 10 row 2 spores  70 track  361 steps  495 moves  15  row = [-11, 26, 12, -12, 13, 7]
+  mutant 11 row 5 spores  71 track  353 steps  478 moves   0  row = [43, 26, 10, 17, 31, 17]
+  mutant 12 row 1 spores  61 track  306 steps  436 moves   4  row = [-5, 25, -12, 2, 22, 13]
+  mutant 13 row 3 spores  56 track  356 steps  707 moves  21  row = [-20, -15, 27, -6, -16, 24]
+  mutant 14 row 2 spores  72 track  356 steps  513 moves   1  row = [-18, 34, -10, 38, 9, 27]
+  mutant 15 row 2 spores   8 track   25 steps  314 moves  72  row = [-29, -21, 24, -12, -15, -9]
+  mutant 16 row 5 spores  71 track  353 steps  478 moves   0  row = [-4, -25, -13, -6, 48, 22]
+  mutant 17 row 3 spores  71 track  353 steps  478 moves   0  row = [-16, 15, 22, 22, 16, 17]
+  mutant 18 row 1 spores  14 track  140 steps  334 moves  13  row = [20, -25, 16, -31, 12, -7]
+  mutant 19 row 3 spores 129 track  615 steps 1000 moves 372  row = [7, 12, -25, 0, -8, -1]
+  mutant 20 row 2 spores  71 track  353 steps  478 moves   0  row = [-16, 22, 16, 20, 14, 3]
+  mutant 21 row 4 spores  95 track  444 steps  676 moves  94  row = [8, 12, -3, -2, -16, 6]
+  mutant 22 row 5 spores  71 track  353 steps  478 moves   0  row = [-20, -26, 9, 20, -1, -8]
+  mutant 23 row 3 spores  41 track  185 steps  701 moves 569  row = [-13, -6, -14, -5, -30, 5]
+  mutant 24 row 5 spores  71 track  353 steps  478 moves   0  row = [-9, 9, -8, 2, 38, -9]
+D3 mutant_beats_zero_c6 = true (4 / 24 above W_ZERO_C6 = 71; predicted true)
+
+verdict = PROCEED_SPEC

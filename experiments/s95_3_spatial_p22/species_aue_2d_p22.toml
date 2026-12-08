@@ -1,0 +1,22 @@
+species_id = "AUE-2D-Spatial-P22-MoveConserved"
+spec_version = "0.4.0"
+derived_from = "AUE-2D-Spatial-P21-ContLin30-Plast3F"
+derived_from_sha256 = "d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33"
+substrate = "torus_lenia_matter_24x24"
+individual_boundary = "connected_constituents_c_nonzero_plus_port"
+allowed_organ_types = ["spatial_p22_cont_lin30", "spatial_p22_cont_lin30_plast3f"]
+mapping_spec_hash = "9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4"
+phenomenal_claim = "not_certified"
+
+[ports]
+inputs = ["s_E", "s_W", "s_S", "s_N", "s_intero"]
+outputs = ["ctl_E", "ctl_W", "ctl_S", "ctl_N", "ctl_retract", "alive", "constituents"]
+
+[budget]
+step_granularity_sec = 10.0
+ops_per_step = 10000
+ops_per_hour = 3600000
+
+[dormancy]
+upkeep_rate_per_slot = 0.001
+max_slots = 4

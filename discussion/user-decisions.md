@@ -371,3 +371,19 @@
   - **`S95-2b-3`**: dev 4 種子 `959301..959304` 1 回限り確認（`freeze-s95-2b-dev.txt` 凍結・シャッフル反証つき単世代記述診断）→ 通過後に本試験 5 腕・12 再評価条件（同分布 `REEVAL_YOKED_MOD`・`REEVAL_PERT_ONLY` 含む）・`E1` 3 腕拡充・`E2c` 二重通過・9 主関門＋分解診断・非誇張撤退基準。
   - **`S95-2b-4`**: 仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-2b.txt`（全 18 凍結ファイル照合）凍結 → 合成種子 `959995` 全 22 NC・`smoke`・排他ロック・`codex-lab` 独立 I-R を経て本番 1 回限り実行＋代表 1 系統 `953001` 逆順再比較。
   - **`S95-2b-5`**: dev `959301..959304`・評価 `953001..953016`・合成 `959995`（衝突 0・1 回限り消費）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-07「承認するので実装して」（Phase 2 環境・行動機構再設計 `S95-3` P2-2 主連結成分保存並進 M1 ＋ 厳格 `EROSION`、`D-S95-3-SPATIAL-REDESIGN.md` r1.1 承認票 `S95-3-1`〜`S95-3-5`）
+- `S95-2b` dev（`STOP_REDESIGN`, `e29cadf` commit & push 済み）を受け、ユーザー選択「案 A（Phase 2 環境・行動機構の再設計）」に基づき 3 者並列 D-round（2 往復・`BLOCK 0`）で確定した `D-S95-3-SPATIAL-REDESIGN.md`（r1.1）の承認票 5 点をすべて承認（`decisions-log.md` #100）：
+  - **`S95-3-1`**: 凍結済み 9 ファイル・既存 `formal/*.lean`・既存全 17 凍結ファイル（42 件）を 1 バイト非変更継承し、単一主提案 R2（P2-2 主連結成分保存並進 M1 ＋ 厳格 `EROSION`）と新設 `port_mapping_contract_p22.toml`（独立 `mapping_spec_hash`）・`species_aue_2d_p22.toml` を採択。
+  - **`S95-3-2`**: 正本順序（`statement → sh formal/check.sh → sorry ゼロ証明 → Julia 実装 → sh core/check/run.sh ＆ GS-INPLACE`）で新規独立 `formal/SpatialMoveConserved.lean` の 5 定理を `sorry` ゼロ証明。
+  - **`S95-3-3`**: 新規固定数値 `EROSION_P22 = 0.02`, `INIT_OFFSET_P22 = 1`, `MOVE_COST_CELL = 1/256`, `comp_main` 限定徴収＆トーラス周期境界非衝突並進（不成立時は恒等遷移）・2400-bit MPFR 許容差ゼロ検証（セル個別引落一致含む）、`ctl_5 == 1` 停止ブレーキ、`SC.step!` へ `SC.NOCTL` 渡し、別種子巡回ドナー割当＋新タグ体系を採用。
+  - **`S95-3-4`**: 全 6 ファイルを `experiments/freeze-s95-3-dev.txt` へ凍結後、テスト 4 種子 `959601..959604`（評価種子 `956001..956016` 完全非接触・チューニング禁止）で 1 回限り `D0`〜`D2`（`W_ZERO` 3 条件各 `4/4` 非空、`W_REF_TRACK_P22 (n_cost=8)` が全 4 対照 `NOCTL_C4`, `OFF`, `YOKED-2D`, `YOKED-MOVE` に対し合計 `S`・`T` 双方優位＋種子別各 `>= 3/4` 勝、加えて `NOCTL_C4` は `10*S_noctl < 7*S_ref ∧ 10*T_noctl < 7*T_ref`）および記述診断 `D3` を実施。
+  - **`S95-3-5`**: dev `959601..959604`・合成 `959989`（衝突 0・1 回限り消費）、評価 `956001..956016`（未開封）・余白・予備未使用温存、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-08「コミットはS95-3a実装の後にまとめてやってくれ。それではかいし」（Phase 2 `S95-3a` P2-2 主連結成分保存並進 × 純連続進化 `CONT_LIN30, n_cost = 6`, 可塑性なし、`D-S95-3a-SPATIAL-P22-EVO.md` r1.1 承認票 `S95-3a-1`〜`S95-3a-5`）
+- 3 者並列 D-round（2 往復・`BLOCK 0`）で確定した `D-S95-3a-SPATIAL-P22-EVO.md`（r1.1, sha `65bc10ab...`）の承認票 5 点をすべて承認（`decisions-log.md` `#101`）。既存未コミット正規成果（`S95-3` dev 一式＋`D-S95-3a-SPATIAL-P22-EVO.md`＋`HANDOFF-20261208.md`）は `S95-3a` 実装・完走後にまとめてコミットする指示：
+  - **`S95-3a-1`**: 凍結済み 13 ファイル（`formal/SpatialMoveConserved.lean`・P2-2 契約 2 TOML・`s95_3_core.jl` 等）と全 18 既存凍結ファイル（48 件）を 1 バイト非変更継承し、可塑性なしの P2-2 純連続進化（`spatial_p22_cont_lin30`, `n_cost = 6`）を `experiments/s95_3a_spatial_p22_evo/` に隔離構成。
+  - **`S95-3a-2`**: 旧 `S95-3` dev 観測後選定の事前固定数値 `p_mut = 0.25`（`(u >> 30) == 0`）・`N_COST_CONT = 6`・`G = 64, N_POP = 24, N_REEVAL = 24`、独立ドナータグ `"S95-3a:donor_patch_dir"`、自己方策開ループ再生 `REEVAL_YOKED_MOVE`（移動率比 `[0.8, 1.25]` 感度集計、分母/歩数 0 は除外明記）、P2-2 軸整合 1 ビット反転プローブ（`E2c`：`INVALID` 最優先判定＋`delta_dir` 分母＝全 `T_unique` 歩）、系統評価量 `S_cond(k)` ＆ 7 区分総合ゲート（前提 2 ＋ 評価 9 関門；`EVOLVED_NOMUT`/`REEVAL_ZERO_C6` 重複開示）、独自ハッシュタグ 8 種を採択。
+  - **`S95-3a-3`**: `experiments/freeze-s95-3a-dev.txt` 凍結後、未消費予備 4 種子 `959605..959608`（合成検証 `959988`、評価 `956001..956016` 非接触、チューニング禁止）で 1 回限り dev 健全性確認（`D0`〜`D2`）を実施し、通過時のみ本試験仕様・S-R・凍結へ進む。
+  - **`S95-3a-4`**: dev 通過後、仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-3a.txt` 凍結 → 合成 `959988` 全 22 NC・`smoke`（`G = 4`）・排他ロック・`codex-lab` 独立 I-R → 本番 1 回限り実行（12T）＋代表 `956001` 単スレッド逆順決定性監査。
+  - **`S95-3a-5`**: dev `959605..959608`・合成 `959988`・評価 `956001..956016`・余白 `956017..956024`（既消費 `959601..959604`, `959989` 再利用禁止）、絶対非変更境界・`phenomenal_claim = :not_certified` 固定。

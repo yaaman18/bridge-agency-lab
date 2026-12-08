@@ -1,0 +1,93 @@
+== S95-3 GS-INPLACE (synthetic seed 959989 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+-- 1. contracts, dev_predictions.toml, Lean
+contracts: 9 unchanged files sha256 match (core/matter.jl, core/jsmath.jl, s95_0_core.jl, port_mapping_contract.toml, species_aue_2d.toml, s95_2_core.jl, species_aue_2d_p2b.toml, s95_2b_core.jl, species_aue_2d_p2b_plast.toml)
+  port_mapping_contract_p22.toml sha256 9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4 (fields checked)
+  species_aue_2d_p22.toml        sha256 d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8 (fields checked)
+config: dev_predictions.toml [p22_params] / [gates] / [seeds] / [unchanged_refs] / [new_contracts] / [meta] match the code constants
+lean: formal/SpatialMoveConserved.lean sha256 50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca, 5 theorems present, no sorry / admit / axiom
+  NC: wrong p22 sha256 (2), swapped files (2), 10 mapping-field and 11 species-field tampers, wrong Lean sha / file refused; untouched copies accepted: true
+-- 2. move_main_comp_conserved! / verify_move_settlement unit tests
+  ctl_to_vel: all 32 c, brake c5 = 1 -> (0, 0); NOCTL (1,1,1,1,0) and STATIC (0,0,0,0,0) -> (0, 0)     PASS
+  W_ZERO -> c = (1,1,1,1,0), vel (0, 0); W_REF_TRACK_P22 -> c = (vis..., 0) on all 32 inputs           PASS
+  torus_shift_site(i, DIRS[m]) == core nb4[m, i] (E,W,S,N) on all 576 sites; bijective, inverse = (-vx, -vy) PASS
+  vision sector k (E dx>0, W dx<0, S dy>0, N dy<0) -> W_REF_TRACK_P22 velocity DIRS[k] (moves toward that sector) PASS
+  environment: EROSION 0.02 in the P22 World; patch_centers_p22 offset 1, 49 moves; static iff s % 20 != 0 PASS
+  idle: (0, 0) -> :idle, no debit, world bit-identical                                                 PASS
+  idle: empty body with (1, 0) -> :idle, comp empty, world bit-identical                               PASS
+  torus wrap: x 23 -> 0 (E), y 0 -> 23 (N), (23,23) -> (0,0) diagonal, x 0 -> 23 (W); B - l1/256 each  PASS
+  collision: T(comp_main) hits the other component (8,6) -> :blocked_collision, world bit-identical, ncomp 2 PASS
+  no collision (N): the other component untouched bit for bit, the main one moved                      PASS
+  find_main_component: equal sizes -> the one with the smaller minimum site; n_components 2            PASS
+  find_main_component: the larger component wins over a smaller minimum site                           PASS
+  q256 == brute-force max u (0..300) on 85 values incl. 0.2, 0.2 + k/256 and their neighbours          PASS
+  q256 boundary: q256(0.2) = 0, q256(bq(k)) = k (k = 0..5), q256(1.0) = 204 = floor(0.8*256) or one less PASS
+  energy: sum q256 = 2 < need 3 -> :blocked_energy, world bit-identical                                PASS
+  energy: sum q256 = 3 == need -> :moved with 2-pass u = (0, 1, 2); every moved cell >= THETA_EXIST    PASS
+  two_pass_alloc: (0,5,1) l1 2 need 6 -> (0,5,1); (3,3,3) l1 1 -> (1,1,1); (5,0,0,0) l1 1 need 4 -> (4,0,0,0) PASS
+  two_pass_alloc (Lean two_pass_allocation_valid): 0 <= u <= q, sum u == need on 500 synthetic cases   PASS
+  port_exact_256: r = 2000 exact for 1..1152; r = 2^45: need 2 exact, need 1 / 3 inexact; r = 2^53 inexact PASS
+  port: reservoir 2^45, need 3 -> :blocked_port (bit-identical); need 2 -> :moved                      PASS
+  gate: the untampered 2-cell move passes with u = (1, 1)                                              PASS
+  gate: same-total tamper (1, 1) -> (0, 2) on the world only -> MOVE-1 (per-cell debit)                PASS
+  gate: same-total tamper (1, 1) -> (0, 2) on the record and the world -> MOVE-0 (independent allocation) PASS
+  gate: port increase tamper (+2^-20) -> MOVE-3                                                        PASS
+  gate: non-target cells tamper (other component B +- 2^-20, total kept) -> MOVE-6                     PASS
+  gate: A tamper (A[j1] +- 2^-20 at two empty sites, total kept) -> MOVE-6                             PASS
+  gate: vacated site not cleared (C = 1 left behind with B = 0) -> MOVE-6                              PASS
+  gate: total debit tamper (one cell -2^-20 extra) -> MOVE-1                                           PASS
+  gate: wrong comp (record lists the other component) -> MOVE-0                                        PASS
+  move refuses |v| > 1                                                                                 PASS
+  in-place move == reference move (Set/Dict + deepcopy) on 5 synthetic worlds incl. collision / wrap / 2-pass PASS
+  reversal_count: hand sequence -> N_consec 4 (1-2, 2-3, 3-4, 7-8), N_rev 3; a non-static t drops the pair; gaps drop it PASS
+  eval_immediate_reversal: (0, 0) -> :na_zero_consec_moves; (4, 1) -> 0.25; (10, 0) -> 0.0; N_rev > N refused PASS
+env (P22): d = WNSN, center(0) = (11, 12), init body (277, 301, 325)
+-- 3. static patch overhead synthetic test (patch fixed at (12, 12) for all 1000 steps)
+  STATIC_REF_C8: steps 1000 spores 210 n_moves 983 (cmd 983, coll 0, energy 0, port 0) N_consec_moves 978 N_rev 647 rate 0.6616
+  P3 oscillation concern: disclosed (rate >= 0.10)
+  hand recount from per-step records == engine counters: true
+  STATIC_ZERO_C8 (never commands a move): n_moves 0, N_consec_moves 0 -> na_zero_consec_moves
+-- 4. in-place vs deepcopy reference (all steps, World, move records, spore records, plasticity state)
+  DONOR (W_REF_TRACK_P22 C8, restart on death): restarts 0, heads 1000, in-place == ref true
+  yoked_shift_p22(959989) = 375 (tag S95-3:yoked_shift, in [250, 750]: true)
+  W_ZERO_C6            steps  293 spores  12 track  100 moves   0 cmd   0 coll  0 en   0 port 0 multi   0 rev   0/  0 restarts 0 upd  0  bit_eq true
+  W_ZERO_C8_OFF        steps  172 spores  11 track  100 moves   0 cmd   0 coll  0 en   0 port 0 multi  37 rev   0/  0 restarts 0 upd  0  bit_eq true
+  W_ZERO_C8_LIVE       steps  137 spores  10 track   97 moves  27 cmd  27 coll  0 en   0 port 0 multi   1 rev   0/ 24 restarts 0 upd  7  bit_eq true
+  NOCTL_C4             steps  241 spores  12 track   81 moves   0 cmd   0 coll  0 en   0 port 0 multi   0 rev   0/  0 restarts 0 upd  0  bit_eq true
+  REF_C8               steps 1000 spores 192 track 1000 moves 985 cmd 985 coll  0 en   0 port 0 multi   0 rev 569/928 restarts 0 upd  0  bit_eq true
+  OFF_C8               steps  172 spores  11 track  100 moves   0 cmd   0 coll  0 en   0 port 0 multi  37 rev   0/  0 restarts 0 upd  0  bit_eq true
+  YOKED2D_C8           steps   58 spores   3 track   36 moves  56 cmd  58 coll  1 en   0 port 0 multi  12 rev  34/ 52 restarts 0 upd  0  bit_eq true
+  YOKEDMOVE_C8         steps   58 spores   3 track   36 moves  56 cmd  58 coll  1 en   0 port 0 multi  12 rev  34/ 52 restarts 0 upd  0  bit_eq true
+  RANDWALK_C8          steps   96 spores   3 track   40 moves  90 cmd  92 coll  0 en   1 port 0 multi   0 rev  21/ 83 restarts 0 upd  0  bit_eq true
+  W_ZERO_C8_PERT_ONLY  steps   65 spores   5 track   32 moves  20 cmd  20 coll  0 en   0 port 0 multi   0 rev   0/ 17 restarts 0 upd  0  bit_eq true
+  W_ZERO_C8_SHUF       steps   61 spores   5 track   32 moves  25 cmd  25 coll  0 en   0 port 0 multi   0 rev   0/ 21 restarts 0 upd  2  bit_eq true
+  REF_C8_LIVE_PLAST    steps 1000 spores 168 track  896 moves 318 cmd 318 coll  0 en   0 port 0 multi   0 rev 146/267 restarts 0 upd 55  bit_eq true
+  REF_C8_PERT_ONLY     steps 1000 spores 190 track 1000 moves 876 cmd 876 coll  0 en   0 port 0 multi   0 rev 519/802 restarts 0 upd  0  bit_eq true
+  DONOR_MODE_REF_C8    steps 1000 spores 192 track 1000 moves 985 cmd 985 coll  0 en   0 port 0 multi   0 rev 569/928 restarts 0 upd  0  bit_eq true
+  STATIC_REF_C8        steps 1000 spores 210 track 1000 moves 983 cmd 983 coll  0 en   0 port 0 multi   0 rev 647/978 restarts 0 upd  0  bit_eq true
+bit_eq all 15 cases + donor = true; spore settlements verified at 2400 bits in both engines: 1027; moves verified at 2400 bits in both engines: 4421
+-- semantics on the trajectories
+  W_ZERO / NOCTL / OFF never command a move (vel_used all (0, 0), 0 moves)                             PASS
+  RAND-WALK: same commanded heads and L1 profile as REF_C8, direction from S95-3:rand_walk             PASS
+  YOKED-MOVE: vel_used[s] == donor vel[(s + shift) % 1000] (commands replayed, paid on the receiver's body) PASS
+  YOKED-2D: vision = donor vis shifted, own intero; REF_C8 moves only on commands                      PASS
+  W_ZERO_C8_LIVE: plasticity tags S95-3:plast_row / plast_sign (pair 0 == draw_plast_pair(...; tag_prefix S95-3)) PASS
+  move_override_seq / donor refused with plasticity; non-P22 buffer refused; bad override refused      PASS
+  R1 control: P2-1 Ctl engines on the P22 World / env, reproducible (REF_C8 twice same digest), NOCTL_C4 runs PASS
+    R1_REF_TRACK_C8 steps 208 spores 17 track 200; R1_NOCTL_C4 steps 241 spores 12 track 81 (synthetic seed, descriptive)
+-- 5. arm order reversal on one shared buffer
+  W_ZERO_C8_OFF   c59fdaedee6d5ea9  steps  172 spores  11 moves   0  fwd==rev true
+  W_ZERO_C8_LIVE  3158fffc3e68ee00  steps  137 spores  10 moves  27  fwd==rev true
+  NOCTL_C4        f5b9892ca48645ed  steps  241 spores  12 moves   0  fwd==rev true
+  REF_C8          7d5052c31013ba00  steps 1000 spores 192 moves 985  fwd==rev true
+  OFF_C8          7e3469ec21208790  steps  172 spores  11 moves   0  fwd==rev true
+  YOKED2D_C8      57a2ea8d91459eb0  steps   58 spores   3 moves  56  fwd==rev true
+  YOKEDMOVE_C8    59b49c85ef9f4c41  steps   58 spores   3 moves  56  fwd==rev true
+  RANDWALK_C8     9b1e97ec4edca96e  steps   96 spores   3 moves  90  fwd==rev true
+arm_order_reversal_eq = true
+-- negative controls
+  NC: one ulp of B in the reference at step 499 found at exactly that step: true
+  NC: a same-total allocation swap in the reference move record at step 1 found at that step: true
+  NC: seed guard refuses [959601, 959604, 956001, 956016, 956024, 959605, 959608, 959988, 959995, 959301, 953001, 952001, 951001, 950001, 1600, 2899] in gs mode and eval / reserve / GS / S95-2b seeds in dev mode: true
+max conservation error 5.623e-10 (< 1e-9)
+GS-INPLACE: PASS

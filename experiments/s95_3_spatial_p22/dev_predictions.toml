@@ -1,0 +1,120 @@
+# S95-3 Phase 2 Redesign R2 (P2-2 Energy-Paid Conserved Main-Component Translation M1 + Strict EROSION = 0.02, INIT_OFFSET = 1)
+# Pre-Registered Dev Predictions & Gate Criteria.
+# Frozen BEFORE running dev seeds 959601..959604 via experiments/freeze-s95-3-dev.txt.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# Mutation evolution arms are NOT run in dev; no hyperparameter tuning is permitted.
+# Eval seeds 956001..956016 remain strictly untouched in dev.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# D0 (Lean formal verification, core regression, GS-INPLACE, & 2400-bit zero-tolerance settlement):
+#   - `formal/SpatialMoveConserved.lean` passes `sh formal/check.sh` with 0 errors and 0 sorry.
+#   - `sh core/check/run.sh` passes with 0 modifications to `core/` or existing `formal/*.lean`.
+#   - Startup SHA-256 verification checks all 9 unchanged inherited files plus the 2 new P2-2 TOML contracts
+#     (with tamper-rejection unit tests).
+#   - `verify_move_settlement` enforces 2400-bit MPFR zero-tolerance equality including per-cell debit equality
+#     (`bf(B_pre[i]) - bf(B_post[T(i)]) == bf(Float64(u[i]) / 256.0)`) and rejects a same-total allocation tamper
+#     (`(1, 1) -> (0, 2)`), collision, shortfall, port-inexact, and non-target mutation.
+#   - Static-patch overhead synthetic unit test measures immediate reversal rate over `N_consec_moves`
+#     (`N_consec_moves == 0` -> `NA [zero_consec_moves]`, excluded from `< 0.10` concern dismissal; `n_moves` reported).
+#   - `in-place` engine matches `core/matter.jl` per-step `deepcopy` reference 100% bit-for-bit across all 1000 steps
+#     (physical World, move counters, 2400-bit move/spore settlements, plasticity state) on synthetic seed 959989,
+#     and arm execution order reversal is 100% bit-identical.
+#   - Step-level total matter conservation error `< 1e-9` across all dev runs.
+#
+# D1 (Gen 0 non-empty guarantee under EROSION = 0.02, INIT_OFFSET = 1):
+#   - `W_ZERO_C6`, `W_ZERO_C8_OFF`, and `W_ZERO_C8_LIVE` each achieve `spores_paid >= 1` on all 4/4 dev seeds 959601..959604.
+#   - Honest falsification risk: 10x higher erosion (`0.02` vs `0.002`) could starve a stationary `W = 0` founder
+#     with `n_cost = 8` (`0.016 mu/step` upkeep) once the patch moves away after step 20, causing 0 spores on >= 1 seed.
+#
+# D2 (P2-2 visual-tracking headroom vs all 4 controls):
+#   - Let `ref = W_REF_TRACK_P22 (n_cost = 8, :off)` with `S_ref > 0` and `T_ref > 0`.
+#   - Against `NOCTL_C4 (n_cost = 4)`:
+#       `10 * S_noctl < 7 * S_ref` AND `10 * T_noctl < 7 * T_ref`,
+#       AND seed-wise `S_ref(seed) > S_noctl(seed)` on `>= 3/4` seeds AND `T_ref(seed) > T_noctl(seed)` on `>= 3/4` seeds.
+#       (Descriptive target `S_noctl / S_ref <= 0.50` also recorded.)
+#   - Against `OFF (n_cost = 8)`, `YOKED-2D (n_cost = 8, cross-seed donor)`, and `YOKED-MOVE (n_cost = 8, cross-seed donor)`:
+#       For each control, total `S_ctrl < S_ref` AND `T_ctrl < T_ref`,
+#       AND seed-wise `S_ref(seed) > S_ctrl(seed)` on `>= 3/4` seeds AND `T_ref(seed) > T_ctrl(seed)` on `>= 3/4` seeds.
+#   - Prediction: `PROCEED_SPEC` (honest falsification risk: moving the whole `comp_main` costs `l1 * |comp_main| / 256`
+#     per move step; if `W_REF_TRACK_P22` oscillates around the patch or moves too frequently while large, move energy
+#     drain could depress `S_ref` or let `YOKED-MOVE` / `NOCTL_C4` catch up).
+#
+# D3 (Descriptive diagnostics only; non-tuning, not part of STOP_REDESIGN):
+#   - R1 descriptive control (P2-1 x `EROSION = 0.02, INIT_OFFSET = 1`): `R1_REF_TRACK_C8` vs `R1_NOCTL_C4`, separating
+#     movement-mechanism gain (R2 vs R1 in identical env) from environment-composite shift (`EROSION` + `INIT_OFFSET`).
+#     Forecast: R2 `S_ref` exceeds R1 `S_ref` because R2 avoids P2-1 rear-cell self-dissolution.
+#   - `RAND-WALK (n_cost = 8)` matching `ref`'s move count & L1 profile: forecast `S_ref > S_rand_walk` and `T_ref > T_rand_walk`.
+#   - P2-2 movement & oscillation diagnostics: size-bucket move/block rates (`<=4`, `5..8`, `>=9`), non-move-step
+#     `N_consec_moves`, `N_rev`, immediate reversal rate (`NA [zero_consec_moves]` if `N_consec_moves == 0`), `n_moves`,
+#     `total_move_cost`, `multi_comp_steps`, donor restarts, direction ON rates.
+#   - Single-generation Antithetic lifetime plasticity (`W_0 = 0, n_cost = 8`): `LIVE_PLAST` vs `SHUF_MOD_PLAST` vs
+#     `PERT_ONLY` vs `ZERO_C8`. Forecast: `LIVE_PLAST` achieves higher mean `diag` (`W_soma[d,d]`) and `S` than `SHUF_MOD_PLAST`.
+#   - Single-step 1-row mutants (24 mutants on seed 959601, `W_0 = 0, n_cost = 6`, tag `"S95-3:dev_diag"`):
+#     forecast at least 1 mutant exceeds `W_ZERO_C6` on spores.
+
+[meta]
+experiment = "S95-3-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S95-3-SPATIAL-REDESIGN.md (r1.1)"
+design_doc_sha256 = "82911686a1381fb15f654d55185f81e5399ab631c467a8c43433d5d05231bfde"
+approval_id = "decisions-log #100 (S95-3-1..S95-3-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "956001..956016"
+
+[unchanged_refs]
+core_matter_jl = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+core_jsmath_jl = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+s95_0_core_jl = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+port_mapping_contract_toml = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+species_aue_2d_toml = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+s95_2_core_jl = "82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9"
+species_aue_2d_p2b_toml = "2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b"
+s95_2b_core_jl = "f5b3e4f74147833405c82fb3458ac11c571241ce4de98303c7b8c7b43261ab29"
+species_aue_2d_p2b_plast_toml = "d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33"
+
+[new_contracts]
+formal_spatial_move_conserved_lean = "50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca"
+port_mapping_contract_p22_toml = "9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4"
+species_aue_2d_p22_toml = "d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8"
+
+[seeds]
+dev_seeds = [959601, 959602, 959603, 959604]
+reserve_dev_seeds_unused = [959605, 959606, 959607, 959608]
+gs_inplace_synthetic_seed = 959989
+gs_reserve_synthetic_seed = 959988
+
+[p22_params]
+erosion_p22 = 0.02
+init_offset_p22 = 1
+move_cost_cell_num = 1
+move_cost_cell_den = 256
+n_cost_cont = 6
+n_cost_plast = 8
+n_cost_noctl = 4
+ref_diag_q8 = 256
+ref_bias_q8 = -128
+
+[gates]
+max_cons_err = 1e-9
+min_zero_c6_nonempty_seeds = 4
+min_zero_c8_off_nonempty_seeds = 4
+min_zero_c8_live_nonempty_seeds = 4
+require_s_ref_positive = true
+require_t_ref_positive = true
+# Strict integer inequalities vs NOCTL_C4: 10 * S_noctl < 7 * S_ref and 10 * T_noctl < 7 * T_ref
+noctl_headroom_num = 7
+noctl_headroom_den = 10
+min_seed_wins_per_control = 3
+
+[predicted_verdict]
+d0_lean_and_gs_inplace = "PASS"
+d1_zero_nonempty = "PASS"
+d2_p22_headroom_all_4_controls = "PASS"
+verdict = "PROCEED_SPEC"
+d3_r2_s_ref_gt_r1_s_ref = true
+d3_ref_gt_rand_walk = true
+d3_live_plast_diag_gt_shuf = true
+d3_live_plast_s_gt_shuf = true
+d3_mutant_beats_zero_c6 = true
