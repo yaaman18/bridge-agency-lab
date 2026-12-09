@@ -1,0 +1,91 @@
+== S95-3b smoke (synthetic seed 959987, G = 4, N_POP = 24, re-evaluation g = 4 from bank_3, N_REEVAL = 24, 9 + 1 conditions), threads = 12, julia 1.11.6
+phenomenal_claim = not_certified
+GS-0 21 freeze files 55/55 OK (required path sets; S953aCore.verify_existing_freezes! 18/48), [unchanged_refs] 24/24 OK (== code constants), 4 seam contracts (S953bCore.verify_contracts!: S953aCore 13 unchanged + P22 mapping / species + organ type + s95_3a_core.jl sha256) OK, predictions.toml (9 sections incl. [nc_p22_4] and the 29 refused_ranges, every key) == script constants, neg_controls.out exactly 23 non-empty lines (22 NC-<id>\tPASS lines, each id once, + ALL_22_NC_PASS) with matching script_sha256
+main run (threaded):
+  vision donors 5 (0.6 s)
+  lineages 4 (4.1 s)
+  self-move donors 24 (4.9 s)
+  re-evaluations 10 (7.1 s)
+main run (threaded, 12 threads) 7.1 s
+GS-1 spore settlements 12966 (2400-bit verified by the frozen try_spore!; normal 12966, illegal zero charge 0, illegal billing 0), moves 18640 (2400-bit verified by the frozen move_main_comp_conserved!; illegal zero-cost moves 0), worlds 624 (+ 5 vision donors, 24 self-move donors), max per-world conservation error 3.497e-10 (< 1e-9), Gen 0 worlds (incl. donor starts / restarts) 283 max |capital - bf(RESERVOIR)| 2.728e-13 (< 9.095e-13), external capital ledger 624 worlds + 187 donor worlds (= 1 + restarts each, expected 187) exact (2 layers) true, KC / billing / input audit violations 0 / 0 / 0 (classifier true) -> PASS
+  -t 1 child process (threads 1): 812 keys (91.2 s)
+single-thread reversed run:
+  vision donors 5 (1.8 s)
+  lineages 4 (15.0 s)
+  self-move donors 24 (18.2 s)
+  re-evaluations 10 (25.8 s)
+  reversed run 25.8 s
+GS-2 4 arms x G=4 and 9 + 1 re-evaluations at g=4 valid/finite true; audited donors == frozen in-place builders (vision 5: true, self-move 24: true), == frozen deepcopy builders (vision g 4: true, first self-move: true), donor restarts 158; -t 12 (threaded) vs -t 1 (child) keys 812 vs 812 (key set equal true, count equal true, differing 0; execution slots 653 vs 653 (<= 653: true), donor worlds incl. restarts 187 vs 187); threaded vs single-thread reversed keys 812 vs 812 (key set true, count true, differing 0; execution slots 653 vs 653, donor worlds 187 vs 187), lineage digests true, re-evaluation digests true; visit logs: threaded dispatch == -t 1 execution true, forward canonical true, reversed log == exact 4-axis reversal true (lineage 384 / generation calls 16 / condition 240 / vision donor 5 / self-move donor 24 visits, arm calls 4 / condition calls 10 reversed), differs from forward true; shared env / donors / shifts / move overrides / weights / costs of the 10 conditions and snapshot use verified; NOMUT mutation counts all 0 true -> PASS
+GS-3 Gen 0 (seed 959987, 24 slots, W = 0, n_cost = 6): 4 arms identical per-step world digests over the whole life: true; bank_0 (192 spores, 38 mutated children; owner excluded) identical across the 3 mutating arms: true; NOMUT bank_0 same ids / records with W = 0, unmutated, row 0: true
+GS-4 NC_PROBE_LIVE_EQ_BASE (every living head): lineages 1, :extinct 0, REEVAL_LIVE N_steps_live 3640, differences 0 (A_x 887, A_y 3538); Gen 0 P22_LIVE_MUT n_gen0_steps 3408, differences 0 -> mode reeval_live, PASS
+GS-4 NC_PROBE_CONST_W_ZERO (Gen 0 P22_LIVE_NOMUT, W = 0, every living head): n_const_steps 3408, T_asym_x 912, T_asym_y 3384, flip_x 0, flip_y 0, dir_x != 0 0, dir_y != 0 0, dsum_x 0, dsum_y 0, |T_act_x| 0, |T_act_y| 0 -> PASS
+GS-4 E2c' measured in REEVAL_LIVE (heads 3640), EVOLVED_OFF_IN_LIVE (heads 11143, differences 0), REEVAL_ZERO_C6 (A_x 687, A_y 3634, |T_act| 0)
+GS-4 OFF block probe NC (4 weight vectors): n_probe_nc 404, difference 0 -> PASS
+GS-4 -> PASS
+GS-5 YOKED-2D donor audit:
+  vision donor (959987, g  0): restarts 0  moves 960  ON E/W/S/N 0.487 0.462 0.456 0.533  runlen 1.3 1.2 1.2 1.4
+  vision donor (959987, g  1): restarts 0  moves 962  ON E/W/S/N 0.513 0.510 0.470 0.505  runlen 1.3 1.3 1.3 1.3
+  vision donor (959987, g  4): restarts 0  moves 958  ON E/W/S/N 0.504 0.513 0.442 0.497  runlen 1.3 1.4 1.2 1.3
+  shifts: 120 slots, min 255 max 749 (range [250, 750]: range_ok = true)
+  residual corr(shifted donor, donor) mean|r| 0.0364 over 480 streams (< 0.50: true); corr(yoked input, own vision) mean|r| 0.0641 over 287 (< 0.50: true)
+GS-5 -> PASS
+== smoke diagnostics (seed 959987 is synthetic, 1 lineage; no gate is judged on it)
+old E2c probe (smoke, descriptive): N_k  2778  E/W/S/N 40/25/10/2703  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 24)  [valid]  pooled flip 229/2778 (0.0824) delta -107/2778 (-0.0385)  ind-mean flip 1059467/6973760 (0.1519) delta -9427/141360 (-0.0667)  intero0 n 438 flip 0.1735 delta 0.0000 | intero1 n 2340 flip 0.0654 delta -0.0457 -> lineage fail
+E2c' REEVAL_LIVE (smoke, descriptive): E2c' heads 3640  reasons (low_contrib, low_contrib) rep low_contrib  X: A 887 N 191 contrib 5 [low_contrib]  pooled flip 91/191 (0.4764) delta 0/1 (0.0000)  ind-mean flip 3/5 (0.6000) delta 0/1 (0.0000)  (T_asym flip 0.1026 delta 0.0000; dir != 0 0; intero0 n 103 flip 0.8252 delta 0.0000 | intero1 n 88 flip 0.0682 delta 0.0000; E n 103/401 flip 0.4563 delta 0.0000 | W n 88/486 flip 0.5000 delta 0.0000)  Y: A 3538 N 558 contrib 9 [low_contrib]  pooled flip 89/93 (0.9570) delta 10/279 (0.0358)  ind-mean flip 103/117 (0.8803) delta 0/1 (0.0000)  (T_asym flip 0.1509 delta 0.0057; dir != 0 22; intero0 n 265 flip 0.9849 delta 0.0792 | intero1 n 293 flip 0.9317 delta -0.0034; S n 24/48 flip 0.7917 delta 0.7917 | N n 534/3490 flip 0.9644 delta 0.0019)
+E2c' EVOLVED_OFF_IN_LIVE (smoke, descriptive): E2c' heads 11143  reasons (threshold_fail, pass) rep threshold_fail  X: A 9248 N 4139 contrib 20 [threshold_fail]  pooled flip 3988/4139 (0.9635) delta 0/1 (0.0000)  ind-mean flip 66470205427503240533653157/69025865339036496798867960 (0.9630) delta 0/1 (0.0000)  (T_asym flip 0.4312 delta 0.0000; dir != 0 0; intero0 n 2926 flip 0.9986 delta 0.0000 | intero1 n 1213 flip 0.8788 delta 0.0000; E n 2445/4512 flip 0.9751 delta 0.0000 | W n 1694/4736 flip 0.9469 delta 0.0000)  Y: A 9368 N 5061 contrib 20 [pass]  pooled flip 4922/5061 (0.9725) delta 4684/5061 (0.9255)  ind-mean flip 2351768011501851259397/2422590958234455408400 (0.9708) delta 2222490736152120230877/2422590958234455408400 (0.9174)  (T_asym flip 0.5254 delta 0.5000; dir != 0 4922; intero0 n 3249 flip 0.9840 delta 0.9840 | intero1 n 1812 flip 0.9520 delta 0.8206; S n 4650/6016 flip 0.9830 delta 0.9800 | N n 411/3352 flip 0.8540 delta 0.3090)
+E2c' REEVAL_ZERO_C6 (smoke, descriptive): E2c' heads 3676  reasons (inactive_policy, inactive_policy) rep inactive_policy  X: A 687 N 0 contrib 0 [inactive_policy]  pooled flip NA delta NA  ind-mean flip NA delta NA  (T_asym flip 0.0000 delta 0.0000; dir != 0 0; intero0 n 0 flip NA delta NA | intero1 n 0 flip NA delta NA; E n 0/172 flip NA delta NA | W n 0/515 flip NA delta NA)  Y: A 3634 N 0 contrib 0 [inactive_policy]  pooled flip NA delta NA  ind-mean flip NA delta NA  (T_asym flip 0.0000 delta 0.0000; dir != 0 0; intero0 n 0 flip NA delta NA | intero1 n 0 flip NA delta NA; S n 0/10 flip NA delta NA | N n 0/3624 flip NA delta NA)
+== lineages (bank sizes per generation; spores paid over all generations; final generation g = 3: mean ||W||_1, diag, brake bias W[5,6], track, steps)
+959987 P22_LIVE_MUT    banks [192 874 376 90]  paid    1532  n_ind 24  ||W||_1    77.3  diag   -0.09  W[5,6]   +0.75  track 0.036  steps  148
+959987 P22_OFF_MUT     banks [192 867 278 305]  paid    1642  n_ind 24  ||W||_1    51.4  diag   +0.84  W[5,6]   +0.00  track 0.079  steps  208
+959987 P22_YOKED_MUT   banks [192 862 404 246]  paid    1704  n_ind 24  ||W||_1   116.5  diag   -0.49  W[5,6]  -10.54  track 0.060  steps  176
+959987 P22_LIVE_NOMUT  banks [192 888 219 113]  paid    1412  n_ind 24  ||W||_1     0.0  diag   +0.00  W[5,6]   +0.00  track 0.040  steps  156
+== mutation counts per (seed, arm): (1) settled emit_seq draws (port_deferred_count apart); (2) mutated spores (rows 1..5); (3) germinated mutant individuals g = 1..3
+959987 P22_LIVE_MUT    paid    1532  trials    1532  port_deferred_count      0  mutated     380 rows (77, 78, 71, 75, 79)  germinated mutants    19
+959987 P22_OFF_MUT     paid    1642  trials    1642  port_deferred_count      0  mutated     416 rows (92, 75, 83, 79, 87)  germinated mutants    21
+959987 P22_YOKED_MUT   paid    1704  trials    1704  port_deferred_count      0  mutated     413 rows (86, 86, 78, 75, 88)  germinated mutants    22
+959987 P22_LIVE_NOMUT  paid    1412  trials       0  port_deferred_count      0  mutated       0 rows (0, 0, 0, 0, 0)  germinated mutants     0  [NOMUT: all 0]
+== checkpoints g = 0, 3 (lineage-equal means over lineages with individuals; diag also as the all-individual pool mean; ||W||_1 in integer units and q8 = /256)
+g  0 P22_LIVE_MUT    lineages  1/1  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.049  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_OFF_MUT     lineages  1/1  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.049  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_YOKED_MUT   lineages  1/1  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.049  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  0 P22_LIVE_NOMUT  lineages  1/1  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.049  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+g  3 P22_LIVE_MUT    lineages  1/1  ||W||_1    77.3 (q8  0.302)  diag   -0.09 (pool   -0.09)  |offdiag|   1.50  dir bias   -2.45  W[5,6]   +0.75  sat 0.0000  track 0.036  move success 1.0000 (576/576)  immediate reversal 0.0000 (0/541)
+g  3 P22_OFF_MUT     lineages  1/1  ||W||_1    51.4 (q8  0.201)  diag   +0.84 (pool   +0.84)  |offdiag|   2.36  dir bias   -1.79  W[5,6]   +0.00  sat 0.0000  track 0.079  move success 0.9973 (1490/1494)  immediate reversal 0.0000 (0/1369)
+g  3 P22_YOKED_MUT   lineages  1/1  ||W||_1   116.5 (q8  0.455)  diag   -0.49 (pool   -0.49)  |offdiag|   1.62  dir bias   +2.91  W[5,6]  -10.54  sat 0.0000  track 0.060  move success 0.9946 (1101/1107)  immediate reversal 0.0000 (0/794)
+g  3 P22_LIVE_NOMUT  lineages  1/1  ||W||_1     0.0 (q8  0.000)  diag   +0.00 (pool   +0.00)  |offdiag|   0.00  dir bias   +0.00  W[5,6]   +0.00  sat 0.0000  track 0.040  move success NA (0/0)  immediate reversal NA [zero_consec_moves] (0/0)
+mean_diag_w_g3 (P22_LIVE_MUT, g = 3): equal-lineage -3/32 (-0.0938) over K_alive = 1; all-individual pool -3/32 (-0.0938)
+== re-evaluation at g = 4 (S_cond = spores paid by up to 24 individuals; per-individual mean; track; living steps; moves)
+959987 REEVAL_LIVE         n_ind 24  S_cond   112  mean 4.667  track 0.040  steps   3640  moves    155  old E2c probe N_k  2778  E/W/S/N 40/25/10/2703  contrib 24/24 (n_j == 0 excluded 0, n_j < 200 24)  [valid]  pooled flip 229/2778 (0.0824) delta -107/2778 (-0.0385)  ind-mean flip 1059467/6973760 (0.1519) delta -9427/141360 (-0.0667)  intero0 n 438 flip 0.1735 delta 0.0000 | intero1 n 2340 flip 0.0654 delta -0.0457  E2c' heads 3640  reasons (low_contrib, low_contrib) rep low_contrib  X: A 887 N 191 contrib 5 [low_contrib]  pooled flip 91/191 (0.4764) delta 0/1 (0.0000)  ind-mean flip 3/5 (0.6000) delta 0/1 (0.0000)  (T_asym flip 0.1026 delta 0.0000; dir != 0 0; intero0 n 103 flip 0.8252 delta 0.0000 | intero1 n 88 flip 0.0682 delta 0.0000; E n 103/401 flip 0.4563 delta 0.0000 | W n 88/486 flip 0.5000 delta 0.0000)  Y: A 3538 N 558 contrib 9 [low_contrib]  pooled flip 89/93 (0.9570) delta 10/279 (0.0358)  ind-mean flip 103/117 (0.8803) delta 0/1 (0.0000)  (T_asym flip 0.1509 delta 0.0057; dir != 0 22; intero0 n 265 flip 0.9849 delta 0.0792 | intero1 n 293 flip 0.9317 delta -0.0034; S n 24/48 flip 0.7917 delta 0.7917 | N n 534/3490 flip 0.9644 delta 0.0019)
+959987 REEVAL_OFF          n_ind 24  S_cond   135  mean 5.625  track 0.044  steps   3562  moves    104
+959987 REEVAL_YOKED_2D     n_ind 24  S_cond    84  mean 3.500  track 0.032  steps   2736  moves    126
+959987 REEVAL_YOKED_MOVE   n_ind 24  S_cond   109  mean 4.542  track 0.037  steps   3258  moves    125
+959987 REEVAL_ZERO_C6      n_ind 24  S_cond   121  mean 5.042  track 0.042  steps   3676  moves      0  E2c' heads 3676  reasons (inactive_policy, inactive_policy) rep inactive_policy  X: A 687 N 0 contrib 0 [inactive_policy]  pooled flip NA delta NA  ind-mean flip NA delta NA  (T_asym flip 0.0000 delta 0.0000; dir != 0 0; intero0 n 0 flip NA delta NA | intero1 n 0 flip NA delta NA; E n 0/172 flip NA delta NA | W n 0/515 flip NA delta NA)  Y: A 3634 N 0 contrib 0 [inactive_policy]  pooled flip NA delta NA  ind-mean flip NA delta NA  (T_asym flip 0.0000 delta 0.0000; dir != 0 0; intero0 n 0 flip NA delta NA | intero1 n 0 flip NA delta NA; S n 0/10 flip NA delta NA | N n 0/3624 flip NA delta NA)
+959987 REEVAL_NOCTL_C4     n_ind 24  S_cond   130  mean 5.417  track 0.044  steps   4291  moves      0
+959987 EVOLVED_OFF         n_ind 24  S_cond  1139  mean 47.458  track 0.247  steps  10507  moves   2001
+959987 EVOLVED_YOKED       n_ind 24  S_cond   458  mean 19.083  track 0.120  steps   6472  moves   1115
+959987 EVOLVED_NOMUT       n_ind 24  S_cond   125  mean 5.208  track 0.044  steps   3976  moves      0
+959987 EVOLVED_OFF_IN_LIVE n_ind 24  S_cond  1409  mean 58.708  track 0.319  steps  11143  moves    703  [auxiliary, outside the gates]  E2c' heads 11143  reasons (threshold_fail, pass) rep threshold_fail  X: A 9248 N 4139 contrib 20 [threshold_fail]  pooled flip 3988/4139 (0.9635) delta 0/1 (0.0000)  ind-mean flip 66470205427503240533653157/69025865339036496798867960 (0.9630) delta 0/1 (0.0000)  (T_asym flip 0.4312 delta 0.0000; dir != 0 0; intero0 n 2926 flip 0.9986 delta 0.0000 | intero1 n 1213 flip 0.8788 delta 0.0000; E n 2445/4512 flip 0.9751 delta 0.0000 | W n 1694/4736 flip 0.9469 delta 0.0000)  Y: A 9368 N 5061 contrib 20 [pass]  pooled flip 4922/5061 (0.9725) delta 4684/5061 (0.9255)  ind-mean flip 2351768011501851259397/2422590958234455408400 (0.9708) delta 2222490736152120230877/2422590958234455408400 (0.9174)  (T_asym flip 0.5254 delta 0.5000; dir != 0 4922; intero0 n 3249 flip 0.9840 delta 0.9840 | intero1 n 1812 flip 0.9520 delta 0.8206; S n 4650/6016 flip 0.9830 delta 0.9800 | N n 411/3352 flip 0.8540 delta 0.3090)
+== REEVAL_YOKED_MOVE disclosure
+  959987 donors 24: restarts total 158, with restarts >= 1: 24 | LIVE cmd rate 0.0426 move rate 0.0426 L1 0/1/2 (3485, 155, 0) | YOKED_MOVE cmd rate 0.0387 move rate 0.0384 L1 0/1/2 (3132, 126, 0) | mean L1 diff +0.0039 | r_move 0.9010
+  r_move NA [zero_rate_or_steps] excluded: 0
+  E2d sensitivity (r_move in [0.8, 1.25], 1 lineages [959987]): wins 1/1, median diff +3.00, Wilcoxon p 0.500000 (reference only)
+== cost decomposition
+  REEVAL_ZERO_C6 - REEVAL_NOCTL_C4 per lineage: [-9]; sums 121 vs 130 (difference -9)
+  EVOLVED_NOMUT / REEVAL_NOCTL_C4 (sums over the 1 lineages): 25//26 = 0.9615 (numerator 125, denominator 130); per lineage EVOLVED_NOMUT [125], REEVAL_NOCTL_C4 [130], difference [-5]
+== representative final weights (bank_3; most frequent child weights, rows o = 1..5: s_E,s_W,s_S,s_N,s_intero,1)
+  959987 P22_LIVE_MUT: 90 spores, 32 distinct weight vectors
+    x40  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+    x5  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 23,24,-2,2,24,-23]
+    x4  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 40,-14,36,0,-20,5]
+  959987 P22_OFF_MUT: 305 spores, 84 distinct weight vectors
+    x88  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 19,-17,7,-26,-17,14 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+    x70  [0,0,0,0,0,0 | 0,0,0,0,0,0 | -6,0,40,3,-8,1 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+    x43  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+  959987 P22_YOKED_MUT: 246 spores, 63 distinct weight vectors
+    x70  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 10,38,-8,-1,18,2 | 0,0,0,0,0,0 | 23,24,-2,2,24,-23]
+    x30  [0,0,0,0,0,0 | 0,0,0,0,0,0 | -5,-3,9,15,1,-1 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+    x25  [0,0,0,0,0,0 | 0,0,0,0,0,0 | -4,-45,-6,-12,1,-14 | 0,0,0,0,0,0 | -44,-2,12,-8,-11,-14]
+  959987 P22_LIVE_NOMUT: 113 spores, 1 distinct weight vectors
+    x113  [0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0 | 0,0,0,0,0,0]
+smoke = GS-0 PASS, GS-1 PASS, GS-2 PASS, GS-3 PASS, GS-4 PASS, GS-5 PASS
+verdict = SMOKE_PASS

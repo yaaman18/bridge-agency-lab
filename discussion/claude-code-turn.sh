@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # claude-lab（Opus 5.5）の I 段（Lean・Julia・Rust 実装と関門実行）を非対話で走らせる。
-# 使い方: sh discussion/claude-code-turn.sh <medium|high> <prompt_file>
+# 使い方: sh discussion/claude-code-turn.sh [medium|high|low] <prompt_file>（既定: medium、2026-12-08 省エネ化）
 set -euo pipefail
-EFFORT="${1:-high}"
+EFFORT="${1:-medium}"
 PROMPT_FILE="${2:?prompt_file required}"
 case "$EFFORT" in low|medium|high) ;; *) echo "effort は low|medium|high" >&2; exit 1;; esac
 [ -f "$PROMPT_FILE" ] || { echo "prompt_file がない: $PROMPT_FILE" >&2; exit 1; }
@@ -29,6 +29,7 @@ PROMPT=$(cat <<P
 - 予測ファイルを書き換えない。外れた予測は外れたまま報告する。
 - phenomenal_claim に関わる主張をしない。
 - 順番は必ず Lean（statement → sh formal/check.sh でエラー 0・sorry 0・標準公理のみ確認）→ Julia → 関門実行。
+- 省エネ規律（2026-12-08 ユーザー承認）: 既存の大規模実験ファイルを引き継ぐ差分実装では、手本を小刻みに全読込・全行書き直しせず、許可先へ cp したうえで grep -n と targeted Edit（差分パッチ）で最小手数に仕上げること。同じファイルの再読込を避け、ターン数を抑えること。
 
 --- 依頼（neon-lab から） ---
 $BODY
