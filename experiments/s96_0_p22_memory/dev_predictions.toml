@@ -1,0 +1,143 @@
+# S96-0 Phase 3 Entry: P2-2 Conserved Move x Periodic Occlusion (P22-OCCLUDE) x Paid Generic 4-bit Memory (CONT_LIN30_H4)
+# Pre-Registered Dev Predictions & Gate Criteria (aligned with D-S96-0-PHASE3-MEMORY-ENTRY.md r2.1).
+# Frozen BEFORE running fresh dev seeds 969001..969004 via experiments/freeze-s96-0-dev.txt.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# Eval seeds 960001..960016 remain strictly untouched in dev; all past consumed/reserved seeds are refused.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# D0 (21 existing freezes [55 entries], 14 unchanged inherited files + 2 new contract TOMLs, GS-INPLACE on synthetic 969999):
+#   - Predicted PASS:
+#     (a) All 21 existing freeze files (55/55 OK) and all 14 unchanged inherited files + 2 new contract TOMLs SHA-256 verified;
+#         `sh formal/check.sh` existing 5 theorems regression PASS.
+#     (b) On synthetic seed 969999, `in-place` == `deepcopy` reference 100% bit-for-bit across REF_MEM, W_ZERO_C8, W_ZERO_C6,
+#         MEM_RESET, MEM_YOKED_SELF, OFF, NOCTL_C4, unmasked P22, and arm-order reversal; 2400-bit move & spore settlement zero violations;
+#         conservation error < 1e-9.
+#     (c) `REF_MEM` 90-weight exact truth table matches all 512 (32 inputs x 16 states) expected outputs/next-states.
+#     (d) `sum(light(0..999)) == 360` AND `MEM_YOKED_SELF` `light(src_idx(s)) === light(s)` for all 1000 steps,
+#         PLUS negative controls: 1-step shifted schedule and 1-step shifted `src_idx` are both strictly refused.
+#     (e) `E_mem'` counterfactual history-swap probe hand table passes (REF_MEM true; MEM_RESET strictly flip=0, align=0).
+#
+# D1 (Gen 0 non-empty guarantee under P22-OCCLUDE):
+#   - Predicted PASS: Both `W_ZERO_C8 (n_cost = 8)` and `W_ZERO_C6 (n_cost = 6)` achieve `spores_paid >= 1` on all 4/4 dev seeds 969001..969004.
+#   - Honest falsification risk: `n_cost = 8` upkeep on `W = 0` under EROSION = 0.02 could starve on an unlucky initial patch direction.
+#
+# D2 (Memory headroom vs BEST_FIXED_DARK_NOMEM_C6 & 4 controls + unmasked non-interference):
+#   - Let `REF_MEM` be the fixed 90-weight interoceptive-servo memory policy (n_cost = 8) on P22-OCCLUDE.
+#   - Let `FIXED_DARK_NOMEM_C6` be the 6 policies sharing `W_REF_TRACK_P22` in light steps and fixed dark action in
+#     {idle, brake, E, W, S, N} at `n_cost = 6`. Scope explicitly limited to fixed-dark memoryless baselines
+#     (4 intero-gated fixed-direction memoryless policies are also reported descriptively).
+#   - Gate D2 requires ALL of:
+#     (1) `S_mem_sum > 0` AND BOTH (a) best single fixed-dark policy by sum `S_best_sum` AND (b) per-seed max synthesis `S_best_per_seed`
+#         satisfy `10 * S_mem_sum >= 13 * S_ref_sum` (+30% strict integer) AND `4/4` seed wins.
+#     (2) `REF_MEM` beats `MEM_RESET (c=8)`, `MEM_YOKED_SELF (c=8)`, `NOCTL_C4`, and `OFF (c=8)` on `4/4` seeds each.
+#     (3) On unmasked P2-2 environment (S95-3b env), `10 * S_nomask_mem >= 9 * S_nomask_nomem` vs `W_REF_TRACK_P22 (c=6)`.
+#   - Predicted PASS (honest falsification risk: residual `A` after patch moves during 80-step dark windows could delay `s_intero = 1`
+#     or multi-bit vision at light-to-dark boundary could cause diagonal drift in `REF_MEM`, lowering `S_mem` below +30% -> STOP_REDESIGN).
+#
+# D3 (Pre-registered short-evolution diagnostic on dev 4 seeds: G_dev = 24, N_POP = 24, W_0 = 0):
+#   - Gate D3 (STOP_REDESIGN if 0/4): at least `>= 1/4` dev seeds evolve from `W_0 = 0` within `G_dev = 24` generations to have
+#     both memory-update rows (6..9) and memory-read columns (7..10) simultaneously non-zero in the final population AND `S(MEM_LIVE) > S(MEM_RESET)`
+#     at g = 24 re-evaluation (`N_REEVAL = 24`).
+#   - Honest forecast: `>= 2/4` dev seeds pass D3 (risk: 2-step neutral path between write and read rows may still yield `0/4` in 24 generations
+#     -> honest STOP_REDESIGN to simpler H=2 / O2 design).
+
+[meta]
+experiment = "S96-0-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S96-0-PHASE3-MEMORY-ENTRY.md (r2.1)"
+design_doc_sha256 = "a879522606f32f7bcad82110b4e920be804abd880162907eea1d9f00ec4fce00"
+approval_id = "decisions-log #103 (S96-0-1..S96-0-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemH4"
+organ_type = "spatial_p22_cont_lin30_h4"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "960001..960016"
+
+[unchanged_refs]
+core_matter_jl = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+core_jsmath_jl = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+s95_0_core_jl = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+port_mapping_contract_toml = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+species_aue_2d_toml = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+s95_2_core_jl = "82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9"
+species_aue_2d_p2b_toml = "2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b"
+s95_2b_core_jl = "f5b3e4f74147833405c82fb3458ac11c571241ce4de98303c7b8c7b43261ab29"
+species_aue_2d_p2b_plast_toml = "d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33"
+formal_spatial_move_conserved_lean = "50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca"
+port_mapping_contract_p22_toml = "9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4"
+species_aue_2d_p22_toml = "d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8"
+s95_3_core_jl = "3cfd250ac1383398a6d053f24b560e14c33a1ea2ce84f7cfb217d081129a3108"
+s95_3a_core_jl = "8fff35c3752bfdd80bc6720a45adc68408af96b8bb34651a5c98824f0961f8be"
+port_mapping_contract_p22_occ_toml = "28f09b68666a4be3539d727d9a044da104d8d15847f031d25821eefd6aabb7ae"
+species_aue_2d_p22_mem_toml = "740cba562217bd7d2513e8e8e842767b0cc899c15d9191ba19f5d6b98fa9c5b5"
+
+[seeds]
+dev_seeds = [969001, 969002, 969003, 969004]
+dev_reserve_unused = [969005, 969006, 969007, 969008]
+gs_inplace_synthetic_seed = 969999
+gs_reserve_unused = [969998]
+eval_seeds_untouched = [960001, 960002, 960003, 960004, 960005, 960006, 960007, 960008, 960009, 960010, 960011, 960012, 960013, 960014, 960015, 960016]
+
+[p22_occ_mem_params]
+erosion_p22 = 0.02
+init_offset_p22 = 1
+move_cost_cell_num = 1
+move_cost_cell_den = 256
+t_gen = 1000
+t_init_light = 80
+t_occ = 120
+t_off = 80
+t_on = 40
+light_sum_1000 = 360
+dark_sum_1000 = 640
+h_bits = 4
+n_params = 90
+n_action_rows = 5
+n_state_rows = 4
+n_cols = 10
+w_max = 1024
+n_cost_mem = 8
+n_cost_nomem = 6
+n_cost_noctl = 4
+p_mut_num = 1
+p_mut_den = 4
+p_mut_mem_num = 1
+p_mut_mem_den = 4
+p_mut_shift_bits = 30
+g_main = 64
+g_dev = 24
+n_pop_dev = 24
+n_reeval_dev = 24
+yoked_k_min = 2
+yoked_k_max = 5
+donor_patch_dir_tag = "S96-0:donor_patch_dir"
+yoked_k_tag = "S96-0:yoked_k"
+mut_act_gate_tag = "S96-0:mut_act_gate"
+mut_act_row_tag = "S96-0:mut_act_row"
+mut_act_val_tag = "S96-0:mut_act_val"
+mut_mem_gate_tag = "S96-0:mut_mem_gate"
+mut_mem_row_tag = "S96-0:mut_mem_row"
+mut_mem_val_tag = "S96-0:mut_mem_val"
+pick_tag = "S96-0:pick"
+reeval_pick_tag = "S96-0:reeval_pick"
+
+[gates]
+max_cons_err = 1e-9
+existing_freeze_files = 21
+existing_freeze_entries = 55
+min_zero_nonempty_seeds = 4
+require_s_mem_positive = true
+mem_headroom_num = 13
+mem_headroom_den = 10
+min_seed_wins = 4
+nomask_noninf_num = 9
+nomask_noninf_den = 10
+d3_min_pass_lineages = 1
+
+[predicted_verdict]
+d0_contracts_freezes_and_gs_inplace = "PASS"
+d1_zero_c8_and_c6_nonempty = "PASS"
+d2_mem_headroom_and_noninterference = "PASS"
+d3_short_evo_mem_emergence = "PASS"
+verdict = "PROCEED_SPEC"
+d3_predicted_min_lineages = 2

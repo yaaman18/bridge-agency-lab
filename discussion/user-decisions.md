@@ -395,3 +395,20 @@
   - **`S95-3b-3`**: dev 4 種子省略、仕様書＋予測 TOML 3 者 S-R → `experiments/freeze-s95-3b.txt`（2 行、全 21 凍結 55 件）→ 合成 `959987` 全 22 NC（`-t 8` 必須）・`-t 12 --mode smoke`・`codex-lab` 独立 I-R。
   - **`S95-3b-4`**: 完全未開封評価種子 `957001..957016` で 1 回限り本番実行（12T）＋代表 `957001` 逆順決定性監査、判定不能 `INVALID` と有効機構不支持 `HOLD_*` を明確区別、全 11 関門の 1 つでも欠ければ Phase 3 へ進まない。
   - **`S95-3b-5`**: 評価 `957001..957016`・合成 `959987`・余白 `957017..957024`・予備 `959986` 温存、既消費 `956001..956016` 事後調整厳禁、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-09「案１から始めて」→「承認するから進めて」（Phase 3 入口 `S96-0` P2-2 部分観測環境 `P22-OCCLUDE` × 有償汎用 4-bit 記憶器官 `CONT_LIN30_H4`、`D-S96-0-PHASE3-MEMORY-ENTRY.md` r2.1 承認票 `S96-0-1`〜`S96-0-5`）
+- `S95-3b` 正式通過（`c922a56`, `PHASE2_SPATIAL_PASS`）後の案 1 選択を受け、3 者並列 D-round 3 往復（`BLOCK 0`）で確定した `D-S96-0-PHASE3-MEMORY-ENTRY.md`（r2.1, sha `a8795226...`）の承認票 5 点（`S96-0-1`〜`S96-0-5`）をすべて承認（`decisions-log.md` `#103`）：
+  - **`S96-0-1`**: 部分観測環境 `P22-OCCLUDE`（初期明期 `s < 80`・周期 `T_OCC = 120`［暗 80・明 40］・厳密内訳 明 `360`/暗 `640`、`vis` のみ遮蔽・`s_intero` 非遮蔽）および新設契約 `port_mapping_contract_p22_occ.toml`。
+  - **`S96-0-2`**: 有償汎用記憶器官 `CONT_LIN30_H4`（90 パラメータ、`n_cost = 8`、行動 5 行＋記憶 4 行独立 1 行変異 `p_mut = 1/4`、本試験 `G = 64` 固定、全 90 重み参照解 `REF_MEM`）。
+  - **`S96-0-3`**: 必須対照群（`EVOLVED_NO_MEM_C6`, `REEVAL_MEM_RESET`, 全 1,000 歩厳密位相保存 `REEVAL_MEM_YOKED_SELF`, 通常環境定量非劣性 `M4`, 非視覚進化帰無 `EVOLVED_OFF_IN_LIVE`）および双模倣不変反事実記憶プローブ `E_mem'`。
+  - **`S96-0-4`**: 2 段階ゲート（dev 4 種子 `969001..969004` の 1 回限り検証 `D0..D3` 事前凍結 → 通過時のみ本試験仕様・S-R・凍結、不通過時 `STOP_REDESIGN` で評価種子未開封温存）。
+  - **`S96-0-5`**: 新規種子割当（dev `969001..969004` / 合成 `969999` / 評価 `960001..960016`）、非変更境界、`phenomenal_claim = :not_certified` 固定。
+
+
+## 2026-12-09「あんAでやってみて」→「じゃあ進めてみて。それが終わってからオミットしてgit pushして」（Phase 3 入口再設計 `S96-0b` 完全 5 周期長暗期環境 `P22-OCCLUDE-LONG` × 有償連続 4 状態漏れ積分記憶器官 `CONT_LIN30_S4`、`D-S96-0b-MEMORY-ENV-REDESIGN.md` r2.1 承認票 `S96-0b-1`〜`S96-0b-5`）
+- `S96-0` dev（`VERDICT: STOP_REDESIGN [D2]`）を受け、3 者並列 D-round 3 往復（`P1〜P4 ALL ACCEPT`, `BLOCK 0`）で確定した `D-S96-0b-MEMORY-ENV-REDESIGN.md`（r2.1, sha `632877b0...`）の承認票 5 点（`S96-0b-1`〜`S96-0b-5`）をすべて承認（`decisions-log.md` `#104`）。`S96-0b` dev 段階（Step 1 `GS-PRECHECK` → 通過時 Step 2 dev 4 種子 1 回限り検証）完了後、`S96-0` dev 記録とまとめて正規成果を `git commit` ＆ `git push origin main` する指示：
+  - **`S96-0b-1`**: 完全 5 周期長暗期環境 `P22-OCCLUDE-LONG`（`T_SEG = 200`・明 `40`/暗 `160`・`sum(light) = 200`・`T_MOVE = 10`・移動計 99 回［初回明期 3 回］・5 セグメント異方向抽選）および新設契約 `port_mapping_contract_p22_occ_long.toml`。
+  - **`S96-0b-2`**: 有償連続 4 状態記憶器官 `CONT_LIN30_S4`（`h_t ∈ [-1024..+1024]^4`, `Int16 q8` 厳密整数・90 パラメータ・`n_cost = 8`・閉形式解 `REF_MEM_S4`［160 歩減衰 `1024→490`・反転 8/10 歩］）。
+  - **`S96-0b-3`**: 強化 `D2`（列挙 18 通り無記憶方策の合計最良＆種子別最良 AND で `+30% ∧ 4/4` 全勝、4 対照 `4/4` 全勝、通常環境非干渉）および `D3`（`G_dev = 24` 短世代進化＋`P22_MEM_RESET_MUT` 比較）。
+  - **`S96-0b-4`**: 事前凍結つき合成 `969998` 先行関門 `GS-PRECHECK`（`freeze-s96-0b-gs-precheck.txt`・18 通り `+30%` ＆ `n_dir_match >= 3/5`・追い越し等開示、不通過時は dev 予備 `969005..969008` 非開封で即停止）→ 通過時のみ `freeze-s96-0b-dev.txt` 凍結 → dev 予備 4 種子 1 回限り実行。
+  - **`S96-0b-5`**: 新規種子割当（合成 `969998` / dev `969005..969008` / 本番評価 `960001..960016` 未開封温存）、絶対非変更境界、`phenomenal_claim = :not_certified` 固定。

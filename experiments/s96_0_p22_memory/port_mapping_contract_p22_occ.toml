@@ -1,0 +1,84 @@
+# Port index mapping, occlusion schedule, & 4-bit internal state contract for AUE-2D-Spatial-P22-MoveConserved-MemH4 (S96-0)
+# SHA-256 of this file is recorded as `mapping_spec_hash` in species_aue_2d_p22_mem.toml.
+# Old `experiments/s95_3_spatial_p22/port_mapping_contract_p22.toml` is preserved unchanged.
+# phenomenal_claim = "not_certified" (fixed).
+
+schema = "aue_2d_port_mapping_p22_occ_v1"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemH4"
+derived_from_mapping = "experiments/s95_3_spatial_p22/port_mapping_contract_p22.toml"
+derived_from_mapping_sha256 = "9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4"
+phenomenal_claim = "not_certified"
+read_timing = "step_head_before_matter_step"
+
+[inputs]
+order = ["s_E", "s_W", "s_S", "s_N", "s_intero"]
+index_s_E = 1
+index_s_W = 2
+index_s_S = 3
+index_s_N = 4
+index_s_intero = 5
+domain = "binary_0_1"
+r_sense_chebyshev = 6
+intero_theta_A = 0.09
+
+[outputs]
+control_order = ["ctl_E", "ctl_W", "ctl_S", "ctl_N", "ctl_retract"]
+index_ctl_E = 1
+index_ctl_W = 2
+index_ctl_S = 3
+index_ctl_N = 4
+index_ctl_retract = 5
+control_domain = "binary_0_1"
+observation_order = ["alive", "constituents"]
+total_outputs = 7
+
+[ctl_mapping_p22]
+matter_step_ctl = "SC.NOCTL"
+ctl_5_role = "brake_hold_zero_velocity"
+vx_formula = "ctl_5 == 1 ? 0 : (ctl_E - ctl_W)"
+vy_formula = "ctl_5 == 1 ? 0 : (ctl_S - ctl_N)"
+execution_order = "after_matter_step_before_kc_upkeep"
+target_component = "largest_4_connected_component_tiebreak_min_site_index"
+boundary_condition = "torus_24x24_periodic_mod_24"
+move_cost_cell_per_l1_num = 1
+move_cost_cell_per_l1_den = 256
+settlement_precision_bits = 2400
+on_collision_or_shortfall_or_port_inexact = "identity_zero_debit"
+
+[occlusion_schedule]
+mode = "deterministic_periodic_vision_mask"
+t_gen = 1000
+t_init_light = 80
+t_occ = 120
+t_off = 80
+t_on = 40
+light_formula = "s < 80 ? 1 : (((s - 80) % 120) < 80 ? 0 : 1)"
+light_sum_1000 = 360
+dark_sum_1000 = 640
+masked_inputs = ["s_E", "s_W", "s_S", "s_N"]
+unmasked_inputs = ["s_intero"]
+masked_value = 0
+step_head_order = [
+  "compute_raw_vision_from_world_A",
+  "apply_light_mask_to_vis_only_keep_s_intero_live",
+  "assemble_10d_input_vis_obs_s_intero_bias1_h_prev",
+  "eval_ctl_1_to_5_and_h_next",
+  "matter_step_NOCTL",
+  "move_main_comp_conserved_2400bit",
+  "kc_upkeep_paid",
+  "try_spore_2400bit"
+]
+
+[internal_state_h4]
+h_bits = 4
+h_domain = "binary_0_1"
+h_init = [0, 0, 0, 0]
+n_params = 90
+n_action_rows = 5
+n_state_rows = 4
+n_cols = 10
+action_row_threshold = "o in 1..4: z >= 0 ? 1 : 0; o == 5: z > 0 ? 1 : 0"
+state_row_threshold = "r in 6..9: z > 0 ? 1 : 0"
+n_cost_mem = 8
+n_cost_nomem = 6
+n_cost_noctl = 4

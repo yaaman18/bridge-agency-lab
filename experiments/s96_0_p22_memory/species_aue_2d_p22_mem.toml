@@ -1,0 +1,22 @@
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemH4"
+spec_version = "0.5.0"
+derived_from = "AUE-2D-Spatial-P22-MoveConserved"
+derived_from_sha256 = "d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8"
+substrate = "torus_lenia_matter_24x24"
+individual_boundary = "connected_constituents_c_nonzero_plus_port"
+allowed_organ_types = ["spatial_p22_cont_lin30", "spatial_p22_cont_lin30_h4"]
+mapping_spec_hash = "28f09b68666a4be3539d727d9a044da104d8d15847f031d25821eefd6aabb7ae"
+phenomenal_claim = "not_certified"
+
+[ports]
+inputs = ["s_E", "s_W", "s_S", "s_N", "s_intero"]
+outputs = ["ctl_E", "ctl_W", "ctl_S", "ctl_N", "ctl_retract", "alive", "constituents"]
+
+[budget]
+step_granularity_sec = 10.0
+ops_per_step = 10000
+ops_per_hour = 3600000
+
+[dormancy]
+upkeep_rate_per_slot = 0.001
+max_slots = 4

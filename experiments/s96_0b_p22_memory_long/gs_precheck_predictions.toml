@@ -1,0 +1,83 @@
+# S96-0b Step 1: Pre-Registered Synthetic Seed 969998 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0b-MEMORY-ENV-REDESIGN.md (r2.1, sha 632877b0...).
+# Frozen BEFORE running synthetic seed 969998 via experiments/freeze-s96-0b-gs-precheck.txt.
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 MUST NOT be opened (STOP_REDESIGN immediately).
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# (1) All 22 existing freeze files (61/61 OK), 14 unchanged inherited files + 2 new S96-0b contract TOMLs verified;
+#     `sh formal/check.sh` existing 5 theorems PASS.
+# (2) Exact integer tables of REF_MEM_S4 (Julia `div` toward zero, w_self = +255) match 100%:
+#     - 160-step dark decay: 1024 -> 490 (>= 256), 768 -> 362 (>= 256), 512 -> 224 (< 256).
+#     - Reversal from -1024 with +128/step: step 5 = -368, step 8 = +19 (sign flip), step 10 = +273 (>= 256).
+#     - Buildup from 0 with +128/step: step 2 = +255, step 3 = +382 (>= 256), step 9 = +1024 (saturated).
+#     - Full action-output bounds over all 32 binary inputs x extremal h in {-1024, +1024}^4 (+288, -32, -96, -32 + h_d/8).
+# (3) Schedule & yoked checks:
+#     - `sum(light(0..999)) == 200`, `dark_sum == 800`, total patch moves == 99 (seg0 light == 3, seg1..4 light == 4 each, dark == 16 each).
+#     - 1-step shifted light schedule and 1-step shifted MEM_YOKED_SELF (`src_idx`) strictly refused.
+# (4) GS-INPLACE on synthetic seed 969998:
+#     - `in-place` == `deepcopy` reference 100% bit-for-bit across REF_MEM_S4, W90_ZERO (c=8, c=6), MEM_RESET, MEM_YOKED_SELF,
+#       OFF, NOCTL_C4, unmasked P22, sample listed memoryless baselines, and arm-order reversal;
+#     - 2400-bit move & spore settlement zero violations; conservation error < 1e-9.
+# (5) GS-PRECHECK performance gates on synthetic seed 969998 (both required):
+#     - REF_MEM_S4 beats ALL 18 listed memoryless baselines (n_cost = 6) by >= +30%: `10 * S_mem >= 13 * S_ctrl` for all 18.
+#     - Light-end direction match across the 5 segments (s in {39, 239, 439, 639, 839}):
+#       unique `argmax_d(h_d) == d_k` AND `h_{d_k} >= 256` on `n_dir_match >= 3` of 5 segments (forecast: >= 4/5).
+#     - Honest falsification risk: in dark pursuit REF_MEM_S4 moves 1 cell/step when hungry while patch moves 1 cell/10 steps;
+#       if REF_MEM_S4 overshoots the patch or fails to align h during 40-step light phases, it may fail +30% or n_dir_match >= 3
+#       -> STOP_REDESIGN without opening dev reserve 969005..969008.
+
+[meta]
+experiment = "S96-0b-gs-precheck"
+design_doc = "discussion/notes/D-S96-0b-MEMORY-ENV-REDESIGN.md (r2.1)"
+design_doc_sha256 = "632877b045958de1b14e1d890dc1b06af11d479437a1c38e63ff5ead3a61a28e"
+approval_id = "decisions-log #104 (S96-0b-1..S96-0b-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4"
+organ_type = "spatial_p22_cont_lin30_s4"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969998
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[contracts]
+port_mapping_contract_p22_occ_long_toml = "f7350d3ee952d8ae2a99af81014c467f8031fba02afc81333696c64a4f66cdd3"
+species_aue_2d_p22_mem_s4_toml = "fbf94575f13f86a8915deb969f6fae6aee00ffe3e4d97b06c901ad6c7482e42e"
+
+[exact_integer_table]
+decay_1024_160 = 490
+decay_768_160 = 362
+decay_512_160 = 224
+rev_m1024_step5 = -368
+rev_m1024_sign_flip_step = 8
+rev_m1024_sign_flip_val = 19
+rev_m1024_thresh_step = 10
+rev_m1024_thresh_val = 273
+buildup_0_step2 = 255
+buildup_0_step3 = 382
+buildup_0_sat_step = 9
+buildup_0_sat_val = 1024
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+existing_freeze_files = 22
+existing_freeze_entries = 61
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_segments = 3
+total_segments = 5
+light_end_steps = [39, 239, 439, 639, 839]
+dark_end_steps = [199, 399, 599, 799, 999]
+
+[diagnostics_definition]
+dark_overshoot_definition = "In dark steps (light(s) == 0), along segment patch direction d_k (E:+x, W:-x, S:+y, N:-y), let rel in -11..+12 be the signed torus offset of agent main-component anchor (min site index) minus patch centre along axis d_k. dark_overshoot_count counts dark steps where rel transitions from <= 0 before agent move to > 0 after agent move; dark_ahead_steps counts dark steps with rel > 0 after move."
+report_dark_satiated_idle_steps = true
+report_dark_end_h_dk = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+predicted_min_dir_match = 4
+verdict = "GS_PRECHECK_PASS"
