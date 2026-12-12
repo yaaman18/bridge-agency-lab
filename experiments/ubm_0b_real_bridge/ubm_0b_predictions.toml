@@ -1,0 +1,115 @@
+# UBM-0b 事前登録予測（実行前凍結対象）
+# 設計正本: discussion/notes/D-UBM-0b-REAL-EEG-BRIDGE.md (r1.1)
+
+[meta]
+experiment_id = "UBM-0b"
+branch = "feat/ubm-route12"
+approval_id = 111
+created_date = "2026-12-12"
+design_doc = "discussion/notes/D-UBM-0b-REAL-EEG-BRIDGE.md"
+design_doc_sha256 = "a31d3c93356deb70439f79e871b2218cddd2608063ccd9cd2aab53c93b61067b"
+ubm0a_core_rel = "experiments/ubm_0a_multiscale_bridge/ubm_0a_core.jl"
+ubm0a_core_sha256 = "fa99e56c50da7a7c6600a8a39d89b5fc3db85d63a6f6fb1ef028182ae1f256e4"
+phenomenal_claim = "not_certified"
+license_taint = "cc_by_nc_4_0"
+claim_scope = "real_ubm_1bit_projection_channel_e2e_wiring_causality_and_robustness_only"
+
+[external_assets]
+venv_python = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/bin/python"
+hf_snapshot_dir = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/hf_cache/hub/models--facebook--universal-brain-xtiny/snapshots/7efc94d6b562e96b2ac4f0c1746153bc999e8488"
+encoder_id = "facebook/universal-brain-xtiny@7efc94d6b562e96b2ac4f0c1746153bc999e8488"
+code_license = "MIT"
+weights_license = "cc_by_nc_4_0"
+weights_sha256 = "57b0999d1c163b94de88ecc70562335cf16bbb06eb00045925e2d22d3e54a304"
+eeg_dataset = "physionet_eegbci_odc_by_1_0"
+eeg_attribution = "Goldberger et al. (2000) PhysioBank; Schalk et al. (2004) BCI2000; ODC-By 1.0"
+model_attribution = "Banville et al. (2026) Universal Brain Model, Meta FAIR; Code MIT / Weights CC BY-NC 4.0"
+mne_data_dir = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/mne_data/MNE-eegbci-data/files/eegmmidb/1.0.0"
+artifacts_dir = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_0b_artifacts"
+S001R01_sha256 = "4743b736131a7e147c150e8b37711029b6cda5e356c4b3e8261a03cdcaaf8b0c"
+S001R02_sha256 = "31a95e0a880e6c3d89960d9d62c144f24cc4e9f5d7e93c7f864ef61cd49e847e"
+S002R01_sha256 = "d542689b31c977838f20b1a2062865b98ecf10a7e9702f56f101000d47f2ec68"
+S002R02_sha256 = "666a9299341ece77522df050b1ddd128179a540548d82642ba975a65b4f6d84e"
+
+[windows]
+raw_sfreq_hz = 160
+target_sfreq_hz = 200
+window_sec = 8.0
+raw_window_samples = 1280
+target_window_samples = 1600
+calib_start_sec = 0.0
+calib_end_sec = 24.0
+calib_starts_sec = [0, 2, 4, 6, 8, 10, 12, 14, 16]
+eval_start_sec = 24.0
+eval_end_sec = 60.0
+eval_starts_sec = [24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52]
+eval_nonoverlap_starts_sec = [24, 32, 40, 48]
+s002_starts_sec = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52]
+s002_nonoverlap_starts_sec = [0, 8, 16, 24, 32, 40, 48]
+unit_causal_split_sample = 2560
+eval_causal_split_sample = 5120
+
+[seeds]
+dev_start = 882612201
+dev_end = 882612232
+dev_count = 32
+eval_start = 882612301
+eval_end = 882612332
+eval_count = 32
+unit_dummy_seed = 2345678
+
+[channel_gate]
+min_eval_30_accuracy = 0.80
+min_eval_30_correct = 24
+eval_30_total = 30
+
+[gates.B1]
+max_conservation_error = 0
+max_negative_pool_events = 0
+max_cue_query_collisions = 0
+require_weights_sha256_match = true
+require_edf_sha256_match_on_eval = true
+require_license_taint_all_rows = "cc_by_nc_4_0"
+require_phenomenal_claim_all_rows = "not_certified"
+require_cache_bypass_3_windows_exact = true
+require_causal_prefix_invariance = true
+require_leaky_negative_control_detected = true
+
+[gates.B2]
+min_wins_of_32 = 28
+tie_counts_as_win = false
+min_median_alive_diff = 500
+immortal_ablation_min_drop_pct = 30.0
+ablation_scales = ["fast", "mid", "slow"]
+
+[gates.B3]
+min_wins_of_32 = 28
+tie_counts_as_win = false
+min_median_alive_diff = 500
+shuffle_shift_blocks = 1
+max_mean_label_match_after_shift = 0.70
+
+[gates.B4]
+intact_max_consecutive_probes = 0
+intact_max_alive_drop_vs_clean = 0
+posctrl_max_alive_every_seed = 400
+posctrl_min_drop_vs_intact_every_seed = 1500
+require_all_32_posctrl_collapse = true
+
+[gates.B5]
+unperturbed_max_diff = 0
+pre_harvest_balance_max_diff = 0
+min_n_non_tied = 1
+target_non_tied_flip_rate = 1.0
+other_scale_immediate_diff = 0
+
+[pre_registered_forecasts]
+# 凍結前に記録する事前見込み（外れた場合もそのまま正直に報告し書き換えない）
+expected_eval_30_acc_range = [0.80, 1.00]
+expected_B1 = "PASS"
+expected_B2 = "PASS_IF_ACC_GE_0.90_ELSE_RISK_OF_FAIL"
+expected_B3 = "PASS_IF_ACC_GE_0.90_ELSE_RISK_OF_FAIL"
+expected_B4 = "PASS"
+expected_B5 = "PASS"
+expected_synth_flip_p_diff = "NEAR_ZERO_NO_UBM_SPECIFIC_GAIN_CLAIMED"
+expected_cross_subj_s002_acc_range = [0.50, 0.90]

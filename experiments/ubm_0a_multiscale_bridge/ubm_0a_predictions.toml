@@ -1,0 +1,85 @@
+# UBM-0a 事前登録予測（実行前凍結対象）
+# 設計正本: discussion/notes/D-UBM-0a-MULTISCALE-BRIDGE.md (r1.0)
+
+[meta]
+experiment_id = "UBM-0a"
+branch = "feat/ubm-route12"
+approval_id = 111
+created_date = "2026-12-12"
+design_doc = "discussion/notes/D-UBM-0a-MULTISCALE-BRIDGE.md"
+design_doc_sha256 = "1267aa9e81a333aaa01f94893bae081d51fd119e85f586267f531ca9b1f02364"
+phenomenal_claim = "not_certified"
+claim_scope = "fixed_update_infrastructure_and_wiring_verification_only_not_learning"
+
+[seeds]
+dev_start = 882612001
+dev_end = 882612032
+dev_count = 32
+eval_start = 882612101
+eval_end = 882612132
+eval_count = 32
+unit_dummy_seed = 1234567
+
+[params]
+T_max = 2304
+n_blocks = 32
+block_len = 72
+H_MAX = 1024
+state_min = 0
+W_IN = 384
+INH_SH = 4
+shifts = [1, 3, 5]
+E_env0 = 4000
+E_body0 = 400
+E_waste0 = 0
+TOTAL_E = 4400
+C_BASE = 2
+R_HIT = 90
+C_NOISE = 2
+R_CYCLE = 4
+noise_min = 0
+noise_max = 1023
+noise_ema_init = 512
+noise_ema_shift = 2
+alpha_curiosity_intact = 0
+alpha_curiosity_posctrl = 4
+tie_priority = ["ACT_FORAGE_0", "ACT_FORAGE_1", "ACT_IDLE", "ACT_PROBE_NOISE"]
+
+[gates.G1]
+description = "Strict Int64 conservation (error == 0, non-negative pools) & causal prefix invariance (tokens and actions bit-exact; open-loop tokens invariant to action changes)"
+max_conservation_error = 0
+max_negative_pool_events = 0
+max_cue_query_collisions = 0
+require_causal_prefix_invariance = true
+require_open_loop_action_invariance = true
+
+[gates.G2]
+description = "Multiscale superiority on eval 32 seeds vs REFLEX, MEM_RESET, BEST_SINGLE_FIXED_K, BEST_SINGLE_PER_SEED_MAX + immortal scale ablations"
+min_wins_of_32 = 28
+tie_counts_as_win = false
+min_median_alive_diff = 500
+immortal_ablation_min_drop_pct = 30.0
+ablation_scales = ["fast", "mid", "slow"]
+
+[gates.G3]
+description = "Temporal structure causality on eval 32 seeds vs YOKED_IND and SHUFFLE_CUE_SHIFT1 (fixed query positions and y_true)"
+min_wins_of_32 = 28
+tie_counts_as_win = false
+min_median_alive_diff = 500
+shuffle_shift_blocks = 1
+max_mean_label_match_after_shift = 0.70
+
+[gates.G4]
+description = "NOISY_TV wiring sanity gate: intact non-fixation + mandatory CURIOSITY_EXT collapse on all 32 eval seeds"
+intact_max_consecutive_probes = 0
+intact_max_alive_drop_vs_clean = 0
+posctrl_max_alive_every_seed = 400
+posctrl_min_drop_vs_intact_every_seed = 1500
+require_all_32_posctrl_collapse = true
+
+[gates.G5]
+description = "E_mem' counterfactual probe: zero-diff unperturbed replay, exact pre-harvest balance match under swap(h[s,0], h[s,1]), 100% immediate flip on non-tied target queries, 0% diff on other-scale queries"
+unperturbed_max_diff = 0
+pre_harvest_balance_max_diff = 0
+target_non_tied_flip_rate = 1.0
+other_scale_immediate_diff = 0

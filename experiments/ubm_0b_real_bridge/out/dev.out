@@ -1,0 +1,41 @@
+FREEZE_GUARD_OK
+     py| calib acc=17/18 cache_bypass=True causal=True table_sha256=0c7390c2be3caac9e4ad1dc569fcca46d2430fb694f6a9395ef55ee747e578b5
+     frames=true truth=true provenance=true emissions=true license_rows=true replay_from_files=true
+sample_bridge (882612201) -> /Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_0b_artifacts/dev_20261212T191327/sample_bridge round-trip=true
+== B1 provenance, conservation, real-UBM causality
+  cache_bypass_3=true causal_pass_reaches_crossing=true collisions=true conservation_neg_pools=true e2e_causal=true edf_sha256=true leaky_negative_control=true license_rows=true load_strict=true raw_edf_prefix_exact=true token_causal_prefix=true weights_sha256=true
+  causal split=2560 leaky_max_abs_diff=0.6505913734436035 table_sha256=0c7390c2be3caac9e4ad1dc569fcca46d2430fb694f6a9395ef55ee747e578b5
+  PASS B1
+== CHANNEL (fixed projection accuracy)
+  acc_dev_calib_18 = 17/18 = 0.944  (同一区間の楽観的な値、配線確認用)
+  cue label match (y_hat vs y, per block-scale) mean=0.944
+  PASS CHANNEL
+== B2a multiscale superiority (wins/ties/losses/median Δ alive)
+  vs REFLEX: wins=22/32 ties=0 losses=10 median=597.0 pass=false
+  vs MEM_RESET: wins=25/32 ties=0 losses=7 median=775.5 pass=false
+  vs BEST_SINGLE_FIXED_K(k=1): wins=27/32 ties=0 losses=5 median=579.5 pass=false
+  vs BEST_SINGLE_PER_SEED_MAX: wins=27/32 ties=0 losses=5 median=579.5 pass=false
+  mean alive: MULTISCALE=1506.5 REFLEX=1084.1 MEM_RESET=817.4 SINGLE_K1=829.1 SINGLE_K2=264.8 SINGLE_K3=191.6 SINGLE_K4=127.3 SINGLE_K5=103.9 SINGLE_K6=90.8 YOKED_IND=183.9 SHUFFLE_CUE_SHIFT1=204.6 MULTISCALE_NOISY=1506.5 CURIOSITY_EXT=72.1 SYNTH_FLIP_p=1697.4
+  MULTISCALE per-scale acc mean (fast,mid,slow): [61.7, 60.7, 61.0]
+== B2b immortal scale ablations
+  immortal queries_seen == (32,32,32) all seeds: true
+  -fast: intact=94.1 ablated=47.9 drop=46.3pt pass=true
+  -mid: intact=93.7 ablated=49.9 drop=43.8pt pass=true
+  -slow: intact=95.4 ablated=48.8 drop=46.6pt pass=true
+  FAIL B2
+== B3 temporal structure causality
+  shuffle label match mean (fast,mid,slow)=[0.512, 0.482, 0.527]
+  vs YOKED_IND: wins=32/32 ties=0 losses=0 median=1320.0 pass=true
+  vs SHUFFLE_CUE_SHIFT1: wins=32/32 ties=0 losses=0 median=1319.0 pass=true
+  PASS B3
+== B4 NOISY_TV wiring sanity
+  intact max consecutive probes=0 max alive drop vs clean=0
+  CURIOSITY_EXT alive max=100 min drop vs intact=249
+  FAIL B4
+== B5 E_mem' probe
+  unperturbed_max_diff=0 pre_harvest_balance_max_diff=0 n_non_tied(min)=13 target_non_tied_flip_rate(min)=1.0 other_scale_immediate_diff(sum)=0
+  PASS B5
+== DIAG (ゲート外の記述診断)
+  SYNTH_FLIP_p (p=0.0556): mean alive=1697.4 MULTISCALE-SYNTH wins=14 ties=1 losses=17 median Δ=-116.5
+  artifacts (outside repo, CC BY-NC): /Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_0b_artifacts/dev_20261212T191327
+VERDICT: UBM_0B_FAIL [failed: B2, B4]

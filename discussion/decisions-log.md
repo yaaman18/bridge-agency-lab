@@ -1092,3 +1092,37 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - **`S96-0h-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 28 凍結は一切非変更、`969993` 拒否追加、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
 - 元に戻す方法: `experiments/s96_0h_p22_relu_wta/`・`experiments/freeze-s96-0h-*.txt`・`discussion/notes/D-S96-0h-RELU-WTA-MEM.md`・本項を戻す（`core/`・`rust/`・既存 `formal/*.lean`・`s92_common/`・`s95_0..s95_3b`・`s96_0..s96_0g` および全 28 既存凍結ファイルへ影響なし）。
 - ユーザー: 承認済み（2026-12-12、「じゃあ一気に進めて」）。Step 1（合成 `969992`）通過時はそのまま Step 2（dev 予備 `969005..969008` 1 回限り検証）まで完遂し報告する（不通過時は即停止・dev 予備未開封保護）。
+
+## #111 `feat/ubm-route12` フォーク・暫定ゴール `UBM-0a → 0b → 1 → 2` 固定および第 1 段階 `UBM-0a` 実装・凍結・検証承認（`D-UBM-0a-MULTISCALE-BRIDGE.md` r1.0）（2026-12-12、ユーザー「じゃあ案２でやって」→「進めちゃっていいよ」→「じゃあそれでやってみて」）
+- 種別: 新ブランチ `feat/ubm-route12`（`main` `d12f7db` からフォーク）における路線 1（多時間スケール代謝記憶コア＋メタ前提）＋路線 2（UBM 時間窓ブリッジ）の 4 段階暫定ゴール設定、および第 1 段階 `UBM-0a`（隔離フォルダ `experiments/ubm_0a_multiscale_bridge/`）の仕様確定・実装・凍結・dev/eval 検証の承認（`~/bridge-protocol/`・`core/`・`rust/`・`formal/`・既存 29 凍結 99/99・Phase 3 シード帯 `960001..960024` / `969001..969008` / `969992..969999` は一切非変更、`phenomenal_claim = :not_certified` 固定）。
+- 経緯: `main` に `S96-0c..0h` および `D-UBM-INTEGRATION-DIRECTIONS.md` をクリーンに区切りコミット（`d12f7db`）後、`feat/ubm-route12` をフォーク。3 者並列 D-round 3 往復（Round 1 `.claude-turns/20261212-153257-medium.json` / `.codex-turns/20261212-153255-medium.jsonl` → Round 2 `153629-medium.json` / `153629-medium.jsonl` → Round 3 `154529-medium.json` / `154529-medium.jsonl`）と Julia 静的整数検算（全単一 `k∈1..6` 対角表・全 96 クエリ衝突 0・2304 歩交互反転収支・`CURIOSITY_EXT` 陽性対照崩壊確認）を経て、`discussion/notes/D-UBM-0a-MULTISCALE-BRIDGE.md`（r1.0, sha `1267aa9e81a333aaa01f94893bae081d51fd119e85f586267f531ca9b1f02364`）を確定。専用シード帯 `882612001..882612032`（dev 32 本）および `882612101..882612132`（eval 32 本）は `rg` 0 ヒット確認済み。
+- 主張範囲の誠実明記: `UBM-0a` は固定更新則の縦切り基盤検証であり、G1〜G5 合格は「多時間スケール構造・厳密整数保存則（誤差 0）・開ループ JSONL 境界契約・時間構造依存性・外付け好奇心崩壊対照の配線確認」にとどめ、学習や自発的適応の証拠とは主張しない（学習・適応は `UBM-1` へ分離）。
+- 元に戻す方法: `git checkout main` で `feat/ubm-route12` の全変更から完全に切り離せる（`main` `d12f7db` へ一切影響なし）。
+- ユーザー: 承認済み（2026-12-12、「じゃあそれでやってみて」）。
+
+## #112 `UBM-1a`（r1）FAIL 閉鎖および最小構造改訂 `UBM-1a-r2` 実装・凍結・dev/eval 検証承認（`D-UBM-1a-r2-META-GATE-BRAKE.md` r2.0）（2026-12-12、ユーザー「案Aでやって」）
+- 種別: `UBM-1a`（r1、`dev = 882612401..882612432` で `VERDICT: UBM_1A_FAIL [M2a, M2b, M5]`・`eval` 未開封確認済み）の正式閉鎖（`experiments/ubm_1a_meta_gate/` および `experiments/freeze-ubm-1a.txt` は完全不変のまま保存）、および最小構造改訂版 `UBM-1a-r2`（新設 `experiments/ubm_1a_r2_meta_gate/`、3 社並列 D-round 2 往復合意済み、`M1〜M5` 閾値は一切緩和せず完全据え置き）のパラメータ改訂・実装・4 行凍結・`dev`/`eval` 検証承認。
+- 改訂パラメータ（r1 → r2、r1 は不変保存）:
+  - 収支黄金比スケール: `E_BODY0: 7200 → 12000`（`TOTAL_E: 607200 → 612000`）, `C_GATE: 2 → 4`, `C_FORAGE: 528 → 888`, `R_HIT: 980 → 1600`（`ALL_OPEN` `-224/blk × 152 = -34048 << -12000` 必死維持）。
+  - エポック長と公正時計: `epoch_learnable: 22..30 → 18..42`（`MIN_TOTAL_BLK: 176 → 152`, `MAX_TOTAL_BLK: 224 → 296`）, `CLOCK_PERIOD_Q: 26 → 30`（平均長 `30` に一致）。
+  - 間欠プローブ型代謝ブレーキ: `last_g ∈ 1..3` 追加、固定クールダウン `BRAKE_COOL = 12`（クエリ単位）、解除時は `sw_no_stable` をリセットせず `(last_g % 3) + 1` を 1 ゲートプローブ（3 連続正解でのみ `sw_no_stable = 0` 復帰）。
+  - シード帯: 新規未使用 `dev = 882612601..882612632`（`rg` 0 ヒット確認済み）、未開封継承 `eval = 882612501..882612532`（`r1/out/` に `eval` 出力 0 件確認済み、`r2` 専用 `out/dev_pass.stamp` 凍結連動ガード）。
+- 元に戻す方法: `experiments/ubm_1a_r2_meta_gate/`・`experiments/freeze-ubm-1a-r2.txt`・`discussion/notes/D-UBM-1a-r2-META-GATE-BRAKE.md`・本項を戻す（`UBM-1a` r1・全 32 既存凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-12、「案Aでやって」）。
+
+## #113 `UBM-1a-r2` FAIL 閉鎖および最終収支スケール調整 `UBM-1a-r3` 実装・凍結・dev/eval 検証承認（`D-UBM-1a-r3-META-GATE-BRAKE.md` r3.0・`r4` 禁止）（2026-12-12、ユーザー「案Aでどんどんいけ」）
+- 種別: `UBM-1a-r2`（`dev = 882612601..882612632` で `VERDICT: UBM_1A_R2_FAIL [M2a, M5]`・`M1/M2b/M3/M4` および `CLOCK(Q=30) 31/32` 突破、`eval` 未開封確認済み）の正式閉鎖（`experiments/ubm_1a_r2_meta_gate/` および `experiments/freeze-ubm-1a-r2.txt` は完全不変保存）、および収支スケール 5 定数のみを改訂した最終版 `UBM-1a-r3`（新設 `experiments/ubm_1a_r3_meta_gate/`、アルゴリズム・遷移・全 6 関門閾値は r2 から 100% 無変更）の実装・4 行凍結・`dev`/`eval` 検証承認。
+- 改訂定数（r2 → r3、r2 は不変保存）: `E_BODY0: 12000 → 23000`（`TOTAL_E: 612000 → 623000`）, `C_GATE: 4 → 7`, `C_FORAGE: 888 → 1600`, `R_HIT: 1600 → 2780`, `C_NOISE: 20 → 40`（比例スケール、`23000/48 = 479` 歩 vs r2 `480` 歩）。
+- シード帯＆確証規律: 新規未使用 `dev = 882612701..882612732`（`rg` 0 ヒット確認済み）、未開封継承 `eval = 882612501..882612532`。r2 `dev` 診断およびダミー `101..116` を参照して定数選定しているため、確証的根拠は未開封 `eval` のみとする。**`dev` 未達時は `eval` を開封せず停止し、`dev`/`eval` いずれの未達でも `r4` は一切作らない。**
+- 元に戻す方法: `experiments/ubm_1a_r3_meta_gate/`・`experiments/freeze-ubm-1a-r3.txt`・`discussion/notes/D-UBM-1a-r3-META-GATE-BRAKE.md`・本項を戻す（`r1`/`r2`・全 33 既存凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-12、「案Aでどんどんいけ」）。
+
+## #114 `UBM-1b`（実 `universal-brain-xtiny` 多次元埋め込み × 8 次元トークン契約 × ノイズ耐性代謝記憶＋確信度ブレーキ）実装・凍結・dev/eval 検証承認（`D-UBM-1b-REAL-MULTIDIM-BRIDGE.md` r1.0）（2026-12-12、ユーザー「案１でやってくれ。それが終わったらgit commitとgit push」）
+- 種別: 暫定ゴール第 3 段階後半 **`UBM-1b`**（新設 `experiments/ubm_1b_real_multidim/`、3 社並列 D-round 2 往復合意済み）の実装・厳密 6 行凍結（`experiments/freeze-ubm-1b.txt`）・`dev`/`eval` 検証、および完了後の `feat/ubm-route12` への `git commit`・`git push` 承認。
+- 主な仕様:
+  - 実 `facebook/universal-brain-xtiny`（1.6M、`ubm_compat_shim.py` 無変更継承）× PhysioNet EEGBCI 64ch 160 Hz（`S001R01/R02`, `S002R01/R02`）。CC BY-NC 派生物はリポジトリ外 `/Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_1b_artifacts/` へ隔離し全 JSONL 行に `license_taint = "cc_by_nc_4_0"` を付与（`git commit` 対象外）。
+  - `S001 calib`（`[0, 24 s)` 18 窓）のみで 4 軸固定射影（符号付きマージン `feat_4`＋残差直交 SVD 3 軸 `feat_5..7`）を算出し凍結。`S001 eval`（`[24, 60 s)` 30 窓＋非重複 8 窓）はフィルタ履歴を含め 0 サンプル共有、未見被験者 `S002`（54 窓＋非重複 14 窓）は `CROSS_SUBJ_DIAG` として全報告。
+  - 厳密 `Int64` 保存則（`E_ENV0=40000, E_BODY0=1000, TOTAL_E=41000, R_CYCLE=10, C_BASE=3, C_FORAGE=100, R_HIT=260, C_NOISE=6`）、事前固定 `IDLE_THRESH=(36,28,56)`・`OOD_THRESH=3000`、`BEST_SINGLE` にも同一確信度ブレーキを付与した公正 B2a、2×2＋`F4_ONLY` 要因分解アブレーション。
+  - シード帯: `dev = 882612801..882612832`（`rg` 0 ヒット確認済み）、`eval = 882612901..882612932`（`rg` 0 ヒット確認済み、`out/dev_pass.stamp` 凍結連動ガード）。
+- 元に戻す方法: `experiments/ubm_1b_real_multidim/`・`experiments/freeze-ubm-1b.txt`・`discussion/notes/D-UBM-1b-REAL-MULTIDIM-BRIDGE.md`・本項を戻す（既存 34 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-12、「案１でやってくれ。それが終わったらgit commitとgit push」）。

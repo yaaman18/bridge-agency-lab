@@ -460,3 +460,8 @@
   - **`S96-0h-3`**: 厳密 6 行 `freeze-s96-0h-gs-precheck.txt` 凍結（全 29 凍結 99/99 `OK`）→ 新規合成種子 `969992`（8 個目）で `--mode gs` 1 回限り実行（関門 6 条件 AND・緩和ゼロ＋`gs_ok`）。
   - **`S96-0h-4`**: Step 1 `GS_PRECHECK_PASS` 時のみ厳密 6 行 `freeze-s96-0h-dev.txt` 凍結（全 30 凍結 105/105 `OK`）→ dev 予備 `969005..969008` 1 回限り実行（不通過時は即停止）。
   - **`S96-0h-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 28 凍結は一切非変更、`969993` 拒否追加、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-12「じゃあ案２でやって」→「進めちゃっていいよ」→「じゃあそれでやってみて」（`feat/ubm-route12` ブランチフォーク・暫定ゴール `UBM-0a → 0b → 1 → 2` 固定・`UBM-0a` 着手承認）
+- `S96-0h` Step 1（合成 `969992` `GS_PRECHECK_FAIL`；`CONT_LIN30_S4_RELU` 暗期駆動は `MEM_YOKED_SELF=82` で実証、失敗原因は固定静止 `P_cue` 幾何欠陥と確定）を受け、`main`（`d12f7db`、29 凍結 99/99 OK、Phase 3 シード帯 `969005..969008` / `960001..960016` 完全温存）から新ブランチ `feat/ubm-route12` をフォークし、路線 1（多時間スケール代謝記憶コア＋メタ前提）＋路線 2（UBM 時間窓ブリッジ）へ移行することを承認（`decisions-log.md` `#111`）：
+  - **暫定ゴール（4 段階固定）**：`UBM-0a`（固定更新則 3 スケール代謝記憶＋厳密整数保存則＋JSONL 境界契約）→ `UBM-0b`（`uv` 隔離 venv の実 `universal-brain-xtiny 1.6M` 接続・公開 EEG 埋め込み）→ `UBM-1`（§5 ③ 2 階メタ可塑性＝有償ゲート／時定数切替）→ `UBM-2`（初号機デモ：本群 vs `MEM_RESET` vs `YOKED` 同時観測）。
+  - **`UBM-0a` 実装・凍結・実行承認**：3 者並列 D-round 3 往復合意済みの `discussion/notes/D-UBM-0a-MULTISCALE-BRIDGE.md`（r1.0, sha `1267aa9e...`）に基づき、専用シード帯（dev `882612001..882612032`, eval `882612101..882612132`）と 5 ハードゲート G1〜G5 で I 段実装 → `codex-lab` 独立レビュー → `freeze-ubm-0a.txt` 凍結 → dev/eval 実行を実施する。`~/bridge-protocol`・`core/`・`rust/`・`formal/`・既存 29 凍結・Phase 3 シード帯は一切非変更、`phenomenal_claim = :not_certified` 固定。

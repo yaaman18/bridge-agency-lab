@@ -1,0 +1,32 @@
+FREEZE_GUARD_OK
+== G1 strict conservation & causal prefix
+  collisions=0 causal_all=true
+  PASS G1
+== G2a multiscale superiority (wins/ties/median Δ alive)
+  vs REFLEX: wins=30/32 ties=2 median=1445.0 pass=true
+  vs MEM_RESET: wins=32/32 ties=0 median=1699.0 pass=true
+  vs BEST_SINGLE_FIXED_K(k=1): wins=32/32 ties=0 median=1460.5 pass=true
+  vs BEST_SINGLE_PER_SEED_MAX: wins=32/32 ties=0 median=1460.5 pass=true
+  mean alive: MULTISCALE=2304.0 REFLEX=994.8 MEM_RESET=687.6 SINGLE_K1=892.2 SINGLE_K2=275.4 SINGLE_K3=199.0 SINGLE_K4=118.0 SINGLE_K5=101.0 SINGLE_K6=89.5 YOKED_IND=222.8 SHUFFLE_CUE_SHIFT1=209.7 MULTISCALE_NOISY=2304.0 CURIOSITY_EXT=72.1
+  final E_body median: MULTISCALE=406.0 REFLEX=0.0 MEM_RESET=0.0 SINGLE_K1=0.0 SINGLE_K2=0.0 SINGLE_K3=0.0 SINGLE_K4=0.0 SINGLE_K5=0.0 SINGLE_K6=0.0 YOKED_IND=0.0 SHUFFLE_CUE_SHIFT1=0.0 MULTISCALE_NOISY=406.0 CURIOSITY_EXT=0.0
+  MULTISCALE per-scale acc mean (fast,mid,slow): [100.0, 100.0, 100.0]
+  PASS G2a
+== G2b immortal scale ablations
+  immortal queries_seen == (32,32,32) all seeds: true
+  -fast: intact=100.0 ablated=47.8 drop=52.2pt pass=true
+  -mid: intact=100.0 ablated=50.4 drop=49.6pt pass=true
+  -slow: intact=100.0 ablated=45.5 drop=54.5pt pass=true
+  PASS G2b
+== G3 temporal structure causality
+  shuffle label match mean (fast,mid,slow)=[0.471, 0.477, 0.498]
+  vs YOKED_IND: wins=32/32 ties=0 median=2076.0 pass=true
+  vs SHUFFLE_CUE_SHIFT1: wins=32/32 ties=0 median=2103.0 pass=true
+  PASS G3
+== G4 NOISY_TV wiring sanity
+  intact max consecutive probes=0 max alive drop vs clean=0
+  CURIOSITY_EXT alive max=100 min drop vs intact=2204
+  PASS G4
+== G5 E_mem' probe
+  unperturbed_max_diff=0 pre_harvest_balance_max_diff=0 target_non_tied_flip_rate(min)=1.0 other_scale_immediate_diff(sum)=0
+  PASS G5
+VERDICT: UBM_0A_PASS

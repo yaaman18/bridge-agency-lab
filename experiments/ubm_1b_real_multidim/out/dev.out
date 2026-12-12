@@ -1,0 +1,38 @@
+FREEZE_GUARD_OK (freeze_sha256=16c5e1bbc9aa82ba08cdceeeafb2e6bfbd12435400bfe4deed49e61cf7d45192)
+     py| calib acc=17/18 cache_bypass=True causal=True table_sha256=d99d4dab7dc16cd01b6a7ee69b2bec2c8f03c6c98d3719ddd798affb4d3fc655
+== Channel accuracy (dev): 17/18 = 0.9444
+  sample_bridge (882612801) -> /Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_1b_artifacts/dev_20261212T212629/sample_bridge round-trip=true
+== B1 provenance, conservation, cache bypass, raw-EDF E2E causality
+  weights=true edf=true cache_bypass=true e2e_causal=true leaky_detected=true runs_ok=true collisions=0 out_outside_repo=true
+  PASS B1
+== B2 multiscale superiority (fair BEST_SINGLE_BRAKE) & immortal ablation
+  vs REFLEX: wins=32/32 ties=0 losses=0 median=1847.0 pass=true
+  vs MEM_RESET: wins=32/32 ties=0 losses=0 median=1848.0 pass=true
+  vs BEST_SINGLE_FIXED_K(BS_FAST): wins=32/32 ties=0 losses=0 median=1560.0 pass=true
+  vs BEST_SINGLE_PER_SEED_MAX: wins=32/32 ties=0 losses=0 median=1560.0 pass=true
+  immortal -fast: median drop=96.88pt (abstained=1024) pass=true
+  immortal -mid: median drop=93.75pt (abstained=1024) pass=true
+  immortal -slow: median drop=93.75pt (abstained=1024) pass=true
+  mean alive: MULTIDIM_FULL=2304.0 REFLEX=616.3 MEM_RESET=577.4 BS_MAX=712.3
+  measured mem_cost/blk=128.25 (theoretical p*=0.7859)
+  PASS B2
+== B3 temporal structure causality (YOKED_IND & SHUFFLE_CUE_SHIFT1)
+  vs YOKED_IND: wins=32/32 ties=0 median=2053.5 pass=true
+  vs SHUFFLE_CUE_SHIFT1: wins=32/32 ties=0 median=2063.0 match_after_shift=0.493 pass=true
+  PASS B3
+== B4 NOISY_TV sanity & CURIOSITY_EXT positive control
+  max_consec_probes=0 clean_eq_all=true max_abs_diff=0 CURIOSITY_EXT max=121 min_drop=2183
+  PASS B4
+== B5 E_mem' counterfactual probe (FORAGE flip=1.0, IDLE flip=0)
+  unperturbed(max)=0 pre_harvest_bal(max)=0 n_forage_elig(min)=87 forage_flip(min)=1.0 idle_flip(max)=0 other_diff(max)=0
+  PASS B5
+== [記述] 要因分解 2×2 ({1bit, multi} × {brake ON, OFF}) ＋ F4_ONLY ＋ SYNTH_FLIP_p
+  MULTIDIM_FULL: mean_alive=2304.0 med_E=4476.5 hits=2896/2911 (prec=99.48%) idles=161
+  MULTIDIM_F4_ONLY: mean_alive=2304.0 med_E=4476.5 hits=2896/2911 (prec=99.48%) idles=161
+  MULTIDIM_NO_BRAKE: mean_alive=2304.0 med_E=4017.5 hits=2896/3072 (prec=94.27%) idles=0
+  ONEBIT_BRAKE: mean_alive=2304.0 med_E=4117.0 hits=2896/3072 (prec=94.27%) idles=0
+  ONEBIT_NO_BRAKE: mean_alive=2304.0 med_E=4117.0 hits=2896/3072 (prec=94.27%) idles=0
+  OOD_triggers(MULTIDIM_FULL)=0  E_final_diff(FULL - ONEBIT_NO_BRAKE) median=391.5  E_final_diff(FULL - F4_ONLY) median=0.0
+  SYNTH_FLIP_p (p=0.0556): mean_alive=2304.0 med_E=3991.0
+DEV_STAMP_WRITTEN: experiments/ubm_1b_real_multidim/out/dev_pass.stamp (passed=true)
+VERDICT: UBM_1B_PASS

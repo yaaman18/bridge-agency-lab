@@ -1,0 +1,34 @@
+FREEZE_GUARD_OK
+     frames=true truth=true provenance=true emissions=true replay_from_files=true
+sample_bridge (882612001) -> /Users/yamaguchimitsuyuki/bridge-agency-lab/experiments/ubm_0a_multiscale_bridge/out/sample_bridge round-trip=true
+== G1 strict conservation & causal prefix
+  collisions=0 causal_all=true
+  PASS G1
+== G2a multiscale superiority (wins/ties/median Δ alive)
+  vs REFLEX: wins=26/32 ties=6 median=1445.0 pass=false
+  vs MEM_RESET: wins=31/32 ties=1 median=1637.0 pass=true
+  vs BEST_SINGLE_FIXED_K(k=1): wins=31/32 ties=1 median=1173.5 pass=true
+  vs BEST_SINGLE_PER_SEED_MAX: wins=31/32 ties=1 median=1173.5 pass=true
+  mean alive: MULTISCALE=2304.0 REFLEX=1113.6 MEM_RESET=846.6 SINGLE_K1=1077.5 SINGLE_K2=287.1 SINGLE_K3=203.1 SINGLE_K4=118.0 SINGLE_K5=101.0 SINGLE_K6=89.4 YOKED_IND=187.0 SHUFFLE_CUE_SHIFT1=194.5 MULTISCALE_NOISY=2304.0 CURIOSITY_EXT=72.8
+  final E_body median: MULTISCALE=407.0 REFLEX=0.0 MEM_RESET=0.0 SINGLE_K1=0.0 SINGLE_K2=0.0 SINGLE_K3=0.0 SINGLE_K4=0.0 SINGLE_K5=0.0 SINGLE_K6=0.0 YOKED_IND=0.0 SHUFFLE_CUE_SHIFT1=0.0 MULTISCALE_NOISY=407.0 CURIOSITY_EXT=0.0
+  MULTISCALE per-scale acc mean (fast,mid,slow): [100.0, 100.0, 100.0]
+  FAIL G2a
+== G2b immortal scale ablations
+  immortal queries_seen == (32,32,32) all seeds: true
+  -fast: intact=100.0 ablated=50.6 drop=49.4pt pass=true
+  -mid: intact=100.0 ablated=51.3 drop=48.7pt pass=true
+  -slow: intact=100.0 ablated=48.6 drop=51.4pt pass=true
+  PASS G2b
+== G3 temporal structure causality
+  shuffle label match mean (fast,mid,slow)=[0.52, 0.49, 0.475]
+  vs YOKED_IND: wins=32/32 ties=0 median=2129.0 pass=true
+  vs SHUFFLE_CUE_SHIFT1: wins=32/32 ties=0 median=2129.0 pass=true
+  PASS G3
+== G4 NOISY_TV wiring sanity
+  intact max consecutive probes=0 max alive drop vs clean=0
+  CURIOSITY_EXT alive max=87 min drop vs intact=2217
+  PASS G4
+== G5 E_mem' probe
+  unperturbed_max_diff=0 pre_harvest_balance_max_diff=0 target_non_tied_flip_rate(min)=1.0 other_scale_immediate_diff(sum)=0
+  PASS G5
+VERDICT: UBM_0A_FAIL [failed: G2a]

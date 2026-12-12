@@ -1,0 +1,50 @@
+FREEZE_GUARD_OK (freeze_sha256=16c5e1bbc9aa82ba08cdceeeafb2e6bfbd12435400bfe4deed49e61cf7d45192)
+DEV_PASS_GUARD_OK (freeze_sha256=16c5e1bbc9aa82ba08cdceeeafb2e6bfbd12435400bfe4deed49e61cf7d45192)
+     py| FREEZE_AND_DEV_PASS_GUARD_OK (freeze_sha256=16c5e1bbc9aa82ba08cdceeeafb2e6bfbd12435400bfe4deed49e61cf7d45192)
+     py| eval acc30=[23, 30] non8=[6, 8] s002=[36, 54] cache_bypass=True causal=True
+== Channel accuracy (eval): 23/30 = 0.7667
+   eval non-overlapping 8 windows: 6/8 = 0.75
+  sample_bridge (882612901) -> /Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_1b_artifacts/eval_20261212T212734/sample_bridge round-trip=true
+== B1 provenance, conservation, cache bypass, raw-EDF E2E causality
+  weights=true edf=true cache_bypass=true e2e_causal=true leaky_detected=true runs_ok=true collisions=0 out_outside_repo=true
+  PASS B1
+== B2 multiscale superiority (fair BEST_SINGLE_BRAKE) & immortal ablation
+  vs REFLEX: wins=23/32 ties=0 losses=9 median=403.5 pass=false
+  vs MEM_RESET: wins=24/32 ties=0 losses=8 median=419.0 pass=false
+  vs BEST_SINGLE_FIXED_K(BS_FAST): wins=28/32 ties=0 losses=4 median=343.0 pass=false
+  vs BEST_SINGLE_PER_SEED_MAX: wins=28/32 ties=0 losses=4 median=338.5 pass=false
+  immortal -fast: median drop=59.38pt (abstained=1024) pass=true
+  immortal -mid: median drop=60.94pt (abstained=1024) pass=true
+  immortal -slow: median drop=62.5pt (abstained=1024) pass=true
+  mean alive: MULTIDIM_FULL=868.7 REFLEX=459.7 MEM_RESET=435.4 BS_MAX=455.0
+  measured mem_cost/blk=110.68 (theoretical p*=0.7634)
+  FAIL B2
+== B3 temporal structure causality (YOKED_IND & SHUFFLE_CUE_SHIFT1)
+  vs YOKED_IND: wins=32/32 ties=0 median=458.0 pass=false
+  vs SHUFFLE_CUE_SHIFT1: wins=31/32 ties=0 median=501.0 match_after_shift=0.506 pass=true
+  FAIL B3
+== B4 NOISY_TV sanity & CURIOSITY_EXT positive control
+  max_consec_probes=0 clean_eq_all=true max_abs_diff=0 CURIOSITY_EXT max=113 min_drop=73
+  FAIL B4
+== B5 E_mem' counterfactual probe (FORAGE flip=1.0, IDLE flip=0)
+  unperturbed(max)=0 pre_harvest_bal(max)=0 n_forage_elig(min)=5 forage_flip(min)=1.0 idle_flip(max)=0 other_diff(max)=0
+  PASS B5
+== [記述] 要因分解 2×2 ({1bit, multi} × {brake ON, OFF}) ＋ F4_ONLY ＋ SYNTH_FLIP_p
+  MULTIDIM_FULL: mean_alive=868.7 med_E=0.0 hits=695/872 (prec=79.7%) idles=279
+  MULTIDIM_F4_ONLY: mean_alive=868.7 med_E=0.0 hits=695/872 (prec=79.7%) idles=279
+  MULTIDIM_NO_BRAKE: mean_alive=1388.6 med_E=0.0 hits=1401/1843 (prec=76.02%) idles=0
+  ONEBIT_BRAKE: mean_alive=1165.6 med_E=0.0 hits=1172/1550 (prec=75.61%) idles=0
+  ONEBIT_NO_BRAKE: mean_alive=1165.6 med_E=0.0 hits=1172/1550 (prec=75.61%) idles=0
+  OOD_triggers(MULTIDIM_FULL)=0  E_final_diff(FULL - ONEBIT_NO_BRAKE) median=0.0  E_final_diff(FULL - F4_ONLY) median=0.0
+  SYNTH_FLIP_p (p=0.2333): mean_alive=880.8 med_E=0.0
+== [記述] CROSS_SUBJ_DIAG (未見被験者 S002 全 54 窓＋非重複 14 窓；EO/EC 録音順交絡あり)
+  S002 acc54=36/54 (0.6667) by_cond=Dict{String, Any}("eo_total" => 27, "ec_correct" => 23, "ec_total" => 27, "eo_correct" => 13)
+  S002 nonoverlap14=9/14 (0.6429) by_cond=Dict{String, Any}("eo_total" => 7, "ec_correct" => 6, "ec_total" => 7, "eo_correct" => 3)
+  S002 MULTIDIM_FULL: mean_alive=372.6 med_E=0.0 hits=170/255 (prec=66.67%) idles=230
+  S002 MULTIDIM_F4_ONLY: mean_alive=372.6 med_E=0.0 hits=170/255 (prec=66.67%) idles=230
+  S002 ONEBIT_BRAKE: mean_alive=552.2 med_E=0.0 hits=476/727 (prec=65.47%) idles=0
+  S002 ONEBIT_NO_BRAKE: mean_alive=552.2 med_E=0.0 hits=476/727 (prec=65.47%) idles=0
+  S002 REFLEX: mean_alive=459.7 med_E=0.0 hits=284/609 (prec=46.63%) idles=0
+  S002 YOKED_IND: mean_alive=297.3 med_E=0.0 hits=113/211 (prec=53.55%) idles=173
+  S002 OOD_triggers=0
+VERDICT: UBM_1B_CHANNEL_FAIL [acc=23/30 < 0.80]

@@ -1,0 +1,50 @@
+FREEZE_GUARD_OK (freeze_sha256=12a4686984321635ee7e263fbf3c0a8acfd89002aaf0dbc63307a4f557f92318)
+     frames=true truth=true provenance=true emissions=true replay_from_files=true
+sample_bridge (882612401) -> /Users/yamaguchimitsuyuki/bridge-agency-lab/experiments/ubm_1a_meta_gate/out/sample_bridge round-trip=true
+== M1 strict conservation, causal prefix, 3x3, ALL_OPEN doom, identity replay
+     seed=3456789 p_noise=0.0  flips/30blk(r=1..3)=[0, 0, 0]  rows=g cols=r  (alive/E_body)
+       g=1 | 2160/13687  1800/0  1800/0
+       g=2 | 648/0  2160/12386  1656/0
+       g=3 | 648/0  648/0  2160/11705
+     seed=3456789 p_noise=0.06  flips/30blk(r=1..3)=[0, 0, 0]  rows=g cols=r  (alive/E_body)
+       g=1 | 2160/13687  1800/0  1800/0
+       g=2 | 648/0  2160/12386  1656/0
+       g=3 | 648/0  648/0  2160/11705
+     seed=3456795 p_noise=0.06  flips/30blk(r=1..3)=[2, 2, 2]  rows=g cols=r  (alive/E_body)
+     require_flips: all_flips>=1=true  cue_diff_vs_p0=Bool[1, 1, 1]
+       g=1 | 2160/11727  1800/0  1800/0
+       g=2 | 648/0  2160/10426  1656/0
+       g=3 | 648/0  648/0  2160/9725
+     per_blk_deficit=52  deficit*min_total_blk=9152  E_BODY0=7200  idle_blk_deficit=504
+  runs_ok=true collisions=0 causal_all=true identity_replay_all=true 3x3(p0)=true 3x3(p0.06)=true 3x3(p0.06_flips)=true all_open_doom=true
+  PASS M1
+== M2a superiority (wins/ties/median Δ alive)
+  vs REFLEX: wins=26/32 ties=1 median=4108.0 pass=false
+  vs MEM_RESET: wins=32/32 ties=0 median=6120.0 pass=true
+  vs BEST_FIXED_PER_SEED_MAX: wins=28/32 ties=1 median=3790.5 pass=true
+  vs CLOCK_SWITCH: wins=24/32 ties=0 median=4644.0 pass=false
+  vs RANDOM_SWITCH: wins=29/32 ties=0 median=5791.5 pass=true
+  [別枠・自明] vs ALL_OPEN: wins=32/32 median=7210.5 all_win=true ALL_OPEN alive max=2280
+  mean alive: META=7667.9 REFLEX=4327.3 MEM_RESET=1833.8 FIXED_1=3225.3 FIXED_2=2195.2 FIXED_3=1248.2 CLOCK_SWITCH=3865.4 RANDOM_SWITCH=2248.4 ALL_OPEN=872.7 NO_BRAKE=7184.8 YOKED_IND=2227.0 CLEAN_NOISY_OFF=7667.9 CURIOSITY_EXT=294.6
+  final E_body median: META=0.0 REFLEX=0.0 MEM_RESET=0.0 FIXED_1=0.0 FIXED_2=0.0 FIXED_3=0.0 CLOCK_SWITCH=0.0 RANDOM_SWITCH=0.0 ALL_OPEN=0.0 NO_BRAKE=0.0 YOKED_IND=0.0 CLEAN_NOISY_OFF=0.0 CURIOSITY_EXT=0.0
+  FAIL M2a
+== M2b metabolic brake vs NO_BRAKE
+  vs NO_BRAKE: wins=22/32 ties=7 median=693.0 pass=false  -> 代謝ブレーキの寄与は棄却
+  FAIL M2b
+== M3 time-shift control & YOKED_IND
+  no_candidate=0 paid_mismatch=0 (sentinel ΔE_eff=-1)
+  vs SHIFTED ledger ΔE_eff: wins=32/32 median=51678.0 pass=true
+  vs SHIFTED alive: wins=30/32 median=5889.0 pass=true
+  vs YOKED_IND: wins=32/32 ties=0 median=5713.0 pass=true
+  PASS M3
+== M4 NOISY_TV wiring sanity & positive control
+  intact max consecutive probes=0 clean_eq_all=true max_abs_diff_vs_clean=0 max_alive_drop_vs_clean=0
+  CURIOSITY_EXT alive max=299 min drop vs intact=2656
+  PASS M4
+  [記述] mean tracking delay (blocks, seed mean)=5.75 reached=65 censored=95
+  [記述] stationary false-switch rate=0.0075 (9/1203; forecast 0.0104)
+== M5 E_meta' probe
+  unperturbed_max_diff(max)=0 pre_harvest_balance_max_diff(max)=0 n_eligible(min)=5 gate_branch_rate(min)=1.0 followup_action_diff_rate(min)=0.4 first_order_swap_pre_harvest_gate_diff(max)=0
+  FAIL M5
+DEV_STAMP_WRITTEN: experiments/ubm_1a_meta_gate/out/dev_pass.stamp (passed=false)
+VERDICT: UBM_1A_FAIL [failed: M2a, M2b, M5]
