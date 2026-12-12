@@ -1,0 +1,154 @@
+# S96-0g Step 1: Pre-Registered Synthetic Seed 969993 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0g-CUE-FADE-HOLD.md (r1.1, sha 22e0bb1a...).
+# Frozen BEFORE running synthetic seed 969993 via experiments/freeze-s96-0g-gs-precheck.txt (exact 6 lines).
+# Inherits core/matter.jl, formal/ (5 Lean theorems), CONT_LIN30_S4 (90 params, n_cost = 8, action rows 1..5, per-step antisymmetry),
+# and full-delay first-hungry-step E_mem' unchanged (25 unchanged inherited files incl. s96_0f_core.jl + 2 new fade contracts;
+# 27 existing freezes 87/87 OK; S96-0f is permanently closed and not resumed).
+# Environment redesign P22-DELAYED-CUE-FADE:
+#   - T_START = 40 (40 FEED), N_TRIALS = 8, T_TRIAL = 120 (T_GEN = 1000)
+#   - T_CUE = 8 (light_sum = 104), T_DARK = 112 (dark_sum = 896) = [T_DARK_FEED = 96, T_DARK_OFF = 16 (empty patch_sites, zero supply)]
+#   - D_CUE = 5, D_DARK = 5, D_TOTAL = 10; independent 11 tags "S96-0g:*"; NOMASK uses unchanged standard P2-2 SC.Env.
+# Independent new reference constant REF_MEM_S4_CUE3 (w_vis = +224/-224/0, w_self = +251; REF_MEM_S4_CUE & REF_MEM_S4_CUE2 untouched).
+# 1-step noise refusal (224 < 256) holds from h = 0 only; from aligned residual +91, 1 step yields 313 >= 256.
+# Dark endpoint bounds |h_d(@96)| <= 134 << 256 and |h_d(@112)| <= 91 are guaranteed on complete masked dark trajectories by contract
+# (vis_obs == (0,0,0,0) on all 112 dark steps); NOMASK is outside this guarantee.
+# E_mem' retains the full 112-step dark window and co-reports descriptive label first_hungry_phase in {:feed, :off} (not gated).
+# Trial 1 (k=1 <=> no prior OFF; its own trailing OFF acts on trial 2 start) and trials 2..8 are disclosed separately (descriptive only).
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 and eval seeds 960001..960016 MUST NOT be opened (STOP_REDESIGN immediately).
+# Falsification scope: strictly limited to REF_MEM_S4_CUE3 on P22-DELAYED-CUE-FADE synthetic seed 969993.
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Seed 969993 Mechanical Uniqueness Verification (P4 Record) ===
+# - Working tree check: `rg -lw '969993' .` -> 0 matches.
+# - Git full-history word-boundary check: `git log --all -G '(^|[^0-9])969993([^0-9]|$)' --oneline` -> 0 matches (0 consumption records).
+# - Git substring check (`git log --all -S969993`): 3 legacy commit hits (726ed42, 8a50327, 7c2f6bc) are timestamp 1794969993 and float decimals only (0 seed uses).
+# - Phase 3 synthetic seed ledger (7th): S96-0: 969999 -> 0b: 969998 -> 0c: 969997 -> 0d: 969996 -> 0e: 969995 -> 0f: 969994 -> 0g: 969993.
+
+[meta]
+experiment = "S96-0g-gs-precheck"
+design_doc = "discussion/notes/D-S96-0g-CUE-FADE-HOLD.md (r1.1)"
+design_doc_sha256 = "22e0bb1ad667e02c5210be47ea396256d870138420ef0a78de1979b633b4963f"
+approval_id = "decisions-log #109 (S96-0g-1..S96-0g-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4-DelayedCueFade"
+organ_type = "spatial_p22_cont_lin30_s4"
+ref_policy = "REF_MEM_S4_CUE3"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969993
+synthetic_seed_chain_index = 7
+synthetic_seed_chain = [969999, 969998, 969997, 969996, 969995, 969994, 969993]
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998, 969997, 969996, 969995, 969994]
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[contracts]
+port_mapping_contract_p22_delayed_cue_fade_toml = "a8251953e61d1b2d214e888a85b86fd798a546032ac545f31be1582269e979f7"
+species_aue_2d_p22_mem_s4_delayed_cue_fade_toml = "4a77ccd67a61d3958eed52aaa915ab8b22473f63afd94d798a70b67dd6ceb9a4"
+s96_0f_core_jl = "105474322a49bd4b3be94f606e43f3142246510eed92252c6faa458e78134910"
+
+[exact_integer_table]
+buildup_0_step1 = 224
+buildup_0_step2 = 443
+buildup_0_step3 = 658
+buildup_0_step4 = 869
+buildup_0_sat_step = 5
+buildup_0_sat_val = 1024
+decay_1024_last_ge256_step = 66
+decay_1024_first_lt256_step = 67
+decay_1024_first_lt256_val = 254
+decay_1024_96 = 134
+decay_1024_112 = 91
+decay_1024_120 = 75
+cue4_neut4_h_end = 802
+cue4_neut4_hold = 54
+cue4_neut4_at96 = 99
+cue4_neut4_at112 = 67
+cue5_neut3_h_end = 964
+cue5_neut3_hold = 63
+cue5_neut3_at96 = 125
+cue5_neut3_at112 = 85
+cue6_neut2_h_end = 984
+cue6_neut2_hold = 64
+cue6_neut2_at96 = 128
+cue6_neut2_at112 = 87
+cue3_neut5_h_end = 594
+cue3_neut5_hold = 39
+cue3_neut5_at96 = 69
+cue3_neut5_at112 = 44
+delay2_3p_3n_h_end = 619
+delay2_3p_3n_hold = 41
+delay2_3p_3n_at96 = 73
+delay2_3p_3n_at112 = 46
+delay2_4p_2n_h_end = 835
+delay2_4p_2n_hold = 56
+delay2_4p_2n_at96 = 104
+delay2_4p_2n_at112 = 71
+rev_m91_4p_4n_h_end = 723
+rev_m91_4p_4n_hold = 49
+rev_m91_4p_4n_at96 = 88
+rev_m91_4p_4n_at112 = 56
+rev_m91_delay2_3p_3n_h_end = 541
+rev_m91_delay2_3p_3n_hold = 35
+rev_m91_delay2_3p_3n_at96 = 60
+rev_m91_delay2_3p_3n_at112 = 39
+rev_m91_delay2_4p_2n_h_end = 755
+rev_m91_delay2_4p_2n_hold = 51
+rev_m91_delay2_4p_2n_at96 = 93
+rev_m91_delay2_4p_2n_at112 = 61
+aligned_p91_1p_val = 313
+aligned_p91_1p_hold = 9
+h0_280_5th_move_h4 = 256
+h0_280_6th_input_h5 = 251
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 25
+new_contract_files = 2
+existing_freeze_files = 27
+existing_freeze_entries = 87
+step1_freeze_entries = 6
+require_d1_zero_nonempty = true
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_trials = 6
+require_emem_null_flip_zero = true
+min_dark_target_arrivals = 6
+require_dark_arrivals_gt_reset = true
+min_intact_emem_nflip = 1
+min_intact_emem_dsum = 1
+total_trials = 8
+light_end_steps = [47, 167, 287, 407, 527, 647, 767, 887]
+dark_feed_end_steps = [143, 263, 383, 503, 623, 743, 863, 983]
+dark_end_steps = [159, 279, 399, 519, 639, 759, 879, 999]
+
+[diagnostics_definition]
+dark_arrival_definition = "In trial k (1..8), dark window s in (40+120*(k-1)+8)..(40+120*(k-1)+119), dark_target_arrival is true iff on at least one dark step the agent main component overlaps patch_sites(P_target(k))."
+emem_eval_definition = "For each dark window k in 1..8 (s0 = 48+120*(k-1), s_end = min(steps-1, s0+111)), find the first 0-based step s_h in s0..s_end with r.intero[s_h+1] == 1; replay actual (vis_obs, intero) on s_k..s_h-1 from H0 and evaluate at s_h with actual r.intero[s_h+1] == 1; under :reset, reset h to H0 on every dark step including s_h; co-report descriptive first_hungry_phase in {:feed (0..95), :off (96..111)}."
+trial1_vs_2_8_definition = "Trial 1 (k=1) has no preceding OFF interval (its own trailing OFF s_1+104..s_1+119 precedes trial 2). Trials 1 and 2..8 are reported separately as descriptive comparison only (confounded by initial state)."
+dark_end_bound_qualification = "Contract-guaranteed |h_d(@96)| <= 134 and |h_d(@112)| <= 91 apply to complete masked dark trajectories (vis_obs == (0,0,0,0) on all 112 dark steps); NOMASK is outside this guarantee."
+report_trial1_and_2_8_separately = true
+report_sk_opp_vis_and_both_on = true
+report_dark_off_survival_and_early_redepart = true
+report_first_hungry_phase_feed_or_off = true
+report_emem_eligible_and_live_match = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_d1_zero = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+gs_precheck_emem_null_zero = "PASS"
+gs_precheck_dark_arrivals = "PASS"
+gs_precheck_intact_emem = "PASS"
+predicted_min_dir_match = 6
+predicted_min_dark_target_arrivals = 6
+predicted_max_reset_dark_arrivals = 1
+predicted_max_redeparture_count = 0
+predicted_max_dark_end_h_dk = 91
+predicted_max_first_hungry_rel = 35
+predicted_min_h_at_first_hungry = 280
+predicted_full_survival_steps = 1000
+predicted_min_off_phase_survivals = 6
+predicted_max_trial2_8_sk_opp_on = 2
+verdict = "GS_PRECHECK_PASS"

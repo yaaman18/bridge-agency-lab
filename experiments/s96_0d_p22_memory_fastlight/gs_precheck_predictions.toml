@@ -1,0 +1,128 @@
+# S96-0d Step 1: Pre-Registered Synthetic Seed 969996 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0d-MEMORY-REDESIGN.md (r2.1, sha 339c1706...).
+# Frozen BEFORE running synthetic seed 969996 via experiments/freeze-s96-0d-gs-precheck.txt (exact 6 lines).
+# Inherits s96_0c_core.jl (CONT_LIN30_S4 90 params & REF_MEM_S4_ORTH0 40 non-zero weights) unchanged (1 byte untouched).
+# New environment P22-OCCLUDE-FASTLIGHT: T_MOVE_LIGHT = 2, T_MOVE_DARK = 10, total moves = 179, independent "S96-0d:*" tags.
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 and eval seeds 960001..960016 MUST NOT be opened (STOP_REDESIGN immediately).
+# Falsification scope: strictly limited to REF_MEM_S4_ORTH0 on synthetic seed 969996 (seed differs from consumed 969998 / 969997).
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Seed 969996 Mechanical Uniqueness Verification (P4 Record) ===
+# - Working tree check 1: `rg -lw -g '!.git' -g '!.claude-turns' -g '!.codex-turns' -g '!target' -g '!node_modules' '969996' .`
+#   -> 2 candidate-mention files only (`discussion/HANDOFF-20261210.md:73`, `discussion/notes/D-S96-0d-MEMORY-REDESIGN.md`); 0 consumption records.
+# - Working tree check 2: `grep -rnlw --exclude-dir=.git --exclude-dir=.claude-turns --exclude-dir=.codex-turns --exclude-dir=target --exclude-dir=node_modules "969996" .`
+#   -> identical 2 files; 0 consumption records.
+# - Git full-history word-boundary check: `git log -G '(^|[^0-9])969996([^0-9]|$)' --oneline` -> 0 matches (0 consumption records).
+#
+# === Pre-Run Predictions & Verbatim Falsification Conditions (P3 Record) ===
+# (1) 18 unchanged inherited files (17 from S96-0c + s96_0c_core.jl), 2 new S96-0d contract TOMLs,
+#     all 24 existing freeze files (71/71 OK), new 6-line freeze, and `sh formal/check.sh` existing 5 theorems PASS.
+# (2) Exact integer table of REF_MEM_S4_ORTH0 (w_self = +255, Julia `div` toward zero, exact Int64 action sum u_d = -8192 + 32*h_d >= 0):
+#     - 160-step dark decay: 1024 -> 490 (>= 256; remains >= 256 through step 277, first < 256 at step 278 val = 255),
+#       768 -> 362 (>= 256), 512 -> 224 (< 256).
+#     - Reversal from -490 (+128/step): step 4 = +27 (sign flip), step 6 = +281 (>= 256), step 12 = +1024 (saturated).
+#     - Reversal from -1024 (+128/step): step 5 = -368, step 8 = +19, step 10 = +273 (>= 256), step 17 = +1024 (saturated).
+#     - Buildup from 0 (+128/step): step 2 = +255, step 3 = +382 (>= 256), step 9 = +1024 (saturated).
+# (3) GS-INPLACE & GS-PRECHECK gates on synthetic seed 969996 (ALL required):
+#     - `in-place` == `deepcopy` bit-for-bit across all conditions; per-step antisymmetry `h_W == -h_E && h_N == -h_S` holds 100%;
+#       2400-bit settlement zero violations; conservation error < 1e-9.
+#     - D1 pre-gate (new): `W90_ZERO_C8 >= 1 && W90_ZERO_C6 >= 1`.
+#     - Headroom gate: `REF_MEM_S4_ORTH0_C8 > 0` and `10 * S_mem >= 13 * S_b` for all 18 listed memoryless baselines.
+#     - Direction match gate: `n_dir_match >= 3` of 5 segments.
+#     - E_mem' null strict refusal: `MEM_RESET_C8` has `flip == 0` on both x and y axes (any `flip > 0` immediately aborts/rejects probe).
+# (4) Pre-registered diagnostic forecasts (disclosed outside gates; verbatim falsification conditions from D-S96-0d r2.1):
+#     - `predicted_min_dir_match = 3`
+#     - `predicted_net_par_pos_segments = 4`
+#     - `predicted_orth_dual_max = 2`
+#     - `predicted_min_h_dk_ge_768_segments = 3`
+#       (反証条件：明期末 h_{d_k} < 768 が 3 セグメント以上なら P2 の暗期余裕 +234 は成り立たない)
+#     - `predicted_nomask_fastlight_net_par_ge10_segments = 3`
+#       (反証条件：NOMASK_FASTLIGHT_REF_C6 の明期 5 セグメントで net_par >= +10 が 3 セグメント未満なら環境側の明期信号不足を示す)
+#     - Honest falsification risks: (a) W90_ZERO may starve under T_MOVE_LIGHT = 2 (D1 pre-gate FAIL); (b) dark pursuit overshoot
+#       or strong fixed-direction baseline may break +30%; (c) residual A or late hovering may still depress h_{d_k} -> STOP_REDESIGN.
+
+[meta]
+experiment = "S96-0d-gs-precheck"
+design_doc = "discussion/notes/D-S96-0d-MEMORY-REDESIGN.md (r2.1)"
+design_doc_sha256 = "339c170662548dc44ccd745fcff184319dce39709ca1cef0cb12e8dd815d3a42"
+approval_id = "decisions-log #106 (S96-0d-1..S96-0d-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4-FastLight"
+organ_type = "spatial_p22_cont_lin30_s4"
+ref_policy = "REF_MEM_S4_ORTH0"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969996
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998, 969997]
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[contracts]
+port_mapping_contract_p22_occ_fastlight_toml = "a3cf603cbb74e15ec03c657fe9111af158a6cdda5d8a60718897dc626715d1a1"
+species_aue_2d_p22_mem_s4_fastlight_toml = "e145889b5258259818b3b5f561ac4f43a81429795e5e03a678e25968ecffafde"
+s96_0c_core_jl = "75212add823c146e91741670217cb59be7d357b386cb4d53f61b333b134076bd"
+
+[exact_integer_table]
+decay_1024_160 = 490
+decay_1024_last_ge256_step = 277
+decay_1024_first_lt256_step = 278
+decay_1024_first_lt256_val = 255
+decay_768_160 = 362
+decay_512_160 = 224
+rev_m490_sign_flip_step = 4
+rev_m490_sign_flip_val = 27
+rev_m490_thresh_step = 6
+rev_m490_thresh_val = 281
+rev_m490_sat_step = 12
+rev_m1024_step5 = -368
+rev_m1024_sign_flip_step = 8
+rev_m1024_sign_flip_val = 19
+rev_m1024_thresh_step = 10
+rev_m1024_thresh_val = 273
+rev_m1024_sat_step = 17
+buildup_0_step2 = 255
+buildup_0_step3 = 382
+buildup_0_sat_step = 9
+buildup_0_sat_val = 1024
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 18
+new_contract_files = 2
+existing_freeze_files = 24
+existing_freeze_entries = 71
+step1_freeze_entries = 6
+require_d1_zero_nonempty = true
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_segments = 3
+require_emem_null_flip_zero = true
+total_segments = 5
+light_end_steps = [39, 239, 439, 639, 839]
+dark_end_steps = [199, 399, 599, 799, 999]
+
+[diagnostics_definition]
+dark_overshoot_definition = "In dark steps (light(s) == 0), along segment patch direction d_k (E:+x, W:-x, S:+y, N:-y), let rel in -11..+12 be the signed torus offset of agent main-component anchor (min site index) minus patch centre along axis d_k. dark_overshoot_count counts dark steps where rel transitions from <= 0 before agent move to > 0 after agent move; dark_ahead_steps counts dark steps with rel > 0 after move."
+report_dark_satiated_idle_steps = true
+report_dark_end_h_dk = true
+report_vis_net_par_perp = true
+report_orth_dual_ge_256 = true
+report_dark_cmd_breakdown = true
+report_failure_taxonomy_abcd = true
+report_one_sided_vis_metrics = true
+report_dark_move_ratio_and_cum_disp = true
+report_nomask_fastlight_net_par = true
+report_wzero_survival = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_d1_zero = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+gs_precheck_emem_null_zero = "PASS"
+predicted_min_dir_match = 3
+predicted_net_par_pos_segments = 4
+predicted_orth_dual_max = 2
+predicted_min_h_dk_ge_768_segments = 3
+predicted_nomask_fastlight_net_par_ge10_segments = 3
+verdict = "GS_PRECHECK_PASS"

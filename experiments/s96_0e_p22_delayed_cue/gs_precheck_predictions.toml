@@ -1,0 +1,133 @@
+# S96-0e Step 1: Pre-Registered Synthetic Seed 969995 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0e-DELAYED-CUE-MEMORY.md (r1.2, sha 9ca7372b...).
+# Frozen BEFORE running synthetic seed 969995 via experiments/freeze-s96-0e-gs-precheck.txt (exact 6 lines).
+# Inherits CONT_LIN30_S4 (90 params, n_cost = 8) & action rows 1..5 unchanged; state rows use REF_MEM_S4_CUE (w_vis=+192/-192/0, w_self=+250).
+# New environment P22-DELAYED-CUE: T_START=40 at (12,12) + 8 trials x 120 steps (T_CUE=16 at +4 d_k, T_DARK=104 at +11 d_k), independent "S96-0e:*" tags.
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 and eval seeds 960001..960016 MUST NOT be opened (STOP_REDESIGN immediately).
+# Falsification scope: strictly limited to REF_MEM_S4_CUE on synthetic seed 969995 (seed differs from consumed 969998/969997/969996).
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Seed 969995 Mechanical Uniqueness Verification (P4 Record) ===
+# - Working tree check: `rg -lw '969995' .` -> 1 non-consumption mention only (`experiments/s96_0d_p22_memory_fastlight/dev_check.jl` gs_refused negative test array); 0 consumption records.
+# - Git full-history word-boundary check: `git log --all -G '(^|[^0-9])969995([^0-9]|$)' --oneline` -> 0 matches (0 consumption records).
+#
+# === Pre-Run Predictions & Verbatim Falsification Conditions (P3 Record) ===
+# (1) 21 unchanged inherited files (18 from S96-0d + 2 S96-0d contracts + s96_0d_core.jl), 2 new S96-0e contract TOMLs,
+#     all 25 existing freeze files (77/77 OK), new 6-line freeze, and `sh formal/check.sh` existing 5 theorems PASS.
+# (2) Exact integer table of REF_MEM_S4_CUE (w_vis = +192/-192/0, w_self = +250, Julia `div` toward zero,
+#     dark action u_d = 256*(192*s_intero - 224) + 32*h_d >= 0 => s_intero==1 && h_d>=256; s_intero==0 => u_d <= -24576):
+#     - Buildup from 0 (+192/step): step 1 = 192 (<256), step 2 = 379 (>=256), step 3 = 562, step 4 = 740, step 5 = 914, step 6 = 1024.
+#     - 4 positive cue steps + 12 neutral steps (T_CUE=16): h_end = 552 -> remains >= 256 for 30 dark steps, dark_end(104) = 30.
+#     - 3 positive cue steps + 13 neutral steps (T_CUE=16): h_end = 407 -> remains >= 256 for 18 dark steps, dark_end(104) = 17.
+#     - Decay from 1024: last >= 256 at step 56, first < 256 at step 57 (val = 250), at step 104 = 69 (<< 256).
+#     - Reversal from -69 (+192/step): step 1 = +124, step 2 = +313 (>=256), sat = step 6.
+#     - Reversal from -1024 (+192/step): sign flip step 5 (+7), thresh step 7 (+385), sat = step 11.
+# (3) GS-INPLACE & GS-PRECHECK gates on synthetic seed 969995 (ALL 6 gates + try-completion guard gs_ok required):
+#     - (0) D1 pre-gate: W90_ZERO_C8 >= 1 && W90_ZERO_C6 >= 1 (if false -> STOP immediately, skip remaining 14 baselines & gates 1..5).
+#     - (1) Headroom gate: REF_MEM_S4_CUE_C8 > 0 and 10*S_mem >= 13*S_b for all 18 listed memoryless baselines.
+#     - (2) Direction match gate: n_dir_match >= 6 of 8 trials.
+#     - (3) E_mem' null strict refusal: MEM_RESET_C8 flip == 0 on both axes (else PROBE-NULL-REJECT).
+#     - (4) Dark target arrival gate: n_dark_target_arrivals >= 6 of 8 trials AND > n_dark_target_arrivals(MEM_RESET_C8).
+#     - (5) Intact E_mem' non-degeneracy gate: on REF_MEM_S4_CUE_C8, (pl.x[2]+pl.y[2]) >= 1 && (pl.x[3]+pl.y[3]) >= 1
+#           where probe tuple is (n, nflip, dsum, nequiv) across the 8 16-step cue windows.
+# (4) Pre-registered descriptive forecasts (disclosed outside gates):
+#     - predicted_min_dir_match = 6
+#     - predicted_min_dark_target_arrivals = 6
+#     - predicted_max_reset_dark_arrivals = 1
+#     - predicted_max_redeparture_count = 0
+#     - predicted_max_dark_end_h_dk = 100
+#     - Honest falsification risks: residual A at P_{k-1} could delay cue onset beyond T_CUE=16; dark overshoot or s_intero lag > 1
+#       could falsify automatic dark braking; first-trial cascade loss would depress both n_dir_match and arrivals -> STOP_REDESIGN.
+
+[meta]
+experiment = "S96-0e-gs-precheck"
+design_doc = "discussion/notes/D-S96-0e-DELAYED-CUE-MEMORY.md (r1.2)"
+design_doc_sha256 = "9ca7372b2daccd925fdfedf0b58008640ceb5566fb76081c4020e35c1439a765"
+approval_id = "decisions-log #107 (S96-0e-1..S96-0e-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4-DelayedCue"
+organ_type = "spatial_p22_cont_lin30_s4"
+ref_policy = "REF_MEM_S4_CUE"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969995
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998, 969997, 969996]
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[contracts]
+port_mapping_contract_p22_delayed_cue_toml = "99d3f711445126746eca68e00cf68b3b4ed2bb74238564dece92a162ead69f43"
+species_aue_2d_p22_mem_s4_delayed_cue_toml = "b0aebf6110698dac8ea9026ee03b0af709325d8b30efa7424fb8c479bc2c30d1"
+s96_0d_core_jl = "9545a5ff2edf09a5ced9ac17ac9f51cd888a2af681705a8cad1998dd94920fe8"
+
+[exact_integer_table]
+buildup_0_step1 = 192
+buildup_0_step2 = 379
+buildup_0_step3 = 562
+buildup_0_step4 = 740
+buildup_0_step5 = 914
+buildup_0_sat_step = 6
+buildup_0_sat_val = 1024
+cue4_neut12_h_end = 552
+cue4_neut12_dark_ge256_steps = 30
+cue4_neut12_dark_end_104 = 30
+cue3_neut13_h_end = 407
+cue3_neut13_dark_ge256_steps = 18
+cue3_neut13_dark_end_104 = 17
+decay_1024_last_ge256_step = 56
+decay_1024_first_lt256_step = 57
+decay_1024_first_lt256_val = 250
+decay_1024_104 = 69
+rev_m69_step1 = 124
+rev_m69_thresh_step = 2
+rev_m69_thresh_val = 313
+rev_m69_sat_step = 6
+rev_m1024_sign_flip_step = 5
+rev_m1024_sign_flip_val = 7
+rev_m1024_thresh_step = 7
+rev_m1024_thresh_val = 385
+rev_m1024_sat_step = 11
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 21
+new_contract_files = 2
+existing_freeze_files = 25
+existing_freeze_entries = 77
+step1_freeze_entries = 6
+require_d1_zero_nonempty = true
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_trials = 6
+require_emem_null_flip_zero = true
+min_dark_target_arrivals = 6
+require_dark_arrivals_gt_reset = true
+min_intact_emem_nflip = 1
+min_intact_emem_dsum = 1
+total_trials = 8
+light_end_steps = [55, 175, 295, 415, 535, 655, 775, 895]
+dark_end_steps = [159, 279, 399, 519, 639, 759, 879, 999]
+
+[diagnostics_definition]
+dark_arrival_definition = "In trial k (1..8), dark window s in (40+120*(k-1)+16)..(40+120*(k-1)+119), dark_target_arrival is true iff on at least one dark step the agent main component overlaps patch_sites(P_target(k))."
+report_on_prev_and_cond_dir_match = true
+report_cue_start_delay_and_early_both_on = true
+report_dark_arrival_intero_lag_overshoot_redepart = true
+report_per_trial_dark_harvest_spores = true
+report_dark_end_h_dk = true
+report_wzero_reset_yoked_survival = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_d1_zero = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+gs_precheck_emem_null_zero = "PASS"
+gs_precheck_dark_arrivals = "PASS"
+gs_precheck_intact_emem = "PASS"
+predicted_min_dir_match = 6
+predicted_min_dark_target_arrivals = 6
+predicted_max_reset_dark_arrivals = 1
+predicted_max_redeparture_count = 0
+predicted_max_dark_end_h_dk = 100
+verdict = "GS_PRECHECK_PASS"

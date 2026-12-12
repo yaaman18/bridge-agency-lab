@@ -1,0 +1,137 @@
+# S96-0h Step 1: Pre-Registered Synthetic Seed 969992 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0h-RELU-WTA-MEM.md (r1.1, sha 14bdda0a...).
+# Frozen BEFORE running synthetic seed 969992 via experiments/freeze-s96-0h-gs-precheck.txt (exact 6 lines).
+# Inherits P22-DELAYED-CUE environment unchanged (T_START=40, N_TRIALS=8, T_TRIAL=120, T_CUE=16, T_DARK=104, D_CUE=4, D_DARK=7, D_TOTAL=11,
+# light_sum=168, dark_sum=832, 16 jumps, no OFF, NOMASK unchanged standard P2-2 SC.Env), core/matter.jl, formal/ (5 Lean theorems),
+# and full-delay first-hungry-step E_mem' unchanged (26 unchanged inherited files incl. s96_0g_core.jl + 2 new ReLU contracts;
+# 28 existing freezes 93/93 OK; S96-0g is permanently closed and not resumed).
+# Organ structural revision CONT_LIN30_S4_RELU (90 params, fixed organ-type cost n_cost = 8):
+#   - Action rows o in 1..4: Int64 exact sum u_o (no division), ctl_o = (u_o >= 0 ? 1 : 0); row 5: ctl_5 = (u_5 > 0 ? 1 : 0).
+#   - State rows r = 5+d (d in 1..4): h'_d = Int16(clamp(div(u_r, 256), 0, 1024)) (nonnegative ReLU clamp, state_min = 0).
+#   - Isolated evaluator eval_lin90_s4_relu in s96_0h_core.jl (structurally identical to frozen S960bCore.eval_lin90_s4 when state_min = -1024).
+# Independent new reference REF_MEM_S4_RELU (64 nonzeros; existing REF_MEM_S4_* untouched):
+#   - Action rows 1..4: visual/intero/bias unchanged, state cols W[d, 6+m] = (m == d ? +32 : -32); row 5 zero.
+#     Dark hungry (vis=(0,0,0,0), s_intero=1) strict WTA: ctl_d = 1 <=> wta_margin(h,d) := h_d - sum_{m!=d} h_m >= 256 (at most 1 direction; diagonal 0 in dark hungry).
+#     Light visual priority 100% preserved (+32 min on s_d=1, -32 max on s_d=0); dark sated max -96 < 0.
+#   - State rows 6..9: w_vis = +224/-224/0, w_self = +253, lateral inhibition W[5+d, 6+m] = -16 for all m != d.
+# Attribution scope: combined {ReLU clamp state_min=0 + lateral-inhibition/WTA reference weights} on synthetic seed 969992.
+# Pre-declared hazard: dark-entry state can retain WTA margin >= 256 at redeparture (e.g. dec1024@104 = 271 >= 256; saturation can arise even from interrupted cue sequences like 4E,Z,E).
+# Every reached redepart step logs pre-update r.h_in[s+1] signed WTA margins for all 4 directions and h_carry.
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 and eval seeds 960001..960016 MUST NOT be opened (STOP_REDESIGN immediately).
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Seed 969992 Mechanical Uniqueness Verification (P4 Record) ===
+# - Git full-history word-boundary check: `git log --all -G '(^|[^0-9])969992([^0-9]|$)' --oneline` -> 0 matches.
+# - Working tree check (`rg -nw '969992' .`): 1 match in `experiments/s96_0g_p22_cue_fade/dev_check.jl:1211` (dummy rejection test literal in seed_guard_tests only; 0 consumption records).
+# - Phase 3 synthetic seed ledger (8th): S96-0: 969999 -> 0b: 969998 -> 0c: 969997 -> 0d: 969996 -> 0e: 969995 -> 0f: 969994 -> 0g: 969993 -> 0h: 969992.
+
+[meta]
+experiment = "S96-0h-gs-precheck"
+design_doc = "discussion/notes/D-S96-0h-RELU-WTA-MEM.md (r1.1)"
+design_doc_sha256 = "14bdda0af202bf9d85b615365eaf81d310297af6b12af5e893281ab5ff07583a"
+approval_id = "decisions-log #110 (S96-0h-1..S96-0h-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4Relu-DelayedCue"
+organ_type = "spatial_p22_cont_lin30_s4_relu"
+ref_policy = "REF_MEM_S4_RELU"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969992
+synthetic_seed_chain_index = 8
+synthetic_seed_chain = [969999, 969998, 969997, 969996, 969995, 969994, 969993, 969992]
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998, 969997, 969996, 969995, 969994, 969993]
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[contracts]
+port_mapping_contract_p22_delayed_cue_relu_toml = "c3527b722ff8aa2568c7edc5b8576e33c86dc2faa54f9f09dc994484934de843"
+species_aue_2d_p22_mem_s4_relu_toml = "e0645180ebd37dfed6339935952396578d7476e45907c2c35a080aba693c7d38"
+s96_0g_core_jl = "d34f1e2d180be73b168123b36654671df71dce12b64d07f0c3202678b908b799"
+
+[exact_integer_table]
+buildup_0_step1 = 224
+buildup_0_step2 = 445
+buildup_0_step3 = 663
+buildup_0_step4 = 879
+buildup_0_sat_step = 5
+buildup_0_sat_val = 1024
+decay_1024_last_ge256_step = 107
+decay_1024_first_lt256_step = 108
+decay_1024_first_lt256_val = 255
+decay_1024_104 = 271
+cue4_neut12_h_end_e = 757
+cue4_neut12_hold = 83
+cue4_neut12_at104_e = 193
+cue3_neut13_h_end_e = 563
+cue3_neut13_hold = 59
+cue3_neut13_at104_e = 138
+contam432_step1_e = 197
+contam432_step1_n = 426
+contam432_step2_e = 392
+contam432_step2_n = 408
+contam432_step3_e = 585
+contam432_step3_n = 378
+contam432_step4_e = 778
+contam432_step4_n = 337
+contam432_4e12z_h_end_e = 594
+contam432_4e12z_h_end_n = 0
+contam432_4e12z_hold = 64
+contam432_4e12z_at104_e = 147
+rev_w271_4e12z_h_end_e = 741
+rev_w271_4e12z_h_end_w = 0
+rev_w271_4e12z_hold = 81
+rev_w271_4e12z_at104_e = 187
+orth_n271_4e12z_h_end_e = 680
+orth_n271_4e12z_h_end_n = 0
+orth_n271_4e12z_hold = 74
+orth_n271_4e12z_at104_e = 168
+both_sat_1024_1z = 948
+h0_280_7th_move_h6 = 256
+h0_280_8th_input_h7 = 253
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 26
+new_contract_files = 2
+existing_freeze_files = 28
+existing_freeze_entries = 93
+step1_freeze_entries = 6
+require_d1_zero_nonempty = true
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_trials = 6
+require_emem_null_flip_zero = true
+min_dark_target_arrivals = 6
+require_dark_arrivals_gt_reset = true
+min_intact_emem_nflip = 1
+min_intact_emem_dsum = 1
+total_trials = 8
+light_end_steps = [55, 175, 295, 415, 535, 655, 775, 895]
+dark_end_steps = [159, 279, 399, 519, 639, 759, 879, 999]
+
+[diagnostics_definition]
+dark_arrival_definition = "In trial k (1..8), dark window s in (40+120*(k-1)+16)..(40+120*(k-1)+119), dark_target_arrival is true iff on at least one dark step the agent main component overlaps patch_sites(P_target(k))."
+emem_eval_definition = "For each dark window k in 1..8 (s0 = 56+120*(k-1), s_end = min(steps-1, s0+103)), find the first 0-based step s_h in s0..s_end with r.intero[s_h+1] == 1; replay actual (vis_obs, intero) on s_k..s_h-1 from H0 under eval_lin90_s4_relu and evaluate at s_h with actual r.intero[s_h+1] == 1; under :reset, reset h to H0 on every dark step including s_h."
+redepart_hazard_definition = "Pre-declared hazard: dark-entry state can retain WTA margin h_d - sum_{m!=d} h_m >= 256 at redeparture (including after interrupted cue sequences like 4E,Z,E). Every reached redepart step logs pre-update r.h_in[s+1] signed WTA margins for all 4 directions and h_carry."
+report_h_at_s40 = true
+report_dark_diagonal_commands = true
+report_redepart_wta_margins_all_4_dirs = true
+report_emem_eligible_and_live_match = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_d1_zero = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+gs_precheck_emem_null_zero = "PASS"
+gs_precheck_dark_arrivals = "PASS"
+gs_precheck_intact_emem = "PASS"
+predicted_min_dir_match = 6
+predicted_min_dark_target_arrivals = 6
+predicted_max_reset_dark_arrivals = 1
+predicted_max_dark_diagonal_cmds = 0
+predicted_max_misdirected_redepartures = 0
+predicted_max_dark_end_h_dk = 271
+predicted_min_h_at_first_hungry = 280
+predicted_full_survival_steps = 1000
+verdict = "GS_PRECHECK_PASS"

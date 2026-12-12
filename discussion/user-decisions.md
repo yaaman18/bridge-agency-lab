@@ -412,3 +412,51 @@
   - **`S96-0b-3`**: 強化 `D2`（列挙 18 通り無記憶方策の合計最良＆種子別最良 AND で `+30% ∧ 4/4` 全勝、4 対照 `4/4` 全勝、通常環境非干渉）および `D3`（`G_dev = 24` 短世代進化＋`P22_MEM_RESET_MUT` 比較）。
   - **`S96-0b-4`**: 事前凍結つき合成 `969998` 先行関門 `GS-PRECHECK`（`freeze-s96-0b-gs-precheck.txt`・18 通り `+30%` ＆ `n_dir_match >= 3/5`・追い越し等開示、不通過時は dev 予備 `969005..969008` 非開封で即停止）→ 通過時のみ `freeze-s96-0b-dev.txt` 凍結 → dev 予備 4 種子 1 回限り実行。
   - **`S96-0b-5`**: 新規種子割当（合成 `969998` / dev `969005..969008` / 本番評価 `960001..960016` 未開封温存）、絶対非変更境界、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-11「step2まで一気にやってくれ」（Phase 3 入口最小改訂 `S96-0c` 状態更新行対向軸のみ抑制版 `REF_MEM_S4_ORTH0` × `P22-OCCLUDE-LONG` / `CONT_LIN30_S4` 無変更継承、`D-S96-0c-ORTH0-REFMEM.md` r1.1 承認票 `S96-0c-1`〜`S96-0c-5`）
+- 3 者並列 D-round 2 往復（`P1〜P4 ALL ACCEPT`, `BLOCK 0`）で確定した `D-S96-0c-ORTH0-REFMEM.md`（r1.1, sha `5c3af73f...`）の承認票 5 点（`S96-0c-1`〜`S96-0c-5`）をすべて承認（`decisions-log.md` `#105`、`S96-0b` 不再開を明記）。Step 1（合成 `969997` `GS-PRECHECK`）通過時はそのまま Step 2（`freeze-s96-0c-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで一気に進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0c-1`**: `S96-0b` 環境 `P22-OCCLUDE-LONG`・契約 2 TOML・`s96_0b_core.jl`・`"S96-0b:*"` タグの完全無変更継承（新規隔離フォルダ `experiments/s96_0c_p22_memory_orth0/`、17 非変更ファイル＋全 23 既存凍結 67/67 検証、`S96-0b` 不再開記帳）。
+  - **`S96-0c-2`**: 閉形式参照解の最小改訂 **`REF_MEM_S4_ORTH0`**（状態更新 4 行の直交 2 列のみ `-128 → 0`、行動 5 行・暗期閾値 `+256` 据え置き、境界 `h ∈ {248,249,255,256}`・2 経路一致・`E_mem'` 直交飽和 2 軸独立単体試験・毎歩反対称性表明・追加診断開示）。
+  - **`S96-0c-3`**: `S96-0b` と完全同一の `GS-PRECHECK`・`D0..D3` 関門基準（緩和ゼロ）と反証射程・診断 4 類型 `(a)〜(d)` の明文化。
+  - **`S96-0c-4`**: 2 段厳密 4 行凍結・保護手順（`--mode unit` 全通過 → `freeze-s96-0c-gs-precheck.txt` 凍結 → 合成 `969997` `--mode gs` 1 回限り → 通過時のみ `freeze-s96-0c-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り）。
+  - **`S96-0c-5`**: 新規種子割当（合成 `969997` / dev `969005..969008` / 本番評価 `960001..960016` 未開封温存）、絶対非変更境界、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-11「どんどん進めていいよ」（Phase 3 入口再設計 `S96-0d` 明期高速度移動環境 `P22-OCCLUDE-FASTLIGHT`［`T_MOVE_LIGHT = 2` / `T_MOVE_DARK = 10`］× `CONT_LIN30_S4`・`REF_MEM_S4_ORTH0` 無変更継承、`D-S96-0d-MEMORY-REDESIGN.md` r2.1 承認票 `S96-0d-1`〜`S96-0d-5`）
+- 3 者並列 D-round 3 往復（`P1〜P4 ALL ACCEPT`, `BLOCK 0`, `REVISE 0`）で確定した `D-S96-0d-MEMORY-REDESIGN.md`（r2.1, sha `339c1706...`）の承認票 5 点（`S96-0d-1`〜`S96-0d-5`）をすべて承認（`decisions-log.md` `#106`、`S96-0c` 不再開を明記）。Step 1（合成 `969996` `GS-PRECHECK`）通過時はそのまま Step 2（`freeze-s96-0d-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで一気に進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0d-1`**: 新環境 `P22-OCCLUDE-FASTLIGHT`（明 40 `T_MOVE_LIGHT = 2`・暗 160 `T_MOVE_DARK = 10`・移動計 179 回・`d_k != d_{k-1}`・`INIT_OFFSET = 1`・新設契約 2 TOML・独立 11 タグ `"S96-0d:*"`）と `s96_0c_core.jl`（`CONT_LIN30_S4` ＆ `REF_MEM_S4_ORTH0`）の完全無変更継承（18 非変更ファイル＋全 24 既存凍結 71/71 検証）。
+  - **`S96-0d-2`**: `REF_MEM_S4_ORTH0` 厳密整数仕様（277 歩目まで `>= 256`・278 歩目で `255`・暗期 160 歩末 `490`・境界 `255→0/256→1`）継承と、新規診断 5 項目の事前予測凍結・開示。
+  - **`S96-0d-3`**: 緩和ゼロ＋強化の `GS-PRECHECK`（`D1` 先行関門 `W90_ZERO_C8 >= 1 && W90_ZERO_C6 >= 1`・18 通り `+30%`・`n_dir_match >= 3/5`・`E_mem'` 帰無 `flip == 0` 厳密表明）および `D0..D3` 関門。
+  - **`S96-0d-4`**: 2 段厳密 6 行凍結・保護手順（`--mode unit` → `freeze-s96-0d-gs-precheck.txt` → 合成 `969996` `--mode gs` 1 回限り → 通過時のみ `freeze-s96-0d-dev.txt` → dev 予備 `969005..969008` 1 回限り）。
+  - **`S96-0d-5`**: 新規種子割当（合成 `969996` / dev `969005..969008` / 本番評価 `960001..960016` 未開封温存）、絶対非変更境界、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-11「案１でやって」→「stap2まで一気にやって」（Phase 3 入口再設計 `S96-0e` 遅延手がかり空間ワーキングメモリ環境 `P22-DELAYED-CUE` × `CONT_LIN30_S4` 無変更継承・参照解 `REF_MEM_S4_CUE`［`w_vis = +192/-192/0, w_self = +250`］、`D-S96-0e-DELAYED-CUE-MEMORY.md` r1.2 承認票 `S96-0e-1`〜`S96-0e-5`）
+- `S96-0d` Step 1（合成 `969996` `GS_PRECHECK_FAIL`）を受け、案 1 を選択のうえ 3 者並列 D-round 3 往復（`P1..P4 ALL ACC`, `BLOCK 0`, `CHG 0`）で確定した `D-S96-0e-DELAYED-CUE-MEMORY.md`（r1.2, sha `9ca7372b...`）の承認票 5 点（`S96-0e-1`〜`S96-0e-5`）をすべて承認（`decisions-log.md` `#107`、`S96-0d` 不再開を明記）。Step 1（合成 `969995` `GS-PRECHECK`）通過時はそのまま Step 2（`freeze-s96-0e-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで一気に進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0e-1`**: `S96-0d` 不再開を記帳し、`D-S96-0e-DELAYED-CUE-MEMORY.md`（r1.2）に基づき `S96-0e` を起票。
+  - **`S96-0e-2`**: 新契約 2 TOML・事前予測 2 TOML 作成 → `claude-lab` 実装・`--mode unit`・`codex-lab` 凍結前独立 I-R（`ALL ACC`）。
+  - **`S96-0e-3`**: 厳密 6 行 `freeze-s96-0e-gs-precheck.txt` 凍結 → 新規合成種子 `969995` `--mode gs` 1 回限り実行（関門 6 条件 AND：`D1`・18 基準線 `+30%`・`n_dir_match >= 6/8`・`E_mem'` 帰無 0・暗期目標到達 `>= 6/8 ∧ > MEM_RESET`・本群 `E_mem'` 非退化 `nflip >= 1 ∧ dsum >= 1`）。
+  - **`S96-0e-4`**: Step 1 `GS_PRECHECK_PASS` 時のみ厳密 6 行 `freeze-s96-0e-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り実行（不通過時は即停止）。
+  - **`S96-0e-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 25 凍結は一切非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-11「明日は休みなのでもうちょっと時間がかかってもいいから作業を進めて」（Phase 3 入口最小改訂 `S96-0f` `P22-DELAYED-CUE` 無変更継承 × `REF_MEM_S4_CUE2`［`w_vis = +224/-224/0, w_self = +253`］× 暗期初空腹歩フル遅延 `E_mem'`、`D-S96-0f-CUE-HOLD-PROBE.md` r1.1 承認票 `S96-0f-1`〜`S96-0f-5`）
+- `S96-0e` Step 1（合成 `969995` `GS_PRECHECK_FAIL`）を受け、3 者並列 D-round 2 往復＋P2 最終確認（`P1..P4 ALL ACC`, `BLOCK 0`, `CHG 0`）で確定した `D-S96-0f-CUE-HOLD-PROBE.md`（r1.1, sha `bf76526b...`）の承認票 5 点（`S96-0f-1`〜`S96-0f-5`）をすべて承認（`decisions-log.md` `#108`、`S96-0e` 不再開を明記）。Step 1（合成 `969994` `GS-PRECHECK`）通過時はそのまま Step 2（`freeze-s96-0f-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0f-1`**: `S96-0e` 不再開を記帳し、`S96-0e` 契約 2 TOML・`s96_0e_core.jl`・`"S96-0e:*"` 全 11 タグを 1 バイト非変更継承（24 非変更ファイル＋全 26 既存凍結 83/83 検証、新契約 TOML なし）。
+  - **`S96-0f-2`**: 独立新定数 `REF_MEM_S4_CUE2`（`w_vis = +224/-224/0, w_self = +253`）＆暗期初空腹歩フル遅延 `E_mem'`（`probe_segments_cue_hungry` / `probe_mem_run_cue_hungry`、`Δ = 0` 含む `:reset` 厳密 0、`n_eligible_windows`/`n_live_match`/実軌跡 `r.h_in[s_h+1][d_k]`/`H0` リプレイ `h_eval[d_k]` 開示）を事前予測 2 TOML へ記載 → `claude-lab` 実装・`--mode unit`・`codex-lab` 凍結前独立 I-R（`ALL ACC`）。
+  - **`S96-0f-3`**: 厳密 4 行 `freeze-s96-0f-gs-precheck.txt` 凍結（27 凍結 87/87 `OK`）→ 新規合成種子 `969994` `--mode gs` 1 回限り実行（関門 6 条件 AND・緩和ゼロ）。
+  - **`S96-0f-4`**: Step 1 `GS_PRECHECK_PASS` 時のみ厳密 4 行 `freeze-s96-0f-dev.txt` 凍結（28 凍結 91/91 `OK`）→ dev 予備 `969005..969008` 1 回限り実行（不通過時は即停止；同族停止線 `n_eligible >= 1 && Δ_max <= 48 && min(r.h_in[s_h+1][d_k]) >= 280` 成立時は 3 回目微調整なし）。
+  - **`S96-0f-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 26 凍結は一切非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-12「そのままS96-0gの３社並列を初めて」→「Step2まで一気に実装して」（Phase 3 入口再設計 `S96-0g` 短フラッシュ遠方 Cue × 暗期末自然枯渇期環境 `P22-DELAYED-CUE-FADE` × `REF_MEM_S4_CUE3`［`w_vis = +224/-224/0, w_self = +251`］、`D-S96-0g-CUE-FADE-HOLD.md` r1.1 承認票 `S96-0g-1`〜`S96-0g-5`）
+- `S96-0f` Step 1（合成 `969994` `GS_PRECHECK_FAIL`）を受け、3 者並列 D-round 3 往復（`P1..P4 ALL ACC`, `BLOCK 0`, `CHG 0`）で確定した `D-S96-0g-CUE-FADE-HOLD.md`（r1.1, sha `22e0bb1a...`）の承認票 5 点（`S96-0g-1`〜`S96-0g-5`）をすべて承認（`decisions-log.md` `#109`、`S96-0f` 不再開記帳含む）。Step 1（合成 `969993`）通過時はそのまま Step 2（`freeze-s96-0g-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで一気に進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0g-1`**: `S96-0f` 不再開記帳・25 非変更ファイル＆全 27 既存凍結（87/87）非変更継承のうえ、`P22-DELAYED-CUE-FADE`（`T_START=40` FEED、`T_CUE=8`、`T_DARK=112 [96 FEED + 16 OFF]`、`D_CUE=5, D_DARK=5, D_TOTAL=10`）新契約 2 TOML と独立 11 タグ `"S96-0g:*"` を `experiments/s96_0g_p22_cue_fade/` へ新設。
+  - **`S96-0g-2`**: 独立新定数 `REF_MEM_S4_CUE3`（`w_vis=+224/-224/0, w_self=+251`、厳密整数表全件凍結）＆`E_mem'` 暗期初空腹歩プローブ継承（`first_hungry_phase ∈ {:feed, :off}` 併記）を事前予測 2 TOML へ記載 → `claude-lab` 実装・`--mode unit`・`formal/check.sh`・`core/check/run.sh` → `codex-lab` 凍結前独立 I-R（`ALL ACC`）。
+  - **`S96-0g-3`**: 厳密 6 行 `freeze-s96-0g-gs-precheck.txt` 凍結（全 28 凍結 93/93 `OK`）→ 新規合成種子 `969993`（7 個目の合成種子）で `--mode gs` 1 回限り実行（関門 6 条件 AND・緩和ゼロ＋`gs_ok`）。
+  - **`S96-0g-4`**: Step 1 `GS_PRECHECK_PASS` 時のみ厳密 6 行 `freeze-s96-0g-dev.txt` 凍結（全 29 凍結 99/99 `OK`）→ dev 予備 `969005..969008` 1 回限り実行（不通過時は即停止）。
+  - **`S96-0g-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 27 凍結は一切非変更、`969994` 拒否追加、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+
+## 2026-12-12「まだ案１でやって」→「じゃあ一気に進めて」（Phase 3 入口器官構造改訂 `S96-0h` `P22-DELAYED-CUE` 案 H-A 無変更継承 × 非負 ReLU 側抑制・暗期 WTA 記憶器官 `CONT_LIN30_S4_RELU` × `REF_MEM_S4_RELU`、`D-S96-0h-RELU-WTA-MEM.md` r1.1 承認票 `S96-0h-1`〜`S96-0h-5`）
+- `S96-0g` Step 1（合成 `969993` `GS_PRECHECK_FAIL`）を受け、案 1 を選択のうえ 3 者並列 D-round 2 往復＋最終確認（`P1..P4 ALL ACC`, `BLOCK 0`, `CHG 0`, `CLR 0`）で確定した `D-S96-0h-RELU-WTA-MEM.md`（r1.1, sha `04291b86...`）の承認票 5 点（`S96-0h-1`〜`S96-0h-5`）をすべて承認（`decisions-log.md` `#110`、`S96-0g` 不再開記帳含む）。Step 1（合成 `969992`）通過時はそのまま Step 2（`freeze-s96-0h-dev.txt` 凍結 → dev 予備 `969005..969008` 1 回限り検証）まで一気に進める指示（不通過時は即停止・dev 予備未開封保護）：
+  - **`S96-0h-1`**: `S96-0g` 不再開記帳・26 非変更ファイル＆全 28 既存凍結（93/93）非変更継承のうえ、`P22-DELAYED-CUE` 環境無変更継承 × `CONT_LIN30_S4_RELU`（`state_min = 0`）新契約 2 TOML と独立 11 タグ `"S96-0h:*"` を `experiments/s96_0h_p22_relu_wta/` へ新設。
+  - **`S96-0h-2`**: 新評価器 `eval_lin90_s4_relu` と独立新参照解 `REF_MEM_S4_RELU`（行動行暗期 WTA＋状態行側抑制、厳密整数表全件凍結）を事前予測 2 TOML へ記載 → `claude-lab` 実装・`--mode unit`・`formal/check.sh`・`core/check/run.sh` → `codex-lab` 凍結前独立 I-R（`ALL ACC`）。
+  - **`S96-0h-3`**: 厳密 6 行 `freeze-s96-0h-gs-precheck.txt` 凍結（全 29 凍結 99/99 `OK`）→ 新規合成種子 `969992`（8 個目）で `--mode gs` 1 回限り実行（関門 6 条件 AND・緩和ゼロ＋`gs_ok`）。
+  - **`S96-0h-4`**: Step 1 `GS_PRECHECK_PASS` 時のみ厳密 6 行 `freeze-s96-0h-dev.txt` 凍結（全 30 凍結 105/105 `OK`）→ dev 予備 `969005..969008` 1 回限り実行（不通過時は即停止）。
+  - **`S96-0h-5`**: 本番評価 `960001..960016`・`~/bridge-protocol`・既存 28 凍結は一切非変更、`969993` 拒否追加、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。

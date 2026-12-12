@@ -1,0 +1,103 @@
+# S96-0c Step 1: Pre-Registered Synthetic Seed 969997 Precheck Predictions (GS-PRECHECK)
+# Aligned with discussion/notes/D-S96-0c-ORTH0-REFMEM.md (r1.1, sha 5c3af73f...).
+# Frozen BEFORE running synthetic seed 969997 via experiments/freeze-s96-0c-gs-precheck.txt (exact 4 lines).
+# Inherits S96-0b environment P22-OCCLUDE-LONG, contracts, s96_0b_core.jl, and "S96-0b:*" tags unchanged (1 byte untouched).
+# If GS-PRECHECK fails, dev reserve seeds 969005..969008 and eval seeds 960001..960016 MUST NOT be opened (STOP_REDESIGN immediately).
+# Falsification scope: strictly limited to REF_MEM_S4_ORTH0 on synthetic seed 969997 (seed differs from consumed 969998 of S96-0b).
+# phenomenal_claim = "not_certified" (fixed).
+#
+# === Pre-Run Predictions (honest falsifiable forecasts) ===
+# (1) All 23 existing freeze files (67/67 OK, incl. freeze-s96-0b-gs-precheck.txt), 17 unchanged inherited files
+#     (14 from S95-3a + port_mapping_contract_p22_occ_long.toml + species_aue_2d_p22_mem_s4.toml + s96_0b_core.jl),
+#     and `sh formal/check.sh` existing 5 theorems PASS.
+# (2) REF_MEM_S4_ORTH0 (40 non-zero weights: state rows orthogonal 2 cols changed -128 -> 0, action rows unchanged)
+#     satisfies:
+#     - Exact integer table identical to S96-0b (13 items: decay 1024->490, 768->362, 512->224; reversal -1024 -> +19@8 / +273@10;
+#       buildup 0 -> +255@2 / +382@3 / +1024@9; dark_pursuit_threshold = +256).
+#     - Exact dark hungry boundary on real command path: h_d in {248, 249, 255} -> ctl_d = 0, h_d = 256 -> ctl_d = 1.
+#     - 2-axis independent pure differential antisymmetry: h_W === -h_E && h_N === -h_S on every step (incl. +-1024 saturation).
+#     - Multi-direction simultaneous ON responses from H0: E -> (+128,-128,0,0), E+N -> (+128,-128,-128,+128),
+#       E+W -> (0,0,0,0), E+W+N -> (0,0,-128,+128), E+W+S+N -> (0,0,0,0).
+#     - Bit-for-bit equality of eval_lin90_s4 and eval_lin90_s4_ref over negative u and +-1024 saturation; E_mem' 2-axis independent
+#       orthogonal-saturation unit test PASS.
+# (3) GS-INPLACE on synthetic seed 969997:
+#     - `in-place` == `deepcopy` reference 100% bit-for-bit across all conditions (incl. extended diagnostics);
+#     - Per-step antisymmetry assertion `h_W == -h_E && h_N == -h_S` holds on 100% of REF_MEM_S4_ORTH0 (:live) steps;
+#     - 2400-bit move & spore settlement zero violations; conservation error < 1e-9.
+# (4) GS-PRECHECK performance gates on synthetic seed 969997 (both required, unchanged from S96-0b):
+#     - REF_MEM_S4_ORTH0 beats ALL 18 listed memoryless baselines (n_cost = 6) by >= +30%: `10 * S_mem >= 13 * S_ctrl` for all 18.
+#     - Light-end direction match across the 5 segments (s in {39, 239, 439, 639, 839}):
+#       unique `argmax_d(h_d) == d_k` AND `h_{d_k} >= 256` on `n_dir_match >= 3` of 5 segments.
+# (5) Pre-registered diagnostic forecasts (disclosed outside gates):
+#     - `predicted_min_dir_match = 3` (honest risk: 1-2 segments may suffer orthogonal leakage or late hovering flip).
+#     - `predicted_net_par_pos_segments = 3` (>= 3 of 5 segments have net_par > 0 during light phase).
+#     - `predicted_orth_dual_max = 2` (at most 2 of 5 segments have orth_dual_ge_256 == true; >= 3 would point to taxonomy (a)).
+#     - Honest falsification risk: orthogonal simultaneous saturation (`orth_dual_ge_256`) causing diagonal dark pursuit,
+#       insufficient parallel net vision during 40-step light phase, or dark overshoot may cause GS_PRECHECK_FAIL
+#       -> immediate STOP_REDESIGN with taxonomy (a)-(d) report; dev reserve 969005..969008 remain strictly unopened.
+
+[meta]
+experiment = "S96-0c-gs-precheck"
+design_doc = "discussion/notes/D-S96-0c-ORTH0-REFMEM.md (r1.1)"
+design_doc_sha256 = "5c3af73f5b04e30eb0886a0e643bb8a5f1ba8ad8b98f9fee6a30bd127e49074e"
+approval_id = "decisions-log #105 (S96-0c-1..S96-0c-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4"
+organ_type = "spatial_p22_cont_lin30_s4"
+ref_policy = "REF_MEM_S4_ORTH0"
+phenomenal_claim = "not_certified"
+synthetic_seed = 969997
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998]
+dev_reserve_untouched_in_step1 = [969005, 969006, 969007, 969008]
+eval_seeds_untouched = "960001..960016"
+
+[inherited_s96b]
+port_mapping_contract_p22_occ_long_toml = "f7350d3ee952d8ae2a99af81014c467f8031fba02afc81333696c64a4f66cdd3"
+species_aue_2d_p22_mem_s4_toml = "fbf94575f13f86a8915deb969f6fae6aee00ffe3e4d97b06c901ad6c7482e42e"
+s96_0b_core_jl = "9e3d09a3a3987fa689dd5500a07a31ab090b2879c6a12d9691d7af99b28104f6"
+
+[exact_integer_table]
+decay_1024_160 = 490
+decay_768_160 = 362
+decay_512_160 = 224
+rev_m1024_step5 = -368
+rev_m1024_sign_flip_step = 8
+rev_m1024_sign_flip_val = 19
+rev_m1024_thresh_step = 10
+rev_m1024_thresh_val = 273
+buildup_0_step2 = 255
+buildup_0_step3 = 382
+buildup_0_sat_step = 9
+buildup_0_sat_val = 1024
+dark_pursuit_threshold = 256
+
+[precheck_gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 17
+existing_freeze_files = 23
+existing_freeze_entries = 67
+step1_freeze_entries = 4
+n_listed_nomem_baselines = 18
+headroom_num = 13
+headroom_den = 10
+min_dir_match_segments = 3
+total_segments = 5
+light_end_steps = [39, 239, 439, 639, 839]
+dark_end_steps = [199, 399, 599, 799, 999]
+
+[diagnostics_definition]
+dark_overshoot_definition = "In dark steps (light(s) == 0), along segment patch direction d_k (E:+x, W:-x, S:+y, N:-y), let rel in -11..+12 be the signed torus offset of agent main-component anchor (min site index) minus patch centre along axis d_k. dark_overshoot_count counts dark steps where rel transitions from <= 0 before agent move to > 0 after agent move; dark_ahead_steps counts dark steps with rel > 0 after move."
+report_dark_satiated_idle_steps = true
+report_dark_end_h_dk = true
+report_vis_net_par_perp = true
+report_orth_dual_ge_256 = true
+report_dark_cmd_breakdown = true
+report_failure_taxonomy_abcd = true
+
+[predicted_verdict]
+gs_inplace = "PASS"
+gs_precheck_headroom_18 = "PASS"
+gs_precheck_dir_match = "PASS"
+predicted_min_dir_match = 3
+predicted_net_par_pos_segments = 3
+predicted_orth_dual_max = 2
+verdict = "GS_PRECHECK_PASS"

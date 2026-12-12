@@ -1,0 +1,145 @@
+# S96-0g Step 2: Pre-Registered Dev Predictions & Gate Criteria (D0..D3 on fresh dev reserve seeds 969005..969008)
+# Aligned with discussion/notes/D-S96-0g-CUE-FADE-HOLD.md (r1.1, sha 22e0bb1a...).
+# Step 2 is executed ONLY AFTER Step 1 (GS-PRECHECK on synthetic 969993) PASSES and experiments/freeze-s96-0g-dev.txt (exact 6 lines) is frozen.
+# Modifying thresholds or predictions after seeing dev results is a strict BLOCK.
+# Eval seeds 960001..960016 remain strictly untouched in dev; all past consumed/reserved seeds
+# (incl. S96-0 969001..969004, 969999; S96-0b 969998; S96-0c 969997; S96-0d 969996; S96-0e 969995; S96-0f 969994) are strictly refused.
+# D3 uses the identical full-delay first-hungry-step E_mem' probe (full 112-step dark window + descriptive first_hungry_phase) on MEM_LIVE and MEM_RESET_EVAL,
+# asserting flip == 0 on every MEM_RESET_EVAL run (PROBE-NULL-REJECT otherwise).
+# phenomenal_claim = "not_certified" (fixed).
+
+[meta]
+experiment = "S96-0g-dev"
+blueprint = "discussion/notes/D-PHASE2-CONVERGENCE-BLUEPRINT.md (r2.1)"
+design_doc = "discussion/notes/D-S96-0g-CUE-FADE-HOLD.md (r1.1)"
+design_doc_sha256 = "22e0bb1ad667e02c5210be47ea396256d870138420ef0a78de1979b633b4963f"
+approval_id = "decisions-log #109 (S96-0g-1..S96-0g-5)"
+species_id = "AUE-2D-Spatial-P22-MoveConserved-MemS4-DelayedCueFade"
+organ_type = "spatial_p22_cont_lin30_s4"
+ref_policy = "REF_MEM_S4_CUE3"
+phenomenal_claim = "not_certified"
+eval_seeds_untouched = "960001..960016"
+
+[unchanged_refs]
+core_matter_jl = "00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca"
+core_jsmath_jl = "65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1"
+s95_0_core_jl = "a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db"
+port_mapping_contract_toml = "c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee"
+species_aue_2d_toml = "1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a"
+s95_2_core_jl = "82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9"
+species_aue_2d_p2b_toml = "2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b"
+s95_2b_core_jl = "f5b3e4f74147833405c82fb3458ac11c571241ce4de98303c7b8c7b43261ab29"
+species_aue_2d_p2b_plast_toml = "d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33"
+formal_spatial_move_conserved_lean = "50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca"
+port_mapping_contract_p22_toml = "9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4"
+species_aue_2d_p22_toml = "d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8"
+s95_3_core_jl = "3cfd250ac1383398a6d053f24b560e14c33a1ea2ce84f7cfb217d081129a3108"
+s95_3a_core_jl = "8fff35c3752bfdd80bc6720a45adc68408af96b8bb34651a5c98824f0961f8be"
+port_mapping_contract_p22_occ_long_toml = "f7350d3ee952d8ae2a99af81014c467f8031fba02afc81333696c64a4f66cdd3"
+species_aue_2d_p22_mem_s4_toml = "fbf94575f13f86a8915deb969f6fae6aee00ffe3e4d97b06c901ad6c7482e42e"
+s96_0b_core_jl = "9e3d09a3a3987fa689dd5500a07a31ab090b2879c6a12d9691d7af99b28104f6"
+s96_0c_core_jl = "75212add823c146e91741670217cb59be7d357b386cb4d53f61b333b134076bd"
+port_mapping_contract_p22_occ_fastlight_toml = "a3cf603cbb74e15ec03c657fe9111af158a6cdda5d8a60718897dc626715d1a1"
+species_aue_2d_p22_mem_s4_fastlight_toml = "e145889b5258259818b3b5f561ac4f43a81429795e5e03a678e25968ecffafde"
+s96_0d_core_jl = "9545a5ff2edf09a5ced9ac17ac9f51cd888a2af681705a8cad1998dd94920fe8"
+port_mapping_contract_p22_delayed_cue_toml = "99d3f711445126746eca68e00cf68b3b4ed2bb74238564dece92a162ead69f43"
+species_aue_2d_p22_mem_s4_delayed_cue_toml = "b0aebf6110698dac8ea9026ee03b0af709325d8b30efa7424fb8c479bc2c30d1"
+s96_0e_core_jl = "9281a0a16c5b47f9ef78f5b9328e864f4141a182d7f9e909b971a03b69159b46"
+s96_0f_core_jl = "105474322a49bd4b3be94f606e43f3142246510eed92252c6faa458e78134910"
+
+[new_contracts]
+port_mapping_contract_p22_delayed_cue_fade_toml = "a8251953e61d1b2d214e888a85b86fd798a546032ac545f31be1582269e979f7"
+species_aue_2d_p22_mem_s4_delayed_cue_fade_toml = "4a77ccd67a61d3958eed52aaa915ab8b22473f63afd94d798a70b67dd6ceb9a4"
+
+[seeds]
+dev_seeds = [969005, 969006, 969007, 969008]
+gs_synthetic_seed = 969993
+synthetic_seed_chain = [969999, 969998, 969997, 969996, 969995, 969994, 969993]
+consumed_s96_refused = [969001, 969002, 969003, 969004, 969999, 969998, 969997, 969996, 969995, 969994]
+eval_seeds_untouched = [960001, 960002, 960003, 960004, 960005, 960006, 960007, 960008, 960009, 960010, 960011, 960012, 960013, 960014, 960015, 960016]
+
+[p22_delayed_cue_fade_mem_params]
+erosion_p22 = 0.02
+move_cost_cell_num = 1
+move_cost_cell_den = 256
+t_gen = 1000
+t_start = 40
+n_trials = 8
+t_trial = 120
+t_cue = 8
+t_dark = 112
+t_dark_feed = 96
+t_dark_off = 16
+d_cue = 5
+d_dark = 5
+d_total = 10
+light_sum_1000 = 104
+dark_sum_1000 = 896
+dark_feed_sum_1000 = 768
+dark_off_sum_1000 = 128
+patch_jump_count_total = 16
+ref_w_vis = 224
+ref_w_self = 251
+state_dim = 4
+state_min = -1024
+state_max = 1024
+q_scale = 256
+n_params = 90
+n_action_rows = 5
+n_state_rows = 4
+n_cols = 10
+w_max = 1024
+n_cost_mem = 8
+n_cost_nomem = 6
+n_cost_noctl = 4
+p_mut_num = 1
+p_mut_den = 4
+p_mut_mem_num = 1
+p_mut_mem_den = 4
+p_mut_shift_bits = 30
+g_main = 64
+g_dev = 24
+n_pop_dev = 24
+n_reeval_dev = 24
+yoked_k_min = 1
+yoked_k_max = 7
+patch_dir_tag = "S96-0g:patch_dir"
+donor_patch_dir_tag = "S96-0g:donor_patch_dir"
+yoked_k_tag = "S96-0g:yoked_k"
+mut_act_gate_tag = "S96-0g:mut_act_gate"
+mut_act_row_tag = "S96-0g:mut_act_row"
+mut_act_val_tag = "S96-0g:mut_act_val"
+mut_mem_gate_tag = "S96-0g:mut_mem_gate"
+mut_mem_row_tag = "S96-0g:mut_mem_row"
+mut_mem_val_tag = "S96-0g:mut_mem_val"
+pick_tag = "S96-0g:pick"
+reeval_pick_tag = "S96-0g:reeval_pick"
+
+[gates]
+max_cons_err = 1e-9
+unchanged_ref_files = 25
+new_contract_files = 2
+existing_freeze_files = 27
+existing_freeze_entries = 87
+step1_freeze_entries = 6
+step2_freeze_entries = 6
+min_zero_nonempty_seeds = 4
+n_listed_nomem_baselines = 18
+require_s_mem_positive = true
+mem_headroom_num = 13
+mem_headroom_den = 10
+min_seed_wins = 4
+nomask_noninf_num = 9
+nomask_noninf_den = 10
+d3_min_pass_lineages = 1
+d3_reset_ceiling_num = 13
+d3_reset_ceiling_den = 10
+require_emem_null_flip_zero = true
+
+[predicted_verdict]
+d0_contracts_freezes_and_tables = "PASS"
+d1_zero_c8_and_c6_nonempty = "PASS"
+d2_mem_headroom_18_and_noninterference = "PASS"
+d3_short_evo_mem_emergence_and_reset_ceiling = "PASS"
+verdict = "PROCEED_SPEC"
+d3_predicted_min_lineages = 1

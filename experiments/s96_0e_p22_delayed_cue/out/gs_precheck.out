@@ -1,0 +1,273 @@
+== S96-0e GS (GS-INPLACE + GS-PRECHECK, P22-DELAYED-CUE x reference policy REF_MEM_S4_CUE, synthetic seed 969995 only), threads = 1, julia 1.11.6
+phenomenal_claim = not_certified
+-- 0. freeze-s96-0e-gs-precheck.txt (6 lines)
+FREEZE OK  experiments/s96_0e_p22_delayed_cue/gs_precheck_predictions.toml
+FREEZE OK  experiments/s96_0e_p22_delayed_cue/s96_0e_core.jl
+FREEZE OK  experiments/s96_0e_p22_delayed_cue/dev_check.jl
+FREEZE OK  experiments/s96_0e_p22_delayed_cue/port_mapping_contract_p22_delayed_cue.toml
+FREEZE OK  experiments/s96_0e_p22_delayed_cue/species_aue_2d_p22_mem_s4_delayed_cue.toml
+FREEZE OK  discussion/notes/D-S96-0e-DELAYED-CUE-MEMORY.md
+PASS freeze-s96-0e-gs-precheck.txt: 6/6 sha256 OK, paths == the required 6
+-- 1. 21 unchanged files (S96-0d 18 + 2 fast-light contracts + s96_0d_core.jl), 2 new delayed-cue contracts, 25 existing freezes (77), the 2 prediction files, Lean, tamper tests
+  OK  00e14d20a41e9d647ec5901b0cc4ae4f9fd8d7276d7013efdc5a76ad3c9c73ca  core/matter.jl
+  OK  65cc0230ada6e88d91a527d30dc9660fb6da265cd4e3cd7bc0e7aebb109090b1  core/jsmath.jl
+  OK  a169a87b4be43a794a77f9ead4c11bcf23375dcb5293dab3077e5c68070858db  experiments/s95_0_spatial_2d/s95_0_core.jl
+  OK  c6e0cc6b70d884d223104334fd2cf1cedfe949ae0fb64f416272c52383bf79ee  experiments/s95_0_spatial_2d/port_mapping_contract.toml
+  OK  1be930510f5e630a725a2ebe275a6716f79c05a334138b8bb7dffd17718f4b4a  experiments/s95_0_spatial_2d/species_aue_2d.toml
+  OK  82f13606a0476c81b11a9994c8ec53f817ba6701f8e067fcaf94920a04beb8e9  experiments/s95_2_spatial_cont/s95_2_core.jl
+  OK  2260cd702f6093c1578e26bbee6adc79b0e1bbd005bdbe1c79eba00e0ef3696b  experiments/s95_2_spatial_cont/species_aue_2d_p2b.toml
+  OK  f5b3e4f74147833405c82fb3458ac11c571241ce4de98303c7b8c7b43261ab29  experiments/s95_2b_lifetime_plasticity/s95_2b_core.jl
+  OK  d6e521f1f1e01e5dfac0a7be4879197327d4f392b77f92b1a4078779ca21ab33  experiments/s95_2b_lifetime_plasticity/species_aue_2d_p2b_plast.toml
+  OK  50bc5e572f75937d144ecb195402dad8f268a30e5aadefa8a3a148ee3f234bca  formal/SpatialMoveConserved.lean
+  OK  9435f039fea583e0883d2a14dc512a9af654fe19db29b9890d96fa4e2e34ebf4  experiments/s95_3_spatial_p22/port_mapping_contract_p22.toml
+  OK  d65b93452bed96a4cf7a06ad62db6b352e4fe2fa0c109270c454c7c082d194b8  experiments/s95_3_spatial_p22/species_aue_2d_p22.toml
+  OK  3cfd250ac1383398a6d053f24b560e14c33a1ea2ce84f7cfb217d081129a3108  experiments/s95_3_spatial_p22/s95_3_core.jl
+  OK  8fff35c3752bfdd80bc6720a45adc68408af96b8bb34651a5c98824f0961f8be  experiments/s95_3a_spatial_p22_evo/s95_3a_core.jl
+  OK  f7350d3ee952d8ae2a99af81014c467f8031fba02afc81333696c64a4f66cdd3  experiments/s96_0b_p22_memory_long/port_mapping_contract_p22_occ_long.toml
+  OK  fbf94575f13f86a8915deb969f6fae6aee00ffe3e4d97b06c901ad6c7482e42e  experiments/s96_0b_p22_memory_long/species_aue_2d_p22_mem_s4.toml
+  OK  9e3d09a3a3987fa689dd5500a07a31ab090b2879c6a12d9691d7af99b28104f6  experiments/s96_0b_p22_memory_long/s96_0b_core.jl
+  OK  75212add823c146e91741670217cb59be7d357b386cb4d53f61b333b134076bd  experiments/s96_0c_p22_memory_orth0/s96_0c_core.jl
+  OK  a3cf603cbb74e15ec03c657fe9111af158a6cdda5d8a60718897dc626715d1a1  experiments/s96_0d_p22_memory_fastlight/port_mapping_contract_p22_occ_fastlight.toml
+  OK  e145889b5258259818b3b5f561ac4f43a81429795e5e03a678e25968ecffafde  experiments/s96_0d_p22_memory_fastlight/species_aue_2d_p22_mem_s4_fastlight.toml
+  OK  9545a5ff2edf09a5ced9ac17ac9f51cd888a2af681705a8cad1998dd94920fe8  experiments/s96_0d_p22_memory_fastlight/s96_0d_core.jl
+  OK  99d3f711445126746eca68e00cf68b3b4ed2bb74238564dece92a162ead69f43  experiments/s96_0e_p22_delayed_cue/port_mapping_contract_p22_delayed_cue.toml
+  OK  b0aebf6110698dac8ea9026ee03b0af709325d8b30efa7424fb8c479bc2c30d1  experiments/s96_0e_p22_delayed_cue/species_aue_2d_p22_mem_s4_delayed_cue.toml
+  existing freezes: 25 files, 77 entries OK
+PASS 21 unchanged files (S96-0d 18 + 2 fast-light contracts + s96_0d_core.jl) and 2 new delayed-cue contracts sha256, S960dCore.verify_contracts_s96d! (18 + 2, S96-0c, S96-0b), delayed-cue mapping / species fields; 25 freezes / 77 entries
+PASS config: gs_precheck_predictions.toml (6 sections) and dev_predictions.toml (6 sections), exact keys, values and types == code constants; design doc sha256 9ca7372b2daccd92...
+PASS lean: formal/SpatialMoveConserved.lean sha256 + 5 theorems, no sorry / admit / axiom
+PASS tamper: each of the 21 unchanged and the 2 new-contract expected sha256 replaced by 0^64 -> CONTRACT (23/23); 20 / 22 refs, 1 / 3 new refs -> CONTRACT
+PASS tamper (inherited S960dCore check): each of the 18 + 2 expected sha256 replaced by 0^64 -> CONTRACT (20/20); 17 refs / 1 new ref -> CONTRACT
+PASS tamper: delayed-cue contract t_start 41 / n_trials 7 / t_trial 119 / t_cue 15 / t_cue "16" / t_dark 105 / d_cue 3 / d_dark 8 / d_total 12 / home_center [12,11] / light_sum 169 / dark_sum 831 / jump count 15 / patch_dir_tag S96-0d / patch_dir_rule (S96-0d) / patch_center_rule edited / mode (fast-light) / light_formula (S96-0d) / step_head_order[1] (S96-0d) / masked_value 1 / t_cue removed / t_move_light added -> CONTRACT
+PASS tamper: delayed-cue contract schema / species_id (S96-0d) / derived_from_mapping_sha256 / extra top-level key / sector4_tie_break edited or removed / extra [inputs] key / n_cost_mem 6 / h_init [1,0,0,0] / state_row_update (fld) / q_scale 128 / index_s_E 2 / ctl move_cost_den 255 -> CONTRACT
+PASS tamper: delayed-cue species id (S96-0d) / spec_version 0.5.2 / mapping_spec_hash (S96-0d mapping) / derived_from_sha256 / allowed_organ_types / ports / budget / extra key -> CONTRACT; untouched OK
+PASS tamper: each of the 25 freezes with its first sha flipped -> FREEZE (25/25); 24 files / 26 files -> FREEZE; an extra entry (78) -> FREEZE; an entry dropped (76) -> FREEZE; n_entries 71 -> FREEZE; untouched OK
+PASS tamper: gs_precheck copies with buildup step2 380 / cue4 h_end 551 / cue4 dark steps 29 / cue3 dark_end 18 / decay_1024_104 70 / rev_m69_thresh 3 / rev_m1024_sat 12 / headroom_num 12 / min_dir_match 5 / min_dark_arrivals 5 / intact nflip 0 / synthetic_seed 969996 / 969996 not consumed / definition edited / extra key / 1.0e-9 as "1e-9" / ref_policy ORTH0 / predicted reset arrivals 2 / predicted dark_end 101 / s96_0d_core sha / delayed-cue mapping sha / step1 entries 4 / d1 / emem / arrivals-gt-reset / report flags false / light_end_steps edited / section renamed -> CONFIG
+PASS tamper: dev_predictions copies with n_cost_mem 6 / light_sum 169 / t_cue 15 / t_dark 105 / d_dark 6 / jump count 15 / ref_w_vis 191 / ref_w_self 255 / patch_dir_tag S96-0d / pick_tag S96-0d / yoked_k_max 4 / mem_headroom_num 12 / extra key / dev seed / ref sha / d3 ceiling 12 / s96_0d_core sha / delayed-cue species sha / 969996 not consumed / step2 entries 4 / existing freezes 24 / entries 71 / unchanged 20 / emem flag false -> CONFIG
+PASS tamper: Lean with a wrong expected sha -> LEAN
+-- 2. P22-DELAYED-CUE: light_at_cue, the 8-trial 16-jump patch, CueEnv, the 11 S96-0e tags, the phase-preserving self-yoked map (k 1..7)
+PASS light_at_cue: sum 168, dark 832; home 0..39 light; trial k: s_k..s_k + 15 light, s_k + 16..s_k + 119 dark; == contract-rebuilt LIGHT_REF_CUE; light / dark ends 55 + 120 j / 159 + 120 j
+PASS NC: 1-step shifted schedules (cyclic +-1, delayed, advanced) -> LIGHT (4/4); the S96-0b 200-cycle light_at, t_cue 17 / 15, t_start 41 -> LIGHT
+PASS trial_start / trial_of: s_k = 40 + 120 (k - 1); trial_of 0 / 39 / 40 / 159 / 160 / 999 == 0 / 0 / 1 / 1 / 2 / 8; k 0 / 9, s 1000 -> TRIAL
+PASS trial_patch_dirs_s96e (key 0, g 0..199) == hand (d_1 = U4 + 1, d_k = the (U3 + 1)-th of the 3 others ascending, k = 2..8) for both tags; d_k != d_{k-1}; d_1 hist 48/47/46/59; all 12 ordered pairs seen; donor differs in 200/200
+PASS tag independence: the 11 S96-0e tags (all distinct, prefix S96-0e:, suffix == the S96-0d / S96-0b tag's) draw different words from their S96-0d and S96-0b twins (0 / 704 equal); first 5 trial dirs differ from the S96-0d segment dirs in 199/200
+PASS patch_centers_p22_delayed_cue over all 8748 valid direction sequences: P_0 = (12, 12) on 0..39; trial k: P_cue = P_{k-1} + 4 d_k on s_k..s_k + 15, P_target = P_{k-1} + 11 d_k on s_k + 16..s_k + 119 (mod 24); exactly 16 jumps at s_k and s_k + 16; |P_target - P_cue|_1 (torus) min 7 == 7
+PASS NC: direction sequences with a repeat / 0 / 5 -> PATCH; a centre list with one jump removed has 15 jumps (n_jumps)
+PASS make_env_p22_delayed_cue (key 0, g 3): env.dirs == trial_dirs[1:4], centers == patch_centers_p22_delayed_cue, sites == patch_sites; p_prev / p_cue / p_target chained (P_k = P_target(k)), their 9 sites; trial_dir_at 0 / 40 / 159 / 160 / 999 == d_1 / d_1 / d_1 / d_2 / d_8; donor env from the donor tag; base_env_cue
+PASS yoked_mem_k_s96e == derive_u32(S96-0e:yoked_k) % 7 + 1, in 1..7, all 7 values seen (235/215/236/228/213/212/221)
+PASS src_idx (k 1..7) == s (s < 40), 40 + ((s - 40) + 120 k) % 960: a bijection of 0..999, no fixed point on 40..999 (another trial, same phase); light(src(s)) === light(s) on all 1000; k 0 / 8 and s 1000 -> YOKED-MEM
+PASS NC: src_idx shifted +1 / -1 / half a trial (+60) / out of range (k 1..7) -> YOKED-MEM; identity (fixed points) and a non-injective map -> YOKED-MEM
+PASS shifted_h_self_s96e == h_rec[src_idx(s, k = 2) + 1] on all 1000 steps (k from (key, 0, 1)); length 999 refused
+-- 3. CONT_LIN30_S4 (Lin90, Int16 q8): REF_MEM_S4_CUE weights, exact integer table (27), action bounds, LISTED_NOMEM_18, evaluator agreement
+PASS REF_MEM_S4_CUE: the 40 non-zero weights are exactly r1.2 §1 P2 (rows 6..9: +192 own / -192 opposite / 0 the 2 orthogonal / 0 intero / 0 bias / +250 own state / 0 other states; +1024/-128/+192/-224/+32 rows 1..4; row 5 zero); Int16 within +-1024
+PASS REF_MEM_S4_CUE action rows 1..5 == REF_MEM_S4_ORTH0 action rows 1..5 (50 weights); state rows differ from REF_MEM_S4_ORTH0 exactly at the 12 own / opposite / self entries (128 -> 192, -128 -> -192, 255 -> 250)
+  buildup_0_sat_step             computed      6  predicted      6
+  buildup_0_sat_val              computed   1024  predicted   1024
+  buildup_0_step1                computed    192  predicted    192
+  buildup_0_step2                computed    379  predicted    379
+  buildup_0_step3                computed    562  predicted    562
+  buildup_0_step4                computed    740  predicted    740
+  buildup_0_step5                computed    914  predicted    914
+  cue3_neut13_dark_end_104       computed     17  predicted     17
+  cue3_neut13_dark_ge256_steps   computed     18  predicted     18
+  cue3_neut13_h_end              computed    407  predicted    407
+  cue4_neut12_dark_end_104       computed     30  predicted     30
+  cue4_neut12_dark_ge256_steps   computed     30  predicted     30
+  cue4_neut12_h_end              computed    552  predicted    552
+  dark_pursuit_threshold         computed    256  predicted    256
+  decay_1024_104                 computed     69  predicted     69
+  decay_1024_first_lt256_step    computed     57  predicted     57
+  decay_1024_first_lt256_val     computed    250  predicted    250
+  decay_1024_last_ge256_step     computed     56  predicted     56
+  rev_m1024_sat_step             computed     11  predicted     11
+  rev_m1024_sign_flip_step       computed      5  predicted      5
+  rev_m1024_sign_flip_val        computed      7  predicted      7
+  rev_m1024_thresh_step          computed      7  predicted      7
+  rev_m1024_thresh_val           computed    385  predicted    385
+  rev_m69_sat_step               computed      6  predicted      6
+  rev_m69_step1                  computed    124  predicted    124
+  rev_m69_thresh_step            computed      2  predicted      2
+  rev_m69_thresh_val             computed    313  predicted    313
+  buildup from 0 (+192/step) steps 1..6: [192, 379, 562, 740, 914, 1024]; cue 4 + 12 neutral h_end 552 then dark [539, 526, 513, 500]..[267, 260, 253]..30; reversal from -1024 steps 1..11: [-808, -597, -391, -189, 7, 198, 385, 567, 745, 919, 1024]; from -69: [124, 313, 497, 677, 853, 1024]
+PASS exact integer table: all 27 entries of [exact_integer_table] == the computed values (div toward zero, +192 / -192 / +250); +1024 with -192/step symmetric; decay monotone; dark pursuit threshold 256
+  action bounds (q8 = u / 256) over 32 inputs x {-1024, +1024}^4: light own min 288, light other max -32, dark sated max -96
+PASS REF_MEM_S4_CUE action rows on all 512 (32 inputs x extremal h): light s_d = 1 min +288, light s_d = 0 max -32, dark sated max -96, dark hungry == -32 + h_d/8; ctl = vis (vis != 0), [h_d >= 256] (dark, hungry), 0 (dark, sated); brake 0
+PASS REF_MEM_S4_CUE dark pursuit on every h_d in -1024..1024 (d = 1..4, others 0): hungry ctl_d == [h_d >= 256], sated (0,0,0,0,0)
+PASS REF_MEM_S4_CUE state rows on 32 inputs x 80 states: u = 256 (192 s_d - 192 s_opp(d)) + 250 h_d, h' = clamp(div(u, 256))
+PASS eval_lin90_s4 == the 9 x 10 matrix reference (fld-based toward-zero rounding) on 32 inputs x 80 states x 35 weight sets
+PASS W90_ZERO: ctl (1,1,1,1,0) -> (0,0), h' = H0 on 32 x 80; Int16 clamp at +-1024 (all-1024 weights, h = +1024)
+PASS embed_lin30: eval_lin90_s4(embed(W)) == (eval_lin30(W), H0) for W_REF_TRACK_P22, W_ZERO and 40 S95-2 mutants on 32 x 80
+  dark (vx, vy) hungry / sated: idle (0, 0)/(0, 0), brake (0, 0)/(0, 0), E (1, 0)/(1, 0), W (-1, 0)/(-1, 0), S (0, 1)/(0, 1), N (0, -1)/(0, -1), NE (1, -1)/(1, -1), NW (-1, -1)/(-1, -1), SE (1, 1)/(1, 1), SW (-1, 1)/(-1, 1), intero_E (1, 0)/(0, 0), intero_W (-1, 0)/(0, 0), intero_S (0, 1)/(0, 0), intero_N (0, -1)/(0, 0), intero_NE (1, -1)/(0, 0), intero_NW (-1, -1)/(0, 0), intero_SE (1, 1)/(0, 0), intero_SW (-1, 1)/(0, 0)
+PASS LISTED_NOMEM_18 (46080 evaluations): vis != 0 -> ctl == W_REF_TRACK_P22 exactly; vis == 0 -> the intended ctl (brake ctl_5 = 1; intero_* move iff s_intero == 1); h' = H0; no memory weights; dark velocities as named
+PASS refusals: input 2 / state 1025 / state -1025 / Int state tuple -> LIN90; a 1025 weight -> LIN90 (validate, mutate); Lin30 as Lin90 -> LIN90
+-- 4. mutate_lin90_s96e (independent action / memory 1-row, p = 1/4 each)
+PASS gates: act == ((u_act >> 30) == 0), mem == ((u_mem >> 30) == 0) on 1000 trials; act 257, mem 249 (in [190, 310]), both 70 (independent, in [30, 100])
+PASS rows: action row o == S952Core.draw_row_from(S96-0e:mut_act_row) in 1..5 (57/56/58/38/48); memory row r == 6 + u % 4 in 6..9 (65/64/63/57); others unchanged
+PASS U4: 2^32 % 4 == 0 (no rejection needed); 4000 draws per value 992/1004/965/1039 (in [900, 1100])
+PASS forced child == hand Irwin-Hall (IH_K 4, U33 - 16) on its action row 1 (S96-0e:mut_act_val) and memory row 8 (S96-0e:mut_mem_val)
+PASS +-1024 clamp: all-1024 / all-(-1024) parents stay in range, mutated rows == clamp(W + d)
+PASS force_act / force_mem always mutate their part
+PASS tag independence: S96-0e:mut_act_gate vs S96-0e:mut_mem_gate vs S95-3a:mut_gate vs S96-0b / S96-0d:mut_act_gate words differ (200 draws); forced children of mutate_lin90_s96e != mutate_lin90_s96b (100/100) and != mutate_lin90_s96d (100/100); 11 distinct S96-0e tags
+-- 5. E_mem' history-swap probe (hand table for REF_MEM_S4_CUE, MEM_RESET exact 0) and the diagnostics helpers
+  hand table REF_MEM_S4_CUE: [E x2] si1 -> y (1, 0) swapX (-1, 0); [E x1] -> y (0, 0); [S x2, 0] si1 -> y (0, 1) swapY (0, -1); [N x4, E x12] -> y (1, -1) X (-1, -1) Y (1, 1)
+PASS E_mem' hand: REF_MEM_S4_CUE [E x2] si 1 (h_E 379) -> y (1,0), swapX (-1,0): x flip 1 dir +1 equiv 1, y-axis excluded (bias 0)
+PASS E_mem' hand: [E x1] si 1 (h_E 192 < 256, single-step noise refused) -> y = y_swap = (0,0): flip 0 dir 0; [E x2] si 0 (sated) -> (0,0): flip 0 dir 0
+PASS E_mem' hand: [S x2, 0] si 1 (h_S 379 -> 370 through the zero head) -> y (0,1), swapY (0,-1): y flip 1 dir +1 equiv 1; x excluded
+PASS E_mem' hand: symmetric [E, W] -> both axes excluded; [E+S x2] (h_E = h_S = 379, no cross-axis cancel) -> y (1,1), swapX (-1,1), swapY (1,-1): both axes flip 1 dir +1 equiv 1
+PASS E_mem' hand: 16-step [N x4, E x12] (h_N 740 decays over 12 heads but stays >= 256, h_E saturates) -> y (1,-1); swapX (-1,-1) flip 1 dir +1 equiv 1; swapY [S x4, E x12] -> (1,1) flip 1 dir +1 equiv 1
+PASS E_mem' hand: anti-memory W (reads the opposite state) [E x2] si 1 -> y (-1,0), swapX (1,0): flip 1 dir -1 equiv 1
+PASS E_mem' hand: MEM_RESET (REF_MEM_S4_CUE, anti) / W90_ZERO / listed :E / :intero_NE -> flip 0, dir 0 on 4 histories; listed :E y (1,0) not equivariant
+PASS E_mem' refusals (S960bCore.probe_mem_history_axes accepts <= 40, so the 16-step windows pass): 41-step history, mem_mode :yoked, s_intero 2 -> PROBE
+PASS aggregate_mem_probe: [(4,2,1,3), (0,0,0,0), (6,6,-3,6)] -> n 10, flip 4/5, delta -1/5, equiv 9/10 (Rational{BigInt}); empty -> nothing; malformed -> PROBE
+PASS diagnostics helpers: axis_rel in -11..12 (E/W/S/N signs, torus wrap +12 / -11), dir_match_h (unique argmax == d_k and >= 256)
+-- 6. REF_MEM_S4_CUE: multi-direction ON, dark boundary, 2-path bit equality, 2-axis E_mem', antisymmetry; main-component helpers
+  from H0 one step: E (192, -192, 0, 0), E+N (192, -192, -192, 192), E+W (0, 0, 0, 0), E+W+N (0, 0, -192, 192), E+W+S+N (0, 0, 0, 0)
+PASS multi-direction ON from H0 (1 step): E -> (+192,-192,0,0), E+N -> (+192,-192,-192,+192), E+W -> 0, E+W+N -> (0,0,-192,+192), E+W+S+N -> 0; all 32 inputs: h' == 192 (s_E - s_W, s_W - s_E, s_S - s_N, s_N - s_S)
+PASS opp_dir / perp_dirs: E<->W, S<->N; E/W -> (S, N), S/N -> (E, W); 0 / 5 -> DIR
+PASS dark hungry boundary on eval_lin90_s4 and eval_lin90_s4_ref (3136 cases: d = 1..4, h_d in {248, 249, 255, 256}, h_opp in {0, -h_d}, orthogonal pairs from {0, +-255, +-256, +-1024}, CUE and ORTH0): u_d == -8192 + 32 h_d; ctl_d == 0 for 248/249/255, 1 for 256; sated 0
+PASS eval_lin90_s4 == eval_lin90_s4_ref bit for bit on 245760 evaluations (CUE) incl. 444416 state rows with negative non-multiple-of-256 u and 63488 beyond +-1024 (clamped); H0 == (0,0,0,0)
+  E_mem' orth saturation [E+N x10, W+N x12, W x12]: h at 6 (1024, -1024, -1024, 1024), at 22 (-1024, 1024, -1024, 1024), at 34 (-1024, 1024, -766, 766)
+  probe_mem_history_axes(CUE, seq, 1): bias (-14, -22), y (-1, -1), swapX (1, -1), swapY (-1, 1)
+PASS E_mem' 2-axis: E+N x6 saturates both axes (+1024,-1024,-1024,+1024); (i) h_W === -h_E and h_N === -h_S on all 34 steps; (ii) Y inputs changed -> X series identical, X inputs changed -> Y series identical; (iii) probe x and y: flip 1, dir +1, equiv 1
+PASS assert_antisym_trajectory!: synthetic CUE runs (1000 / 500 heads) pass; one component of h_cur or h_in edited -> ANTISYM
+PASS ref_main_comp (coordinate BFS) == C3.find_main_component (sorted sites, largest, ties to the smaller minimum) on 200 synthetic C patterns (18679 sites); empty -> []; head_rec: s < 40 all false, trial 1 prev / cue / target overlaps and anchor == min site
+-- 7. S96-0e diagnostics: cue_trial_diag, probe_segments_cue / probe_mem_run_cue, wzero_survival_info (synthetic, no episode)
+  synthetic par-only (key 0, g 3, dirs NEWSNEWE): redepartures 33/33/33/33/33/33/33/33, dark_end_h_dk 69/69/69/69/69/69/69/69, harvest 3/0/0/0/0/0/0/1
+PASS cue_trial_diag (synthetic par-only, heads: prev at +0, cue +5..+15, target from +26 with anchor +1 along d_k from +30, s_intero 0 on +28..+39, spores at 30/57/60/100/160/161/999): all 8 reached, on_prev, vis_par 16/0, net 16, one-sided 16, cue_start_delay 0, early_both 0, p_cue +5, h_end[d_k] 1024 dir_match 8/8, dark arrival +10, intero lag 2, overshoot 1, redepartures == an independent scan (> 0, from +40), harvest 3/0/0/0/0/0/0/1, dark_end_h_dk 69 (exact table), max 69
+PASS cue_trial_diag: both d_k and opp on +0..+3 -> vis_par 16/4, net 12, one-sided 12, early_both 4, cue_start_delay 4; opposite-only -> net -16, cue_start_delay -1, dir_match 0/8, no overlaps (p_cue -1, arrival -1, lag -1, overshoot -1, redepartures 0, arrivals 0); arrival with s_intero never 0 -> lag -1, redepartures 0
+PASS cue_trial_diag on cut runs: 500 heads -> trials 1..4 reached (trial 4 dark heads 416..499: arrival +10, dark_end nothing), 5..8 nothing, max_dark_end_h_dk 69 over trials 1..3; 40 heads -> 0 reached, max nothing; a run without head records -> DIAG
+PASS probe_segments_cue: 8 dark windows at s0 = 56 + 120 j, each the 16 preceding light heads (trial 1: 40..55, not the home phase) with s_intero(s0); a 500-head run -> 4 windows
+PASS probe_mem_run_cue (synthetic par-only, s_intero(s0) = 1): every window included on its axis, flip on all 8, dsum +8, equiv 8; :reset -> flip 0, dsum 0
+PASS wzero_survival_info: no spore -> (1000, 0, -1); spores at 137 and 512 in a run of 731 heads -> (731, 2, 137)
+-- 8. seed guard, strict 6-line freeze check (in memory), verdict guards
+PASS seed guard: --mode unit refuses every seed (969995, 969996, 969997, 969998, 969005..8, 960001, 0, ...); gs refuses all but 969995 (consumed S96-0 969001..4 / 969999, S96-0b 969998, S96-0c 969997, S96-0d 969996, eval 960001..24, dev reserve, earlier, main-series); dev refuses all but 969005..969008 (969995..969998 refused)
+PASS verify_freeze (in memory, no file written): the exact 6 gs / 6 dev lines -> OK (with comments / blank lines ignored); 7 lines (extra s96_0d_core.jl or a duplicate) / 5 lines (each of the 6 dropped) / a wrong path / a duplicated path / a flipped sha / gs lines as dev / malformed -> FREEZE
+PASS donor_chain_ok: synthetic restarts == 1 chain -> true; a broken normal step, a non-H0 restart step, restarts mismatch, a wrong length -> false
+PASS verdicts: gs_ok = false -> GS FAIL and dev_ok = false -> STOP_REDESIGN [ERROR] even with every other input passing; completed runs pass; a failed gate is listed
+-- 9. in-place vs deepcopy reference on seed 969995 (all steps, World, move / spore records, h_in / h_next / raw vision, head records)
+PASS env: make_env_p22_delayed_cue(969995, 0) trial_dirs == trial_patch_dirs_s96e (S96-0e:patch_dir), centres == patch_centers_p22_delayed_cue, 16 jumps; P_cue / P_target / sites from P_{k-1}
+  env (P22-DELAYED-CUE): trial_dirs NWNESNSE; P_target (12, 1) (1, 1) (1, 14) (12, 14) (12, 1) (12, 14) (12, 1) (23, 1); donor trial_dirs EWSEWEWN; unmasked P22 dirs SESN
+  SELF_MEM_DONOR (REF_MEM_S4_CUE, C8) restarts 12 heads 1000 spores  34 moves 117  in-place == ref true
+  SELF_MEM_DONOR (W90_ZERO, C8)      restarts 14 heads 1000 spores  38 moves   0  in-place == ref true
+PASS 2 self-memory donors in-place == deepcopy (1000 heads); donor h_rec == its h_in; observed donor rerun == donor; h_in[s] == H0 on step 0 / restart steps, == h_next[s-1] on every other step, deaths == restarts (12)
+  MEM_YOKED_SELF: k = 4, donor restarts 12, distinct h states fed 523
+  MUT1_C8: mutate_lin90_s96e(REF_MEM_S4_CUE, 969995, 0, 1, 1; force both) rows 2, 8
+  REF_MEM_S4_CUE_C8      steps  260 spores  21 track   85 moves  64 cmd  64 coll  0 en   0 port 0  bit_eq true
+  W90_ZERO_C8            steps  121 spores   8 track   40 moves   0 cmd   0 coll  0 en   0 port 0  bit_eq true
+  W90_ZERO_C6            steps  122 spores   8 track   40 moves   0 cmd   0 coll  0 en   0 port 0  bit_eq true
+  MEM_RESET_C8           steps  150 spores  12 track   51 moves  41 cmd  41 coll  0 en   0 port 0  bit_eq true
+  MEM_YOKED_SELF_C8      steps  150 spores  12 track   51 moves  41 cmd  41 coll  0 en   0 port 0  bit_eq true
+  OFF_C8                 steps  121 spores   8 track   40 moves   0 cmd   0 coll  0 en   0 port 0  bit_eq true
+  NOCTL_C4               steps  161 spores   7 track   40 moves   0 cmd   0 coll  0 en   0 port 0  bit_eq true
+  NOMASK_MEM_C8          steps 1000 spores 191 track 1000 moves 952 cmd 952 coll  0 en   0 port 0  bit_eq true
+  NOMASK_REF_C6          steps 1000 spores 197 track 1000 moves 935 cmd 935 coll  0 en   0 port 0  bit_eq true
+  NOMEM_E_C6             steps  118 spores  10 track   51 moves 102 cmd 102 coll  0 en   0 port 0  bit_eq true
+  NOMEM_brake_C6         steps  464 spores  25 track   62 moves  66 cmd  66 coll  0 en   0 port 0  bit_eq true
+  NOMEM_NE_C6            steps  114 spores   9 track   51 moves  94 cmd  94 coll  0 en   0 port 0  bit_eq true
+  NOMEM_intero_SW_C6     steps  135 spores  11 track   51 moves  87 cmd  88 coll  0 en   1 port 0  bit_eq true
+  MUT1_C8                steps  370 spores  25 track   93 moves  97 cmd  97 coll  0 en   0 port 0  bit_eq true
+PASS bit_eq: 14 conditions + 2 donors, in-place == deepcopy on every step incl. the head records (616 spore / 2596 move 2400-bit settlements incl. donors)
+-- semantics on the trajectories
+PASS antisymmetry: h_W == -h_E and h_N == -h_S on every head (h_in and h_next, 260 steps) of REF_MEM_S4_CUE_C8 (:live), in-place and reference
+PASS occlusion: vis_obs == 0 on every dark head, == raw vision on every light head (REF_MEM_S4_CUE_C8, MUT1_C8); NOMASK vis_obs == raw; OFF all 0
+  REF_MEM_S4_CUE_C8: dark heads with s_intero = 1: 102 / 188; dark heads with a non-zero command: 14
+PASS s_intero is never masked (dark heads with s_intero = 1 exist: 102) and equals the engine-independent ref_intero (bit_eq)
+PASS every head: (ctl, h_next) == eval_lin90_s4(W, (vis_obs, s_intero), h_in) and vel_cmd == ctl_to_vel(ctl) (14 conditions)
+PASS memory modes: live h_in[s] == h_next[s-1] (h_0 = H0); MEM_RESET h_in all H0; MEM_YOKED_SELF h_in[s] == h_yoked[s] (== donor h_in[src(s)])
+PASS REF_MEM_S4_CUE on its trajectory: vis_obs != 0 -> ctl_1..4 == vis_obs; vis_obs == 0 -> ctl_d == [s_intero == 1 and h_in_d >= 256]; brake 0
+PASS W90_ZERO_C8 / W90_ZERO_C6 / NOCTL_C4 / OFF_C8 never move; NOMEM_E commands (1,0) and NOMEM_intero_SW (-1,1) iff s_intero 1 on every dark head
+PASS the cue engine with embed(W_REF_TRACK_P22), n_cost 6, unmasked == the frozen S953Core.run_p22_episode! (spores, digest, vis, vel, moves)
+PASS unmasked: the cue engine == the frozen S960bCore.run_p22_mem_episode! on make_env_p22 (REF_MEM_S4_CUE, n_cost 8; all fields)
+PASS head records: one per step (260 == 260); s < 40 all false; trial overlaps only within the head's trial; cue_trial_diag light fields == hand counts on vis_obs / h_cur
+  E_mem' (16-step light windows) on trajectories: REF_MEM_S4_CUE live x (1, 0, 0, 1) y (2, 0, 0, 2); MEM_RESET x (0, 0, 0, 0) y (1, 0, 0, 1)  (n, nflip, dsum, nequiv)
+PASS E_mem' segments: 2 dark windows reached, 16 light heads each (s0 = 56 + 120 j); MEM_RESET on its trajectory dsum 0 exactly
+-- arm order reversal on one shared buffer
+PASS arm order reversal: 14 runs forward vs reverse on one buffer, step digests identical
+-- negative controls
+PASS NC: one ulp of B in the reference at step 129 found at exactly that step
+PASS NC: one h_in value +1 in the reference record at step 101 found at that step
+PASS NC: a head record with its target overlap flipped != the in-place result (result_eq compares diag)
+PASS NC: the replayed move at step 6 == the recorded one; tampered B (+1/256) / port / one ulp of A after the move -> MOVE- (2400-bit gate)
+PASS NC: the replayed spore at step 9 == the recorded one, its settlement verifies; tampered cell_B / charge / World -> SETTLE- (2400-bit gate)
+PASS NC: engine argument refusals (h_yoked without :yoked, :yoked without h_yoked, 999-step / Int-typed h_yoked, :reset donor, vision :yoked, mask_vision / env mismatch, diag unmasked, an OccEnv)
+max conservation error 5.357e-10 (< 1e-9)
+PASS conservation: max |total + exported - total0| < 1e-9 over all runs
+GS-INPLACE: PASS
+== GS-PRECHECK (seed 969995, make_env_p22_delayed_cue(seed, 0); S = spores paid)
+PASS GS-PRECHECK (0) D1 pre-gate: W90_ZERO_C8 = 8 >= 1 and W90_ZERO_C6 = 8 >= 1
+  condition                     S  10*S_mem >= 13*S
+  REF_MEM_S4_CUE_C8            21
+  NOMEM_idle_C6                25  210 >= 325 false
+  NOMEM_brake_C6               25  210 >= 325 false
+  NOMEM_E_C6                   10  210 >= 130 true
+  NOMEM_W_C6                   11  210 >= 143 true
+  NOMEM_S_C6                   20  210 >= 260 false
+  NOMEM_N_C6                   23  210 >= 299 false
+  NOMEM_NE_C6                   9  210 >= 117 true
+  NOMEM_NW_C6                  11  210 >= 143 true
+  NOMEM_SE_C6                  11  210 >= 143 true
+  NOMEM_SW_C6                  10  210 >= 130 true
+  NOMEM_intero_E_C6            11  210 >= 143 true
+  NOMEM_intero_W_C6            13  210 >= 169 true
+  NOMEM_intero_S_C6            31  210 >= 403 false
+  NOMEM_intero_N_C6            27  210 >= 351 false
+  NOMEM_intero_NE_C6           11  210 >= 143 true
+  NOMEM_intero_NW_C6           12  210 >= 156 true
+  NOMEM_intero_SE_C6           11  210 >= 143 true
+  NOMEM_intero_SW_C6           11  210 >= 143 true
+FAIL GS-PRECHECK (1): S_mem = 21 > 0 and 10*S_mem >= 13*S_b for all 18 listed memoryless baselines (best 31)
+FAIL GS-PRECHECK (2): light-end direction match n_dir_match = 1 >= 6 of 8 (predicted >= 6)
+PASS GS-PRECHECK (3): E_mem' null on MEM_RESET_C8 flip x 0 y 0 == 0 (a flip > 0 stops earlier with PROBE-NULL-REJECT)
+FAIL GS-PRECHECK (4): dark target arrivals REF_MEM_S4_CUE_C8 0 >= 6 of 8 and > MEM_RESET_C8 0
+FAIL GS-PRECHECK (5): intact E_mem' non-degenerate: nflip x+y = 0 >= 1 and dsum x+y = 0 >= 1
+  MEM_RESET_C8                 12  (reference, not gated)
+  MEM_YOKED_SELF_C8            12  (reference, not gated)
+  NOCTL_C4                      7  (reference, not gated)
+  OFF_C8                        8  (reference, not gated)
+  W90_ZERO_C8                   8  (reference, not gated)
+  W90_ZERO_C6                   8  (reference, not gated)
+  NOMASK_MEM_C8               191  (reference, not gated)
+  NOMASK_REF_C6               197  (reference, not gated)
+  MUT1_C8                      25  (reference, not gated)
+-- descriptive diagnostics (not gated; D-S96-0e §1 P3.3)
+  REF_MEM_S4_CUE_C8 trial 1 (N): on_prev 1; light vis_par +16/-12 net 4 one_sided 4 cue_start_delay 0 early_both_0_3 2 p_cue_arrival 9 h_end (177,-177,-848,848) dir_match 1; dark target arrival -1 intero_lag -1 overshoot -1 redepart 0 harvest 5 dark_end_h_dk 53
+  REF_MEM_S4_CUE_C8 trial 2 (W): on_prev 0; light vis_par +14/-10 net 4 one_sided 6 cue_start_delay 0 early_both_0_3 0 p_cue_arrival 11 h_end (-591,591,-602,602) dir_match 0; dark target arrival -1 intero_lag -1 overshoot -1 redepart 0 harvest 1 dark_end_h_dk -
+  REF_MEM_S4_CUE_C8 trial 3 (N): not reached
+  REF_MEM_S4_CUE_C8 trial 4 (E): not reached
+  REF_MEM_S4_CUE_C8 trial 5 (S): not reached
+  REF_MEM_S4_CUE_C8 trial 6 (N): not reached
+  REF_MEM_S4_CUE_C8 trial 7 (S): not reached
+  REF_MEM_S4_CUE_C8 trial 8 (E): not reached
+  REF_MEM_S4_CUE_C8: reached 2/8, n_dir_match 1, n_on_prev 1, n_dir_match_given_on_prev 1, n_dark_target_arrivals 0, total_redepartures 0, max_dark_end_h_dk 53
+  MEM_RESET_C8 (reference) trial 1 (N): on_prev 1; light vis_par +16/-12 net 4 one_sided 4 cue_start_delay 0 early_both_0_3 2 p_cue_arrival 9 h_end (0,0,0,0) dir_match 0; dark target arrival -1 intero_lag -1 overshoot -1 redepart 0 harvest 2 dark_end_h_dk -
+  MEM_RESET_C8 (reference) trial 2 (W): not reached
+  MEM_RESET_C8 (reference) trial 3 (N): not reached
+  MEM_RESET_C8 (reference) trial 4 (E): not reached
+  MEM_RESET_C8 (reference) trial 5 (S): not reached
+  MEM_RESET_C8 (reference) trial 6 (N): not reached
+  MEM_RESET_C8 (reference) trial 7 (S): not reached
+  MEM_RESET_C8 (reference) trial 8 (E): not reached
+  MEM_RESET_C8 (reference): reached 1/8, n_dir_match 0, n_on_prev 1, n_dir_match_given_on_prev 0, n_dark_target_arrivals 0, total_redepartures 0, max_dark_end_h_dk -
+  MEM_YOKED_SELF_C8 (reference) trial 1 (N): on_prev 1; light vis_par +16/-12 net 4 one_sided 4 cue_start_delay 0 early_both_0_3 2 p_cue_arrival 9 h_end (0,0,0,0) dir_match 0; dark target arrival -1 intero_lag -1 overshoot -1 redepart 0 harvest 2 dark_end_h_dk -
+  MEM_YOKED_SELF_C8 (reference) trial 2 (W): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 3 (N): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 4 (E): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 5 (S): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 6 (N): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 7 (S): not reached
+  MEM_YOKED_SELF_C8 (reference) trial 8 (E): not reached
+  MEM_YOKED_SELF_C8 (reference): reached 1/8, n_dir_match 0, n_on_prev 1, n_dir_match_given_on_prev 0, n_dark_target_arrivals 0, total_redepartures 0, max_dark_end_h_dk -
+  REF_MEM_S4_CUE_C8        steps  260 spores  21 first spore    9; dark target arrivals 0/8; dark harvest spores 5/1/-/-/-/-/-/- (total 6)
+  MEM_RESET_C8             steps  150 spores  12 first spore    9; dark target arrivals 0/8; dark harvest spores 2/-/-/-/-/-/-/- (total 2)
+  MEM_YOKED_SELF_C8        steps  150 spores  12 first spore    9; dark target arrivals 0/8; dark harvest spores 2/-/-/-/-/-/-/- (total 2)
+  W90_ZERO_C8              steps  121 spores   8 first spore    8; dark target arrivals 0/8; dark harvest spores 1/-/-/-/-/-/-/- (total 1)
+  W90_ZERO_C6              steps  122 spores   8 first spore    8; dark target arrivals 0/8; dark harvest spores 1/-/-/-/-/-/-/- (total 1)
+  normal P2-2 non-interference (descriptive here, gated in dev D2.3): NOMASK_MEM_C8 191 vs NOMASK_REF_C6 197
+  predicted_min_dir_match 6 vs observed n_dir_match 1: MISS
+  predicted_min_dark_target_arrivals 6 vs observed 0: MISS
+  predicted_max_reset_dark_arrivals 1 vs observed MEM_RESET 0: HIT
+  predicted_max_redeparture_count 0 vs observed total 0: HIT
+  predicted_max_dark_end_h_dk 100 vs observed 53: HIT
+  scope: this GS-PRECHECK speaks only for REF_MEM_S4_CUE on the synthetic seed 969995 (the S96-0b / 0c / 0d GS seeds 969998 / 969997 / 969996 are consumed and not reused).
+checks: 98 total, 94 PASS, 4 FAIL
+VERDICT: GS_PRECHECK_FAIL [STOP_REDESIGN]
