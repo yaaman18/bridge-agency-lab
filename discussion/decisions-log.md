@@ -1126,3 +1126,25 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
   - シード帯: `dev = 882612801..882612832`（`rg` 0 ヒット確認済み）、`eval = 882612901..882612932`（`rg` 0 ヒット確認済み、`out/dev_pass.stamp` 凍結連動ガード）。
 - 元に戻す方法: `experiments/ubm_1b_real_multidim/`・`experiments/freeze-ubm-1b.txt`・`discussion/notes/D-UBM-1b-REAL-MULTIDIM-BRIDGE.md`・本項を戻す（既存 34 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
 - ユーザー: 承認済み（2026-12-12、「案１でやってくれ。それが終わったらgit commitとgit push」）。
+
+
+## #115 `UBM-2`（r1）V4 FAIL 閉鎖および最小仕様改訂 `UBM-2r2` 実装・凍結・検証・（PASS 時）ローカルデモ起動承認（`D-UBM-2r2-REALTIME-DEMO.md` r2.0）（2026-12-13、ユーザー「案Aで一気にやってくれ」）
+- 種別: `UBM-2`（r1、`experiments/freeze-ubm-2.txt` 7/7 OK、`out/verify.out` で `FREEZE/BUNDLE/V1/V2/V3/V4-http_e2e` 全通過も `V4 repo_taint=30` により `VERDICT: UBM_2_FAIL [failed: V4]`・安全停止・デモ未起動）の正式閉鎖（既存 `experiments/ubm_2_realtime_demo/`・`experiments/freeze-ubm-2.txt`・`experiments/trm-data/` は 1 バイトも変更・削除しない）、および `V4` 走査対象の仕様見落としのみを厳密改訂した最小改訂版 **`UBM-2r2`**（新設 `experiments/ubm_2r2_realtime_demo/`）の実装・`codex-lab` 独立 I-R・厳密 8 行凍結（`experiments/freeze-ubm-2r2.txt`）・`--mode verify` 1 回限り実行・（`UBM_2_R2_PASS` 時のみ）ローカルサーバ起動の承認。
+- 主な仕様（`D-UBM-2-REALTIME-DEMO.md` r1.2 からの厳密差分）:
+  - **無変更継承**: `ubm_1b_core.jl`・`ubm_2_engine.jl`・`ubm_2_translator.jl`・`ubm_2_server.jl`・`ui/index.html` は 1 バイトも変更せず SHA-256 固定で継承・凍結する。
+  - **`V4` 走査対象の厳密定義**:
+    1. `git ls-files` 全追跡ファイルで禁止拡張子（`.edf`, `.safetensors`, `.npy`, `.npz`, `.pt`, `.pth`, `.ckpt`, `embedding_table*.bin`, `*_bundle.json`）が **0 件**。
+    2. リポジトリ全体（`.git/` 除外）の走査では、2026-11-09 作成・`.gitignore:21` 済み旧 TRM データ `experiments/trm-data/` 配下の **`.npy` 拡張子のみ** を明示限定除外とし（`experiments/trm-data/` 内であっても `.edf`/`.safetensors`/`*_bundle.json` 等は除外せず検出）、`experiments/ubm_*` 配下は `.npy` を含め **一切除外せず全走査**（`.gitignore` 対象も検出）。
+    3. `experiments/ubm_*/out/`・`experiments/ubm_2r2_realtime_demo/` の `cc_by_nc_4_0` / カナリア文字列 0 件、HTTP API 応答の禁止キー・カナリア 0 件、HTTP 正常 7 ルート＋拒否 7 系＋状態ハッシュ不変はすべて維持。
+  - **新規未使用シード帯**（`rg` 0 ヒット確認済み、r1 消費シード `882613001..032` / `882613101..132` / `882613099` は一切再利用しない）: 合成 32 本 `882613201..882613232`、実 EEG `S001 eval` 32 本 `882613301..882613332`、人間対話シナリオ 1 本 `882613299`。
+  - **合格ゲート緩和ゼロ**: `V1〜V4` 全 AND（合成 `>=30/32`, 実 EEG `>=28/32`, 人間対話 `>=90%` & gap `>=30pt`, `V3` 完全不変, `V4` 違反 0）。未達時は即安全停止・デモ未起動。
+  - `~/bridge-protocol/`・`~/universal-brain/`・既存全 36 凍結・`experiments/trm-data/` は一切非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/ubm_2r2_realtime_demo/`・`experiments/freeze-ubm-2r2.txt`・`discussion/notes/D-UBM-2r2-REALTIME-DEMO.md`・本項を戻す（`UBM-2` r1・全 36 既存凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-13、「案Aで一気にやってくれ」）。
+
+
+## #116 実 EEG 87.5% 生存分離主張の正式取下げおよび `UBM-2` ローカル可視化・対話実験デモ起動承認（2026-12-13、ユーザー「案１でやって」）
+- 種別: `UBM-2r2`（`experiments/freeze-ubm-2r2.txt` 8/8 OK、`out/verify.out` で `FREEZE/BUNDLE/V1/V2①/V2③/V3/V4` 全通過、`V2② real_S001_eval vs MEM_RESET = 25/32 < 28/32` により `VERDICT: UBM_2_R2_FAIL [failed: V2]`）の結果を受け、設計書 §3 に従い **「実 EEG `S001 eval` での `>= 28/32 (87.5%)` 生存分離」という主張を正式に取り下げたうえで**、基盤検証（`V1` 物理保存則、`V2①` 合成 32/32 分離、`V2③` 人間対話 36/36 暗期間記憶、`V3` 通訳一方向隔離、`V4` ライセンス隔離＆ローカル HTTP セキュリティ）全 PASS 済みの **「ローカル可視化・対話実験デモ（実 EEG 対 `MEM_RESET` 勝率は独立 2 帯 64 本合算 `53/64 = 82.8%`・平均 `3.38x`・`S001 eval 23/30`・`S002 36/54` で 87.5% 基準は未認証）」** として凍結済みサーバ `experiments/ubm_2_realtime_demo/ubm_2_server.jl` を `127.0.0.1:8765` で起動する承認。
+- 非変更規律: 凍結済みファイル（`freeze-ubm-2.txt` 7/7 OK・`freeze-ubm-2r2.txt` 8/8 OK・累計 37 凍結 142/142 OK）・`~/bridge-protocol/`・`~/universal-brain/`・`experiments/trm-data/` は 1 バイトも変更・削除しない。`phenomenal_claim = :not_certified` 固定。
+- 反証条件（即時停止条件）: 起動後の `GET http://127.0.0.1:8765/api/health` で `bind_host == "127.0.0.1"`, `translator_network == "off"`, `phenomenal_claim == "not_certified"` のいずれかが満たされない場合は即停止する。
+- ユーザー: 承認済み（2026-12-13、「案１でやって」）。

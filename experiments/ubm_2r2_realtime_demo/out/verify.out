@@ -1,0 +1,13 @@
+=== UBM-2r2 FROZEN VERIFICATION (--mode verify) ===
+timestamp: 2026-12-13T08:29:56
+phenomenal_claim: not_certified
+[FREEZE] PASS | OK (8/8) | freeze_sha256=2605cb4f827b5c86218cf6f601e7bac549174a260f6993de14b3b84bbd2731b4
+[BUNDLE] PASS | sha256=b1e30f8fd08e9d42aacd55abd6ccca0ca82f7641fd61d96b63f5cd7e5da638e0 | S001_eval=(23, 30) | S002=(36, 54)
+[V1] PASS | inherited_5_sha_ok=true mismatch=String[] cons_err_max=0 neg_pool=0 batch_diff=0
+[V2] FAIL
+  synth(32): INTACT=2304.0 MEM_RESET=439.9 YOKED=240.8 | wins_M=32/32 med=1920.0 | wins_Y=32/32 med=2076.0 [PASS]
+  real_S001_eval(32): INTACT=1345.2 MEM_RESET=419.9 YOKED=316.3 | wins_M=25/32 med=894.5 | wins_Y=30/32 med=922.0 [FAIL]
+  human(36q fixed): INTACT=36/36 (100.0%) MEM_RESET=1/36 (2.8%) gap=97.2pt | joint_alive_q=2 (I=2, M=1) | alive I=2304 M=384 Y=240 | ood=34 brake_idles=0 untouched_diff=0 [PASS]
+[V3] PASS | static_tr=0 static_ui_srv=0 det_digest_eq=true adv_digest_eq=true guard_hits=0
+[V4] PASS | repo_taint=0 (tracked_taint=0 worktree_taint=0 worktree_out_taint=0) http_e2e=ALL_7_OK_AND_7_REJECTIONS_INVARIANT
+VERDICT: UBM_2_R2_FAIL [failed: V2]

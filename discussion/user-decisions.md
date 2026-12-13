@@ -465,3 +465,14 @@
 - `S96-0h` Step 1（合成 `969992` `GS_PRECHECK_FAIL`；`CONT_LIN30_S4_RELU` 暗期駆動は `MEM_YOKED_SELF=82` で実証、失敗原因は固定静止 `P_cue` 幾何欠陥と確定）を受け、`main`（`d12f7db`、29 凍結 99/99 OK、Phase 3 シード帯 `969005..969008` / `960001..960016` 完全温存）から新ブランチ `feat/ubm-route12` をフォークし、路線 1（多時間スケール代謝記憶コア＋メタ前提）＋路線 2（UBM 時間窓ブリッジ）へ移行することを承認（`decisions-log.md` `#111`）：
   - **暫定ゴール（4 段階固定）**：`UBM-0a`（固定更新則 3 スケール代謝記憶＋厳密整数保存則＋JSONL 境界契約）→ `UBM-0b`（`uv` 隔離 venv の実 `universal-brain-xtiny 1.6M` 接続・公開 EEG 埋め込み）→ `UBM-1`（§5 ③ 2 階メタ可塑性＝有償ゲート／時定数切替）→ `UBM-2`（初号機デモ：本群 vs `MEM_RESET` vs `YOKED` 同時観測）。
   - **`UBM-0a` 実装・凍結・実行承認**：3 者並列 D-round 3 往復合意済みの `discussion/notes/D-UBM-0a-MULTISCALE-BRIDGE.md`（r1.0, sha `1267aa9e...`）に基づき、専用シード帯（dev `882612001..882612032`, eval `882612101..882612132`）と 5 ハードゲート G1〜G5 で I 段実装 → `codex-lab` 独立レビュー → `freeze-ubm-0a.txt` 凍結 → dev/eval 実行を実施する。`~/bridge-protocol`・`core/`・`rust/`・`formal/`・既存 29 凍結・Phase 3 シード帯は一切非変更、`phenomenal_claim = :not_certified` 固定。
+
+
+## 2026-12-13「案Aで一気にやってくれ」（`UBM-2` r1 `V4 FAIL` 正式閉鎖および最小仕様改訂 `UBM-2r2` 実装・凍結・検証・PASS 時ローカルデモ起動承認）
+- `UBM-2` r1（`freeze-ubm-2.txt` 7/7 OK、`out/verify.out` で `FREEZE/BUNDLE/V1/V2/V3/V4-http_e2e` 全通過、`V4 repo_taint=30` のみ未達 → 読取専用診断により 30 件すべてが 2026-11-09 作成・`.gitignore:21` 済み旧 TRM データ `experiments/trm-data/*.npy` と確定）を `V4 FAIL` で正式閉鎖し、最小仕様改訂版 **`UBM-2r2`** を一気に進めることを承認（`decisions-log.md` `#115`）：
+  - 既存 `experiments/ubm_2_realtime_demo/`・`experiments/freeze-ubm-2.txt`・`experiments/trm-data/`・既存全 36 凍結・`~/bridge-protocol/`・`~/universal-brain/` は一切変更・削除しない。
+  - `ubm_1b_core.jl`・`ubm_2_engine.jl`・`ubm_2_translator.jl`・`ubm_2_server.jl`・`ui/index.html` は 1 バイト無変更継承し、新設 `experiments/ubm_2r2_realtime_demo/run_ubm_2r2_verify.jl` で `V4` 走査対象のみ厳密定義（`git ls-files` 全追跡ファイル 0 件＋`experiments/trm-data/` 配下の `.npy` のみ明示除外＋`experiments/ubm_*` 全ファイル無除外走査＋陰性対照強化）。
+  - 新規未使用シード帯（合成 `882613201..882613232`・実 EEG `882613301..882613332`・人間対話 `882613299`）で厳密 8 行凍結（`experiments/freeze-ubm-2r2.txt`）→ `codex-lab` 独立 I-R → `--mode unit` → `--mode verify` 1 回限り実行 → `UBM_2_R2_PASS` 時のみ `127.0.0.1:8765` でローカルデモを起動する（未達時は安全停止・デモ未起動、`git commit`/`push` なし、`phenomenal_claim = :not_certified` 固定）。
+
+
+## 2026-12-13「案１でやって」（実 EEG 87.5% 生存分離主張の正式取下げ＆`UBM-2` ローカル可視化・対話実験デモ起動承認）
+- `UBM-2r2`（`V1/V2①/V2③/V3/V4` 全 PASS、`V2② real_S001_eval vs MEM_RESET = 25/32 < 28/32` により `VERDICT: UBM_2_R2_FAIL [failed: V2]`）を受け、「実 EEG `S001 eval` での `>= 28/32 (87.5%)` 生存分離」主張を正式に取り下げたうえで、基盤検証全通過済みのローカル可視化・対話実験デモ（実 EEG 対 `MEM_RESET` 勝率は 64 本実測 `53/64 = 82.8%` で 87.5% 基準未認証）として凍結済み `experiments/ubm_2_realtime_demo/ubm_2_server.jl` を `127.0.0.1:8765` 限定で起動することを承認（`decisions-log.md` `#116`、凍結ファイル・`~/bridge-protocol` 非変更、`phenomenal_claim = :not_certified` 固定）。

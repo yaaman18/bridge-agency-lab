@@ -1,0 +1,103 @@
+# UBM-2 事前予測・検証仕様（凍結対象）
+# 設計正本: discussion/notes/D-UBM-2-REALTIME-DEMO.md (r1.2)
+# phenomenal_claim = not_certified
+
+[meta]
+experiment_id = "UBM-2"
+schema_version = "ubm-2/1"
+phenomenal_claim = "not_certified"
+ubm_1b_core_rel = "experiments/ubm_1b_real_multidim/ubm_1b_core.jl"
+ubm_1b_core_sha256 = "85da45c49a0063ec90d9566e348fa8f5ddfa5c42a8b49801f4ee5a46eaf1955a"
+
+[external_assets]
+# リポジトリ外（CC BY-NC 4.0 隔離先、読み取り専用。--mode verify では不在/SHA不一致で即 FAIL）
+eval_bundle_path = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_1b_artifacts/eval_20261212T212734/eval_bundle.json"
+eval_bundle_sha256 = "b1e30f8fd08e9d42aacd55abd6ccca0ca82f7641fd61d96b63f5cd7e5da638e0"
+require_real_bundle_on_verify = true
+
+[server]
+bind_host = "127.0.0.1"
+default_port = 8765
+max_steps_per_call = 72
+max_body_bytes = 16384
+default_use_brake = false
+
+[seeds]
+unit_dummy_seed = 3456791
+human_scenario_seed = 882613099
+synth_seeds = [
+  882613001, 882613002, 882613003, 882613004, 882613005, 882613006, 882613007, 882613008,
+  882613009, 882613010, 882613011, 882613012, 882613013, 882613014, 882613015, 882613016,
+  882613017, 882613018, 882613019, 882613020, 882613021, 882613022, 882613023, 882613024,
+  882613025, 882613026, 882613027, 882613028, 882613029, 882613030, 882613031, 882613032,
+]
+real_eeg_seeds = [
+  882613101, 882613102, 882613103, 882613104, 882613105, 882613106, 882613107, 882613108,
+  882613109, 882613110, 882613111, 882613112, 882613113, 882613114, 882613115, 882613116,
+  882613117, 882613118, 882613119, 882613120, 882613121, 882613122, 882613123, 882613124,
+  882613125, 882613126, 882613127, 882613128, 882613129, 882613130, 882613131, 882613132,
+]
+
+[synthetic_pool]
+# 外部資産なしでも再現可能な連続マージン合成プール（p_err = 0.12）
+n_per_class = 25
+n_flip_per_class = 3
+margin_min = 180
+margin_max = 480
+orth_abs_max = 200
+
+[human_scenario]
+# 16 個の偶数ブロックへ交互レジーム（0/1）＋4 ブロックに OOD スパイクを因果注入（全 36 注入クエリ）
+blocks = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
+regimes = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+scales = ["fast", "fast", "mid", "mid", "slow", "slow", "all", "all", "all", "all", "all", "all", "all", "all", "all", "all"]
+ood_spikes = [false, false, true, false, false, false, true, false, false, false, true, false, false, false, true, false]
+margin = 320
+expected_injected_queries = 36
+
+[point_predictions]
+# 凍結前点予測（UBM-1b eval 実測 MULTIDIM_NO_BRAKE mean_alive=1388.6 vs MEM_RESET ~460 / YOKED ~410 に基づく）
+win_metric = "alive_steps"
+tie_rule = "strict_greater"
+pred_synth_wins_vs_mem_reset = 32
+pred_synth_wins_vs_yoked = 32
+pred_synth_median_diff_vs_mem_reset = 1500
+pred_real_wins_vs_mem_reset = 31
+pred_real_wins_vs_yoked = 31
+pred_real_median_diff_vs_mem_reset = 800
+pred_human_intact_hit_rate = 1.0
+pred_human_mem_reset_hit_rate = 0.50
+fail_interpretation_v1 = "Engine step ordering or human-cue replay diverges from frozen UBM1bCore; demo must not launch."
+fail_interpretation_v2 = "3-column separation or dark-gap human-cue response not achieved; withdraw real-EEG survival claim."
+fail_interpretation_v3 = "Read-only translator isolation or phenomenal-claim guard breached; demo must not launch."
+fail_interpretation_v4 = "License isolation, canary boundary, or localhost HTTP CSRF/Host security breached; demo must not launch."
+
+[gates]
+# V1: 物理・保存則・バッチ一致
+max_cons_err = 0
+max_neg_pool_events = 0
+max_batch_diff = 0
+
+# V2: 3 カラム分離・対話応答（strict_greater 勝数 + median_diff >= 1 + 固定分母 36 件採点）
+synth_min_wins_vs_mem_reset = 30
+synth_min_wins_vs_yoked = 30
+real_min_wins_vs_mem_reset = 28
+real_min_wins_vs_yoked = 28
+min_median_diff = 1
+human_hit_rate_denominator = "fixed_36_post_death_miss"
+human_min_injected_hit_rate = 0.90
+human_min_hit_rate_gap_vs_mem_reset = 0.30
+human_min_alive_ratio = 2.0
+human_min_ood_triggers = 1
+human_expected_brake_idles = 0
+
+# V3: 通訳一方向隔離（遅延影響 216 歩 + 72 歩・session_digest 完全一致）
+max_translator_state_diff = 0
+require_session_digest_exact_match = true
+max_forbidden_phenom_hits = 0
+translator_invariance_steps = 216
+translator_post_horizon = 72
+
+# V4: ライセンス隔離・HTTP E2E
+max_repo_cc_by_nc_files = 0
+canary_token = "CANARY_CC_BY_NC_9917"

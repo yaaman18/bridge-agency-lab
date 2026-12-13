@@ -1,0 +1,103 @@
+# UBM-2r2 事前予測・検証仕様（凍結対象）
+# 設計正本: discussion/notes/D-UBM-2r2-REALTIME-DEMO.md (r2.0)
+# phenomenal_claim = not_certified
+
+[meta]
+experiment_id = "UBM-2r2"
+schema_version = "ubm-2r2/1"
+phenomenal_claim = "not_certified"
+ubm_1b_core_rel = "experiments/ubm_1b_real_multidim/ubm_1b_core.jl"
+ubm_1b_core_sha256 = "85da45c49a0063ec90d9566e348fa8f5ddfa5c42a8b49801f4ee5a46eaf1955a"
+ubm_2_engine_rel = "experiments/ubm_2_realtime_demo/ubm_2_engine.jl"
+ubm_2_engine_sha256 = "e680ff1412566b6b4fc507fe429c15d24b482228636bc38396399703aacde1fe"
+ubm_2_translator_rel = "experiments/ubm_2_realtime_demo/ubm_2_translator.jl"
+ubm_2_translator_sha256 = "d311ad930de8405f42f6800f27587ace5194478bf47730ebf48a8125008eb78c"
+ubm_2_server_rel = "experiments/ubm_2_realtime_demo/ubm_2_server.jl"
+ubm_2_server_sha256 = "e9f12058e9eb9e1e7c6b6b2a2cb9727fab6872d2a68b8e7ddef5ca5052c43675"
+ubm_2_ui_rel = "experiments/ubm_2_realtime_demo/ui/index.html"
+ubm_2_ui_sha256 = "96455b94e13536da0485b3bf0f45cfac0c829fcaf8d48d324e1a634a94621e3d"
+
+[external_assets]
+# リポジトリ外（CC BY-NC 4.0 隔離先、読み取り専用。--mode verify では不在/SHA不一致で即 FAIL）
+eval_bundle_path = "/Users/yamaguchimitsuyuki/universal-brain/.venv312/ubm_1b_artifacts/eval_20261212T212734/eval_bundle.json"
+eval_bundle_sha256 = "b1e30f8fd08e9d42aacd55abd6ccca0ca82f7641fd61d96b63f5cd7e5da638e0"
+require_real_bundle_on_verify = true
+
+[server]
+bind_host = "127.0.0.1"
+default_port = 8765
+max_steps_per_call = 72
+max_body_bytes = 16384
+default_use_brake = false
+
+[seeds]
+unit_dummy_seed = 3456793
+human_scenario_seed = 882613299
+synth_seeds = [
+  882613201, 882613202, 882613203, 882613204, 882613205, 882613206, 882613207, 882613208,
+  882613209, 882613210, 882613211, 882613212, 882613213, 882613214, 882613215, 882613216,
+  882613217, 882613218, 882613219, 882613220, 882613221, 882613222, 882613223, 882613224,
+  882613225, 882613226, 882613227, 882613228, 882613229, 882613230, 882613231, 882613232,
+]
+real_eeg_seeds = [
+  882613301, 882613302, 882613303, 882613304, 882613305, 882613306, 882613307, 882613308,
+  882613309, 882613310, 882613311, 882613312, 882613313, 882613314, 882613315, 882613316,
+  882613317, 882613318, 882613319, 882613320, 882613321, 882613322, 882613323, 882613324,
+  882613325, 882613326, 882613327, 882613328, 882613329, 882613330, 882613331, 882613332,
+]
+
+[human_scenario]
+blocks = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
+regimes = [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+scales = ["fast", "fast", "mid", "mid", "slow", "slow", "all", "all", "all", "all", "all", "all", "all", "all", "all", "all"]
+ood_spikes = [false, false, true, false, false, false, true, false, false, false, true, false, false, false, true, false]
+margin = 320
+expected_injected_queries = 36
+
+[point_predictions]
+# 凍結前点予測（UBM-1b eval および UBM-2 r1 の独立シード実測に基づく）
+win_metric = "alive_steps"
+tie_rule = "strict_greater"
+pred_synth_wins_vs_mem_reset = 32
+pred_synth_wins_vs_yoked = 32
+pred_synth_median_diff_vs_mem_reset = 1900
+pred_real_wins_vs_mem_reset = 29
+pred_real_wins_vs_yoked = 31
+pred_real_median_diff_vs_mem_reset = 950
+pred_human_intact_hit_rate = 1.0
+pred_human_mem_reset_hit_rate = 0.05
+fail_interpretation_v1 = "Inherited core/engine SHA mismatch, conservation breach, or batch replay divergence; demo must not launch."
+fail_interpretation_v2 = "3-column separation or dark-gap human-cue response not achieved on unseen seed band; withdraw real-EEG survival claim and do not launch."
+fail_interpretation_v3 = "Read-only translator isolation or phenomenal-claim guard breached; demo must not launch."
+fail_interpretation_v4 = "Tracked/untracked license isolation, canary boundary, or localhost HTTP CSRF/Host security breached; demo must not launch."
+
+[gates]
+# V1: 物理・保存則・バッチ一致・無変更継承 SHA 一致
+max_cons_err = 0
+max_neg_pool_events = 0
+max_batch_diff = 0
+
+# V2: 3 カラム分離・対話応答（r1.2 から緩和ゼロ）
+synth_min_wins_vs_mem_reset = 30
+synth_min_wins_vs_yoked = 30
+real_min_wins_vs_mem_reset = 28
+real_min_wins_vs_yoked = 28
+min_median_diff = 1
+human_hit_rate_denominator = "fixed_36_post_death_miss"
+human_min_injected_hit_rate = 0.90
+human_min_hit_rate_gap_vs_mem_reset = 0.30
+human_min_alive_ratio = 2.0
+human_min_ood_triggers = 1
+human_expected_brake_idles = 0
+
+# V3: 通訳一方向隔離（遅延影響 216 歩 + 72 歩・session_digest 完全一致）
+max_translator_state_diff = 0
+require_session_digest_exact_match = true
+max_forbidden_phenom_hits = 0
+translator_invariance_steps = 216
+translator_post_horizon = 72
+
+# V4: ライセンス隔離（追跡対象0件＋旧TRM .npyのみ限定除外の作業ツリー0件＋out汚染0件）・HTTP E2E
+max_repo_cc_by_nc_files = 0
+canary_token = "CANARY_CC_BY_NC_9917"
+legacy_excluded_npy_prefix = "experiments/trm-data/"

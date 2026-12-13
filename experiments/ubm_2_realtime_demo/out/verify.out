@@ -1,0 +1,13 @@
+=== UBM-2 FROZEN VERIFICATION (--mode verify) ===
+timestamp: 2026-12-12T21:58:13
+phenomenal_claim: not_certified
+[FREEZE] PASS | OK (7/7) | freeze_sha256=c0f6b5a3cfaed5bcdb96ec21838b3aaf91e3c8b1818ae2ba94d6a03955a89bf8
+[BUNDLE] PASS | sha256=b1e30f8fd08e9d42aacd55abd6ccca0ca82f7641fd61d96b63f5cd7e5da638e0 | S001_eval=(23, 30) | S002=(36, 54)
+[V1] PASS | core_sha_ok=true cons_err_max=0 neg_pool=0 batch_diff=0
+[V2] PASS
+  synth(32): INTACT=2304.0 MEM_RESET=396.4 YOKED=293.3 | wins_M=32/32 med=1951.0 | wins_Y=32/32 med=2036.0 [PASS]
+  real_S001_eval(32): INTACT=1533.5 MEM_RESET=431.8 YOKED=341.6 | wins_M=28/32 med=972.0 | wins_Y=31/32 med=1158.5 [PASS]
+  human(36q fixed): INTACT=36/36 (100.0%) MEM_RESET=1/36 (2.8%) gap=97.2pt | joint_alive_q=3 (I=3, M=1) | alive I=2304 M=456 Y=538 | ood=34 brake_idles=0 untouched_diff=0 [PASS]
+[V3] PASS | static_tr=0 static_ui_srv=0 det_digest_eq=true adv_digest_eq=true guard_hits=0
+[V4] FAIL | repo_taint=30 http_e2e=ALL_7_OK_AND_7_REJECTIONS_INVARIANT
+VERDICT: UBM_2_FAIL [failed: V4]
