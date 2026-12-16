@@ -1,0 +1,222 @@
+version = "r2.0"
+revision = "r2.0"
+# Stage U1-v3r2（S-AUE-U1v3r2-SHELTER-CIRCADIAN r2.0、decisions-log #137・#139・#141、2026-12-16）。
+# v3 の dev（73136101..32、AUE_U1V3_FAIL、UNIFIED 餓死 25/32・毒死 7/32・平均寿命 1183.5・完走 0/32）の
+# 読取専用診断で確定した計画器の 2 欠陥だけを直す最終改訂。世界物理・全定数・全 11 群・全 6 関門 U-G1〜U-G6 は v3 r1.1 と 0 差分。r3 は禁止。
+# 仕様 §3 の差分（aue_u1v3_core.jl からの厳密差分、core は Codex 実装）:
+#   修正 1a: go(e,m,d,c,hit,haz) の 6 引数（未使用の mass を削除）。e<=5d+c なら 0、さもなくば reserve(e,c)*max(0, hit-haz*(m>50 ? .25 : .80))。
+#            空振り定数 neutral 0.35 を撤廃して neutral = 0.0。空振り (0,0) も純毒 (0,1) も厳密 0.0。hazard_penalty = [0.25, 0.80]（m>50 / m<=50）。
+#            probe! と gofuture からの呼び出しも 6 引数。
+#   修正 1b: rest!(sh=true) で往路の後 e<=0 なら Inf（到達不能 SHELTER の除外、床 -log(0.01) へのフォールバックを防ぐ）。
+#   修正 1c: plan! の床同点タイブレーク。score<best、または best が床 -log(0.01) にあり score<=best かつ有限なら SHELTER(5)。屋内では SHELTER を評価しない。
+#   修正 2:  rest! で already_ate = (ate_site!=0) && (nocirc(group) || sum(q[:,35:94])>=0.10)（active_depleted と同一条件）なら
+#            継続因子 keep(q,d+h) を 1.0 にする（当期収穫済みの二重ペナルティ解消）。
+#   ate_site のリセット: 全群共通（位相非依存）は update! の k>0 && y!=0 && afterfood と simulate の !paid。
+#            時計あり群だけ update! の sum(q[:,35:94])<0.10。NO_CIRC_* は project! で常に 0.25>=0.10 のため発火しない。
+# 仕様 §4 の回帰試験 (a)〜(f) と run_aue_u1v3r2.jl の u3() の対応:
+#   (a) regA: q[1,101]=q[2,101]=0.5、屋外 (6,0)、e=1000/1400/1800 で plan! が 5（SHELTER）。STAY(0)・GO(4) に勝つ。
+#   (b) regB: q[1,76]=1.0、ate_site=1、屋外 (-6,0)、e=5000 で plan! が 5。
+#   (c) regC: シェルター内 (0,0)、q[1,151]=q[2,151]=0.5、e=1500 で plan! が 0（STAY）。
+#   (d) regD: q[1,101]=1.0、屋外 (6,0)、e=900 で 5、e=400 で 0（到達不能 SHELTER の除外）。
+#   (e) miss/pois: go(4800,100,20,400,0,1)===0.0 <= go(4800,100,20,400,0,0)、go(4800,100,20,400,.5,.5) > go(4800,40,20,400,.5,.5) > 0。
+#   (f) regF: NO_CIRC_SAME_COST、ate_site=1・afterfood=true に update!(LocalObs(0.,3.,1.,0,0,0,0,0,100,4800)) で ate_site==0、
+#             かつ NO_CIRC_* 3 群で真位相だけ違う 2 状況の plan!/act! が同一。
+# U4: LLVM 監査から go の 7 引数型を外し、6 引数型 (Int,Int,Int,Int,Float64,Float64) を監査。他の関数と simulate の 6 特殊化は v3 と同じ（I-R Round 1 で dev 死因集計の第 7 特殊化 initial::Nothing, ledger::Matrix{Int} を追加）。
+# U5: 旧 v3 の消費済み dev 帯 73136101..32 を OLD_BANDS に足し、全帯 × +0/+1000/+5000/+6000 の非重複を検査。凍結対象は v3r2 の 4 ファイル。
+# U3 の反例コメント（p=39 は d=40 で 39+40=79 と収穫窓に留まり、ラップしない。当期消費済みなので hit は厳密 0）を訂正した。
+# runner の追加（dev のみ、core 不変）: UNIFIED の死因を ledger から数える（死んだ歩に課金があり e<=0 なら餓死、それ以外は膜の破れ＝毒死）。
+#   同じシードを ledger 付きで再実行し、寿命と完走が本走と一致することを assert する。§5 の撤回条件も表示する。
+# 予測は r2.0 の --mode unit を走らせる前に書いた。結果を見て書き換えない。
+# 予測の手掛かり: v3 の dev 実測（dev_log.md）と、D-round Round 2 の記録（Codex が 12345 で regA〜D・miss/pois・U3b・M4 PASS と報告）。
+#   v3r2 の dev 帯ではまだ何も走らせていない。
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+prior = "初期位相・波源・意味・正解は独立一様。地形・固有受容・生成モデルは設計知識。ジャンプ時のZ一様化は推定近似。"
+claim = "当該世界での連続慣性身体・有償内部周期記憶・厳密離散EFEの共通代謝財布下での機能統合に限定。evalで一関門でも未達なら棄却。"
+
+[U1d]
+# ORACLE のみ環境へ 3800 を戻して満腹クリップを回避（E_max 6000 に対し 1000 起点）。他は既定 4800。
+oracle_start_e = 1000
+camp_start_e = 4800
+peek_start_e = 4800
+# v2r2 の実摂取率 0.778（2452/3150）を 3800 に掛けた見積もり（表示のみ、assert しない）。
+oracle_intake = 2958
+
+# 提案 A: UNIFIED（校正シード 12345、初期位相 0、4800 起点）の周期ごとの純収支の予測幅を、
+# 摂取率 0.75 / 0.85 / 0.95（× R_normal 3800 = 2850 / 3230 / 3610）ごとに置く。実測の摂取率に最も近い
+# 鍵の幅に純収支が入るかを表示する（診断のみで合否に入れない）。
+# 見積もり: 固定費 (3+1+1)×240 = 1200、屋外 約 90 歩 ×16 = 1440、推進 約 50 回 ×4 = 200、計 約 2840/周期。
+# 純収支 ≈ 摂取 − 2840 に ±350 の幅。ただし 4800 起点では E_max 6000 までの余地が 1200 で、純収支は +1200 を超えない。
+[U1d.unified_net]
+"0.75" = [-350,350]
+"0.85" = [40,740]
+"0.95" = [420,1200]
+
+[seeds]
+unit = 12345
+calibration = [73136901,73136932]
+sha = [73136901,73136902,73136903]
+dev = [73136301,73136332]
+eval = [73136201,73136232]
+old_bands = [[73125101,73125132],[73125201,73125232],[73125301,73125332],[73125901,73125932],[73136101,73136132]]
+r1_0_bands = [[73126901,73126932],[73126101,73126132],[73126201,73126232]]
+donor = 1000
+control_rng = 5000
+
+[physics]
+N = 32
+origin = [16,16]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+amplitude = 4.0
+tv_interval = 6
+gamma = 0.25
+F_act = 0.25
+dt = 0.5
+targets = [[0,3],[0,-3],[-6,0],[6,0],[0,0]]
+r_sh = 1.5
+site_radius = 1.5
+T_env = 240
+T_life = 3600
+windows = [[0,29],[30,33],[34,93],[94,239]]
+jump = [1440,120]
+p_stay_Z = 0.75
+famine_start = 2400
+R_normal = 3800
+normal_pulse = 3800
+R_famine = 3100
+famine_pulse = 3100
+baseline = [720,1439]
+resync = [1920,2399]
+famine = [2400,3599]
+E_body = 4800
+E_max = 6000
+E_env = 200000
+M_max = 100
+damage = 5
+I_max = 110
+c_base = 3
+c_expose = 16
+c_move = 4
+c_mem = 1
+c_circ = 1
+
+[policy]
+# selectrho の同点優先順: 平均生存時間 → 完走数 → 最小 ρ（-r）。予測値は変えない。
+groups = ["UNIFIED","NO_CIRC_SAME_COST","NO_CIRC_FREE","RISK_ONLY","NO_CIRC_RISK_ONLY","MEM_RESET","DECOUPLED_ROT80","DECOUPLED_YOKED","BEST_STATIC_SPLIT","SIMPLE_BASELINE","CURIOSITY_ERR"]
+states = 1920
+epsilon_jump = 0.001
+pair_gap = 6
+signal_threshold = 1
+quiet = [0.98,0.01]
+tv = [0.245,0.004]
+structured = [0.94,0.0075]
+weak = [0.90,0.10]
+food_shock = [0.96,0.0001,0.04]
+empty = [0.92,0.04]
+forget_below = 350
+forget = 0.05
+tiny = 1e-300
+clear = 0.10
+brake = 3.5
+still = 0.25
+arrival = 0.5
+travel_cap = 80
+tie_order = [0,5,1,2,3,4]
+# v3r2 修正 1c: 屋外で全候補が床 -log(0.01) に同点なら到達可能な SHELTER(5) を STAY(0) より先にする。屋内は SHELTER を評価しない。
+floor_tie = "SHELTER_if_reachable"
+# v3r2 修正 1b・2
+unreachable_shelter = "Inf"
+already_ate_keep = 1.0
+H = 2
+macro = 6
+# v3: 移動マクロは clamp(max(12, d_exact+2), 12, 80) 歩（v2r2 と同じ）。STAY は 6 歩。
+travel_commit = [12,80,2]
+# r1.1: act! の資源勾配反射は maximum(resources(o)) >= 25 のときだけ（全群共通の固定値）。
+reflex_threshold = 25
+extra = [0,24,48,72,96,120,144]
+B_fix = 5
+reserve_steps = 80
+survival_floor = 0.01
+# v3r2 修正 1a: 空振り定数 0.35 を撤廃。go = reserve(e,c)*max(0, hit-haz*hazard_penalty)。
+neutral = 0.0
+hazard_penalty = [0.25,0.80]
+membrane_cutoff = 50
+rotation = 80
+account_scale = 100
+rho_percent = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+curiosity_history = 8
+reversal = "L only, phase 20/4/68 mass 0.68/0.14/0.18, E 4800/1400"
+peek_interval = 30
+
+[gates]
+U-G1 = "全unit必須。保存・運動誤差0、ORACLE純益>=100、CAMP・PEEK各周期<0、境界3跨ぎ参照一致、符号30/30、完走ORACLE>=28 CAMP/PEEK/RANDOM<=4 BLIND<=10。MI誤差<1e-12、ph=0,1到着でhits>0、位相既知でTV=0、割当0、反転、5周期対観測中央値>=1、C4、静的・LLVM違反0、SHA3/3、凍結4件・排他・帯非重複"
+U-G2 = "時計同費・無料・リスク・記憶リセット各差>=600かつ完走差>=12、交互作用>=300かつlog>0.15"
+U-G3 = "両キメラ各差>=600かつ完走差>=12"
+U-G4 = "反転かつ静的分割差>=250、完走差>=0、1/99失格"
+U-G5 = "到達>=16、誤差生存<=15全体<=25、正答>=0.70、未到達120/0、完走>=7、片側正確Wilcoxon p<0.01、中央値低下>=10%、単純群差>=800かつ完走差>=14"
+U-G6 = "位相既知でTV情報0、滞在率<0.10、好奇心>0.25、dev補助診断"
+
+[predictions]
+unit = true
+U-G1 = true
+U-G2 = false
+U-G3 = false
+U-G4 = false
+U-G5 = false
+U-G6 = true
+integration = false
+
+[ranges]
+U-G1 = [1,1]
+U-G2 = [-300,600]
+U-G3 = [500,2000]
+U-G4 = [-150,300]
+U-G5 = [5,24]
+U-G6 = [0.04,0.14]
+
+[reasons]
+rule = "各真偽が逆なら判定予測は外れ。各指標・診断が閉区間外なら幅予測は外れ。未実行は未判定。幅は事前の見積もりで信頼区間ではない。手掛かりは v3 の dev 実測（dev_log.md）と D-round の記録だけで、v3r2 の dev 帯では何も走らせていない。"
+unit = "真と予想（確信 0.75）。世界物理・U1/U1c/U1d の ORACLE・CAMP・PEEK・U2/U2b は control() 経由で計画器を通らず v3 と同じ値で真。regA〜D・miss/pois・U3b・M4 は D-round Round 2 で Codex が 12345 で PASS を報告している（claude-lab は未確認）。U4 は go を 6 引数に直したので監査が通る。U5 は旧 dev 帯を OLD_BANDS に足しても 73136301..32 の派生と重ならない。最も危ういのは v3 から残る U3 の空き拠点の試験 v!=go(4800,100,0,0,0,0)：go の空振りが 0.0 になったので、gofuture の次周期の評価が 0 なら落ちる（停止するならここ、確率 0.2）。次は regF の afterfood の扱い（0.05）。U1d UNIFIED の純収支は診断のみで幅に入るかは五分五分。反証: unit のどこかで assert が落ちれば unit=true は外れ。"
+# 注記（I-R Round 1）: 初回 --mode unit は予測通り旧 v!=go(...) 箇所で停止（予測外れ）したため、仕様 §3.1 整合へランナー試験を改訂（予測本文は初回実行前の原文を保持）。
+U-G1 = "dev は unit の通過後にだけ走るので、走った場合は真。unit で止まれば未判定。"
+U-G2 = "偽と予想（確信 0.8）。2 点の修正は NO_CIRC_*・RISK_ONLY・MEM_RESET にも同じく効く（go の空振り 0 は全群）。寿命差 600 は届き得るが、完走差 12 は UNIFIED が完走 12 体以上を出す必要があり、v3 の完走 0/32 から一気には届かない。指標は寿命の交互作用で -300〜600。反証: U-G2 が真、または範囲外。"
+U-G3 = "偽と予想（v3 の真予想は外れた、確信 0.7）。v3 でキメラ差は +808 で寿命差 600 は越えたが完走差 0 で落ちた。v3r2 も寿命差は越える見込みだが完走差 12 が届かない。指標は両キメラに対する寿命差の小さい方で 500〜2000。反証: U-G3 が真、または範囲外。"
+U-G4 = "偽と予想（確信 0.75）。BEST_STATIC_SPLIT も同じ計画器を使い、v3 では UNIFIED と +36 歩しか違わなかった。修正は両者に等しく効くので差は 250 に届きにくい。指標は静的分割に対する寿命差で -150〜300。反証: U-G4 が真、または範囲外。"
+U-G5 = "偽と予想（確信 0.85）。到達 16・完走 7・Wilcoxon p<0.01・低下 10%・単純群差 800 かつ完走差 14 の論理積は厳しい。v3 の到達 5 から餓死の減少で増えるが 16 には届かない見込み。指標は到達数で 5〜24。反証: U-G5 が真、または範囲外。"
+U-G6 = "真と予想（確信 0.7）。v3 で UNIFIED の TV 滞在率 0.077、CURIOSITY_ERR 0.448 で通った。修正はプローブの経路を変えず、寿命が延びても滞在率（割合）は大きく動かない。指標は UNIFIED の TV 滞在率で 0.04〜0.14。反証: U-G6 が偽、または範囲外。"
+integration = "U-G2・U-G3・U-G4・U-G5 の完走差の条件が届かないと見込むため、全関門の論理積は偽と予想（確信 0.85）。偽なら §5 により eval を開けず Stage U1-v3 系を STOP_REDESIGN で打ち切る。"
+dev_deaths = "UNIFIED の死因（dev 73136301..32、ledger による runner の数え上げ）: 餓死 6〜18/32、毒死 3〜12/32、平均寿命 1400〜2400 歩と予想。理由: v3 の餓死 25/32 の大半は修正 1（拠点上の棒立ち）、平常期の赤字は修正 2（収穫後の約 26 歩の屋外居座り）に帰着した。両方が消えれば平常期の収支は黒字に戻り、餓死は飢饉期（R_famine 3100）と位相跳躍の直後に寄る。毒死は、空振りが 0 になって GO の価値が下がり、純毒も 0 になるので v3 の 7/32 から大きくは増えないが、寿命が延びて毒の窓に曝される回数が増える分だけ増え得る。"
+falsification = "仕様 §5: dev の UNIFIED で 餓死 >= 20/32、毒死 > 10/32、U-G6 FAIL、平均寿命が RISK_ONLY 未満 のいずれかなら「2 欠陥で敗因を一意に特定できた」を撤回する（runner が RETRACTED と表示）。integration=false なら eval 73136201..32 を開封せず STOP_REDESIGN、r3 は禁止。毒死の予測幅 3〜12 の上側は撤回条件 > 10 と重なる：11・12 なら幅予測は当たりでも仮説は撤回する。"
+
+[diagnostics]
+stay_rate = [0.0,0.85]
+shelter_rate = [0.0,0.40]
+max_stay_run = [0,720]
+rest_flips = [0.0,8.0]
+probe_normal = [0.0,200.0]
+probe_famine = [0.0,120.0]
+elapsed_delta = [-100.0,400.0]
+unified_starve = [6,18]
+unified_poison = [3,12]
+unified_life = [1400.0,2400.0]
+
+[diagnostic_reasons]
+rule = "dev 各群の集計値ごとに範囲外で反証。elapsed_delta のみ同費群に対する寿命差。unified_* は UNIFIED だけ。v3 では NO_CIRC_SAME_COST・NO_CIRC_FREE・CURIOSITY_ERR の stay_rate（< 0.05）と CURIOSITY_ERR の max_stay_run=0 が外れたので、v3r2 では下限を 0 に置く（外れは v3 の記録に残る）。"
+stay_rate = "長い休止窓で待機が増える。好奇心群・時計なし群は 0 近くまで下がり得る（v3 実測 0.000〜0.022）。"
+shelter_rate = "修正 1 で屋外から SHELTER へ帰る判断が増える。v3 の UNIFIED 0.108 から上がる見込み。"
+max_stay_run = "6 歩単位で最長 146 歩の休止窓をまたぎ得る。CURIOSITY_ERR は 0 が出る（v3 実測）。"
+rest_flips = "STAY 6 歩で再計画が多く往復の機会も多い。"
+probe_normal = "寿命が延びれば周期当たりの推進費の合計は増える。"
+probe_famine = "飢饉期は残高低下と reserve の非線形で間引かれる。"
+elapsed_delta = "出生基準の経過時間は初期位相を特定できない。v3 実測 +76。修正 2 は NO_CIRC_* では常に already_ate が ate_site だけで決まるため、差は少し広がり得る。"
+unified_starve = "[reasons] dev_deaths を見よ。"
+unified_poison = "[reasons] dev_deaths を見よ。"
+unified_life = "v3 の 1183.5 から、平常期の赤字解消（約 +400/周期）で寿命が延びる。完走は 2〜10/32 と見るが、関門の完走差 12 には届かない。"

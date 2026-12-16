@@ -1,0 +1,249 @@
+version = "r1.0"
+revision = "r1.0"
+# Stage U1-v4（S-AUE-U1v4-SHELTER-CIRCADIAN r1.0、decisions-log #137・#142、2026-12-16）。
+# v3r2 の dev（73136301..32、AUE_U1V3R2_FAIL、UNIFIED 完走 6/32・餓死 24/32（Post-Jump 13・Early 11）・毒死 2/32・平均寿命 1561.6）を
+# 受けた新段。全 11 群・全 6 関門 U-G1〜U-G6 の定義と閾値は v2 r1.3 / v3r2 r2.0 と同一（緩和しない）。改訂は v4r2 まで、r3 禁止。
+# 仕様 §2 の差分（aue_u1v3r2_core.jl からの厳密差分、core は Codex 実装）:
+#   c_move 4 -> 8（varcost(f,r)=8f+16r、BEST_STATIC_SPLIT の推進は 100 倍単位で 800）。
+#   c_sense = 30/歩 を新設: !calibrated && a.sample>0 && paid の対観測中に毎歩課金（1 対観測で 180）、E_body -> E_diss の厳密保存。
+#     BEST_STATIC_SPLIT: debit! は paid && info>=3000 なら info-=3000（actual_sense=30）、不足なら a.sample=0（actual_sense=0）。
+#     budget() は k in (1,2) の末尾 6 歩（step_i > n-6）で info-=3000 を事前控除する。
+#   R_normal 3800 -> 4800、R_famine 3100 -> 3600、I_max 110 -> 140、E_body 4800 -> 4400、E_max 6000 -> 6400、E_env 200000 -> 220000（TOTAL 224400）。
+# 仕様 §3 の計画器:
+#   pref_safe(e_end,t_used) = e_end<=0 ? 0.0 : 0.12*clamp((e_end - 5*max(0,220-t_used) + 1200)/6400, 1e-4, 1.0)。
+#     性格: 220 歩後の厳密な存続確率ではない。計画終端残高と 220 歩基準のシェルター維持費にオフセット +1200 を足して滑らかに評価する
+#     「物理的存続の代理選好」（e_end<=0 で厳密 0.0、e_end>0 で残高に単調増加、t_used>220 では追加減算 0 の近似）。
+#   probe!(…,t_base::Int=0): c = varcost(f+f6,r+r6)+180、観測終端からシェルター (0,0) への帰還経路で ret_safe=pref_safe(ret_e, t_base+d+6+ret_path[1])。
+#     各出力 id の初期値 best = mass_id*ret_safe（空振り (0,0) の盲目博打の偽ピークを除く）。
+#   continuation!(…,t_base::Int=0) は probe! へ t_base を渡す。対数下限 1e-4。
+#   rest!: 屋内またはシェルター帰還時の純休眠 best = -log(max(pref_safe(e,d),1e-4))。already_ate と到達不能 SHELTER の Inf は v3r2 継承。
+#   plan!: 床同点タイブレークは floor_score = -log(1e-4)。
+#   reversal()（U3b）: e_high 4800・e_low 1600 で high=1・low=3・offhigh=3・offlow=3。
+# U1d: ORACLE だけ start_e=1000（E_env に 3400 を戻して TOTAL 保存）。満腹天井 E_max 6400 のクリップ回避で、v2 r1.3 #136・v3 r1.1 と同じ根拠。
+#   CAMP_PROBE・SHELTER_PEEK・UNIFIED は既定 4400。摂取率の分母は R_normal 4800。
+# 仕様 §4 の回帰試験と run_aue_u1v4.jl の u3() の対応:
+#   (a) regA: q[1,101]=q[2,101]=0.5、屋外 (6,0)、e=1000/1400/1800 で plan! が 5（SHELTER）。
+#   (b) regB: q[1,76]=1.0、ate_site=1、屋外 (-6,0)、e=5000 で plan! が 5。
+#   (c) regC: シェルター内 (0,0)、q[1,151]=q[2,151]=0.5、e=1500 で plan! が 0（STAY）。
+#   (d) regD: q[1,101]=1.0、屋外 (6,0)、e=900 で 5、e=400 で 0（到達不能 SHELTER の除外）。
+#   (e) miss/pois: go(4800,100,20,400,0,1)===0.0 <= go(…,0,0)、go(4800,100,20,400,.5,.5) > go(4800,40,20,400,.5,.5) > 0。
+#   (f) regF: NO_CIRC_SAME_COST の ate_site リセットと NO_CIRC_* 3 群の真位相不変。
+#   (g) regG: q[5:8,31:240] 一様（既知波源 2 = rows 5..8、平坦位相 30..239）、屋外 (0,-2.6)、e=900/1200/1543/2500 の 4 点だけで plan! が 5。
+#   注記（結果後の追記、予測原文は不変）: 初回 unit で (g) の膜条件が未明記のため m=100, e=1543 で plan!=GO_L(3) となり unit=true は外れ。仕様 §4(g) へ m=25 実症例条件と m=100 非キャンプ条件を明記し、試験を更新。
+#   (h) regH: BEST_STATIC_SPLIT の debit!（info>=3000 で actual_sense=30 と口座の厳密減算、不足・未払いで sample=0 と actual_sense=0）と
+#             budget() の末尾 6 歩 3000/歩の控除（n=6 と n=12、k=0 は控除なし）を手計算と完全一致で照合。
+#   (i) scan24: seed 12345、initial=0:10:230、480 歩（completed_per_cycle 2 周期）で UNIFIED の life<300 が 0/24。
+#   (j) scale: ダミー標本の normal_total・famine_total を 4 倍と 8 倍にして wilcoxon(5N-3F) の p と famine_drop の Rational が === で一致。
+# U3 の BEST_STATIC_SPLIT 口座試験は c_move=8 に合わせ motor 1000 -> 1400（1 回目 GO で 300 残り、2 回目 STILL で 0）。debit! は (dir, actual_sense) を返す。
+# U4: pref_safe(Int,Int)、probe! 7・8 引数、continuation! 11・12 引数、debit! 5・6 引数、gofuture（6/8 引数、path と Tuple{Int,Int,Int}）、
+#     birth(::Int,::Nothing)、simulate キーワード本体の実使用 7 特殊化の LLVM を監査（FMA/contract/fast 0、ブランケット 0、SHA 3/3）。
+# U5: 新 3 帯 × OLD_BANDS（v2 4 帯・v3/v3r2 4 帯）× +0/+1000/+5000/+6000 の非重複、R10_BANDS との非重複、[seeds] の照合、eval の排他ロック。
+# runner の追加（core 不変）: batch に sense_normal/sense_famine/pairs_normal/pairs_famine の平均。gates の後に完走対の
+#   有償観測歩数・対観測完了数の通常期（3 周期）と飢饉期（5 周期）の周期当たり比較を出し、推進費が下がっても観測が減らなければ
+#   「観測間引き」解釈を棄却と表示する（Codex P3）。dev は UNIFIED の死因（完走・餓死・毒死・Post-Jump 1440..2399 の餓死）を ledger 再実行
+#   （寿命・完走の一致を assert）で数え、DEVSTAMP は gates(data,rho) && post_jump_starve <= 4 のときだけ発行する（仕様 §5）。
+# CAL 73146901..32 は U2b の 5 群校正と SHA の専用帯。凍結後のパラメータ再調整には使わない。
+# 予測は r1.0 の --mode unit を走らせる前に書いた。結果を見て書き換えない。
+# 予測の手掛かり: v3r2 の dev 実測（../aue_u1v3r2_shelter_circadian/dev_log.md）と v4 の仕様だけ。v4 の core は unit でも dev でもまだ走らせていない。
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+prior = "初期位相・波源・意味・正解は独立一様。地形・固有受容・生成モデルは設計知識。ジャンプ時のZ一様化は推定近似。"
+claim = "当該世界での連続慣性身体・有償内部周期記憶・有償感覚処理・厳密離散EFEの共通代謝財布下での機能統合に限定。evalで一関門でも未達なら棄却。"
+
+[U1d]
+# ORACLE のみ環境へ 3400 を戻して満腹クリップを回避（E_max 6400 に対し 1000 起点）。他は既定 4400。
+oracle_start_e = 1000
+camp_start_e = 4400
+peek_start_e = 4400
+unified_start_e = 4400
+# v2r2 の実摂取率 0.778 を R_normal 4800 に掛けた見積もり（表示のみ、assert しない）。
+oracle_intake = 3734
+
+# UNIFIED（校正シード 12345、初期位相 0、4400 起点）の周期ごとの純収支の予測幅（診断のみで合否に入れない）。
+# 摂取率 0.55 / 0.75 / 0.85 / 0.95（× 4800 = 2640 / 3600 / 4080 / 4560）ごと。実測の摂取率に最も近い鍵の幅に入るかを表示する。
+# 見積もり: 固定費 (3+1+1)×240 = 1200、屋外 約 90 歩 ×16 = 1440、推進 約 50 回 ×8 = 400、感覚 約 1.5 対 ×180 = 270、計 約 3300/周期。
+# 純収支 ≈ 摂取 − 3300 に ±400 の幅。4400 起点で E_max 6400 までの余地は 2000 なので上限 2000。
+[U1d.unified_net]
+"0.55" = [-1060,-260]
+"0.75" = [-100,700]
+"0.85" = [380,1180]
+"0.95" = [860,1660]
+
+[seeds]
+unit = 12345
+calibration = [73146901,73146932]
+sha = [73146901,73146902,73146903]
+dev = [73146101,73146132]
+eval = [73146201,73146232]
+old_bands = [[73125101,73125132],[73125201,73125232],[73125301,73125332],[73125901,73125932],[73136901,73136932],[73136101,73136132],[73136201,73136232],[73136301,73136332]]
+r1_0_bands = [[73126901,73126932],[73126101,73126132],[73126201,73126232]]
+donor = 1000
+control_rng = 5000
+
+[physics]
+N = 32
+origin = [16,16]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+amplitude = 4.0
+tv_interval = 6
+gamma = 0.25
+F_act = 0.25
+dt = 0.5
+targets = [[0,3],[0,-3],[-6,0],[6,0],[0,0]]
+r_sh = 1.5
+site_radius = 1.5
+T_env = 240
+T_life = 3600
+windows = [[0,29],[30,33],[34,93],[94,239]]
+jump = [1440,120]
+p_stay_Z = 0.75
+famine_start = 2400
+R_normal = 4800
+normal_pulse = 4800
+R_famine = 3600
+famine_pulse = 3600
+baseline = [720,1439]
+resync = [1920,2399]
+famine = [2400,3599]
+E_body = 4400
+E_max = 6400
+E_env = 220000
+TOTAL = 224400
+M_max = 100
+damage = 5
+I_max = 140
+c_base = 3
+c_expose = 16
+c_move = 8
+c_sense = 30
+sense_per_pair = 180
+c_mem = 1
+c_circ = 1
+
+[policy]
+# selectrho の同点優先順: 平均生存時間 → 完走数 → 最小 ρ（-r）。予測値は変えない。
+groups = ["UNIFIED","NO_CIRC_SAME_COST","NO_CIRC_FREE","RISK_ONLY","NO_CIRC_RISK_ONLY","MEM_RESET","DECOUPLED_ROT80","DECOUPLED_YOKED","BEST_STATIC_SPLIT","SIMPLE_BASELINE","CURIOSITY_ERR"]
+states = 1920
+epsilon_jump = 0.001
+pair_gap = 6
+signal_threshold = 1
+quiet = [0.98,0.01]
+tv = [0.245,0.004]
+structured = [0.94,0.0075]
+weak = [0.90,0.10]
+food_shock = [0.96,0.0001,0.04]
+empty = [0.92,0.04]
+forget_below = 350
+forget = 0.05
+tiny = 1e-300
+clear = 0.10
+brake = 3.5
+still = 0.25
+arrival = 0.5
+travel_cap = 80
+tie_order = [0,5,1,2,3,4]
+# 屋外で全候補が床 -log(1e-4) に同点なら到達可能な SHELTER(5) を STAY(0) より先にする。屋内は SHELTER を評価しない。
+floor_tie = "SHELTER_if_reachable"
+unreachable_shelter = "Inf"
+already_ate_keep = 1.0
+H = 2
+macro = 6
+travel_commit = [12,80,2]
+reflex_threshold = 25
+extra = [0,24,48,72,96,120,144]
+B_fix = 5
+reserve_steps = 80
+survival_floor = 0.0001
+pref_safe = "e_end<=0 ? 0.0 : 0.12*clamp((e_end-5*max(0,220-t_used)+1200)/6400,1e-4,1.0)"
+pref_safe_nature = "残高代理の存続選好（220 歩後の厳密な存続確率ではない）"
+pref_safe_scale = 0.12
+pref_safe_horizon = 220
+pref_safe_offset = 1200
+probe_return = "best = mass_id * pref_safe(ret_e, t_base+d+6+ret_steps)"
+rest_dormant = "sh || !outside(x,y) なら best = -log(max(pref_safe(e,d),1e-4))"
+neutral = 0.0
+hazard_penalty = [0.25,0.80]
+membrane_cutoff = 50
+rotation = 80
+account_scale = 100
+split_move = 800
+split_sense = 3000
+split_brain = 200
+rho_percent = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+curiosity_history = 8
+reversal = "L only, phase 20/4/68 mass 0.68/0.14/0.18, E 4800/1600"
+peek_interval = 30
+
+[gates]
+U-G1 = "全unit必須。保存・運動誤差0、ORACLE純益>=100、CAMP・PEEK各周期<0、境界3跨ぎ参照一致、符号30/30、完走ORACLE>=28 CAMP/PEEK/RANDOM<=4 BLIND<=10。MI誤差<1e-12、ph=0,1到着でhits>0、位相既知でTV=0、割当0、反転、5周期対観測中央値>=1、C4、回帰(a)〜(j)、静的・LLVM違反0、SHA3/3、凍結4件・排他・帯非重複"
+U-G2 = "時計同費・無料・リスク・記憶リセット各差>=600かつ完走差>=12、交互作用>=300かつlog>0.15"
+U-G3 = "両キメラ各差>=600かつ完走差>=12"
+U-G4 = "反転かつ静的分割差>=250、完走差>=0、1/99失格"
+U-G5 = "到達>=16、誤差生存<=15全体<=25、正答>=0.70、未到達120/0、完走>=7、片側正確Wilcoxon p<0.01、中央値低下>=10%、単純群差>=800かつ完走差>=14"
+U-G6 = "位相既知でTV情報0、滞在率<0.10、好奇心>0.25、dev補助診断"
+
+[predictions]
+unit = true
+U-G1 = true
+U-G2 = false
+U-G3 = false
+U-G4 = false
+U-G5 = false
+U-G6 = true
+integration = false
+
+[ranges]
+U-G1 = [1,1]
+U-G2 = [0,1500]
+U-G3 = [500,2200]
+U-G4 = [-200,300]
+U-G5 = [6,24]
+U-G6 = [0.02,0.14]
+
+[reasons]
+rule = "各真偽が逆なら判定予測は外れ。各指標・診断が閉区間外なら幅予測は外れ。未実行は未判定。幅は事前の見積もりで信頼区間ではない。手掛かりは v3r2 の dev 実測と仕様だけで、v4 の core はまだ走らせていない。"
+unit = "真と予想（確信 0.6）。U1/U1c/U2 は世界物理の定数を新値へ同期しただけで真。U3b・regA〜F は仕様の D-round で整合が取られている。危ういのは次の 4 点: (1) U2b で R_normal 4800 に上がり BLIND_HARVEST の完走が 10 を超える（0.12）、(2) U1d で SHELTER_PEEK の周期純収支が摂取増で 0 以上になる（0.10）、(3) 新試験 (g) の e=900 で帰還枝より STAY が勝つ、または (i) の 24 位相で 1 つでも life<300 が出る（0.12）、(4) U3 の BEST_STATIC_SPLIT 試験で帰還枝の追加により probe! の surv が 0 でなくなる等、ランナー側の試験の書き方が新 core と合わない（0.1）。反証: unit のどこかで assert が落ちれば unit=true は外れ。"
+U-G1 = "dev は unit の通過後にだけ走るので、走った場合は真。unit で止まれば未判定。"
+U-G2 = "偽と予想（確信 0.65）。資源増と帰還枝で UNIFIED の完走は v3r2 の 6/32 から増えるが、RISK_ONLY も同じ資源増を受けるので、寿命差 600 かつ完走差 12 の 4 群すべてへの到達は難しい。指標は寿命の 2×2 交互作用で 0〜1500（v3r2 実測 +889.8）。反証: U-G2 が真、または範囲外。"
+U-G3 = "偽と予想（確信 0.55）。v3r2 でキメラ差は +987.7 で寿命差は越えたが完走差 6 で落ちた。完走が 12 以上に届けば真になり得るので確信は低い。指標は両キメラに対する寿命差の小さい方で 500〜2200。反証: U-G3 が真、または範囲外。"
+U-G4 = "偽と予想（確信 0.75）。BEST_STATIC_SPLIT も同じ計画器と同じ資源増を受け、v3r2 では UNIFIED が -55 歩下回った。c_sense の口座切れで対観測が打ち切られる分だけ静的分割は不利になるが、250 歩差には届かない見込み。指標は静的分割に対する寿命差で -200〜300。反証: U-G4 が真、または範囲外。"
+U-G5 = "偽と予想（確信 0.85）。到達 16・完走 7・Wilcoxon p<0.01・低下 10%・単純群差 800 かつ完走差 14 の論理積は厳しい。v3r2 の到達 6 から Post-Jump 餓死の減少で増えるが 16 には届かない見込み。指標は到達数で 6〜24。反証: U-G5 が真、または範囲外。"
+U-G6 = "真と予想（確信 0.75）。v3r2 で UNIFIED の TV 滞在率 0.047、CURIOSITY_ERR 0.495。c_sense は対観測の費用を上げるだけで TV 窓への居座りは増やさない。指標は UNIFIED の TV 滞在率で 0.02〜0.14。反証: U-G6 が偽、または範囲外。"
+integration = "U-G2・U-G4・U-G5 が届かないと見込むため、全関門の論理積は偽と予想（確信 0.85）。偽なら §5 により eval 73146201..32 を開けずに停止（改訂は v4r2 まで、r3 禁止）。"
+
+[dev_cause_predictions]
+# UNIFIED の死因（dev 73146101..32、ledger 再実行による runner の数え上げ）。範囲外なら幅予測は外れ。
+unified_completed = [7,18]
+unified_starve = [8,20]
+unified_poison = [0,6]
+unified_post_jump_starve = [2,10]
+unified_life = [1700.0,2800.0]
+reason = "v3r2 では餓死 24（Post-Jump 13・Early 11）・毒死 2・完走 6・平均寿命 1561.6。v4 は周期当たりの摂取が約 +1000（R_normal 4800）・E_max 6400 で、v3r2 の定常黒字 +150/周期 が約 +1000 − 推進増 約 200 − 感覚 約 270 ≈ +500/周期 前後に上がる見込み。ジャンプまでに残高が積み上がれば、v3r2 で Post-Jump 餓死の主因だった「1 周期丸ごとの収穫逃し（約 −2800〜−3300）」を 1 回は耐えられるシードが増える。ただし位相誤信を振り払う仕組み自体（epsilon_jump=0.001）は変わらないので、2 周期続けて外すシードは残る。Early 餓死は起点が 4800 -> 4400 に下がるが、rest! の純休眠枝と pref_safe で初回周期の無駄な屋外往復が減る分で相殺すると見る。毒死は v3r2 の 2 から大きくは動かない。"
+falsification = "仕様 §5: dev の UNIFIED で Post-Jump（1440..2399）餓死 > 4/32、または U-G1〜U-G6 のいずれか未達（integration=false）なら eval を開けずに停止。Post-Jump 餓死の予測幅 2〜10 の上側は停止基準 > 4 と重なる：5〜10 なら幅予測は当たりでも §5 で停止する（予測の中心は停止側に寄る）。"
+
+[diagnostics]
+stay_rate = [0.0,0.85]
+shelter_rate = [0.0,0.40]
+max_stay_run = [0,1200]
+rest_flips = [0.0,8.0]
+probe_normal = [0.0,300.0]
+probe_famine = [0.0,200.0]
+elapsed_delta = [-100.0,400.0]
+
+[diagnostic_reasons]
+rule = "dev 各群の集計値ごとに範囲外で反証。elapsed_delta のみ同費群に対する寿命差。v3r2 では NO_CIRC_RISK_ONLY の stay_rate 0.850 と max_stay_run 1124 が外れた（外れは v3r2 の記録に残る）。v4 では max_stay_run の上限を 1200 に置く。"
+stay_rate = "rest! の純休眠枝で屋内待機が増え得る。上限 0.85 は v3r2 と同じ。"
+shelter_rate = "probe! の帰還枝と pref_safe で屋外から SHELTER へ帰る判断が増える。v3r2 の UNIFIED 0.110 から上がる見込み。"
+max_stay_run = "純休眠枝で連続待機が延び得る。NO_CIRC_RISK_ONLY は v3r2 で 1124。"
+rest_flips = "STAY 6 歩で再計画が多く往復の機会も多い。"
+probe_normal = "c_move=8 でプローブ推進費の 1 歩当たりが 2 倍になり、周期当たりの値は v3r2（UNIFIED 14.4）の約 2 倍前後。"
+probe_famine = "飢饉期は残高低下と reserve の非線形で間引かれる。c_move=8 で数値は 2 倍側に寄る。"
+elapsed_delta = "出生基準の経過時間は初期位相を特定できない。v3r2 実測 +62.4。"

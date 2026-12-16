@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>波動と記憶｜物理実験室 P1.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070d16;color:#eef5ff;font:14px/1.6 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:28px 18px}header,.bar,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:.05em}h2{font-size:16px}
+small,footer,.muted{color:#98abc2}small{letter-spacing:.1em}code,output,#tick,.stats{font-variant-numeric:tabular-nums}
+.bar,article,#result{background:#101b2b;border:1px solid #22344a;border-radius:14px;padding:14px}
+.bar{margin:18px 0;gap:12px 16px}label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select,input[type=number]{color:inherit;background:#19293e;border:1px solid #344761;border-radius:8px;padding:8px 12px;font:inherit}
+button,select,input[type=range]{cursor:pointer}button:hover{border-color:#65e1df}button:disabled{opacity:.45;cursor:default}
+#play{background:#64e3d7;color:#002727;font-weight:bold;min-width:92px}input[type=number]{width:136px}
+input[type=range]{width:116px;accent-color:#5adbd1}output{min-width:48px}#tick{font-size:18px;font-weight:600}
+.track{height:4px;background:#26364a;border-radius:4px;margin:12px 0 18px;overflow:hidden}
+#progress{height:100%;background:#5ee5d7;width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{min-width:0}article small{color:#86a0bf}canvas{width:100%;max-width:320px;height:auto;display:block;margin:14px auto;border-radius:6px;outline:1px solid #304359;cursor:crosshair}
+.stats,#result{white-space:pre-line;line-height:1.9}.stats{color:#c5d7e9}#result{overflow-wrap:anywhere;margin-top:12px;font:13px/1.8 monospace}
+.good,#message{color:#75ebc5}.bad{color:#ff93ac}.pos{color:#53e6ff}.neg{color:#ff77dc}
+footer{margin-top:20px;font-size:12px}#message{min-height:1.6em}
+@media(max-width:830px){.grid{grid-template-columns:1fr}article{max-width:352px;width:100%;margin:auto}main{padding:18px 10px}}
+</style>
+<main>
+<header><div><small>物理実験室　／　段階 P1.5</small><h1>波動と記憶</h1></div>
+<div><span class="good">● 資源</span>　<span class="pos">● 正の波</span>　<span class="neg">● 負の波</span>　◇ 係留点　◯ 膜残量</div></header>
+<div class="bar">
+<button id="play">▶ 再生</button><button id="one">+1 歩</button><button id="ten">+10 歩</button>
+<label>速度 <input id="speed" type="range" min="1" max="40" value="8"><output id="rate"></output></label>
+<label>波の強さ <input type="range" id="amp" min="-50" max="50" value="25"><output id="power"></output></label>
+<button id="flip">正負反転</button>
+<label>右の対照 <select id="right">
+<option value="REFLEX_WAVE">波動に反応</option><option value="REFLEX_IDLE">静止</option>
+<option value="REFLEX_GRAD">資源の勾配を追う</option><option value="REFLEX_FIXED_L">左へ進む</option>
+<option value="REFLEX_FIXED_R">右へ進む</option><option value="REFLEX_RAND">左右を無作為に選ぶ</option>
+<option value="ORACLE">正解方向を参照</option></select></label>
+<label>シード <input id="seed" type="number" value="73120901" min="0" max="9007199254740991" required></label>
+<button id="reset">設定を適用してリセット</button>
+</div>
+<div class="row"><span id="tick">初期化中</span><span id="events"></span></div>
+<div class="track"><div id="progress"></div></div>
+<div class="grid">
+<article><small>01　／　記憶群</small><div class="row"><h2>有償 1 ビット記憶</h2><b></b></div>
+<canvas width="320" height="320" aria-label="記憶群の物理場"></canvas><div class="stats"></div></article>
+<article><small>02　／　消去対照</small><div class="row"><h2>60 歩目に記憶消去</h2><b></b></div>
+<canvas width="320" height="320" aria-label="消去対照の物理場"></canvas><div class="stats"></div></article>
+<article><small>03　／　選択対照</small><div class="row"><h2 id="kind"></h2><b></b></div>
+<canvas width="320" height="320" aria-label="選択対照の物理場"></canvas><div class="stats"></div></article>
+</div>
+<div class="bar"><div><p>いずれかの場をクリックすると、次の一歩で全群に同じ波を注入します。</p>
+<p class="muted">白い矢印は速度を示します。正解方向は観察用です。</p></div>
+<button id="verify">決定論再生照合（Replay Verify）</button></div>
+<div id="message" role="status"></div><div id="result" hidden></div>
+<footer><span>周期境界　32 × 32　／　160 歩 × 8 周期</span><code>phenomenal_claim = :not_certified</code></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), cards=[...document.querySelectorAll("article")];
+const canvases=cards.map(card=>card.querySelector("canvas")), contexts=canvases.map(c=>c.getContext("2d"));
+const dirs=["静止","左","右","上","下"], token="__EFEP15_TOKEN__";
+let state, running=false, generation=0, queue=Promise.resolve(), dirty=false;
+function controls(){
+  el("play").textContent=running?"Ⅱ 停止":"▶ 再生";
+  for(const key of ["one","ten","play"]) el(key).disabled=!state||state.terminal;
+  el("verify").disabled=!state;
+}
+function pause(){running=false;generation++;controls()}
+function show(s){
+  state=s;dirty=true;
+  if(s.terminal) pause();
+  controls();
+  el("tick").textContent=s.t+" 歩　／　第 "+s.cycle+" 周期　"+s.u+" / 160　"+(s.terminal?"終了":s.tethered?"係留中":"自由移動");
+  el("progress").style.width=s.t/12.8+"%";
+  el("events").textContent=(s.intervened?"介入あり":"未介入")+"　記録 "+s.event_count+" 件（予約中 "+s.pending+" 件）";
+  el("kind").textContent=[...el("right").options].find(o=>o.value===s.right).textContent;
+  s.columns.forEach((c,i)=>{
+    const badge=cards[i].querySelector("b");
+    badge.textContent=c.alive?"生存":"死亡";badge.className=c.alive?"good":"bad";
+    cards[i].querySelector(".stats").textContent=[
+      "体内エネルギー "+c.e_body+"　膜 "+c.membrane+" / "+s.membrane_max,
+      "行動 "+dirs[c.last_action]+"　記憶 "+(c.cue_state===null?"対象外":dirs[c.cue_state]||"なし"),
+      "正解方向 "+(s.t?dirs[c.target_g]:"未定")+"　完遂 "+c.completed+" 周期",
+      "保存誤差 "+c.cons_err
+    ].join("\n");
+  });
+}
+function send(name,data){
+  queue=queue.then(async()=>{
+    const response=await fetch("/api/"+name,data===undefined?{}:{
+      method:"POST",headers:{"Content-Type":"application/json","X-EFEP15-Token":token},body:JSON.stringify(data)
+    });
+    if(!response.ok) throw Error("要求を拒否しました（"+response.status+"）");
+    const s=await response.json();
+    if(name==="replay_verify"){
+      const box=el("result");box.hidden=false;box.className=s.matched?"good":"bad";
+      box.textContent=s.t+" 歩時点　"+(s.matched?"全群一致":"不一致")+"　最大保存誤差 "+s.cons_err+"　記録 "+s.event_count+" 件\n"+
+        s.live_sha.map((h,i)=>["左","中","右"][i]+"　SHA-256 "+h+(h===s.replay_sha[i]?"":"\n再生 "+s.replay_sha[i])).join("\n");
+    }else{
+      el("result").hidden=true;
+      if(name==="state"){el("seed").value=s.seed;el("right").value=s.right}
+      show(s);
+    }
+    if(name!=="step") el("message").textContent=name==="pulse"?"次歩に予約しました（"+data.i+", "+data.j+"）　強さ "+data.amp:"";
+    else if(!s.pending) el("message").textContent="";
+  }).catch(e=>{pause();el("message").textContent="通信・処理エラー　"+e.message});
+  return queue;
+}
+async function run(id){
+  while(running && generation===id){
+    const start=performance.now();
+    await send("step",{steps:1});
+    await new Promise(done=>setTimeout(done,Math.max(0,1000/el("speed").value-performance.now()+start)));
+  }
+}
+el("play").onclick=()=>{if(running)return pause();running=true;controls();run(++generation)};
+for(const [key,steps] of [["one",1],["ten",10]]) el(key).onclick=()=>{pause();send("step",{steps})};
+el("reset").onclick=()=>{
+  if(!el("seed").reportValidity())return;
+  pause();send("reset",{seed:el("seed").valueAsNumber,right:el("right").value});
+};
+el("verify").onclick=()=>{pause();send("replay_verify",{})};
+function labels(){
+  el("rate").textContent=el("speed").value+" 歩/秒";
+  el("power").textContent=(el("amp").value>0?"+":"")+el("amp").value;
+}
+el("speed").oninput=el("amp").oninput=labels;
+el("flip").onclick=()=>{el("amp").value=-el("amp").value;labels()};
+for(const canvas of canvases)canvas.onclick=e=>{
+  if(!state||state.terminal)return;
+  const r=canvas.getBoundingClientRect(),cell=v=>Math.min(31,Math.max(0,Math.floor(v*32)));
+  send("pulse",{i:1+cell((e.clientX-r.left)/r.width),j:32-cell((e.clientY-r.top)/r.height),amp:+el("amp").value});
+};
+function draw(g,c){
+  g.fillStyle="#060e1b";g.fillRect(0,0,320,320);
+  for(let i=0;i<32;i++)for(let j=0;j<32;j++){
+    const x=i*10,y=310-j*10,r=c.R[i][j],w=c.W[i][j];
+    g.fillStyle=r?"#10e696":"#101e30";g.globalAlpha=r?Math.min(1,.25+Math.log1p(r)/8):.55;
+    g.fillRect(x,y,9.5,9.5);
+    if(Math.abs(w)>1e-8){
+      g.globalAlpha=Math.min(.96,Math.log1p(Math.abs(w)*800)/10);
+      g.fillStyle=w>0?"#24eaff":"#ff45ce";g.fillRect(x,y,10,10);
+    }
+  }
+  g.globalAlpha=1;
+  g.save();g.translate(c.anchor[0]*10-5,325-c.anchor[1]*10);g.rotate(Math.PI/4);
+  g.strokeStyle="#ffc776";g.lineWidth=1.5;g.strokeRect(-10,-10,20,20);g.restore();
+  for(const dx of [-320,0,320])for(const dy of [-320,0,320]){
+    g.save();g.translate(c.x*10-5+dx,325-c.y*10+dy);
+    g.fillStyle=c.alive?"white":"#fa7086";g.beginPath();g.arc(0,0,5,0,2*Math.PI);g.fill();
+    g.lineWidth=2;g.strokeStyle=c.alive?"#7fffd9":"#fa7086";
+    g.beginPath();g.arc(0,0,9,-Math.PI/2,2*Math.PI*c.membrane/state.membrane_max-Math.PI/2);g.stroke();
+    const v=Math.hypot(c.vx,c.vy);
+    if(v>.001&&c.alive){
+      const l=11+v*25;g.rotate(Math.atan2(-c.vy,c.vx));g.strokeStyle="white";
+      g.beginPath();g.moveTo(5,0);g.lineTo(l,0);g.lineTo(l-5,4);g.moveTo(l,0);g.lineTo(l-5,-4);g.stroke();
+    }
+    g.restore();
+  }
+}
+function frame(){
+  if(dirty){state.columns.forEach((c,i)=>draw(contexts[i],c));dirty=false}
+  requestAnimationFrame(frame);
+}
+labels();controls();send("state");requestAnimationFrame(frame);
+</script>
+</html>

@@ -1,0 +1,14 @@
+mode=dev freeze_sha256=3ddc3d59666762b93b5c5efffd471f06080236f8eb3ccc3e5d78d10f232be433 phenomenal_claim=not_certified
+REFLEX_IDLE complete=0 mean_cycles=1.0 prediction=0 match=true cycles=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+REFLEX_GRAD complete=0 mean_cycles=1.0 prediction=0 match=true cycles=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+REFLEX_WAVE complete=0 mean_cycles=1.0 prediction=0 match=true cycles=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+REFLEX_FIXED_L complete=0 mean_cycles=0.875 prediction=0 match=true cycles=[4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 2, 3, 0, 3, 0, 0, 7, 0, 1, 0, 2, 0, 1, 0, 0, 0, 0, 0]
+REFLEX_FIXED_R complete=0 mean_cycles=1.21875 prediction=0 match=true cycles=[0, 4, 1, 2, 5, 2, 0, 2, 1, 3, 1, 1, 1, 0, 0, 0, 3, 0, 2, 1, 0, 2, 0, 1, 0, 1, 0, 1, 1, 1, 1, 2]
+REFLEX_RAND complete=0 mean_cycles=0.5625 prediction=0 match=true cycles=[0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 1, 0, 0, 1, 2, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 4]
+ORACLE complete=22 mean_cycles=7.6875 prediction=32 match=false cycles=[7, 8, 8, 8, 8, 8, 7, 8, 8, 8, 8, 8, 8, 7, 7, 7, 8, 7, 8, 8, 7, 8, 7, 8, 7, 8, 7, 8, 8, 8, 8, 8]
+CUE_1BIT_MEM complete=0 mean_cycles=3.0 prediction=32 match=false cycles=[3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+CUE_1BIT_MEM_RESET complete=0 mean_cycles=1.0 prediction=0 match=true cycles=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+pred_wave_peak_diff_u10 predicted=0.0512 measured=0.0512 delta=0.0
+pred_wave_max_abs_u60 predicted=1.03e-10 measured=1.0291709240247435e-10 delta=-8.290759752565674e-14
+G1=true G2=true G3=false G4=false gap_pct=0.0 reacquired=0
+VERDICT: EFE_P1_FAIL

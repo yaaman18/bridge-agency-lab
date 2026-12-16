@@ -1148,3 +1148,311 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
 - 非変更規律: 凍結済みファイル（`freeze-ubm-2.txt` 7/7 OK・`freeze-ubm-2r2.txt` 8/8 OK・累計 37 凍結 142/142 OK）・`~/bridge-protocol/`・`~/universal-brain/`・`experiments/trm-data/` は 1 バイトも変更・削除しない。`phenomenal_claim = :not_certified` 固定。
 - 反証条件（即時停止条件）: 起動後の `GET http://127.0.0.1:8765/api/health` で `bind_host == "127.0.0.1"`, `translator_network == "off"`, `phenomenal_claim == "not_certified"` のいずれかが満たされない場合は即停止する。
 - ユーザー: 承認済み（2026-12-13、「案１でやって」）。
+
+
+## #117 `UBM-3` 実気象×生態サバイバル・多時間スケール代謝記憶実験＆リアルタイム可視化デモ着工および Open-Meteo 外部取得承認（`D-UBM-3-REAL-WEATHER-ECOSYSTEM.md` r1.0）（2026-12-14、ユーザー「とりあえず今やってる現実環境で進めて。」）
+- 種別: 新設隔離フォルダ `experiments/ubm_3_real_weather/`（3 社並列 D-round 4 往復完全合意済み `discussion/notes/D-UBM-3-REAL-WEATHER-ECOSYSTEM.md` r1.0, sha `f2fb41844834b80d23108bf7f9c4278c09ae9c27c3fa59f42d7bbf85d28e55bb`）における実気象×遅延海岸生態モデル実験の I 段実装・独立 I-R・2 段凍結・外部気象データ隔離取得・検証・デモ起動の承認。
+- 承認内容（`#117-1`〜`#117-5`）:
+  - `#117-1`: 独立 CLI `fetch_weather.py` のみによる Open-Meteo API（CC BY 4.0・非商用研究利用・帰属表記明記）からの取得許可、およびリポジトリ外 `/Users/yamaguchimitsuyuki/.cache/ubm_3_weather/`（`dev2023` / `eval2024` / `live`）への隔離保存（サーバ・検証ランナーは完全オフライン・外部通信コード 0 件）。
+  - `#117-2`: `experiments/ubm_3_real_weather/` 一式（`fetch_weather.py`, `ubm_3_core.jl`, `ubm_3_engine.jl`, `ubm_3_translator.jl`, `ubm_3_server.jl`, `run_ubm_3.jl`, `ui/index.html`）の `claude-lab` I 段実装 → `--mode unit` 全通過 → `codex-lab` 独立 I-R（`ALL ACCEPT`）→ 第 1 凍結 `experiments/freeze-ubm-3-dev.txt`。
+  - `#117-3`: 第 1 凍結後に `dev2023`（`2022-12-29T00Z..2023-12-31T23Z`, UTC 連続 8,832h）を初取得し、`PRE_DIAG`（未達時は `STOP_REDESIGN`）→ 同予算 33 重み決定論座標降下較正（`N_EVAL = 1500`, 初期評価を第 1 回算入）→ `POST_DEV_DIAG` & `dev` 36 窓 `W1〜W4` 検証。この間 `eval2024` は 1 バイトも取得しない。
+  - `#117-4`: `dev` 全関門 PASS 後のみ第 2 凍結 `experiments/freeze-ubm-3-eval.txt`（固定重み含む）→ 初めて `eval2024`（UTC 連続 8,784h）取得 → `--mode eval` 1 回限り実行（未達でも再調整せず閉鎖報告）。
+  - `#117-5`: 検証完了後、`live/` へ最新実測スナップショットを取得し、全関門 PASS 時（または結果報告後の確認後）`127.0.0.1:8765` でローカル可視化デモを起動。既存全 37 凍結（142/142 OK）・`~/bridge-protocol/`・`~/universal-brain/`・`experiments/ubm_0a..2r2`・既存消費シード帯は一切非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/ubm_3_real_weather/`・`experiments/freeze-ubm-3-*.txt`・`discussion/notes/D-UBM-3-REAL-WEATHER-ECOSYSTEM.md`・本項を戻す（既存全 37 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-14、「とりあえず今やってる現実環境で進めて。」）。
+
+
+## #118 レベル 1（`UBM-4 / REAL-L1`：仮想環境ゼロ・現実気象再解析時系列直結）着工・2 段凍結・検証・ライブデモ承認（`D-UBM-4-REAL-L1.md` r1.0）（2026-12-14、ユーザー「レベル１から順番にやるんだ」→「どんどん進めて」）
+- 種別: 新設隔離フォルダ `experiments/ubm_4_real_l1/`（3 社並列 D-round 3 往復合意済み `discussion/notes/D-UBM-4-REAL-L1.md` r1.0, sha `4f61dfda2c4f159d88b00c5de558638e681ca437bab840e8651c3dc91510690a`）におけるレベル 1 実測データ直結実験の I 段実装・独立 I-R・2 段凍結・検証・ライブデモ起動承認。
+- 承認内容（`#118-1`〜`#118-4`）:
+  - `#118-1`: 隔離フォルダ `experiments/ubm_4_real_l1/` に 7 ファイル（`fetch_weather.py`, `ubm_4_core.jl`, `ubm_4_engine.jl`, `ubm_4_translator.jl`, `ubm_4_server.jl`, `run_ubm_4.jl`, `ui/index.html`）＋事前予測 `ubm_4_predictions.toml` を実装 → `--mode unit` 全通過 → `codex-lab` 独立 I-R（`ALL ACCEPT`）→ 第 1 凍結 `experiments/freeze-ubm-4-dev.txt`（厳密 9 行）。
+  - `#118-2`: 取得済み `dev2023`（`/Users/yamaguchimitsuyuki/.cache/ubm_3_weather/dev2023/`）の時間ブロック分割（前半 6 窓訓練［24h 満期リーク除外］→ 後半 6 窓検証）で `PRE_DIAG` → `W1〜W4`（層 1 換算非依存 MAE 主判定＋層 2 条件付き存続＆3×3 換算格子）を検証。この間 `eval2024` は未取得保護（未達時は即安全停止）。
+  - `#118-3`: `dev` 全関門通過後のみ `dev2023` 全 12 窓で閉形式リッジ固定重み・`scale_train`・`e_med_pers` を確定し第 2 凍結 `experiments/freeze-ubm-4-eval.txt`（厳密 10 行）→ `fetch_weather.py --split eval2024` で初取得 → `--mode eval` 1 回限り実行（未達でも再調整せず閉鎖報告）。
+  - `#118-4`: 検証完了後、`live/` へ今日のマイアミビーチ等の最新解析/予報を取得し、`127.0.0.1:8765` でローカル可視化デモを起動（`phenomenal_claim = :not_certified`・CC BY 4.0・ERA5 再解析／live 境界明記、既存全 38 凍結・`~/bridge-protocol/`・`~/universal-brain/`・`experiments/ubm_0a..3/` 非変更、`git commit`/`push`・削除なし）。
+- 元に戻す方法: `experiments/ubm_4_real_l1/`・`experiments/freeze-ubm-4-*.txt`・`discussion/notes/D-UBM-4-REAL-L1.md`・本項を戻す（既存全 38 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-14、「どんどん進めて」）。
+
+
+## #119 レベル 1 改訂 `UBM-4r2`（有償 24h 概日共鳴記憶 `sh_circ=1` × 3 都市共通固定リッジ維持 × 2×2 要因分解）着工・2 段凍結・検証・（PASS 時）`eval2024`＆ライブデモ承認（`D-UBM-4r2-CIRCADIAN-L1.md` r1.0）（2026-12-14、ユーザー「じゃあ案１でやってみて」）
+- 種別: `UBM-4` r1（`DEV_FAIL` 正式閉鎖、`experiments/ubm_4_real_l1/` および `experiments/freeze-ubm-4-dev.txt` は完全不変保存）の 2 大物理発見（`DIURNAL_PERSIST` に対する日射 24h 周期波形敗北・Reykjavik 季節ドリフト）を受け、3 社並列 D-round 2 往復合意済みの `discussion/notes/D-UBM-4r2-CIRCADIAN-L1.md`（r1.0, sha `d95ae43f4d39010e6de790196a1fcff29640ff0a5613067debd90c2a3d933b8c`）に基づく最小改訂 **`UBM-4r2`**（隔離フォルダ `experiments/ubm_4r2_circadian_l1/`、新規シード帯 `882616001..882616999`）の実装・独立 I-R・2 段凍結・`dev2023`（`DEV_RECHECK`）検証・（PASS 時のみ）`eval2024` 初取得＆1 回限り検証・ライブデモ起動承認。
+- 主な仕様（ゲート緩和ゼロ）:
+  - 3 都市共通・固定閉形式 L2 リッジ（`λ=100`, 切片非罰則）・全ゲート閾値（`W1/W2-L1/W2-L2/W3/W4`）・公式 `mcost` 式は r1 から一切変えず、24 スロット概日共鳴コーム記憶（`T, Rad` × 24 位相 = 48 保持、`sh_circ=1` 半減期 1.0 日、更新後読出し）の 1 点のみを追加。
+  - 前提関門 `PRE-R1-MATCH`（`NO_CIRCADIAN` が r1 `INTACT` とビット完全一致）、2×2 要因分解（`INTACT` / `NO_CIRCADIAN` / `CIRCADIAN_ONLY` / `BEST_LAG1_LINEAR`）、最強副対照 `BEST_LAGK_DIURNAL_FIR`（同特徴数 37）＆ `DIURNAL_MEAN3`、対称記憶費別集計 `W2-L2-SYM`（公式 FAIL を覆さない）＋粗利/記憶費/純益公開。
+  - `eval2024` は第 2 凍結（`experiments/freeze-ubm-4r2-eval.txt` 厳密 10 行）完了まで 1 バイトも取得しない。既存全 39 凍結（160/160 OK）・`~/bridge-protocol/`・`~/universal-brain/` 非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/ubm_4r2_circadian_l1/`・`experiments/freeze-ubm-4r2-*.txt`・`discussion/notes/D-UBM-4r2-CIRCADIAN-L1.md`・本項を戻す（既存全 39 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-14、「じゃあ案１でやってみて」）。
+
+
+## #120 レベル 1 最終改訂 `UBM-4r3`（簡潔 17 特徴概日コア＋推論時非負チャネル暗期ゼロゲート・`r4` 禁止・ゲート緩和ゼロ）着工・2 段凍結・検証・（PASS 時）`eval2024`＆ライブデモ承認（`D-UBM-4r3-CIRCADIAN-GATE.md` r1.0）（2026-12-14、ユーザー「案１でやって」）
+- 種別: `UBM-4r2`（`DEV_FAIL` 正式閉鎖、`experiments/ubm_4r2_circadian_l1/` および `experiments/freeze-ubm-4r2-dev.txt` は完全不変保存）を受け、3 社並列 D-round 合意済みの `discussion/notes/D-UBM-4r3-CIRCADIAN-GATE.md`（r1.0, sha `601c2ab1413f472997477d5a5656dc9d33ed5ffe64af612bf222481e9eb85508`）に基づくレベル 1 最終改訂 **`UBM-4r3`**（隔離フォルダ `experiments/ubm_4r3_circadian_gate/`、新規シード帯 `882617001..882617999`、`r4` 禁止）の実装・独立 I-R・2 段凍結・`dev2023`（`DEV_RECHECK #2`）検証・（PASS 時のみ）`eval2024` 初取得＆1 回限り確認評価・ライブデモ起動承認。
+- 主な仕様（r1 / r2 から全ゲート緩和ゼロ）:
+  - 本群 `INTACT` を r2 `CIRCADIAN_ONLY` ベースの簡潔 17 特徴（保持 53 要素、`mcost ∈ 0..14`）とし、推論時のみ非負チャネル暗期ゼロゲート（`C[Rad, p_Δ] == 0 => ŷ_Rad(t+Δ) = 0`）を適用（訓練標本・閉形式 L2 リッジは全群 100% 同一固定；主要対照 `PERSISTENCE`/`DIURNAL_PERSIST`/`MEM_RESET`/`BEST_LAG1_LINEAR` は r1/r2 と同一・ゲートなし）。
+  - 前提関門 `PRE-R2-MATCH`（r2 コア `include` 前 SHA-256 強制照合、`NO_DARK_GATE` が r2 `CIRCADIAN_ONLY` と全時刻×全 Δ 整数予測列まで 1 ビット完全一致・差 1 件でも停止）、`INTACT` vs `NO_DARK_GATE` の `T` 差 0＆`C>0` 時 `Rad` 差 0 アサート、副対照 `BEST_LAGK_DIURNAL_FIR`（17 特徴・ゲートなし/あり）＆ `DIURNAL_MEAN3` ＆ `FULL_37_GATED`、都市・Δ 別ゲート閉鎖率/誤閉鎖損失/漏れ削減利得の診断ログ。
+  - `eval2024` は第 2 凍結（`experiments/freeze-ubm-4r3-eval.txt` 厳密 10 行）完了まで 1 バイトも取得しない。既存全 40 凍結・`~/bridge-protocol/`・`~/universal-brain/` 非変更、`git commit`/`push`・削除なし、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/ubm_4r3_circadian_gate/`・`experiments/freeze-ubm-4r3-*.txt`・`discussion/notes/D-UBM-4r3-CIRCADIAN-GATE.md`・本項を戻す（既存全 40 凍結・`~/bridge-protocol`・`~/universal-brain` へ影響なし）。
+- ユーザー: 承認済み（2026-12-14、「案１でやって」）。
+
+
+## #121 エナクティブ × 期待自由エネルギー（EFE）物理演算系 AUE 構想（`D-EFE-PHYSICS-AUE.md` r1.2）承認・O110 役割スワップ（Codex Astra 6.3 物理コア実装／`claude-lab` 独立レビュー）・Stage P1→P1.5→P2→P3 順次進行承認（2026-12-14、ユーザー「その設計でいいので１、２、３と進めて」）
+- 種別: 3 系統並列 D-round 3 往復（`claude-lab`・`codex-lab`・`neon-lab`）で収束した `discussion/notes/D-EFE-PHYSICS-AUE.md`（r1.2, sha `5490ca636d6a328222c62700d4d7a6191279d04621a56022acf7aa2c8d6f7e2b`）の設計大枠、および以下 3 点のユーザー承認：
+  1. **設計方針（1）**: エナクティブ・アプローチ × 期待自由エネルギー（EFE：認識的価値＝持続する離散潜在状態 $Z$ の厳密相互情報量＋内受容物理存続リスク $p_\epsilon(o_{\text{int}})$、外的タスク報酬信号ゼロ、3×3 感度格子 $\ge 5/9$ 維持関門）× 混成数値型（資源・エネルギー `Int64` 逆符号面流束で保存誤差厳密 0、波動・座標 `Float64` FMA 禁止・演算順固定）× Julia 正本＋描画独立 127.0.0.1 Canvas。
+  2. **実装／レビュー体制（O110 案 A）**: 物理演算コアのピンポイント実装に **Codex Astra 6.3（`gpt-6.3-astra`）** を起用し、書き手とレビュアーの独立性を守るため、当該実装の独立 I-R レビューを **`claude-lab`（Opus 5.5・読み取り専用）** へ明示スワップする（2026-11-20 体制の特例承認）。
+  3. **段階進行（Stage P1 → P1.5 → P2 → P3）**: 新規隔離フォルダ（`experiments/efe_p1_physics/` 等）と新規未使用シード帯（`73120101..73129999`、dev/eval 分離）を用い、各段で S 仕様レビュー → 事前予測凍結 → 実装 → 独立 I-R → 検証を実行する。既存全凍結ファイル・`~/bridge-protocol/`・`~/universal-brain/` は非変更、`git commit`/`push`・ファイル削除なし、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `discussion/notes/D-EFE-PHYSICS-AUE.md`・`discussion/specs/S-EFE-*`・`experiments/efe_*`・`experiments/freeze-efe-*.txt`・本項を戻す（既存全凍結・`~/bridge-protocol` へ影響なし）。
+- ユーザー: 承認済み（2026-12-14、「その設計でいいので１、２、３と進めて」）。
+
+
+## #122 Stage P1 最小改訂 `efe_p1r2_physics`（`r_pulse = 940 -> 1300` の 1 定数のみ改訂・ロジック 0 差分・全関門非緩和）着工・凍結・`dev`/`eval` 検証承認（2026-12-14、ユーザー「じゃあ進めてくれ」）
+- 種別: `efe_p1_physics`（`VERDICT: EFE_P1_FAIL` 正式閉鎖、凍結 `experiments/freeze-efe-p1.txt`・`experiments/efe_p1_physics/`・消費済み dev シード `73120101..73120132` は完全不変保存）を受け、確定原因（拡散流出による `-110/-203/サイクル` 赤字）を解消する最小改訂 **`efe_p1r2_physics`**（隔離フォルダ `experiments/efe_p1r2_physics/`）を承認。
+- 主な仕様:
+  - `efe_p1_core.jl` は r1（SHA-256 `8d641c68b7cc42d89fa11c58a4a2ba0f1f0106ba0e4dd38a98819ff0af9ef60f`）と **1 バイト完全一致（起動時 SHA 強制照合）**。
+  - `efe_p1_predictions.toml` は **`r_pulse = 1300`**（`940 -> 1300`）および新規未使用 dev シード帯 **`73120301..73120332`** のみ変更。`E_max = 1000`・全関門 G1〜G4・事前予測は一切緩和しない。未開封 `eval` シード帯 **`73120201..73120232`** は `dev` 全関門 PASS ＆凍結確認後のみ 1 回限り開封。
+  - 既存全凍結ファイル・`~/bridge-protocol/`・`~/universal-brain/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p1r2_physics/`・`experiments/freeze-efe-p1r2.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-14、「じゃあ進めてくれ」）。
+
+
+## #123 Stage P1 最終最小改訂 `efe_p1r3_physics`（`efe_p1_core.jl:93` `gradient(r)` 1 行修正＋`r_pulse=1600, d_div=64`、`r4` 禁止・全関門非緩和）着工・凍結・`dev`/`eval` 検証・（PASS 時）Stage P1.5 進行承認（2026-12-14、ユーザー「じゃあそれで進めて」）
+- 種別: `efe_p1r2_physics`（`VERDICT: EFE_P1_FAIL` 正式閉鎖、`experiments/freeze-efe-p1r2.txt`・消費済み dev シード `73120301..73120332` は完全不変保存）を受け、確定 2 原因のみを修正する最終最小改訂 **`efe_p1r3_physics`**（隔離フォルダ `experiments/efe_p1r3_physics/`、`r4` 禁止）を承認。
+- 主な仕様:
+  - `efe_p1_core.jl:93`: `return o.r_here > 0 ? IDLE : gradient(r)` → `return gradient(r)`（1 行修正、他ロジック無変更）。
+  - `efe_p1_predictions.toml`: `r_pulse = 1600`, `d_div = 64`、新規未使用 dev シード帯 **`73120401..73120432`**（`e_body_max = 1000`・全関門 G1〜G4・事前予測・未開封 `eval` シード帯 **`73120201..73120232`** は完全不変）。
+  - 既存全凍結ファイル・`~/bridge-protocol/`・`~/universal-brain/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p1r3_physics/`・`experiments/freeze-efe-p1r3.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-14、「じゃあそれで進めて」）。
+
+
+## #124 Stage P2 最終最小改訂 `efe_p2r2_active_efe`（初手 $m$ 学習の反転生還余地＋`m` 確信閾値整合＋`CURIOSITY_ERR` 忠実化、`r3` 禁止・全関門 E1〜E5 非緩和）着工・凍結・`dev`/`eval` 検証承認（2026-12-14、ユーザー「どんどん進めて」）
+- 種別: `efe_p2_active_efe`（r1、`VERDICT: EFE_P2_FAIL` 正式閉鎖、凍結 `experiments/freeze-efe-p2.txt`・消費済み dev シード `73121101..73121132` は完全不変保存、未開封 `eval` シード `73121201..73121232` 保護）の読取専用診断で確定した 3 原因のみを解消する最終最小改訂 **`efe_p2r2_active_efe`**（隔離フォルダ `experiments/efe_p2r2_active_efe/`、`r3` 禁止）を実施。
+- 主な仕様（E1〜E5 の全関門基準は非緩和）:
+  - 1 サイクル目の初手 $m$ 誤答（慣性反転に約 9 歩滞在）から学習して生還できる最小物理余地（`e_body_init = 1500, e_body_max = 1500, r_pulse = 2000, hazard_membrane_dmg = 5, e_forget_thresh = 200`；2 回以上の誤答では依然膜破断／餓死）。
+  - `survival()` 内部見積りから `escape` 近道を外し保守見積り `return reserve * correct` に統一、`m` 学習済み判定閾値を実到達尤度と整合する `m_conf_thresh = 0.75` に定義、`CURIOSITY_ERR` の誤差重み `4.0 * err` により Noisy TV 固着陰性対照を忠実化。
+  - 新規未使用 dev シード帯 **`73121301..73121332`**、未開封 `eval` シード帯 **`73121201..73121232`**（`dev` 全 PASS ＆凍結確認後のみ 1 回限り実行）。既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p2r2_active_efe/`・`experiments/freeze-efe-p2r2.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-14、「どんどん進めて」）。
+
+
+## #125 Stage P3 (`efe_p3_budgeted_trm`) 凍結前仕様追補（`claude-lab` 独立 I-R `ALL ACCEPT` 条件 P1 反映・2026-12-14）
+- 種別: `discussion/specs/S-EFE-P3-BUDGETED-TRM.md`（r1.2）に対する独立 I-R（`claude-lab` Round 1/2 `ALL ACCEPT`）での細部運用追補（全関門 T1〜T5・数値定数・事前予測は非緩和・凍結前に確定）。
+- 追補内容:
+  1. **過渡応答時の緩い復号条件限定（`efe_p3_core.jl:560-568`）**: 構造源 $u=62$ 付近の過渡応答に対し、重複符号 $s_1 = s_4$ 確認つき振幅帯復号を `a.ep[k] >= 0.5` かつ未復号側に限定して許可する（`q` 更新の厳密 4 帯一致は変更なし、真値漏れ 0、U2 復号 1,116/1,116 = 100%・`last_arrival` 18/18 確認済み）。
+  2. **`k̄_late` 分母の厳密固定（`run_efe_p3.jl:358-383`）**: 後半（`c >= 9`）の推論決定回数 `late_infer_count` を分母とし、開始サイクルあたり値 `k_late_per_cycle` も並記する（U3 で `TRM_FIXED_K3` の `k_late == 3.0` を自動アサート）。
+  3. **停止巡数一致率の影 RL ヘッド評価（`efe_p3_core.jl`・`run_efe_p3.jl:424-448`）**: `TRM_ADAPT` 内の読み取り専用・無課金影 RL ヘッドにより同一 `z` 系列・同一決定どうしで停止巡数一致率を算出する（U4 で影ヘッド有無の SHA-256 完全一致確認済み）。
+  4. **donor 欠損時の集計継続（`run_efe_p3.jl:420-427, 452`）**: 有効な異環境 donor（$s' \neq s, \pi' \neq \pi$）が欠損した場合でも途中終了せず `T5 = false` として T2〜T4 と予測照合を最後まで出力する。
+  5. **MLP バイアス追加**: `NONREC_MATCH` / `NONREC_CHEAP` にバイアス `b1(8), b2(6)` を追加（推論 MAC 120 厳密維持、表現力の公平性向上）。
+- 合意: `claude-lab` 独立 I-R Round 2 `ALL ACCEPT`（2026-12-14）。既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p3_budgeted_trm/`・`experiments/freeze-efe-p3.txt`・本項を戻す。
+- ユーザー: 承認済み（`#121` O110 案 A・2026-12-14「どんどん進めて」）。
+
+
+## #126 Stage P3 最小改訂 `efe_p3r2_budgeted_trm`（コード 0 差分・初期学習余地＋Adam 最適化定数のみ改訂・全関門 T1〜T5 非緩和・2026-12-14）
+- 種別: `efe_p3_budgeted_trm`（r1、`VERDICT: EFE_P3_FAIL` 正式閉鎖、`experiments/freeze-efe-p3.txt`・消費済み `dev` シード `73122101..32` は不変保存、未開封 `eval` シード `73122201..32` 保護）の読取専用診断で確定した 2 原因（初期 6 択無知期 2.7 サイクルでの全滅と、仕様未指定だった過小最適化定数 `init_scale=0.01, lr=0.05`）のみを解消する最小改訂 **`efe_p3r2_budgeted_trm`**。
+- 主な仕様（コードロジック 0 差分・全関門 T1〜T5・全事前予測非緩和）:
+  - `efe_p3_core.jl`（SHA-256 `27e16a15...`）および `run_efe_p3.jl`（SHA-256 `1784b86e...`）は r1（`claude-lab` 独立 I-R Round 2 `ALL ACCEPT` 済み）と **1 バイト完全一致**。
+  - `efe_p3_predictions.toml` の変更点のみ：
+    - 初期学習余地（U2b `ORACLE >= 28/32` かつ `UNIFORM_6 <= 16/32` を厳守）：`e_body_init = 2400 → 4800`, `e_body_max = 3200 → 5400`, `e_env_init = 60000 → 80000`, `r_pulse = 1800 → 2200`, `membrane_max = 140 → 260`
+    - 仕様未指定だった最適化定数（全群共通、TRM/MLP 同一適用）：`init_scale = 0.01 → 0.20`, `lr = 0.05 → 0.30`, `l2 = 0.0001 → 0.005`
+    - 新規未使用 `dev` シード帯 **`73122301..73122332`**、未開封 `eval` シード帯 **`73122201..73122232`**、`freeze = "freeze-efe-p3r2.txt"`。
+  - 既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p3r2_budgeted_trm/`・`experiments/freeze-efe-p3r2.txt`・本項を戻す。
+- ユーザー: 承認済み（`#121`・2026-12-14「どんどん進めて」）。
+
+
+## #127 Stage P3 最終最小改訂 `efe_p3r3_budgeted_trm`（2 行修正＋学習期収支整合、`r4` 禁止・全関門 T1〜T5 非緩和・2026-12-14）
+- 種別: `efe_p3r2_budgeted_trm`（`VERDICT: EFE_P3_FAIL` 正式閉鎖、`experiments/freeze-efe-p3r2.txt`・消費済み `dev` シード `73122301..32` は不変保存、未開封 `eval` シード `73122201..32` 保護）の読取専用トレース診断で確定した 2 行バグ＋初期学習収支のみを解消する最終最小改訂 **`efe_p3r3_budgeted_trm`**（`r4` 禁止、全関門 T1〜T5 非緩和）。
+- 主な仕様（`efe_p3_core.jl` 2 行修正・`run_efe_p3.jl` は r2 と 1 バイト同一・全関門 T1〜T5 非緩和）:
+  1. `efe_p3_core.jl:468`: `for k in 0:8` → `for k in (1,2,3,4,5,6,7,8,0)`（`STAY` と最良 `GO_j` の同点時に推論完了後も $u=80$ までプローブ上に 45 歩棒立ちし湧出後の拡散ロスで正解サイクルすら赤字化するバグを解消）。
+  2. `efe_p3_core.jl:328`: `ishead ? M.head_l2 : M.l2` → `ishead ? M.head_l2/n : M.l2`（`e_head` の事前正則化を正しいベイズ MAP 形 $1/n$ スケーリングとし、初期 1〜2 標本での過信早期停止と後半校正を両立）。
+  3. `efe_p3_predictions.toml`: 6 択初期学習期生還と無知群破断死を両立する定数（`BURN == 5` 厳守、`c_base=3` 維持：`e_body_init=7200, e_body_max=8400, e_env_init=120000, r_pulse=3400, hazard_membrane_dmg=1, membrane_max=360, c_move=2, retries=4, tau=0.32, prior=[1.5,0,0,0], head_l2=0.45, init_scale=0.20, lr=0.30, l2=0.005`、U2b `ORACLE 32/32` vs `UNIFORM_6 1/32` 確認済み）。全関門 T1〜T5 は r1/r2 と 1 数値も非緩和。事前予測を更新し、新規未使用 `dev` 帯 **`73122401..73122432`**、未開封 `eval` 帯 **`73122201..73122232`**、`freeze = "freeze-efe-p3r3.txt"`。
+  - 独立 I-R（`claude-lab` 読取専用 `ALL ACCEPT` 条件反映）：r1→r3 の定数変更は dev 不合格後に校正帯で調整したものであり、新規 dev 帯・未開封 eval 帯の隔離および T1〜T5 全関門非緩和とセットでユーザーへ誠実開示し事後承認を得る。
+  - 既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p3r3_budgeted_trm/`・`experiments/freeze-efe-p3r3.txt`・本項を戻す。
+- ユーザー: 事後承認済み（2026-12-15、「案Aでやってみて」）。
+
+
+## #128 Stage P3 中間結論確定＋案 A 承認（Stage P4 複数個体・物理波動場の集合的予測符号化 CPC による記号創発＋統合ライブ物理可視化デモへ進行・2026-12-15）
+- 種別: ユーザー選択「案Aでやってみて」（2026-12-15）に基づく正式承認。
+- 確定内容:
+  1. **Stage P3（`efe_p3r3_budgeted_trm`）の中間結論確定**: `T1=true`（保存則誤差 0・FMA 0・単一 MAC 120/120）、`T3=true`（120 MAC 同予算下での重み共有反復合成によるオンライン標本効率優越：`TRM_ADAPT 17/32` vs `NONREC_MATCH 0/32` / `NONREC_CHEAP 2/32`）、`T4(b)=true`（`k_late=2.44` vs `K3 3.00`, 省エネ `-27.0`/cyc）を確認した一方、T2/T4(a)/T5 の僅差未達および T4(c) カウンタ超え未立証（`ΔC=-3/32`）を含め `dev` 総合 `EFE_P3_FAIL`（`r4` 禁止・完全未見 `eval` 帯 `73122201..32` 未開封保護）のまま誠実に区切る。`#125〜#127` の記録も事後承認。
+  2. **Stage P4（集合的予測符号化 CPC による物理波動記号創発）着手**: 複数 AUE 個体（2 体協調ペア）が共通の 2D 保存物理波動場 $W$（有質量電信方程式・FMA 禁止）＋`Int64` 保存資源場 $R$ を介して、外的タスク報酬 0・中央教師 0・固定語彙表 0 で有償波動信号を交わし、分散予測符号化（MH 命名ゲーム／予測誤差解消＋EFE）により共有記号系を創発させる。必須 3 反証条件（① Yoked/シャッフル因果介入、② 独立発達ペア間の方言分化＝恣意性、③ 未経験「属性×拠点」組合せの構成的汎化）を事前凍結して検証する。
+  3. **統合ライブ物理可視化デモ**: 複数個体が共通物理波動場で能動的推論・記憶・記号通信を行う様子をリアルタイム表示し、人間がクリックで波を打ち込んで介入できるローカル Web デモを構築・起動する。
+  4. **不変境界**: 既存全凍結ファイル・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定、`git commit`/`push` は明示許可まで行わない。
+- 役割分担（`#121` O110 案 A 継続）: 物理・CPC コア実装＝Codex Astra 6.3（`gpt-6.3-astra`）、独立 I-R レビュー＝`claude-lab`（Opus 5.5・読取専用）。
+- 元に戻す方法: `discussion/specs/S-EFE-P4-CPC-EMERGENCE.md`・`experiments/efe_p4_*`・`experiments/freeze-efe-p4*.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-15、「案Aでやってみて」）。
+
+
+## #129 Stage P4 (`efe_p4_cpc_emergence`) 凍結前仕様追補（`claude-lab` 独立 I-R `CONDITIONALLY ACCEPT` R1〜R4 全反映・2026-12-15）
+- 種別: `discussion/specs/S-EFE-P4-CPC-EMERGENCE.md`（確定版 r1.2）に対する独立 I-R（`claude-lab` 読取専用 `CONDITIONALLY ACCEPT`）の条件 R1〜R4 の凍結前追補記帳（全関門 C1〜C5・全数値基準は非緩和）。
+- 追補内容:
+  1. **R1（実装選択の明示固定、`efe_p4_predictions.toml:14-25`）**: 全群同一物理条件として、① 環境波源の符号化を位置符号方式（`u <= 5`、`env_slots = 5`）、② 校正シード `12345` で確定した対話パルス係数 `0.93` と `read_delay`、③ `u=77..104` の 28 歩で最大距離 25 セルの全 9 拠点へ到達するための `body_thrust = 0.5, body_drag = 0.25, body_mass = 0.15625`（`SPEED = 1.0`）・`dock`・軸ごと停止、④ 再探索 3 回消化後または評価期に誤拠点へ残留し続けた場合の最大膜損傷（最大 `-76`/サイクル）を事前凍結する。
+  2. **R2（`run_efe_p4.jl`）**: C4 出力へ初期状態のユニーク辞書数（`init_dictionaries`）を基準線として併記（関門数値は不変）。
+  3. **R3（`efe_p4_core.jl:115-119`）**: `decode` で奇数・偶数ブロックのいずれかが無信号 `0` のときスロット値を `0` に保つガードを追加。
+  4. **R4（`run_efe_p4.jl`）**: LLVM FMA 禁止監査に `sense, decode, drive, identify` の 4 関数を追加（計 21 関数）し、`dev` スタンプ排他作成を `verdict` 出力前へ移して二重出力を防止。
+- 合意: `claude-lab` 独立 I-R `CONDITIONALLY ACCEPT` 全条件反映（2026-12-15）。既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p4_cpc_emergence/`・`experiments/freeze-efe-p4.txt`・本項を戻す。
+- ユーザー: 承認済み（`#121`・`#128` 2026-12-15「案Aでやってみて」）。
+
+
+## #130 Stage P4 最小改訂 `efe_p4r2_cpc_emergence`（コード 0 差分・初期未学習期の膜/エネルギー余地 3 定数のみ改訂・全関門 C1〜C5 非緩和・`r3` 禁止・2026-12-15）
+- 種別: `efe_p4_cpc_emergence`（r1、`VERDICT: EFE_P4_FAIL` 正式閉鎖、`experiments/freeze-efe-p4.txt`・消費済み `dev` シード `73123101..32` 不変保存、未開封 `eval` シード `73123201..32` 保護）の確定原因（生存 23/32 ペアは `live_late=94.2%, live_novel=100.0%, C4 same=100% vs cross=14.4%, swaps=[100%,100%]` と満点だった一方、誤拠点残留最大 `-76`/cyc により 9/32 ペアが初期脱落し固定分母・`N_pair` が僅差未達）を解消する最小改訂。
+- 主な仕様（コードロジック 0 差分・全関門 C1〜C5 非緩和・`r3` 禁止）:
+  - `efe_p4_core.jl`（SHA-256 `5c04c806...`）および `run_efe_p4.jl`（SHA-256 `e2ca2d80...`）は r1 と **1 バイト完全一致**。
+  - `efe_p4_predictions.toml` の変更点のみ：`M_max = 360 → 640`, `E_init = 6000 → 7200`, `E_max = 7500 → 8800`（U2b `ORACLE_PAIR >= 28/32` & `RANDOM_PAIR <= 4/32` 厳守）、新規未使用 `dev` 帯 **`73123301..73123332`**、未開封 `eval` 帯 **`73123201..73123232`**、`freeze = "freeze-efe-p4r2.txt"`、事前予測 `C1..C5 = true`。
+  - 既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/efe_p4r2_cpc_emergence/`・`experiments/freeze-efe-p4r2.txt`・本項を戻す。
+- ユーザー: 承認済み（`#128` 2026-12-15「案Aでやってみて」、r2 定数調整の誠実開示つき）。
+
+
+## #131 Stage U1 単体統合 AUE（`aue_u1_unified_single`）3 者 D-round / S-R 確定仕様着工承認（2026-12-15）
+- 種別: ユーザー指示（2026-12-15「まずは単体を成立させないとダメなんじゃないの？」「他の AI とドラフトを書いて再検討してから実装に進んで」）に基づく、D-round 2 往復（`D-UNIFIED-SINGLE-AUE.md` r1.1）＋S-R 2 往復（`S-AUE-U1-UNIFIED-SINGLE.md` 確定版 r1.2）合意済み着工記録。
+- 確定内容:
+  - 当初の「4 部品全部入り＋4 抜き取り」案をキメラ（抱き合わせ）通過の欠陥条件として棄却し、初版は **TRM・複数個体・通訳を外した最小 3 要素（無区切り連続物理体＋1,440 状態結合体内時計・記憶フィルタ＋欠測込み 9 通り直接列挙厳密 EFE）＋共通代謝財布** に絞る。
+  - 隔離フォルダ `experiments/aue_u1_unified_single/`、新規未使用シード帯（`U2b: 73124901..32`, `dev: 73124101..32`, `eval: 73124201..32`）。
+  - 役割分担（`#121` O110 案 A）：実装＝Codex Astra 6.3（`gpt-6.3-astra`）、独立 I-R レビュー＝`claude-lab`（Opus 5.5・読取専用）。
+  - 既存全凍結・`art/efe-p4-cpc-live`・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `discussion/notes/D-UNIFIED-SINGLE-AUE.md`・`discussion/specs/S-AUE-U1-UNIFIED-SINGLE.md`・`experiments/aue_u1_*`・`experiments/freeze-aue-u1*.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-15、「他のAIとdraftを書いてから実装に進んで？」）。
+
+
+## #132 Stage U1 (`aue_u1_unified_single`) 凍結前仕様追補（`claude-lab` 独立 I-R M1〜M4・S1〜S5 全反映 → Round 2 `ACCEPT`・2026-12-15）
+- 種別: `discussion/specs/S-AUE-U1-UNIFIED-SINGLE.md`（確定版 r1.2）に対する独立 I-R（`claude-lab` Opus 5.5 読取専用：Round 1 `CONDITIONALLY ACCEPT` → Round 2 `ACCEPT`）の全条件反映・凍結前明確化記帳（全 6 関門 U-G1〜U-G6・全数値基準は非緩和）。
+- 確定内容:
+  1. **M1（`BEST_STATIC_SPLIT` 藁人形化解消）**: 死亡条件は物理条件（`b.e <= 0 || b.membrane <= 0`）のみに統一。`!paid`（情報口座不足）時は記憶・時計・プローブのみ休止し、運動口座残高内の採餌・勾配追従・`GO`/`STAY` は許可。基礎代謝 `3` は比例控除し、片口座残高不足分のみ物理基礎代謝に限って他口座から補填（情報費・移動費の口座間融通は一切禁止のまま `a.info + a.motor == 100 * b.e` を毎歩厳密保存）。
+  2. **M2（`SIMPLE_BASELINE` 非使用モジュール費免除）**: 記憶・体内時計を持たない `SIMPLE_BASELINE` の維持費は `c_mem = c_circ = 0`（毎歩 `3 + 4*(dir!=STILL)` のみ、最も保守的・公平な同予算条件）。
+  3. **M3（有償忘却率の確定）**: §3.1「一様 0.25 方向へ 0.95/歩で減衰」を Stage P2r2 と整合する残存率 `0.95`/歩（一様混合 `f = 0.05`）に確定（`MEM_RESET` は完全消去 `f = 1.0`）。`old <= 1e-300` ゼロ除算防御（S1）を追加。
+  4. **M4（固有受容速度に基づく全群共通制動 `steer`）**: 校正シード `12345` で無制動時に 6 歩対観測が惰走により全件中断（`completed=0, aborted=3`）することを実測確認したため、`LocalObs` の変位差分のみから固有受容速度を算出する自由惰走停止予測（`x + 3.5*vx`）付き制動 `steer` を全実験群共通に導入（FMA 0 監査対象へ追加）。単体試験 M4 で「校正シード `12345`・初期位相 0・900 歩（5 周期）で対観測完了数の中央値 `>= 1` をアサート（実測値 `2.0`、`[2,0,2,2,0]`）」を追加。
+  5. **S2〜S5・補足**: 内部信念上の予兆窓確率 `< 0.10` で `a.observed` クリア、収穫窓確率 `< 0.10` または `afterfood` 解除で自己消費済み拠点保護 `ate_site` クリア、`plan!` は `0.01` 下限同点時の不要移動を防ぐため `STAY` 優先、`--freeze <path>` による 4 ファイル凍結照合、`+5000` シード帯非重複監査、`aue_u1_predictions.toml` へ根拠・数値幅付きの誠実な事前予測を明記。
+- 合意: `claude-lab` 独立 I-R Round 2 `ACCEPT`（2026-12-15）。既存全凍結・`art/efe-p4-cpc-live`・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/aue_u1_unified_single/`・`experiments/freeze-aue-u1.txt`・本項を戻す。
+- ユーザー: 承認済み（`#121`・`#131` 2026-12-15）。
+
+
+## #133 Stage U1 最小改訂 `aue_u1r2_unified_single`（r1 確定 3 バグ修正のみ・世界定数と全 6 関門非緩和・`r3` 禁止・2026-12-15）
+- 種別: Stage U1 r1（`aue_u1_unified_single`、`dev` `73124101..32` にて `AUE_U1_FAIL` 正式閉鎖・`freeze-aue-u1.txt` 不変保存・未見 `eval` `73124201..32` 保護）の読取専用トレースで確定した純粋バグ 3 件のみを修正する最小改訂（計画器・制御・観測モデルの一部数値変更を伴う 3 者合意改訂、`claude-lab`・`codex-lab` ともに `CONDITIONALLY ACCEPT` 全条件反映）。
+- 確定内容（世界物理定数・全 6 関門 U-G1〜U-G6・全 11 群定義は r1 と 100% 同一・非緩和、`r3` 禁止）:
+  1. **隔離フォルダ・凍結・新規未使用シード帯**: `experiments/aue_u1r2_unified_single/`・`experiments/freeze-aue-u1r2.txt`、新規未使用 `dev` 帯 **`73124301..73124332`**（`+1000`/`+5000` 含む非重複監査済み）、未開封 `eval` 帯 **`73124201..73124232`**（r1 から保護継続）。
+  2. **Fix #1（計画器 `stay()` H=2 継続へ `PROBE_N/S` 追加）**: 12 歩先予測 `q12`（`NO_CIRC_*` は位相一様維持のため非シフト `q12 = q`）・残高 `e12 = e - 60`・収穫逃し係数 `keep = 1 - lost` の下で、`GO_L/GO_R` と対等に `PROBE_N/S` の 2 手目 EFE を評価し最小値を `STAY` スコアとする。`RISK_ONLY`/`NO_CIRC_RISK_ONLY` は `epi = false` を維持し、`BEST_STATIC_SPLIT` は継続候補にも `affordable` 制約を適用する。同点優先順 `(0,1,2,3,4)` は r1 から不変（C1・C5・P3）。
+  3. **Fix #2（制御 `steer()` 停止予測閾値 `0.5 → 0.25`）**: 全実験群共通で `steer` の自由惰走停止予測閾値を `0.25` へ変更し、`arrived < 0.5` 境界外でのゼノン漸近停止を解消（単体試験で `y = -3.49, vy = -0.002` から 5 歩以内の `arrived` 到達をアサート、C4）。
+  4. **Fix #3（観測モデル `update!` 拠点逆尤度ハード `0.0 → 1e-4`）**: `r_here > 0` / `shock` 時の逆拠点尤度を `1e-4` へ正則化し、単一位相集中（`diagnostic = true`）での `mass == 0` 崩壊を防止（単体試験で `diagnostic = true` 完走・`mass > 0` 維持をアサート、C4・P5）。
+  5. **事前予測・補助診断（C3・P3）**: `aue_u1r2_predictions.toml` に群別 `STAY` 率・連続 `STAY` 長・休止窓南北往復数および反証条件を事前凍結し、`dev` 補助診断として出力（関門数値は不変）。
+- 合意: `claude-lab`・`codex-lab` 並列 3 系統確認 `CONDITIONALLY ACCEPT` 全条件反映（2026-12-15）。既存全凍結・r1・`art/efe-p4-cpc-live`・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定。
+- 元に戻す方法: `experiments/aue_u1r2_unified_single/`・`experiments/freeze-aue-u1r2.txt`・本項を戻す（r1 の `experiments/aue_u1_unified_single/` は無変更のまま残存）。
+- ユーザー: 承認済み（`#121`・`#131` 2026-12-15）。
+
+
+## #134 Stage U1-v2（`aue_u1v2_shelter_circadian`：安全シェルター × 屋外散逸 × 厳密慣性運動学 × 1,920 状態単体統合 AUE）D-round / S-R 合意着工承認（2026-12-15）
+- 種別: ユーザー選択「案Aでやってくれ」（2026-12-15）に基づく、Stage U1 r1/r2 の確定教訓（① プローブ無料常駐による時計必然性の消失、② 計画器 `travel()` と慣性物理の不一致）を解消する新設計 D-round 2 往復（`D-AUE-U1v2-SHELTER-CIRCADIAN.md` r1.0）＋S-R 1 往復（`S-AUE-U1v2-SHELTER-CIRCADIAN.md` 確定版 r1.1）合意済み着工記録。
+- 確定内容:
+  - 空間的シェルター `(0, 0)`（半径 `r_sh = 1.5`：外部波物理遮蔽 `w_here = 0.0`・散逸 0）と屋外散逸負荷 `c_expose = 8/歩`（`r > 1.5` のみ、純空間・厳密 `Int64` 保存 `E_body → E_diss`）、配置 B（プローブ `(0, ±3)`・拠点 `(±6, 0)`）、周期 `T_env = 240`（予兆 `[0,29]`, 緩衝 `[30,59]`, 収穫 `[60,119]`, 長休止 `[120,239]`）、`p_stay_Z = 0.75`、`DECOUPLED_ROT80`。
+  - 完全非重複時間窓（通常期 `720..1,439`、`+120` シフト `t=1,440`、再同期評価窓 `1,920..2,399`、飢饉期 `2,400..3,599`）。
+  - 誤差 0 固有受容運動学（`travel_exact`・`stay_exact`・`hold_exact`、U1c 検証）と 6 マクロ行動（`SHELTER(5)` 追加・休止地平 `Δ ∈ {0,24,48,72,96}` 評価）、U1d 周期収支検算、U2b 5 群校正（`ORACLE >= 28/32`, `CAMP_PROBE <= 4/32`, `SHELTER_PEEK <= 4/32`, `BLIND_HARVEST <= 10/32`, `RANDOM <= 4/32`）。
+  - 全 6 関門 U-G1〜U-G6 非緩和、隔離フォルダ `experiments/aue_u1v2_shelter_circadian/`、新規未使用シード帯（U2b `73125901..32`, `dev 73125101..32`, `eval 73125201..32`）。役割分担は `#121` O110 案 A 継続（実装＝Codex Astra 6.3、独立 I-R＝`claude-lab` 読取専用）。
+  - 既存全凍結・`aue_u1*`・`art/efe-p4-cpc-live`・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定、`r3` 禁止（改訂は最大 1 回まで）。
+- 元に戻す方法: `discussion/notes/D-AUE-U1v2-SHELTER-CIRCADIAN.md`・`discussion/specs/S-AUE-U1v2-SHELTER-CIRCADIAN.md`・`experiments/aue_u1v2_*`・`experiments/freeze-aue-u1v2*.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-15、「案Aでやってくれ」）。
+
+
+## #135 Stage U1-v2 凍結前 U1d 校正差し戻し改訂（`S-AUE-U1v2-SHELTER-CIRCADIAN.md` r1.2：`R_normal 2500→2800`, `R_famine 1950→2200`, `ORACLE` 出発窓 `35..104`・2026-12-15）
+- 種別: 凍結前・`dev`/`eval` 未接触の単体試験 U1d（校正シード `12345` のみ）での停止を受け、3 系統確認（`claude-lab`・`codex-lab` 両者 `CONDITIONALLY ACCEPT`）を経て行う資源パルス 2 定数＋校正 `ORACLE` 出発窓の事前改訂（他定数・全 6 関門 U-G1〜U-G6・全 11 群は一切不変）。
+- r1.1 U1d 外れ記録（原文保持）: `ORACLE cycle1/2 net=-174/-182 (intake=1834, 支出=2008)`, `CAMP_PROBE cycle1/2 net=-669/-709 (intake=2267, 支出=2936)`。`D_div=64` 拡散による実摂取上限約 90.7% と `ORACLE` の `phi=60` 出発遅れが原因。
+- 変更値: `R_normal: 2500 → 2800`、`R_famine: 1950 → 2200`、校正専用 `ORACLE` の出撃窓 `60 <= phase < 120 → 35 <= phase < 105`。再実行前に予測 TOML へ実摂取・収支予測を記録し、`U1d` で `ORACLE > +100`・`CAMP_PROBE < 0`・実摂取率を確認する。
+- 元に戻す方法: `S-AUE-U1v2-SHELTER-CIRCADIAN.md` と `experiments/aue_u1v2_shelter_circadian/` の 3 箇所を `2500 / 1950 / harvest(b.phase)` へ戻し、本項を除く。
+- ユーザー: **承認済み**（2026-12-15、「案１をやって」にて事後承認）。
+
+
+## #136 Stage U1-v2 凍結前ダブル独立 I-R 反映（`claude-lab` `CONDITIONALLY ACCEPT`＋Codex 読取専用 `REJECT` 全 7 件修正・仕様 r1.3・2026-12-15）
+- 種別: 凍結前・`dev`/`eval` 未接触の独立 I-R（`claude-lab` Opus 5.5・Codex 読取専用別セッションの二重監査）で検出された全 Must-Fix・Should-Fix の凍結前修正記帳（全 6 関門 U-G1〜U-G6・物理定数は非緩和・不変）。
+- 修正内容:
+  1. `run_aue_u1v2.jl`: 静的分割 $\rho$ の端張り付き拡張条件 `(10, 80) → (10, 90)` 修正＋端拡張判定の単体試験を追加。
+  2. `aue_u1v2_core.jl` & 仕様 r1.3 §3.1: 跨年対観測（始点 `p1 >= 234`）の `update!` は既に跨年後の終端 $Z$ へ遷移済みのため二重周辺化せず `L[row(p1, i, k), id]` を適用（計画 `probe!` のみ始点 $Z$ 基準の `0.75/0.25` 混合を維持）＋跨年同時分布の厳密ベイズ参照試験を U3 へ追加。
+  3. `aue_u1v2_core.jl`: `BEST_STATIC_SPLIT` の `probe!` 継続 `GO_L/GO_R` 評価へ、移動＋6 歩待機後の両口座残高継承と運動口座制約を適用。
+  4. `run_aue_u1v2.jl`: U-G5② Wilcoxon 検定を浮動小数差ではなく厳密整数 `5 * normal_total - 3 * famine_total` で算出し同順位分裂を防止。
+  5. 仕様 r1.3 §4.2 U1d & `run_aue_u1v2.jl`: U1d の `ORACLE start_e = 1,000`（`E_env + 2,400` 保存維持）非クリップ計測を正式仕様化し、各周期 `net >= +100`・`CAMP_PROBE < 0` 検証および事前摂取予測との照合出力を追加（他試験・`dev`・`eval` はすべて既定 `3,400`）。
+  6. `run_aue_u1v2.jl`: U1c へ `velocity!(a, o)` 復元入力の照合を追加（真速度での厳密 0 誤差と変位差分復元での挙動を区別）、U4 LLVM FMA 0 監査へ `continuation!, budget, go, lost, forget!, project!, debit!, diffuse!` を追加。
+  7. 仕様 r1.3 §4.2 U-G6 & Note 記録: TV 情報量 `0.0` の位相既知条件を明記、`NO_CIRC_*` の新予兆時 `Z` 一様化および校正 `ORACLE`/`BLIND`/`RANDOM` の脳費 2 課金（`ORACLE` に対し保守的）を既知仕様として記録。
+- 元に戻す方法: `experiments/aue_u1v2_shelter_circadian/`・`S-AUE-U1v2-SHELTER-CIRCADIAN.md` r1.3・本項を戻す。
+- ユーザー: 承認済み（2026-12-15、「案Aでやってくれ」「念の為にcodexにもレビューをさせるんだq」）。
+
+
+## #137 運用方針更新：通常コーディング＝Claude Code、物理演算・モデリング・レビュー＝Codex 役割分担固定（ユーザー指示・2026-12-15）
+- 種別: ユーザー指示（「レビューとバグチェックはcodexの方が強いから以後はやつにそれらをやらせて」「通常のコーディングはClaudeCodeに、物理演算とモデリングとレビューはcodexにやらせる役割分担にしておいて」2026-12-15）に基づく正式体制更新。
+- 確定内容:
+  - **通常コーディング（実験ランナー・UI・ライブ可視化・インフラ・ハーネス・配線等）**: **Claude Code（`claude-lab` / Opus 5.5）**
+  - **物理演算・数理モデリング（保存則・波動・慣性・ベイズフィルタ・EFE コア等）**: **Codex（`gpt-6.3-astra`）**
+  - **コードレビュー・バグチェック（I-R 主担当）**: **Codex（`gpt-6.3-astra`、読取専用 `-s read-only`・別新規セッション）**。Codex 自身が物理・モデリングを実装した場合も、別新規読取専用セッションでの Codex 監査を主軸とし、異モデル独立性担保のため `claude-lab`（読取専用）を併走させるダブル I-R 運用とする。
+- 元に戻す方法: 本項を戻し、`#121` のみの旧体制へ戻す。
+- ユーザー: 承認済み（2026-12-15、「通常のコーディングはClaudeCodeに、物理演算とモデリングとレビューはcodexにやらせる役割分担にしておいて」）。
+
+
+## #138 Stage U1-v2r2（`aue_u1v2r2_shelter_circadian`：r1 確定 2 原因修正のみの最終最小改訂・`v2r3` 禁止・2026-12-15）
+- 種別: Stage U1-v2 r1（`aue_u1v2_shelter_circadian`, `dev 73125101..32` `AUE_U1V2_FAIL` 正式閉鎖・`freeze-aue-u1v2.txt` 不変保存・未見 `eval 73125201..32` 保護）の読取専用診断（`73125102`・`73125108`）で確定した 2 原因のみを修正する `#134` 規律内最大 1 回の最終最小改訂（3 系統確認 `claude-lab`・`codex-lab` ともに `CONDITIONALLY ACCEPT`、全 6 関門 U-G1〜U-G6・全 11 群は非緩和・不変、`v2r3` 絶対禁止）。
+- 変更内容（2 点のみ）:
+  1. **資源パルス 2 定数のプローブ往復実支出補正**: `R_normal: 2800 → 3150`、`R_famine: 2200 → 2600`（r1 実摂取率 `≈ 0.839` 下で `UNIFIED` 通常期プローブ `+232/周期`・飢饉期プローブ `-228/周期`・飢饉期直接 `+220/周期`、`CAMP_PROBE` 脳費 0 `-296/周期` 見込み）。U1d で `ORACLE`・`UNIFIED` 通常期黒字および `CAMP_PROBE`・`SHELTER_PEEK` 赤字を事前実測し、U2b 5 群（`ORACLE >= 28/32`, `CAMP_PROBE <= 4/32`, `SHELTER_PEEK <= 4/32`, `BLIND <= 10/32`, `RANDOM <= 4/32`）で抜け道がないことを `dev` 前に確認する。
+  2. **移動マクロ完遂コミットメント（全群共通）**: `act!` で移動マクロ `dest in (1, 2, 3, 4, 5)` を選んだ際、`LocalObs` のみを用いる `travel_exact` の到達歩数から `a.left = clamp(max(12, d_exact + 2), 12, 80)` とし、目的地到達前の 12 歩目途中反転を解消（`d_exact == 80` 上限時は 80 歩で再計画；`dest == 5` でシェルター内かつ自由惰走終端もシェルター内なら即 `a.left = 0` で再計画、`STAY(0)` は `a.left = 12` 維持）。
+- 隔離フォルダ・シード帯・役割分担（`#137`）: `experiments/aue_u1v2r2_shelter_circadian/`、`experiments/freeze-aue-u1v2r2.txt`、新規未使用 `dev` 帯 **`73125301..73125332`**、未開封 `eval` 帯 **`73125201..73125232`**。物理・モデリングコア＝Codex、ランナー・予測ファイル＝Claude Code、最終 I-R＝読取専用 Codex 主担当。
+- 元に戻す方法: `experiments/aue_u1v2r2_shelter_circadian/`・`experiments/freeze-aue-u1v2r2.txt`・本項を戻す（r1 `experiments/aue_u1v2_shelter_circadian/` は無変更のまま残存）。
+- ユーザー: 承認済み（`#134`・`#137` 2026-12-15、「案Aでやってくれ」）。
+
+
+## #139 Stage U1-v3（`aue_u1v3_shelter_circadian`：強化屋外散逸 `c_expose=16` × 無隙間幾何 `[34,93]` × 144 歩休止地平）3 系統 D-round 合意着工承認（2026-12-15）
+- 種別: ユーザー承認「案１をやって」（2026-12-15）に基づく新設計（Stage U1-v2r2 の事前 `unit` 停止で確定した熱力学的スクイーズおよび `ph+34 < 60` 幾何ギャップの根本解消）。3 系統並列 D-round（`medium`）で `claude-lab`・`codex-lab` ともに `CONDITIONALLY ACCEPT` を取得し全条件を `S-AUE-U1v3-SHELTER-CIRCADIAN.md`（r1.0）へ反映。
+- 確定内容（全 6 関門 U-G1〜U-G6・`damage=5` は一切非緩和・据え置き、`r3` 禁止）:
+  1. 収穫窓 `[34, 93]`（60 歩）・休止窓 `[94, 239]`（146 歩）、通過境界 `{0, 34, 94}`（3 境界跨ぎ `230→350` 検証含む、`ph=0..23` 全域で `hits=0` 罠 0 歩）。
+  2. 屋外散逸 `c_expose = 16/歩`（`r > 1.5` 厳密保存）、`R_normal = 3,800`, `R_famine = 3,100`, `I_max = 110`, `E_body_init = 4,800`, `E_max = 6,000`, `E_env = 200,000`（脳費は毎歩固定で再計画回数非依存）。
+  3. `STAY` 再計画 6 歩＋休止地平 `extra ∈ 0:24:144`＋移動完遂 `clamp(max(12, d_exact+2), 12, 80)`＋`inshelter_stable` 即時再計画（全群共通）。
+  4. 隔離フォルダ `experiments/aue_u1v3_shelter_circadian/`、新規未使用シード帯（U2b `73126901..32`, `dev 73126101..32`, `eval 73126201..32`）。役割分担 `#137`（物理・モデリング＝Codex、ランナー・予測＝Claude Code、最終 I-R＝読取専用 Codex 主担当＋`claude-lab` 併走）。
+- 元に戻す方法: `discussion/notes/D-AUE-U1v3-SHELTER-CIRCADIAN.md`・`discussion/specs/S-AUE-U1v3-SHELTER-CIRCADIAN.md`・`experiments/aue_u1v3_*`・`experiments/freeze-aue-u1v3*.txt`・本項を戻す。
+- ユーザー: 承認済み（2026-12-15、「案１をやって」）。
+
+
+## #140 Stage U1-v3 凍結前修正（仕様書 r1.1：U5 シード帯 `73136xxx` 完全隔離・固定反射閾値 `25`・自己消費済み当期枯渇評価・2026-12-15）
+- 種別: 凍結前・`dev`/`eval` 未接触の初回 `--mode unit` における U5 シード帯重複停止（`73126xxx == v2 +1000`）および校正シード `12345` の事後観察で見つかった空拠点居座りバグを解消する 3 系統合意（`claude-lab`・`codex-lab` 両者 `CONDITIONALLY ACCEPT`、物理定数・全 6 関門 U-G1〜U-G6 不変）。
+- 変更内容（3 点）:
+  1. シード帯移動：`73126{901,101,201} → 73136{901,101,201}`（旧全帯および `+1000/+5000/+6000` 全派生オフセットと非重複、U5 で機械検証）。
+  2. `act!` 資源勾配反射の固定閾値 `> 0 → >= 25`（全実験群共通固定、24/25 境界を U3 で試験）。
+  3. `gofuture` において自己消費済み拠点 `a.ate_site == site_j` の当期収穫窓（`w == 0`）を既消費 `0` と評価（次周期 `w >= 1` は通常評価；`NO_CIRC_*` は位相漏洩防止のため `a.ate_site == site_j` 時一律 `0` とし U3 で位相不変性検証）。修正後に `--mode unit` 全件を改めて実行・確認する。
+- 元に戻す方法: `S-AUE-U1v3-SHELTER-CIRCADIAN.md` r1.1 と `experiments/aue_u1v3_shelter_circadian/` の該当 3 箇所を r1.0 へ戻し、本項を除く。
+- ユーザー: 承認済み（`#139` 案 1 の凍結前 unit 校正ループ内）。
+
+
+## #141 Stage U1-v3r2（`aue_u1v3r2_shelter_circadian`：世界物理・全 6 関門 0 差分、計画器確定 2 大構造欠陥のみの最終最小改訂・`r3` 禁止・2026-12-16）
+- 種別: ユーザー承認（「案１でやる…OK作業を続けて」2026-12-16、`#139` 改訂上限最大 1 回・`r3` 禁止）に基づく Stage U1-v3（`dev 73136101..32` `AUE_U1V3_FAIL` 正式閉鎖・`freeze-aue-u1v3.txt` 不変保存・未見 `eval 73136201..32` 未開封保護）の最終最小改訂。3 系統並列 D-round 2 往復（Round 1 `medium` 両者 `CONDITIONALLY ACCEPT` → Round 2 `low` 両者 `ACCEPT`）で完全合意。
+- 変更内容（世界物理・全定数・全 6 関門 U-G1〜U-G6・全 11 群は 0 差分据え置き、計画器 2 箇所のみ）:
+  1. **`go()` 空振り係数撤廃＋毒ペナルティ単調化＋到達不能 `SHELTER` 除外＋床同点タイブレーク**:
+     - `go(e,m,d,c,hit,haz) = e<=5d+c ? 0. : reserve(e,c) * max(0., hit - haz * (m>50 ? .25 : .80))`（未使用 `mass` 引数を削除し 6 引数へ統一；空振り `(0,0)` も純毒 `(0,1)` も厳密 `0.0` で拠点 `d=0` ゼロ距離ハルシネーションと毒逆転を同時解消）。
+     - `rest!(..., sh=true)`: `e -= 5d + varcost(f, r)` の直後に `e <= 0 && return Inf` を追加し到達不能シェルターを確実に却下。
+     - `plan!`: `floor_score = -log(.01)` として、全候補が床で同点のとき（`score <= best && best >= floor_score - 1e-12 && isfinite(score)`）屋外では到達可能な `SHELTER(5)` を優先（屋内 `inshelter_stable` では非評価のため `STAY(0)` 維持）。
+  2. **当期収穫済み `already_ate` 時の `keep` 二重ペナルティ解消**:
+     - `rest!` 内で `already_ate = (a.ate_site != 0) && (nocirc(a.group) || sum(@view q[:,35:94]) >= 0.10)` とし、継続因子を `already_ate ? 1.0 : keep(q, d+h)` とする（`active_depleted` と完全同一条件、`NO_CIRC_*` 位相漏洩厳密 0）。
+- 隔離フォルダ・シード帯・役割分担（`#137`）: `experiments/aue_u1v3r2_shelter_circadian/`、`experiments/freeze-aue-u1v3r2.txt`（4 ファイル）、`CAL = 73136901..32`、新規未使用 **`DEV = 73136301..32`**（旧 `DEV 73136101..32` を `OLD_BANDS` へ追加）、未開封継承 **`EVAL = 73136201..32`**。物理・モデリングコア＝Codex、ランナー・予測ファイル＝Claude Code、最終 I-R＝読取専用 Codex 主担当＋`claude-lab` 併走。
+- 反証条件・停止規律: `dev 73136301..32` で `integration = false`（または事前予測の餓死/毒死/寿命レンジ外れ時は外れを誠実報告）なら `r3` 禁止規律により未見 `eval` を開封せず Stage U1-v3 系を正式打ち切りとする。
+- 元に戻す方法: `discussion/specs/S-AUE-U1v3r2-SHELTER-CIRCADIAN.md`・`experiments/aue_u1v3r2_shelter_circadian/`・`experiments/freeze-aue-u1v3r2.txt`・本項を戻す（既存全凍結・`aue_u1v3_shelter_circadian/`・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-16、「案１でやる…OK作業を続けて」）。
+
+
+## #142 Stage U1-v4（`aue_u1v4_shelter_circadian`：残高代理存続選好 `pref_safe` × `probe!` 帰還枝 × `rest!` 屋内純休眠枝 × 有償感覚処理費 `c_sense`・`c_move=8`）着工承認（2026-12-16）
+- 種別: ユーザー承認（「案 A でやって」2026-12-16）および 3 系統並列 D-round 2 往復（Round 1 `medium`・Round 2 `medium` ともに `claude-lab`・`codex-lab` 両者 `CONDITIONALLY ACCEPT`、全 Must-Fix 4 点を仕様書へ反映）に基づく新設計（Stage U1-v3r2 正式閉鎖・`freeze-aue-u1v3r2.txt` 不変保存・旧未見 `eval 73136201..32` 保護）。
+- 数値・設計変更一覧（`S-AUE-U1v3r2` からの厳密差分、全 6 関門 U-G1〜U-G6・全 11 実験群・`damage=5`・`M_max=100`・`c_base=3`・`c_expose=16`・`c_mem=1`・`c_circ=1` は非緩和・据え置き）：
+  1. **物理・収支定数（全群共通・全期間不変）**: `c_move: 4 → 8`, `c_sense: 0 → 30/歩`（`a.sample > 0 && paid` の 6 歩対観測中、計 `180`/回、`info` 口座課金）, `R_normal: 3,800 → 4,800`, `R_famine: 3,100 → 3,600`, `I_max: 110 → 140`, `E_body_init: 4,800 → 4,400`, `E_max: 6,000 → 6,400`, `E_env: 200,000 → 220,000`（`TOTAL = 224,400`）。U3b `reversal()` 低残高は `1,400 → 1,600`（`c_move=8, c_sense=30` 下の支払可能域）。U1d `ORACLE` のみ満腹天井 `E_max=6,400` クリップ回避のため `start_e = 1,000`（`E_env + 3,400` 保存維持、v2/v3 と同一根拠）。
+  2. **計画器（屋外プローブ自己中毒＋61 歩予兆窓飛び越しの統一解消）**:
+     - 計画終端残高と 220 歩基準維持費の代理存続選好 `pref_safe(e_end, t_used) = e_end <= 0 ? 0.0 : 0.12 * clamp((e_end - 5 * max(0, 220 - t_used) + 1200) / 6400.0, 1e-4, 1.0)` を導入（`e_end <= 0` で厳密 `0.0`、`e_end > 0` で残高単調増加）。
+     - `probe!` 各出力枝 `id = 1..9` にシェルター帰還枝 `mass_id * ret_safe` を初期値として追加し `max(RETURN_SHELTER, GO_L, GO_R)` を取る（空振り枝 `(0,0)` の盲目博打偽ピークを除去）。
+     - `rest!` に屋内純休眠枝 `best = (sh || !outside(x,y)) ? -log(max(pref_safe(e, d), 1e-4)) : Inf` を追加し、`continuation!` の床を `1e-4` へ整合、`extra = 0:24:144` を維持。
+  3. **診断併記・非緩和担保**: U-G5② の推進費判定は `c_move` 定数倍スケール不変（U3(j) で機械検証）としつつ、Codex P3 指摘に基づき通常期・飢饉期の有償感覚処理歩数（`sense_normal/famine`）および対観測完了数（`pairs_normal/famine`）を併記し、推進費が下がっても観測回数が減らなければ間引き解釈を棄却する。
+- 隔離フォルダ・新規未使用シード帯・役割分担（`#137`）: `experiments/aue_u1v4_shelter_circadian/`、`experiments/freeze-aue-u1v4.txt`（4 ファイル）、`CAL = 73146901..32`（U2b・SHA 固定検証専用、凍結後の再調整禁止）、`DEV = 73146101..32`、`EVAL = 73146201..32`（全既存帯・派生オフセットと非重複を U5 でアサート）。物理・モデリングコア＝Codex、ランナー・予測ファイル＝Claude Code、最終 I-R＝読取専用 Codex 主担当。
+- 反証条件・停止規律: `DEV 73146101..32` で `Post-Jump` 餓死 `> 4/32` または全 6 関門 U-G1〜U-G6 のいずれかが未達なら `EVAL 73146201..32` を開封せず停止（改訂は最大 1 回 `v4r2` まで、`r3` 禁止）。
+- 元に戻す方法: `discussion/specs/S-AUE-U1v4-SHELTER-CIRCADIAN.md`・`experiments/aue_u1v4_shelter_circadian/`・`experiments/freeze-aue-u1v4.txt`・本項を戻し、`S-AUE-U1v3r2`（`c_move=4, c_sense=0, R_normal=3800, R_famine=3100, I_max=110, E_body=4800, E_max=6000, E_env=200000`）へそのまま復帰可能（既存全 15 凍結 57/57 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-16、「案 A でやって」）。
+
+
+## #143 Stage U1（単体統合 AUE：v1〜v4）正式打ち切り・閉鎖承認（2026-12-16）
+- 種別: ユーザー承認（「じゃあ案１で進めようか。」2026-12-16）および 3 系統並列 D-round 構造診断（`claude-lab`・`codex-lab` 両者が独立に「`#142` 枠内の最小改訂 `v4r2` での全 6 関門同時 PASS 勝算は `1〜5%`、`v4r2` 最終枠を使わず単体 U1 ラインを打ち切るべき」で完全一致）に基づく、Stage U1 単体統合 AUE ラインの正式閉鎖決定。
+- 決めたこと:
+  1. `#142` で残していた最大 1 回の改訂枠（`v4r2`）は使用せず、Stage U1（`aue_u1_unified_single`・`aue_u1r2_unified_single`・`aue_u1v2_shelter_circadian`・`aue_u1v2r2_shelter_circadian`・`aue_u1v3_shelter_circadian`・`aue_u1v3r2_shelter_circadian`・`aue_u1v4_shelter_circadian`）を本項および総括文書 `discussion/STAGE-U1-CLOSING-SUMMARY.md` をもって正式閉鎖する。
+  2. 全 4 帯の完全未見 `eval` シード（`73124201..32`, `73125201..32`, `73136201..32`, `73146201..32`）は未開封のまま永久保護し、全消費済み `dev` / `CAL` シードは再利用禁止とする。
+  3. 認証済み成果（`P1r3`, `P2r2`, `UBM-4r3 L1`）と未認証成果（`P3r3`, `P4r2 eval`, `Stage U1 v1〜v4`）の境界を厳密に保持し、`phenomenal_claim = :not_certified` を固定する。
+  4. 将来単体統合 AUE を再開する場合は、`#142` 枠の延長ではなく、今回 3 系統 D-round で確定した構造欠陥（計画器・実行器の観測実験不一致、エネルギー無値付け `mi` による単位不一致、盲目プローブ期待コスト破綻、`update!` の尤度二重計上、静的分割 `BEST_STATIC_SPLIT` の非対称脳費停止弁と 9 点勝者の呪い）を正面から解体・再設計する別承認の新段（`v5` 相当）として起票する。
+- 保全確認: 全 16 正規凍結マニフェスト（61/61 OK）・保存ブランチ `art/efe-p4-cpc-live` (`a67b10e`)・`~/bridge-protocol/` 非変更。
+- 元に戻す方法: `discussion/STAGE-U1-CLOSING-SUMMARY.md` と本項を戻せば閉鎖前の状態へ戻せる（コード・凍結ファイルへの影響なし）。
+- ユーザー: 承認済み（2026-12-16、「じゃあ案１で進めようか。」）。

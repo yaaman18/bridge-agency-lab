@@ -1,0 +1,164 @@
+version = "r1.3"
+revision = "r1.3"
+# r1.1 U1d 外れ停止：ORACLE net=-174/-182, intake=1834, CAMP_PROBE net=-669/-709, intake=2267
+# #135 原文：`ORACLE cycle1/2 net=-174/-182 (intake=1834, 支出=2008)`, `CAMP_PROBE cycle1/2 net=-669/-709 (intake=2267, 支出=2936)`。
+# r1.2 U1d 予測：ORACLE 実摂取 ≈ 2540 ±3%・純収支 > +100、CAMP_PROBE 純収支 < 0（通常期、周期あたり）。
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+prior = "初期位相・波源・意味・正解は独立一様。地形・固有受容・生成モデルは設計知識。ジャンプ時のZ一様化は推定近似。"
+claim = "当該世界での連続慣性身体・有償内部周期記憶・厳密離散EFEの共通代謝財布下での機能統合に限定。evalで一関門でも未達なら棄却。"
+
+# #136 r1.3 位相既知で TV の情報量は 0。位相不確実時は位相情報を含み得る。
+# NO_CIRC_* は新予兆時に Z を一様化。校正 ORACLE/BLIND/RANDOM も脳費 2。
+[U1d]
+# ORACLE のみ環境へ 2400 を戻して満腹クリップを回避。他試験は既定 3400。
+oracle_start_e = 1000
+camp_start_e = 3400
+oracle_intake = 2230
+
+[seeds]
+unit = 12345
+calibration = [73125901,73125932]
+sha = [73125901,73125902,73125903]
+dev = [73125101,73125132]
+eval = [73125201,73125232]
+donor = 1000
+control_rng = 5000
+
+[physics]
+N = 32
+origin = [16,16]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+amplitude = 4.0
+tv_interval = 6
+gamma = 0.25
+F_act = 0.25
+dt = 0.5
+targets = [[0,3],[0,-3],[-6,0],[6,0],[0,0]]
+r_sh = 1.5
+site_radius = 1.5
+T_env = 240
+T_life = 3600
+windows = [[0,29],[30,59],[60,119],[120,239]]
+jump = [1440,120]
+p_stay_Z = 0.75
+famine_start = 2400
+R_normal = 2800
+normal_pulse = 2800
+R_famine = 2200
+famine_pulse = 2200
+baseline = [720,1439]
+resync = [1920,2399]
+famine = [2400,3599]
+E_body = 3400
+E_max = 4200
+E_env = 150000
+M_max = 100
+damage = 5
+I_max = 80
+c_base = 3
+c_expose = 8
+c_move = 4
+c_mem = 1
+c_circ = 1
+
+[policy]
+groups = ["UNIFIED","NO_CIRC_SAME_COST","NO_CIRC_FREE","RISK_ONLY","NO_CIRC_RISK_ONLY","MEM_RESET","DECOUPLED_ROT80","DECOUPLED_YOKED","BEST_STATIC_SPLIT","SIMPLE_BASELINE","CURIOSITY_ERR"]
+states = 1920
+epsilon_jump = 0.001
+pair_gap = 6
+signal_threshold = 1
+quiet = [0.98,0.01]
+tv = [0.245,0.004]
+structured = [0.94,0.0075]
+weak = [0.90,0.10]
+food_shock = [0.96,0.0001,0.04]
+empty = [0.92,0.04]
+forget_below = 350
+forget = 0.05
+tiny = 1e-300
+clear = 0.10
+brake = 3.5
+still = 0.25
+arrival = 0.5
+travel_cap = 80
+tie_order = [0,5,1,2,3,4]
+H = 2
+macro = 12
+extra = [0,24,48,72,96]
+B_fix = 5
+reserve_steps = 80
+survival_floor = 0.01
+neutral = 0.35
+hazard = [0.5,0.05]
+membrane_cutoff = 50
+rotation = 80
+account_scale = 100
+rho_percent = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+curiosity_history = 8
+reversal = "phase 46/10/98 mass 0.72/0.08/0.20, E 3400/800"
+peek_interval = 30
+
+[gates]
+U-G1 = "全unit必須。保存・運動誤差0、ORACLE純益>=100、CAMP<0、符号30/30、完走ORACLE>=28 CAMP/PEEK/RANDOM<=4 BLIND<=10。MI誤差<1e-12、位相既知でTV=0、割当0、反転、5周期対観測中央値>=1、C4、静的・LLVM違反0、SHA3/3、凍結4件・排他・帯非重複"
+U-G2 = "時計同費・無料・リスク・記憶リセット各差>=600かつ完走差>=12、交互作用>=300かつlog>0.15"
+U-G3 = "両キメラ各差>=600かつ完走差>=12"
+U-G4 = "反転かつ静的分割差>=250、完走差>=0、1/99失格"
+U-G5 = "到達>=16、誤差生存<=15全体<=25、正答>=0.70、未到達120/0、完走>=7、片側正確Wilcoxon p<0.01、中央値低下>=10%、単純群差>=800かつ完走差>=14"
+U-G6 = "位相既知でTV情報0、滞在率<0.10、好奇心>0.25、dev補助診断"
+
+[predictions]
+unit = true
+U-G1 = true
+U-G2 = true
+U-G3 = true
+U-G4 = false
+U-G5 = false
+U-G6 = true
+integration = false
+
+[ranges]
+U-G1 = [1,1]
+U-G2 = [300,1200]
+U-G3 = [600,1800]
+U-G4 = [-100,350]
+U-G5 = [14,26]
+U-G6 = [0.0,0.09]
+
+[reasons]
+rule = "各真偽が逆なら判定予測は外れ。各指標が閉区間外なら幅予測は外れ。未実行は未判定。幅は事前の見積もりで信頼区間ではない。"
+unit = "ORACLEの初期残高1000なら上限まで3200あり、予想純益約530の2周期分と収穫時の一時増を吸収できる。CAMPは屋外費で各周期赤字を予想。U2〜U5も通過と仮定。"
+U-G1 = "単体試験通過を1とする。初期残高の変更はU1dのORACLEだけで、通常の完走試験の条件は維持される。"
+U-G2 = "寿命の交互作用を歩数で予測。時計で短い観測窓を捉え、情報で空振りを避ける相乗効果を約1〜5周期と見込む。無料化の節約は屋外での浪費を補い切れないと予想。"
+U-G3 = "両キメラに対する寿命差の小さい方。80歩のずれは30歩の窓を超え、別個体の履歴も独立な初期位相と合いにくい。複数周期の収穫失敗を予想。"
+U-G4 = "最良静的分割に対する平均寿命差（歩）。反転が起きても、通常期の支出比が安定すれば最適な固定比率で賄える。飢饉期の配分変更だけでは250歩差に届かないと予想。"
+U-G5 = "32体中の到達数。位相跳躍後の再同期に失敗すると屋外100歩で追加800を失う。到達16体を超えても飢饉で供給が600減り、完走7体と探索費低下の有意性の両立は難しいと予想。"
+U-G6 = "UNIFIEDのTV滞在率。情報利得がゼロで屋外費もある。誤差追従群は符号変化に引かれ0.30〜0.70と予想。"
+integration = "U-G4とU-G5の同時通過を見込まないため、全関門の論理積は偽と予想。"
+
+[diagnostics]
+stay_rate = [0.05,0.75]
+shelter_rate = [0.0,0.35]
+max_stay_run = [12,720]
+rest_flips = [0.0,6.0]
+probe_normal = [0.0,160.0]
+probe_famine = [0.0,90.0]
+elapsed_delta = [-100.0,300.0]
+
+[diagnostic_reasons]
+rule = "dev各群の集計値ごとに範囲外で反証。elapsed_deltaのみ同費群に対する寿命差。"
+stay_rate = "基礎費を抑えるため惰走が混在。"
+shelter_rate = "帰還は短く屋内では候補から外れる。"
+max_stay_run = "12歩単位で長い休止窓をまたぎ得る。"
+rest_flips = "無音期の往復は散逸で抑制。"
+probe_normal = "短い予兆と早期死亡で周期当たりの推進費は低い。"
+probe_famine = "枯渇と残高制約でさらに減る。"
+elapsed_delta = "出生基準の経過時間は初期位相を特定できない。"

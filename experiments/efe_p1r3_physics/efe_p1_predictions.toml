@@ -1,0 +1,75 @@
+# Stage P1 最小連続物理場 事前予測・固定定数・関門定義（凍結対象）
+# 仕様正本: discussion/specs/S-EFE-P1-MINIMAL-PHYSICS.md (r1.2)
+# 承認: decisions-log.md #121
+
+[meta]
+experiment = "efe_p1r3_physics"
+spec = "discussion/specs/S-EFE-P1-MINIMAL-PHYSICS.md"
+spec_revision = "r1.2"
+phenomenal_claim = "not_certified"
+
+[seeds]
+dev_start = 73120401
+dev_end = 73120432
+eval_start = 73120201
+eval_end = 73120232
+
+[physics]
+grid_n = 32
+dx = 1.0
+dt = 0.5
+t_cyc = 160
+n_cyc = 8
+u_tether_end = 60
+u_release = 61
+site_dist = 8
+d_div = 64
+e_body_init = 940
+e_body_max = 1000
+e_env_init = 500000
+r_pulse = 1600
+intake_max = 80
+intake_radius = 1.5
+hazard_radius = 1.5
+hazard_membrane_dmg = 60
+membrane_max = 100
+c_base = 4
+c_move = 4
+c_mem = 1
+wave_alpha = 0.25
+wave_damp = 0.60
+wave_mu = 0.25
+wave_cue_amp = 100.0
+wave_cue_steps = 4
+wave_go_amp = 10.0
+wave_sensor_scale = 10000.0
+body_drag = 0.25
+body_thrust = 0.25
+body_dt = 0.5
+
+[gates]
+cons_err_max = 0
+wave_u60_max_abs = 1.0e-9
+reflex_max_complete_of_32 = 2
+reflex_max_mean_cycles = 2.0
+oracle_min_complete_of_32 = 32
+cue1bit_min_complete_of_32 = 28
+cue1bit_reset_max_complete_of_32 = 2
+cue1bit_minus_reset_min_gap_pct = 80.0
+
+[predictions]
+# 実行前に凍結する定量的予測（外れた場合も書き換えない）
+pred_wave_peak_diff_u10 = 0.0512
+pred_wave_max_abs_u60 = 1.03e-10
+pred_oracle_complete_dev = 32
+pred_cue1bit_complete_dev = 32
+pred_cue1bit_reset_complete_dev = 0
+pred_reflex_idle_complete_dev = 0
+pred_reflex_grad_complete_dev = 0
+pred_reflex_wave_complete_dev = 0
+pred_reflex_fixed_l_complete_dev = 0
+pred_reflex_fixed_r_complete_dev = 0
+pred_reflex_rand_complete_dev = 0
+pred_oracle_complete_eval = 32
+pred_cue1bit_complete_eval = 32
+pred_cue1bit_reset_complete_eval = 0

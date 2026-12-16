@@ -1,0 +1,5 @@
+freeze (dev): OK (9/9) sha256=6a5167b2ab504bcb848d3be7b8fa820b74ecb22546bea594d8a0688de98196a0
+W1 data: dev2023 UTC-contiguous 8832h × 3, missing 0, duplicates 0, requantize bit-match OK (loader), cache_sha=["2045335b52866ab9243e5848aa5df03bd1ffbcb95a9c014e274125b7748d5259", "a5e0c3a7311cde928bff32e8cd3179741160823239f91f22d74f7fc5df5f2c73", "7d700b03cdb22988713989e1a216cbb907a59d84dbbd4fa045b07758795c0e7f"]
+PRE_DIAG: coverage=0.0 (aliased bins 0/64, PRE-1 ≥ 0.25: FAIL) ridge acc INTACT=0.9969 LAG1=0.9969 gap=0.0 (PRE-2 ≥ 0.08: FAIL) pos_rate=0.9985 n=25848
+PRE_DIAG STOP_REDESIGN（較正せず停止、eval2024 は取得しない）
+DEV verdict: PRE_DIAG=FAIL W1=FAIL W2=FAIL W3=FAIL W4=FAIL POST-2=FAIL → DEV_FAIL (safe stop; no weights written, eval2024 must not be fetched) (2.5s)

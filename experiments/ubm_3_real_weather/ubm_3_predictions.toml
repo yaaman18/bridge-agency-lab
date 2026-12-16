@@ -1,0 +1,118 @@
+# UBM-3 事前予測・全固定定数・ゲート仕様（2023/2024 実測気象 1 バイト取得前に凍結）
+# 設計正本: discussion/notes/D-UBM-3-REAL-WEATHER-ECOSYSTEM.md (r1.0)
+# 作成日: 2026-12-14
+
+[meta]
+experiment_id = "UBM-3"
+schema_version = "ubm-3/1"
+design_doc = "discussion/notes/D-UBM-3-REAL-WEATHER-ECOSYSTEM.md"
+design_sha256 = "f2fb41844834b80d23108bf7f9c4278c09ae9c27c3fa59f42d7bbf85d28e55bb"
+phenomenal_claim = "not_certified"
+data_license = "CC-BY-4.0 (Open-Meteo / ERA5 / national weather services; non-commercial research free tier)"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+cache_root = "/Users/yamaguchimitsuyuki/.cache/ubm_3_weather"
+knowledge_contamination_disclosure = "2024 weather events (e.g. Oct 2024 Hurricane Milton) may exist in LLM pretraining knowledge; predictions below are strictly structural (window win counts and ablation ordering), never tied to individual months or events."
+claim_scope = "Causal advantage of fixed-rule Int64 multiscale metabolic memory over memoryless, 1h-lag linear, fixed-action, and yoked controls under the specified partially-observed delayed coastal ecosystem driven by real weather time series. Does not claim proof of biological necessity in nature or phenomenal experience."
+
+[cities]
+order = ["miami_beach", "tokyo", "reykjavik"]
+miami_beach = { name = "Miami Beach, FL", lat = 25.7907, lon = -80.1300 }
+tokyo       = { name = "Tokyo, JP",       lat = 35.6762, lon = 139.6503 }
+reykjavik   = { name = "Reykjavik, IS",   lat = 64.1466, lon = -21.9426 }
+
+[splits]
+dev_start_utc = "2022-12-29T00:00Z"
+dev_end_utc   = "2023-12-31T23:00Z"
+dev_expected_hours = 8832
+eval_start_utc = "2024-01-01T00:00Z"
+eval_end_utc   = "2024-12-31T23:00Z"
+eval_expected_hours = 8784
+warmup_hours = 72
+window_hours = 720
+windows_per_city = 12
+total_windows = 36
+
+[seeds]
+dev_start = 882614001
+dev_end   = 882614036
+eval_start = 882614101
+eval_end   = 882614136
+demo_intervention_seed = 882614299
+
+[physics_fixed]
+TOTAL_E = 200000
+E_BODY0 = 2400
+R_CAP = 1200
+R_CYCLE = 20
+C_BASE_REST = 10
+C_FORAGE = 22
+C_NOISE = 28
+COMMIT_DELAY = 2
+SHIFTS = [2, 4, 6]
+ALPHA_INTACT = 0
+ALPHA_CURIOSITY = 4
+N_EVAL_BUDGET = 1500
+WEIGHT_GRID = [-8, -4, -2, -1, 0, 1, 2, 4, 8]
+U_ALIVE_MULT = 1000000
+
+[gates.prediag]
+state_aliased_coverage_min = 0.25
+state_aliased_minority_min = 0.05
+ridge_lambda = 10.0
+ridge_acc_gap_min = 0.08
+
+[gates.w1]
+cons_err_max = 0
+neg_pool_events = 0
+batch_diff = 0
+future_prefix_diff = 0
+
+[gates.w2]
+miami_min_wins = 9
+miami_total_windows = 12
+all_cities_min_wins = 27
+all_cities_total_windows = 36
+median_delta_u_min = 300
+ablation_min_delta_alive = 6.0
+ablation_min_delta_ebody_both_alive = 100.0
+ablation_min_both_alive_windows = 1
+
+[gates.w3]
+curiosity_min_wins = 30
+curiosity_min_delta_alive = 100.0
+curiosity_min_delta_ebody_both_alive = 500.0
+intact_probe_noise_max = 0
+intact_noisy_diff_max = 0
+translator_static_violations_max = 0
+translator_digest_diff_max = 0
+translator_guard_hits_max = 0
+ui_innerhtml_max = 0
+
+[gates.w4]
+repo_taint_max = 0
+external_net_code_max = 0
+
+[predictions_pre_data]
+# 2023/2024 実測気象データを 1 バイトも見る前に登録する構造予測
+pred_state_aliased_coverage = 0.45
+pred_ridge_acc_gap_tplus2 = 0.14
+pred_miami_wins_vs_mem_reset = 11
+pred_miami_wins_vs_best_lag1 = 10
+pred_miami_wins_vs_yoked_date_adj = 11
+pred_miami_wins_vs_yoked_city = 11
+pred_all_wins_vs_mem_reset = 33
+pred_all_wins_vs_best_lag1 = 30
+pred_all_wins_vs_yoked_date_adj = 32
+pred_all_wins_vs_yoked_city = 33
+pred_ablation_order_comment = "mid (6-24h delayed rain/radiation niche tracking) is predicted to cause the largest degradation when ablated, followed by slow (25-72h wet/dry regime) and fast (2h stress lookahead & bandpass subtraction)."
+pred_curiosity_wins = 36
+pred_intact_mcost_max = 4
+
+[fail_interpretation]
+prediag_fail = "STOP_REDESIGN before calibration and without fetching eval2024: the fixed delayed-niche physical dynamics do not create sufficient state aliasing or 3-scale predictability over 1h-lag linear features on real 2023 weather."
+w1_fail = "Implementation bug in conservation, UTC continuity, warmup bounds, or future isolation. Stop immediately without fetching eval2024."
+w2_fail_lag1 = "Real-weather 1h-lag linear reflex matches or beats 3-scale fixed-rule memory under equal parameter/evaluation budget; withdraw multiscale advantage claim."
+w2_fail_yoked_adj = "If YOKED_DATE_ADJ (+-1 window) fails while YOKED_DATE_HALF (6-window) passes, the gain is seasonal rather than short/mid-term weather history; W2 FAIL."
+w2_fail_ablation = "Any scale whose equal-cost ablation fails the minimum degradation threshold is declared decorative under this ecosystem; W2 FAIL."
+w3_fail = "Either CURIOSITY_EXT failed to collapse (positive control invalid) or translator/UI isolation was violated."
+w4_fail = "License isolation, attribution, offline boundary, or local HTTP security violated."

@@ -1,0 +1,175 @@
+version = "r1.3-v2r2"
+revision = "r1.3-v2r2"
+# Stage U1-v2r2（decisions-log #134・#137・#138、2026-12-15）。r1（aue_u1v2_shelter_circadian, dev 73125101..32
+# AUE_U1V2_FAIL 閉鎖）の読取専用診断で確定した 2 原因だけを直す最終最小改訂。v2r3 は禁止（本改訂が最後の 1 回）。
+# 変更 1: 資源パルス R_normal 2800 → 3150、R_famine 2200 → 2600（プローブ往復の実支出の補正）。
+# 変更 2: 移動マクロの完遂（全群共通）。dest 1..5 では a.left = clamp(max(12, d_exact+2), 12, 80)、
+#         d_exact は LocalObs のみによる travel_exact の到達歩数。dest==5 で屋内かつ惰走終端も屋内なら即再計画
+#         （inshelter_stable）。STAY(0) は a.left = 12 のまま。
+# 関門 U-G1〜U-G6・全 11 群・閾値は r1 と同一で非緩和。dev 73125301..32（新規）、eval 73125201..32（未開封のまま）。
+# 以下の予測はすべて r2 の実行前（unit を含む）に書いた。結果を見て書き換えない。
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+prior = "初期位相・波源・意味・正解は独立一様。地形・固有受容・生成モデルは設計知識。ジャンプ時のZ一様化は推定近似。"
+claim = "当該世界での連続慣性身体・有償内部周期記憶・厳密離散EFEの共通代謝財布下での機能統合に限定。evalで一関門でも未達なら棄却。"
+
+# #136 r1.3 位相既知で TV の情報量は 0。位相不確実時は位相情報を含み得る。
+# NO_CIRC_* は新予兆時に Z を一様化。校正 ORACLE/BLIND/RANDOM も脳費 2。
+[U1d]
+# ORACLE のみ環境へ 2400 を戻して満腹クリップを回避。他試験は既定 3400。
+# v2r2: SHELTER_PEEK も 3400 から 2 周期の収支を出し、平均が赤字であること（黒字の抜け道がない）を検査する。
+oracle_start_e = 1000
+camp_start_e = 3400
+peek_start_e = 3400
+# r1 の実摂取率 ≈ 0.839 を 3150 に掛けた見積もり（照合は表示のみ、assert しない）。
+oracle_intake = 2643
+
+[seeds]
+unit = 12345
+calibration = [73125901,73125932]
+sha = [73125901,73125902,73125903]
+dev = [73125301,73125332]
+old_dev = [73125101,73125132]
+eval = [73125201,73125232]
+donor = 1000
+control_rng = 5000
+
+[physics]
+N = 32
+origin = [16,16]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+amplitude = 4.0
+tv_interval = 6
+gamma = 0.25
+F_act = 0.25
+dt = 0.5
+targets = [[0,3],[0,-3],[-6,0],[6,0],[0,0]]
+r_sh = 1.5
+site_radius = 1.5
+T_env = 240
+T_life = 3600
+windows = [[0,29],[30,59],[60,119],[120,239]]
+jump = [1440,120]
+p_stay_Z = 0.75
+famine_start = 2400
+R_normal = 3150
+normal_pulse = 3150
+R_famine = 2600
+famine_pulse = 2600
+baseline = [720,1439]
+resync = [1920,2399]
+famine = [2400,3599]
+E_body = 3400
+E_max = 4200
+E_env = 150000
+M_max = 100
+damage = 5
+I_max = 80
+c_base = 3
+c_expose = 8
+c_move = 4
+c_mem = 1
+c_circ = 1
+
+[policy]
+groups = ["UNIFIED","NO_CIRC_SAME_COST","NO_CIRC_FREE","RISK_ONLY","NO_CIRC_RISK_ONLY","MEM_RESET","DECOUPLED_ROT80","DECOUPLED_YOKED","BEST_STATIC_SPLIT","SIMPLE_BASELINE","CURIOSITY_ERR"]
+states = 1920
+epsilon_jump = 0.001
+pair_gap = 6
+signal_threshold = 1
+quiet = [0.98,0.01]
+tv = [0.245,0.004]
+structured = [0.94,0.0075]
+weak = [0.90,0.10]
+food_shock = [0.96,0.0001,0.04]
+empty = [0.92,0.04]
+forget_below = 350
+forget = 0.05
+tiny = 1e-300
+clear = 0.10
+brake = 3.5
+still = 0.25
+arrival = 0.5
+travel_cap = 80
+tie_order = [0,5,1,2,3,4]
+H = 2
+macro = 12
+# v2r2: 移動マクロは clamp(max(12, d_exact+2), 12, 80) 歩。STAY は 12 歩。
+travel_commit = [12,80,2]
+extra = [0,24,48,72,96]
+B_fix = 5
+reserve_steps = 80
+survival_floor = 0.01
+neutral = 0.35
+hazard = [0.5,0.05]
+membrane_cutoff = 50
+rotation = 80
+account_scale = 100
+rho_percent = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+curiosity_history = 8
+reversal = "phase 46/10/98 mass 0.72/0.08/0.20, E 3400/800"
+peek_interval = 30
+
+[gates]
+U-G1 = "全unit必須。保存・運動誤差0、ORACLE純益>=100、CAMP<0、符号30/30、完走ORACLE>=28 CAMP/PEEK/RANDOM<=4 BLIND<=10。MI誤差<1e-12、位相既知でTV=0、割当0、反転、5周期対観測中央値>=1、C4、静的・LLVM違反0、SHA3/3、凍結4件・排他・帯非重複"
+U-G2 = "時計同費・無料・リスク・記憶リセット各差>=600かつ完走差>=12、交互作用>=300かつlog>0.15"
+U-G3 = "両キメラ各差>=600かつ完走差>=12"
+U-G4 = "反転かつ静的分割差>=250、完走差>=0、1/99失格"
+U-G5 = "到達>=16、誤差生存<=15全体<=25、正答>=0.70、未到達120/0、完走>=7、片側正確Wilcoxon p<0.01、中央値低下>=10%、単純群差>=800かつ完走差>=14"
+U-G6 = "位相既知でTV情報0、滞在率<0.10、好奇心>0.25、dev補助診断"
+
+[predictions]
+unit = true
+U-G1 = true
+U-G2 = false
+U-G3 = true
+U-G4 = false
+U-G5 = false
+U-G6 = false
+integration = false
+
+[ranges]
+U-G1 = [1,1]
+U-G2 = [-200,600]
+U-G3 = [300,1500]
+U-G4 = [-150,200]
+U-G5 = [4,24]
+U-G6 = [0.06,0.18]
+
+[reasons]
+rule = "各真偽が逆なら判定予測は外れ。各指標が閉区間外なら幅予測は外れ。未実行は未判定。幅は事前の見積もりで信頼区間ではない。r1 の実測（dev 73125101..32）を手掛かりにしたが、r2 の dev は未見。"
+unit = "U1 の参照はパルスを 3150/2600 に同期。U1d: ORACLE は 1000 起点で上限まで余裕があり、摂取 ≈ 2643（0.839×3150）で各周期 +100 以上と予想（r1 は +270/+278、パルス増 350×0.839 ≈ +294 がほぼ上乗せ）。CAMP_PROBE は脳費 0 でも屋外費とプローブ往復で約 -296/周期の赤字（r1 -592/-438 からパルス増分を引いても負）。SHELTER_PEEK は r1 の U2b 0/32 から、+294/周期の上乗せでも 2 周期平均は赤字と予想。U2b は 5 群とも r1 の余裕が大きく（CAMP/PEEK/BLIND/RANDOM 0/32）、パルス増でも上限内と予想。U4 の inshelter_stable は比較と積和だけだが FMA は出ないと予想（他の関数と同じく既定で契約しない）。反証: いずれかの assert で停止。"
+U-G1 = "単体試験通過を 1 とする。上の unit と同じ根拠。"
+U-G2 = "偽と予想。r1 で RISK_ONLY は 1334 歩・完走 1 と UNIFIED（678）より長く、パルス増は RISK_ONLY にも効く。UNIFIED が完走 14 体以上に伸びても RISK_ONLY・NO_CIRC_RISK_ONLY も伸び、RISK_ONLY に対する 600 歩・完走 12 の差と交互作用 300 の両立は難しいと見る。指標は寿命の交互作用（歩）で -200〜600。反証: U-G2 が真、または交互作用が範囲外。"
+U-G3 = "真と予想（確信は低い）。r1 のキメラは 452/465 歩で、位相を他から借りるため収穫窓を外し続ける。UNIFIED は黒字化と移動完遂で完走が 14 体以上に増え、キメラはパルス増でも位相の誤りが主因のまま早期死亡が多いと見る。指標は両キメラに対する寿命差の小さい方で 300〜1500。反証: U-G3 が偽、または範囲外。"
+U-G4 = "偽と予想。r1 で最良静的分割は UNIFIED とほぼ同じ（681 対 678）。共通財布の配分が固定比率で賄える構造は変わらず、250 歩差は出にくい。指標は静的分割に対する寿命差で -150〜200。反証: U-G4 が真、または範囲外。"
+U-G5 = "偽と予想。到達 16・完走 7・Wilcoxon p<0.01・低下 10%・単純群差 800 かつ完走差 14 の論理積は厳しく、1440 の位相跳躍後の再同期の失敗が残る。指標は到達数で 4〜24。反証: U-G5 が真、または範囲外。"
+U-G6 = "偽と予想（確信は低い）。r1 の UNIFIED の TV 滞在率 0.137 は主にプローブの往復が雑音源の近くを通ることによると読む。変更 2 は途中反転を除くが往復自体は残り、寿命が延びる分プローブ回数も増えるので 0.10 を下回りにくい。CURIOSITY_ERR は r1 で 0.535 で 0.25 超は維持と予想。指標は UNIFIED の TV 滞在率で 0.06〜0.18。反証: U-G6 が真、または範囲外。"
+integration = "U-G2・U-G4・U-G5・U-G6 の少なくとも一つが偽と見込むため、全関門の論理積は偽と予想。"
+
+[diagnostics]
+stay_rate = [0.05,0.75]
+shelter_rate = [0.0,0.35]
+max_stay_run = [12,720]
+rest_flips = [0.0,6.0]
+probe_normal = [0.0,160.0]
+probe_famine = [0.0,90.0]
+elapsed_delta = [-100.0,300.0]
+
+[diagnostic_reasons]
+rule = "dev各群の集計値ごとに範囲外で反証。elapsed_deltaのみ同費群に対する寿命差。範囲は r1 と同じに据え置く（r1 dev の実測は全群でこの範囲内、elapsed_delta は +162）。パルス増で寿命が延びる群では probe_normal・probe_famine が上限に近づく恐れがある。"
+stay_rate = "基礎費を抑えるため惰走が混在。"
+shelter_rate = "帰還は短く屋内では候補から外れる。"
+max_stay_run = "12歩単位で長い休止窓をまたぎ得る。"
+rest_flips = "無音期の往復は散逸で抑制。"
+probe_normal = "短い予兆と早期死亡で周期当たりの推進費は低い。"
+probe_famine = "枯渇と残高制約でさらに減る。"
+elapsed_delta = "出生基準の経過時間は初期位相を特定できない。"

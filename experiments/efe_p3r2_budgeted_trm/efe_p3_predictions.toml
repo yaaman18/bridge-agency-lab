@@ -1,0 +1,158 @@
+[meta]
+experiment = "efe_p3r2_budgeted_trm"
+spec = "discussion/specs/S-EFE-P3-BUDGETED-TRM.md"
+spec_revision = "r1.2"
+phenomenal_claim = "not_certified"
+freeze = "freeze-efe-p3r2.txt"
+
+[seeds]
+calib_seed = 12345
+balance_start = 73122901
+balance_end = 73122932
+dev_start = 73122301
+dev_end = 73122332
+eval_start = 73122201
+eval_end = 73122232
+sha_seeds = [0,1,2]
+
+[physics]
+grid_n = 32
+dx = 1.0
+dt = 0.5
+t_cyc = 200
+n_cyc = 24
+u_explore_end = 80
+u_release = 81
+sites = [[-8,0],[8,0],[-4,7],[4,7],[-4,-7],[4,-7]]
+cycles = [[2,3,4,5,6,1],[2,4,6,3,1,5],[3,5,6,2,1,4],[4,6,1,5,2,3],[5,1,4,2,6,3],[6,1,2,3,4,5]]
+signs = [[1,1,1],[1,1,-1],[1,-1,1],[-1,1,1],[1,-1,-1],[-1,1,-1]]
+probe_dist = 4
+probe_obs_gap = 6
+amp = [2.5,4.5,6.5]
+windows = [1.0,3.5,5.5]
+d_div = 64
+e_body_init = 4800
+e_body_max = 5400
+e_env_init = 80000
+r_pulse = 2200
+intake_max = 80
+intake_radius = 1.5
+hazard_radius = 1.5
+hazard_membrane_dmg = 2
+membrane_max = 260
+c_base = 3
+c_move = 3
+c_mem = 1
+c_head = 1
+c_rec = 40
+c_upd = 15
+e_forget_thresh = 250
+wave_alpha = 0.25
+wave_damp = 0.60
+wave_mu = 0.25
+wave_sensor_scale = 10000.0
+body_drag = 0.25
+body_thrust = 0.25
+body_dt = 0.5
+
+[efe]
+eps = 0.01
+t_macro_max = 24
+h_plan = 2
+p_info = 0.96
+p_noise = 0.05
+forget = 0.95
+retries = 2
+capacity = 24
+swap_cycle = 9
+probe_cycle = 12
+visit_start = 4
+late_start = 9
+
+[model]
+mac_unit = "scalar_MAC"
+mac_limit = 120
+transition = 36
+head = 4
+per_round = 40
+hidden = 8
+kmax = 3
+tau = 0.35
+guard = 350
+epochs = 55
+prior = [1.2,0.0,0.0,0.0]
+head_decay = 0.90
+head_l2 = 0.01
+# r1.2 未指定の最適化定数（全群共通・r2 改訂）。各更新で Adam のモーメントを初期化。
+init_scale = 0.20
+lr = 0.30
+l2 = 0.005
+beta1 = 0.9
+beta2 = 0.999
+adam_eps = 1e-8
+
+[gates]
+cons_err_max = 0
+llvm_max = 0
+info_min = 0.95
+decode_min = 0.99
+noise_max = 0.20
+center_max = 0.30
+oracle_min = 28
+uniform_max = 16
+noisy_stay_max = 0.10
+info_visit_min = 0.85
+shuffle_complete = 16
+shuffle_late = 0.40
+mlp_complete = 10
+mlp_late = 0.15
+mlp_correct = 3.0
+fixed_complete = 16
+fixed_late = 0.30
+k_max = 2.75
+rl_max = 2.30
+saving = 10.0
+loss_max = 2
+specific_min = 1
+agreement = 0.95
+ablation_complete = 10
+ablation_late = 0.15
+both_min = 20
+flip_min = 0.25
+flip_max = 0.10
+
+# 点予測。各群の完走シード数と主群の固定分母後半正答率（r1 非緩和のまま凍結）。
+[predictions.unit]
+oracle = 32
+uniform = 0
+decode = 1.0
+[predictions.dev]
+TRM_ADAPT = 18
+TRM_ADAPT_RL = 19
+TRM_RL_STOP = 20
+NONREC_MATCH = 1
+NONREC_CHEAP = 2
+TRM_FIXED_K0 = 0
+TRM_FIXED_K1 = 0
+TRM_FIXED_K3 = 18
+TRM_PA_SHUFFLE = 0
+ABL_AUE_ZERO = 10
+ABL_HEAD_ZERO = 0
+ABL_BUF_ZERO = 1
+SWAP_HISTORY = 5
+late = 0.50
+[predictions.eval]
+TRM_ADAPT = 18
+TRM_ADAPT_RL = 19
+TRM_RL_STOP = 20
+NONREC_MATCH = 1
+NONREC_CHEAP = 2
+TRM_FIXED_K0 = 0
+TRM_FIXED_K1 = 0
+TRM_FIXED_K3 = 18
+TRM_PA_SHUFFLE = 0
+ABL_AUE_ZERO = 10
+ABL_HEAD_ZERO = 0
+ABL_BUF_ZERO = 1
+SWAP_HISTORY = 5
+late = 0.50

@@ -476,3 +476,27 @@
 
 ## 2026-12-13「案１でやって」（実 EEG 87.5% 生存分離主張の正式取下げ＆`UBM-2` ローカル可視化・対話実験デモ起動承認）
 - `UBM-2r2`（`V1/V2①/V2③/V3/V4` 全 PASS、`V2② real_S001_eval vs MEM_RESET = 25/32 < 28/32` により `VERDICT: UBM_2_R2_FAIL [failed: V2]`）を受け、「実 EEG `S001 eval` での `>= 28/32 (87.5%)` 生存分離」主張を正式に取り下げたうえで、基盤検証全通過済みのローカル可視化・対話実験デモ（実 EEG 対 `MEM_RESET` 勝率は 64 本実測 `53/64 = 82.8%` で 87.5% 基準未認証）として凍結済み `experiments/ubm_2_realtime_demo/ubm_2_server.jl` を `127.0.0.1:8765` 限定で起動することを承認（`decisions-log.md` `#116`、凍結ファイル・`~/bridge-protocol` 非変更、`phenomenal_claim = :not_certified` 固定）。
+
+
+## 2026-12-14「先にコミットを済ませてから案１でやってみて」→「とりあえず今やってる現実環境で進めて。」（`UBM-2`/`UBM-2r2` コミット `07548d8` 完了＆`UBM-3` 実気象×生態サバイバル・多時間スケール代謝記憶実験＆Open-Meteo 隔離取得承認 `#117`）
+- `UBM-2` + `UBM-2r2` の正規成果 19 ファイルを `feat/ubm-route12`（`07548d8`）へコミットしたうえで、3 社並列 D-round 4 往復完全合意済みの `discussion/notes/D-UBM-3-REAL-WEATHER-ECOSYSTEM.md`（r1.0, sha `f2fb4184...`）に基づく `UBM-3` 着工・Open-Meteo 外部隔離取得・2 段凍結・検証・デモ起動を承認（`decisions-log.md` `#117`、`#117-1`〜`#117-5`）：
+  - 独立 CLI `fetch_weather.py` のみで Open-Meteo（CC BY 4.0・非商用研究利用・帰属明記）からリポジトリ外 `/Users/yamaguchimitsuyuki/.cache/ubm_3_weather/` へ隔離取得（サーバ本体・検証ランナーは完全オフライン・外部通信コード 0 件）。
+  - 第 1 凍結（`freeze-ubm-3-dev.txt`）完了後に初めて `dev2023`（8,832h）を取得し、`PRE_DIAG` → 同予算較正（`N_EVAL=1500`）→ `dev` 36 窓検証（未達時は即安全停止、`eval2024` 未取得保護）。`dev` 全 PASS 時のみ第 2 凍結（`freeze-ubm-3-eval.txt`）→ `eval2024`（8,784h）初取得 → `--mode eval` 1 回限り実行。既存全 37 凍結・`~/bridge-protocol`・`~/universal-brain` 非変更、`phenomenal_claim = :not_certified` 固定。
+
+
+## 2026-12-14「レベル１から順番にやるんだ」→「どんどん進めて」（レベル 1 `UBM-4 / REAL-L1` 着工・2 段凍結・検証・ライブデモ承認 `#118`）
+- 仮想生態・架空ダメージ表・仮想ノイズを全廃し、現実気象（Open-Meteo ERA5 再解析値、CC BY 4.0）の 2h/6h/24h 先の気温・日射そのものを予測するレベル 1 実験 `UBM-4`（3 社 D-round 3 往復合意済み `D-UBM-4-REAL-L1.md` r1.0, sha `4f61dfda...`）の着工・独立レビュー・2 段凍結・検証・ライブデモ起動を承認（`decisions-log.md` `#118`）：
+  - 層 1（換算係数非依存の実測 MAE 主判定）＋層 2（厳密 `Int64` 3 プール保存則・有理数均衡・3×3 換算感度格子）の 2 層検証、閉形式 L2 リッジ（切片非罰則・`λ=100`・窓 6 末尾 24h 満期リーク除外）、主要 5 対照（`PERSISTENCE` / `DIURNAL_PERSIST` / `MEM_RESET` / `BEST_LAG1_LINEAR` / `YOKED_DATE_ADJ`）＋構造副対照（同特徴数 31 の `BEST_LAGK_LINEAR` 24h FIR・`NO_FAST/NO_MID/NO_SLOW/NO_CASCADE`・`YOKED_CITY_SHIFT1/2`）。
+  - 既存全 38 凍結・`~/bridge-protocol/`・`~/universal-brain/` 非変更、`eval2024` は第 2 凍結完了まで未取得保護、`phenomenal_claim = :not_certified` 固定。
+
+
+## 2026-12-14「じゃあ案１でやってみて」（レベル 1 改訂 `UBM-4r2`：24h 概日共鳴記憶 `sh_circ=1` 追加・ゲート緩和ゼロ・2 段凍結・`eval2024` 未取得継続承認 `#119`）
+- `UBM-4` r1（`DEV_FAIL` 正式閉鎖）の 2 大発見を受け、3 社 D-round 2 往復合意済み `D-UBM-4r2-CIRCADIAN-L1.md`（r1.0, sha `d95ae43f...`）に基づき、隔離フォルダ `experiments/ubm_4r2_circadian_l1/` で 24 スロット概日共鳴記憶（`sh_circ=1`）のみを追加した `UBM-4r2` を実装・独立 I-R・第 1 凍結 → `dev2023`（`DEV_RECHECK`）検証 →（全関門 PASS 時のみ）第 2 凍結＆`eval2024` 1 回限り取得・検証＆ライブデモ起動することを承認（`decisions-log.md` `#119`、既存全 39 凍結・`~/bridge-protocol` 非変更、`phenomenal_claim = :not_certified` 固定）。
+
+
+## 2026-12-14「案１でやって」（レベル 1 最終改訂 `UBM-4r3`：17 特徴概日コア＋推論時暗期ゼロゲート・`r4` 禁止・ゲート緩和ゼロ・`eval2024` 未取得継続承認 `#120`）
+- `UBM-4r2`（`DEV_FAIL` 正式閉鎖）を受け、3 社 D-round 合意済み `D-UBM-4r3-CIRCADIAN-GATE.md`（r1.0, sha `601c2ab1...`）に基づき、隔離フォルダ `experiments/ubm_4r3_circadian_gate/` でレベル 1 最終改訂 `UBM-4r3`（`r4` 禁止）を実装・独立 I-R・第 1 凍結 → `dev2023`（`DEV_RECHECK #2`）検証 →（全関門 PASS 時のみ）第 2 凍結＆`eval2024` 1 回限り確認評価＆ライブデモ起動することを承認（`decisions-log.md` `#120`、既存全 40 凍結・`~/bridge-protocol` 非変更、`phenomenal_claim = :not_certified` 固定）。
+
+
+## 2026-12-14「その設計でいいので１、２、３と進めて」（エナクティブ × 期待自由エネルギー物理演算系 AUE 構想 `D-EFE-PHYSICS-AUE.md` r1.2・O110 Codex Astra 6.3 実装 / `claude-lab` 独立レビュー体制・Stage P1→P1.5→P2→P3 進行承認 `#121`）
+- 3 系統並列 D-round 3 往復で確定した `discussion/notes/D-EFE-PHYSICS-AUE.md`（r1.2, sha `5490ca63...`）に基づく新構想（混成数値型 `Int64`/`Float64`、Julia 正本、厳密離散 EFE＋3×3 感度格子）、および O110 案 A（物理演算コア実装：Codex Astra 6.3 `gpt-6.3-astra`、独立 I-R レビュー：`claude-lab` 読取専用スワップ）、Stage P1→P1.5→P2→P3 の順次仕様化・事前凍結・実装・検証を承認（`decisions-log.md` `#121`、既存全凍結・`~/bridge-protocol/` 非変更、`phenomenal_claim = :not_certified` 固定）。

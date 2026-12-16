@@ -1,0 +1,145 @@
+# UBM-4r3 (Level 1 Final Revision: 17-Feature Circadian Core + Inference-Time Nonneg Zero Gate) 事前予測・全固定定数・ゲート仕様
+# 設計正本: discussion/notes/D-UBM-4r3-CIRCADIAN-GATE.md (r1.0)
+# 作成日: 2026-12-14
+
+[meta]
+experiment_id = "UBM-4r3"
+level = "REAL-L1-FINAL"
+schema_version = "ubm-4r3/1"
+design_doc = "discussion/notes/D-UBM-4r3-CIRCADIAN-GATE.md"
+design_sha256 = "601c2ab1413f472997477d5a5656dc9d33ed5ffe64af612bf222481e9eb85508"
+r2_core_rel = "experiments/ubm_4r2_circadian_l1/ubm_4r2_core.jl"
+r2_core_sha256 = "30d6ea3d952ea050b3ee406d26ef9c98d13110a958ff18d871fd185a4865d507"
+no_r4_rule = "UBM-4r3 is the final revision of Level 1; no r4 permitted regardless of dev or eval outcome."
+phenomenal_claim = "not_certified"
+archive_data_type = "ERA5 Reanalysis (Open-Meteo Archive API; not direct station gauge)"
+live_data_type = "Operational Analysis / Forecast Model (Open-Meteo Forecast API)"
+data_license = "CC-BY-4.0 (Open-Meteo / ERA5 / national weather services; non-commercial research free tier)"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+cache_root = "/Users/yamaguchimitsuyuki/.cache/ubm_3_weather"
+dev_recheck_disclosure = "dev2023 was previously opened in UBM-4 r1 and r2 (both DEV_FAIL); 17-feature selection and inference-time dark gate were chosen after inspecting r2 dev results. UBM-4r3 dev2023 is DEV_RECHECK #2 (exploratory/non-confirmatory). Unseen eval2024 (unfetched until Freeze 2) is the single confirmatory test."
+primary_controls_no_gate_rule = "PERSISTENCE, DIURNAL_PERSIST, MEM_RESET, BEST_LAG1_LINEAR are identical to r1/r2 with NO dark gate; only INTACT, YOKED_DATE_ADJ, YOKED_CITY_SHIFT1/2, FULL_37_GATED (and sub-control BEST_LAGK_DIURNAL_FIR_GATED) apply the inference-time zero gate."
+
+[cities]
+order = ["miami_beach", "tokyo", "reykjavik"]
+miami_beach = { name = "Miami Beach, FL", lat = 25.7907, lon = -80.1300 }
+tokyo       = { name = "Tokyo, JP",       lat = 35.6762, lon = 139.6503 }
+reykjavik   = { name = "Reykjavik, IS",   lat = 64.1466, lon = -21.9426 }
+
+[splits]
+dev_start_utc = "2022-12-29T00:00Z"
+dev_end_utc   = "2023-12-31T23:00Z"
+dev_expected_hours = 8832
+dev_margin_date_utc = "2023-12-27"
+eval_start_utc = "2024-01-01T00:00Z"
+eval_end_utc   = "2024-12-31T23:00Z"
+eval_expected_hours = 8784
+eval_margin_date_utc = "2024-12-26"
+warmup_hours = 72
+window_hours = 720
+settlement_tail_hours = 24
+windows_per_city = 12
+total_windows = 36
+horizons_hours = [2, 6, 24]
+primary_targets = ["T_d1", "Rad"]
+secondary_targets = ["Pres_d1", "Prec_d1"]
+
+[seeds]
+band_start = 882617001
+band_end   = 882617999
+demo_scenario_id = 882617299
+
+[physics_fixed]
+TOTAL_E = 200000
+E_BODY0 = 2400
+R_CYCLE = 20
+C_BASE = 20
+R_MAX_0 = 40
+SHIFTS = [2, 4, 6]
+CASC_SHIFT = 2
+CIRC_PERIOD = 24
+CIRC_SHIFT = 1
+FIR_LAGS = [1, 3, 6, 12, 24]
+DIURNAL_FIR_EXTRA_LAGS = [18, 22, 48]
+RIDGE_LAMBDA = 100.0
+Q_SHIFT = 10
+Q_SCALE = 1024
+W_CLAMP = 1000000
+U_ALIVE_MULT = 1000000
+GRID_R_NUM = [85, 100, 115]
+GRID_S_NUM = [85, 100, 115]
+
+[asserts_required]
+ebody_min = 0
+ebody_max = 200000
+center_grid_kt3_equilibrium_diff = 0
+min_positive_denominators = true
+min_positive_daytime_rad_count = true
+pre_r2_match_exact_all_steps = true
+gate_zero_t_diff = true
+gate_zero_rad_pos_diff = true
+
+[gates.w1]
+cons_err_max = 0
+neg_pool_events = 0
+batch_diff = 0
+future_prefix_diff = 0
+
+[gates.w2_l1]
+# r1 / r2 から緩和ゼロ・完全据え置き
+dev_city_min_wins = 5
+dev_city_total_windows = 6
+dev_all_min_wins = 14
+dev_all_total_windows = 18
+eval_city_min_wins = 9
+eval_city_total_windows = 12
+eval_all_min_wins = 28
+eval_all_total_windows = 36
+combined_mae_ratio_max = 0.95
+temp_mae_ratio_max = 1.0
+rad_mae_ratio_max = 1.0
+rad_daytime_mae_ratio_max = 1.0
+
+[gates.w2_l2]
+dev_all_min_wins = 10
+eval_all_min_wins = 19
+median_delta_u_min = 1
+
+[gates.w3]
+translator_static_violations_max = 0
+translator_digest_diff_max = 0
+translator_guard_hits_max = 0
+ui_innerhtml_max = 0
+circadian_display_toggle_diff_max = 0
+
+[gates.w4]
+repo_taint_max = 0
+external_net_code_max = 0
+
+[predictions_pre_data]
+# UBM-4r3 実行前に凍結する構造点予測（外れうる具体的数値）
+pred_dev_rad_ratio_vs_diurnal_persist = 0.89
+pred_dev_rad_daytime_ratio_vs_diurnal_persist = 0.88
+pred_dev_combined_ratio_vs_diurnal_persist = 0.74
+pred_dev_reykjavik_wins_vs_persistence = 5
+pred_dev_reykjavik_wins_vs_diurnal_persist = 6
+pred_dev_reykjavik_wins_vs_best_lag1 = 6
+pred_dev_reykjavik_winter_gate_fire_rate = 0.65
+pred_dev_gate_net_mae_gain_wm2 = 6.5
+pred_dev_combined_ratio_vs_fir_gated = 0.96
+pred_dev_rad_ratio_vs_diurnal_mean3 = 0.92
+pred_eval_wins_vs_persistence = 32
+pred_eval_wins_vs_diurnal_persist = 34
+pred_eval_wins_vs_best_lag1 = 35
+pred_eval_combined_ratio_vs_diurnal_persist = 0.76
+pred_eval_rad_ratio_vs_diurnal_persist = 0.91
+pred_eval_l2_sym_grid_cells_ok = 9
+pred_weight_saturation_count = 0
+
+[fail_interpretation]
+pre_r2_match_fail = "Implementation bug: NO_DARK_GATE failed bit-exact step-by-step match with r2 CIRCADIAN_ONLY."
+gate_net_loss = "If false-zero loss on true Rad>0 outweighs leakage reduction on true Rad==0, reject dark-gate improvement hypothesis."
+reykjavik_gate_low_fire = "If Reykjavik winter dark-gate fire rate < 0.50, reject dark-gate explanation for Reykjavik winter persistence loss."
+w2_l1_dev_fail = "Close Level 1 without fetching eval2024 (no r4 permitted)."
+w2_l1_eval_fail = "Close Level 1 with full honest report of unseen 2024 outcome (no redesign permitted)."
+w2_l2_official_fail = "Preserve Layer 1 physical MAE independently; do not override official W2-L2 FAIL with W2-L2-SYM."

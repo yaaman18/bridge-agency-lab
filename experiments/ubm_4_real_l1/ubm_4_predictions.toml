@@ -1,0 +1,132 @@
+# UBM-4 (Level 1: REAL-L1) 事前予測・全固定定数・ゲート仕様（dev2023 予測精度未閲覧・eval2024 未取得の状態で凍結）
+# 設計正本: discussion/notes/D-UBM-4-REAL-L1.md (r1.0)
+# 作成日: 2026-12-14
+
+[meta]
+experiment_id = "UBM-4"
+level = "REAL-L1"
+schema_version = "ubm-4/1"
+design_doc = "discussion/notes/D-UBM-4-REAL-L1.md"
+design_sha256 = "cdfb30e6fc92ccfc36a5bc1eebd50ba4755d0dd9e0bb6c3fd042150413244cde"
+phenomenal_claim = "not_certified"
+archive_data_type = "ERA5 Reanalysis (Open-Meteo Archive API; not direct station gauge)"
+live_data_type = "Operational Analysis / Forecast Model (Open-Meteo Forecast API)"
+data_license = "CC-BY-4.0 (Open-Meteo / ERA5 / national weather services; non-commercial research free tier)"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
+cache_root = "/Users/yamaguchimitsuyuki/.cache/ubm_3_weather"
+calibration_vs_eval_note = "Closed-form L2 ridge regression (intercept unpenalized, lambda=100.0) quantized to Int64 (Q_SHIFT=10), evaluated by physical L1 MAE."
+knowledge_contamination_disclosure = "2024 weather events may exist in LLM pretraining knowledge; all predictions below are strictly structural (window win counts, MAE ratios, and ablation ordering)."
+claim_scope = "Causal advantage of fixed-rule Int64 multiscale IIR memory over persistence, diurnal persistence, memoryless, 1h-lag linear, and adjacent-window yoked controls on real ERA5 weather reanalysis forecasting (Layer 1 physical MAE) and survival under strict conservation (Layer 2 with 3x3 conversion sensitivity grid)."
+
+[cities]
+order = ["miami_beach", "tokyo", "reykjavik"]
+miami_beach = { name = "Miami Beach, FL", lat = 25.7907, lon = -80.1300 }
+tokyo       = { name = "Tokyo, JP",       lat = 35.6762, lon = 139.6503 }
+reykjavik   = { name = "Reykjavik, IS",   lat = 64.1466, lon = -21.9426 }
+
+[splits]
+dev_start_utc = "2022-12-29T00:00Z"
+dev_end_utc   = "2023-12-31T23:00Z"
+dev_expected_hours = 8832
+dev_margin_date_utc = "2023-12-27"
+eval_start_utc = "2024-01-01T00:00Z"
+eval_end_utc   = "2024-12-31T23:00Z"
+eval_expected_hours = 8784
+eval_margin_date_utc = "2024-12-26"
+warmup_hours = 72
+window_hours = 720
+settlement_tail_hours = 24
+windows_per_city = 12
+total_windows = 36
+horizons_hours = [2, 6, 24]
+primary_targets = ["T_d1", "Rad"]
+secondary_targets = ["Pres_d1", "Prec_d1"]
+
+[seeds]
+band_start = 882615001
+band_end   = 882615999
+demo_scenario_id = 882615299
+
+[physics_fixed]
+TOTAL_E = 200000
+E_BODY0 = 2400
+R_CYCLE = 20
+C_BASE = 20
+R_MAX_0 = 40
+SHIFTS = [2, 4, 6]
+CASC_SHIFT = 2
+FIR_LAGS = [1, 3, 6, 12, 24]
+RIDGE_LAMBDA = 100.0
+Q_SHIFT = 10
+Q_SCALE = 1024
+W_CLAMP = 1000000
+U_ALIVE_MULT = 1000000
+GRID_R_NUM = [85, 100, 115]
+GRID_S_NUM = [85, 100, 115]
+
+[asserts_required]
+ebody_min = 0
+ebody_max = 200000
+center_grid_kt3_equilibrium_diff = 0
+min_positive_denominators = true
+min_positive_daytime_rad_count = true
+
+[gates.w1]
+cons_err_max = 0
+neg_pool_events = 0
+batch_diff = 0
+future_prefix_diff = 0
+
+[gates.w2_l1]
+dev_city_min_wins = 5
+dev_city_total_windows = 6
+dev_all_min_wins = 14
+dev_all_total_windows = 18
+eval_city_min_wins = 9
+eval_city_total_windows = 12
+eval_all_min_wins = 28
+eval_all_total_windows = 36
+combined_mae_ratio_max = 0.95
+temp_mae_ratio_max = 1.0
+rad_mae_ratio_max = 1.0
+rad_daytime_mae_ratio_max = 1.0
+
+[gates.w2_sub]
+cascade_min_rel_gain = 0.01
+
+[gates.w2_l2]
+dev_all_min_wins = 10
+eval_all_min_wins = 19
+median_delta_u_min = 1
+
+[gates.w3]
+translator_static_violations_max = 0
+translator_digest_diff_max = 0
+translator_guard_hits_max = 0
+ui_innerhtml_max = 0
+
+[gates.w4]
+repo_taint_max = 0
+external_net_code_max = 0
+
+[predictions_pre_data]
+# dev2023 予測精度未閲覧・eval2024 未取得の時点で凍結する構造予測
+pred_eval_mae_ratio_vs_persistence = 0.62
+pred_eval_mae_ratio_vs_diurnal_persist = 0.86
+pred_eval_mae_ratio_vs_mem_reset = 0.78
+pred_eval_mae_ratio_vs_best_lag1 = 0.88
+pred_eval_mae_ratio_vs_yoked_date_adj = 0.65
+pred_eval_mae_ratio_vs_best_lagk_fir = 1.02
+pred_eval_wins_vs_best_lag1 = 33
+pred_eval_wins_vs_diurnal_persist = 32
+pred_eval_l2_grid_consistent_cells = 8
+pred_ablation_order_comment = "mid (16h diurnal phase & synoptic) is predicted to cause the largest MAE degradation when ablated, followed by fast (2-4h trend) and slow (64h regime); cascade gain over single-stage parallel EMA is predicted to be small (~1-3%) and may fall near the 1% boundary."
+pred_weight_saturation_count = 0
+
+[fail_interpretation]
+w1_fail = "Implementation bug in conservation, equilibrium identity, UTC continuity, or future isolation. Stop immediately without fetching eval2024."
+w2_l1_fail = "Fixed-rule 31-feature Int64 IIR memory fails to beat persistence, diurnal persistence, memoryless, 1h-lag linear, or adjacent-window yoked on physical MAE; withdraw Level 1 multiscale advantage claim."
+w2_sub_lagk_ge_1 = "If INTACT >= BEST_LAGK_LINEAR (FIR 24h), multiscale memory itself is still validated against <=1h baselines, but IIR decay offers no MAE advantage over a 24h FIR window (report honestly as IIR vs FIR equivalence/inferiority)."
+w2_sub_cascade_lt_1pct = "If NO_CASCADE is within 1% of INTACT, reject the cascaded-EMA diurnal phase reconstruction hypothesis."
+w2_l2_fail_or_grid_flip = "If Layer 1 passes but Layer 2 fails or flips sign inside the 3x3 conversion grid, preserve Layer 1 physical MAE result independently and report survival advantage as conversion-dependent / not robust."
+w3_w4_fail = "Isolation, offline boundary, attribution, or HTTP security violated."

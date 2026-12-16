@@ -1,0 +1,79 @@
+freeze (dev): OK (9/9) sha256=47de5cc1137f191b75af13023cd6081c146bd5e002004069506b6208f190222f
+W1 data: dev2023 UTC-contiguous 8832h × 3, missing 0, duplicates 0, requantize bit-match OK (loader), data_type=ERA5 Reanalysis, dev_cache_sha256=21b9c5fda40e1fcf4efd2270ba34a7e1894563c9e7c0f3fc1b3f65bf04b532cd
+DEV_RECHECK: dev2023 was opened once in UBM-4 r1 (DEV_FAIL); this run is a non-confirmatory redesign check. eval2024 (unfetched) is the single confirmatory test.
+FIT windows 1..6 (leak-excluded maturity >= window-7 start): n_train(Δ=2/6/24)=[12954, 12942, 12888] scale_train_int(T 2/6/24, Rad 2/6/24)=[11, 28, 20, 93, 236, 52] e_med_pers=1236 sat_count=0
+PRE-R1-MATCH (r1 core experiments/ubm_4_real_l1/ubm_4_core.jl read-only, sha256=908a0b2a94c52944684113a87e41b46c4fae6cce14f981397d26c935c5913c6b): NO_CIRCADIAN vs r1 INTACT weight/μ/σ diffs=0 scale/e_med diff=0 window diffs (pred digest, L1, U)=0/18; NO_CIRCADIAN phys MAE T=0.86/1.559/1.587 Rad=58.06/105.72/54.44 vs r1 report T=0.86/1.559/1.587 Rad=58.06/105.72/54.44 → PASS
+PRE_DIAG: zero denominators=0 empty daytime sets=0 non-finite S_MAE=0 scale_train<=0=0 equilibrium violations=0 E_body range=PASS weight saturation=0 (0 expected) → PASS
+W1: cons_err_max=0 neg_pool=0 E_body_out_of_range=0 equilibrium_violations=0 oob=0 batch_diff(rerun)=0 engine_vs_batch_diff=0 post-issue revisions=0 future_prefix_diff(target & donor, t_split 120/360/600)=0 → PASS
+W2-L1 vs PERSISTENCE: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 3]/6 all=15/18 combined MAE ratio=0.6206 T ratio=0.7096 Rad ratio=0.5831 Rad daytime ratio=0.5169 NA=false → FAIL
+W2-L1 vs DIURNAL_PERSIST: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 6]/6 all=18/18 combined MAE ratio=0.8022 T ratio=0.7325 Rad ratio=1.0573 Rad daytime ratio=0.8795 NA=false → FAIL
+W2-L1 vs MEM_RESET: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 6]/6 all=18/18 combined MAE ratio=0.6254 T ratio=0.7401 Rad ratio=0.5097 Rad daytime ratio=0.5631 NA=false → PASS
+W2-L1 vs BEST_LAG1_LINEAR: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 6]/6 all=18/18 combined MAE ratio=0.7385 T ratio=0.8323 Rad ratio=0.5954 Rad daytime ratio=0.6731 NA=false → PASS
+W2-L1 vs YOKED_DATE_ADJ: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 6]/6 all=18/18 combined MAE ratio=0.3987 T ratio=0.3229 Rad ratio=0.7071 Rad daytime ratio=0.6764 NA=false → PASS
+W2-L1 physical MAE (window mean): INTACT T[°C]=0.781/1.243/1.563 Rad[W/m²]=35.25/47.42/46.76 Rad_day[W/m²]=59.64/72.82/75.32 | PERSISTENCE T[°C]=1.107/2.661/1.635 Rad[W/m²]=89.92/228.34/40.68 Rad_day[W/m²]=164.06/317.26/78.66 | DIURNAL_PERSIST T[°C]=1.63/1.631/1.635 Rad[W/m²]=40.96/40.81/40.68 Rad_day[W/m²]=78.95/78.69/78.66 | MEM_RESET T[°C]=1.074/2.331/1.629 Rad[W/m²]=96.51/190.08/51.14 Rad_day[W/m²]=149.41/208.58/80.03 | BEST_LAG1_LINEAR T[°C]=0.848/2.016/1.629 Rad[W/m²]=64.07/153.08/50.48 Rad_day[W/m²]=91.07/174.47/79.54 | YOKED_DATE_ADJ T[°C]=3.735/3.702/3.69 Rad[W/m²]=61.68/63.03/58.63 Rad_day[W/m²]=109.42/102.26/97.54 (Δ=2/6/24h)
+W2-L1 → FAIL
+W2-SUB INTACT vs BEST_LAGK_LINEAR (31-feature 24h FIR): wins=18/18 combined ratio=0.7721 T=0.864 Rad=0.6199 day=0.7157
+W2-SUB ablation degradation (mean S_MAE / INTACT - 1): NO_FAST=0.0043 NO_MID=-0.0033 NO_SLOW=0.003 NO_CASCADE=-0.0009 order(largest first)=NO_FAST>NO_SLOW>NO_CASCADE>NO_MID
+W2-SUB cascade gain=-0.0009 (threshold 0.01) → cascaded-EMA phase hypothesis REJECTED
+W2-SUB INTACT vs YOKED_CITY_SHIFT1: wins=18/18 combined ratio=0.1018
+W2-SUB INTACT vs YOKED_CITY_SHIFT2: wins=18/18 combined ratio=0.1018
+W2-SUB secondary INTACT: Pres[hPa]=0.87/1.436/3.456 Prec[mm/h]=0.206/0.257/0.289 (Δ=2/6/24h)
+W2-SUB secondary PERSISTENCE: Pres[hPa]=0.688/1.62/3.707 Prec[mm/h]=0.209/0.272/0.32 (Δ=2/6/24h)
+W2-SUB secondary DIURNAL_PERSIST: Pres[hPa]=3.697/3.698/3.707 Prec[mm/h]=0.319/0.32/0.32 (Δ=2/6/24h)
+W2-SUB secondary MEM_RESET: Pres[hPa]=0.941/1.74/3.579 Prec[mm/h]=0.222/0.268/0.3 (Δ=2/6/24h)
+W2-SUB secondary BEST_LAG1_LINEAR: Pres[hPa]=0.841/1.575/3.495 Prec[mm/h]=0.215/0.268/0.302 (Δ=2/6/24h)
+W2-SUB secondary YOKED_DATE_ADJ: Pres[hPa]=6.312/6.253/5.553 Prec[mm/h]=0.294/0.298/0.291 (Δ=2/6/24h)
+W2-L2 center (100,100) vs PERSISTENCE: ΔU>0 wins=14/18 median ΔU=3449.5 → PASS
+W2-L2 center (100,100) vs DIURNAL_PERSIST: ΔU>0 wins=0/18 median ΔU=-2241.0 → FAIL
+W2-L2 center (100,100) vs MEM_RESET: ΔU>0 wins=14/18 median ΔU=2885.5 → PASS
+W2-L2 center (100,100) vs BEST_LAG1_LINEAR: ΔU>0 wins=12/18 median ΔU=1238.0 → PASS
+W2-L2 center (100,100) vs YOKED_DATE_ADJ: ΔU>0 wins=18/18 median ΔU=5.57503344e8 → PASS
+W2-L2 (ref) center (100,100) vs BEST_LAG1_FREE: ΔU>0 wins=10/18 median ΔU=542.0 → PASS
+W2-L2 (ref) center (100,100) vs BEST_LAGK_LINEAR: ΔU>0 wins=18/18 median ΔU=3.450037445e8 → PASS
+W2-L2 (ref) center (100,100) vs BEST_LAGK_FREE: ΔU>0 wins=4/18 median ΔU=-1334.0 → FAIL
+W2-L2 grid (r_num=85, s_num=85): wins=13/0/12/11/18 medians=1.67500072e8/-3734.5/1.695007545e8/1003.0/4.71e8 → FAIL
+W2-L2 grid (r_num=85, s_num=100): wins=14/1/13/12/18 medians=1.405e8/-1.84001589e8/1.515e8/4.05e7/3.365e8 → FAIL
+W2-L2 grid (r_num=85, s_num=115): wins=14/0/13/12/18 medians=8.9e7/-1.65501617e8/1.03e8/6.15e7/2.285e8 → FAIL
+W2-L2 grid (r_num=100, s_num=85): wins=14/0/13/11/18 medians=2334.0/-2304.0/2244.0/774.0/5.09504664e8 → FAIL
+W2-L2 grid (r_num=100, s_num=100): wins=14/0/14/12/18 medians=3449.5/-2241.0/2885.5/1238.0/5.57503344e8 → FAIL
+W2-L2 grid (r_num=100, s_num=115): wins=14/0/14/12/18 medians=2.125029965e8/-2319.0/2.51001764e8/1853.5/5.820009805e8 → FAIL
+W2-L2 grid (r_num=115, s_num=85): wins=14/1/13/11/18 medians=2552.5/-2198.0/2377.5/804.5/3.11508208e8 → FAIL
+W2-L2 grid (r_num=115, s_num=100): wins=14/1/14/12/18 medians=3206.0/-1938.0/3123.5/1304.0/4.84007589e8 → FAIL
+W2-L2 grid (r_num=115, s_num=115): wins=14/0/14/12/18 medians=3627.5/-1877.0/3727.5/1756.0/5.330062955e8 → FAIL
+W2-L2 → FAIL (grid cells_gate_ok = 0/9, cells_median_nonpos = 9/9; sign flips inside grid (median ΔU <= 0 in 9 cell(s)) → survival advantage reported as limited/conversion-dependent)
+W2-L1 physical MAE r2 groups (window mean): NO_CIRCADIAN T[°C]=0.86/1.559/1.587 Rad[W/m²]=58.06/105.72/54.44 Rad_day[W/m²]=82.14/134.63/80.63 | CIRCADIAN_ONLY T[°C]=0.77/1.249/1.547 Rad[W/m²]=34.24/46.47/45.15 Rad_day[W/m²]=59.67/72.31/74.91 | BEST_LAGK_DIURNAL_FIR T[°C]=0.814/1.276/1.63 Rad[W/m²]=40.32/59.83/46.84 Rad_day[W/m²]=64.12/83.05/76.64 | DIURNAL_MEAN3 T[°C]=1.756/1.757/1.76 Rad[W/m²]=39.47/39.37/39.29 Rad_day[W/m²]=76.08/75.9/75.98 (Δ=2/6/24h)
+W2-L1 Reykjavik vs primary 5 (PERSISTENCE/DIURNAL_PERSIST/MEM_RESET/BEST_LAG1_LINEAR/YOKED_DATE_ADJ): INTACT=[3, 6, 6, 6, 6] NO_CIRCADIAN(ref)=[3, 6, 5, 3, 6] (min 5) → circadian-absorbs-high-latitude-drift hypothesis REJECTED
+2x2 factor (mean S_MAE): (decay+,circ+) INTACT=0.5655 (decay+,circ-) NO_CIRCADIAN=0.7047 (decay-,circ+) CIRCADIAN_ONLY=0.5551 (decay-,circ-) BEST_LAG1_LINEAR=0.7657; circ effect (with decay / without)=-0.1392/-0.2106 decay effect (with circ / without)=0.0103/-0.061 interaction (I−NC−CO+L1)=0.0713 order(best first)=CIRCADIAN_ONLY<INTACT<NO_CIRCADIAN<BEST_LAG1_LINEAR
+2x2 factor physical MAE mean over Δ: INTACT T=1.196 Rad=43.14 | NO_CIRCADIAN T=1.335 Rad=72.74 | CIRCADIAN_ONLY T=1.189 Rad=41.95 | BEST_LAG1_LINEAR T=1.498 Rad=89.21
+W2-SUB INTACT vs NO_CIRCADIAN: wins=[6, 6, 6]/18/18 combined ratio=0.8024 T=0.897 Rad=0.6382 day=0.7337
+W2-SUB2 INTACT vs BEST_LAGK_DIURNAL_FIR (W2-L1-equivalent criteria): wins per city=[6, 6, 6]/6 all=18/18 combined=0.9489 T=0.9642 Rad=0.8883 day=0.9299 NA=false → PASS
+W2-SUB2 INTACT vs DIURNAL_MEAN3 (W2-L1-equivalent criteria): wins per city=[4, 6, 6]/6 all=16/18 combined=0.7711 T=0.6801 Rad=1.0958 day=0.9115 NA=false → FAIL
+W2-SUB2 verdict: 24h 同位相特徴追加の効果にとどまる（概日 EMA 固有優位は未実証）
+W2-L2-SYM center (100,100) vs PERSISTENCE: ΔU>0 wins=14/18 median ΔU=3449.5 → PASS
+W2-L2-SYM center (100,100) vs DIURNAL_PERSIST: ΔU>0 wins=10/18 median ΔU=542.0 → PASS
+W2-L2-SYM center (100,100) vs MEM_RESET: ΔU>0 wins=14/18 median ΔU=2885.5 → PASS
+W2-L2-SYM center (100,100) vs BEST_LAG1_LINEAR: ΔU>0 wins=12/18 median ΔU=1238.0 → PASS
+W2-L2-SYM center (100,100) vs YOKED_DATE_ADJ: ΔU>0 wins=18/18 median ΔU=5.57503344e8 → PASS
+W2-L2-SYM center (100,100) vs BEST_LAGK_DIURNAL_FIR: ΔU>0 wins=18/18 median ΔU=3.4150297e8 → PASS
+W2-L2-SYM center (100,100) vs DIURNAL_MEAN3: ΔU>0 wins=18/18 median ΔU=3.5150326e8 → PASS
+W2-L2-SYM center (100,100) vs NO_CIRCADIAN: ΔU>0 wins=12/18 median ΔU=464.0 → PASS
+W2-L2-SYM center (100,100) vs BEST_LAGK_LINEAR: ΔU>0 wins=18/18 median ΔU=3.450037445e8 → PASS
+W2-L2-SYM center (100,100) vs BEST_LAGK_DIURNAL_FREE: ΔU>0 wins=18/18 median ΔU=3.4150297e8 → PASS
+W2-L2-SYM (separate tally, does not override official W2-L2) → PASS (grid cells ok = 8/9)
+L2 breakdown center Σ over windows INTACT: official gross=89282 mcost=70911 net=18371 | SYM gross=89282 mcost=70911 net=18371
+L2 breakdown center Σ over windows PERSISTENCE: official gross=-656 mcost=0 net=-656 | SYM gross=-656 mcost=0 net=-656
+L2 breakdown center Σ over windows DIURNAL_PERSIST: official gross=61091 mcost=0 net=61091 | SYM gross=61091 mcost=49319 net=11772
+L2 breakdown center Σ over windows MEM_RESET: official gross=-6857 mcost=0 net=-6857 | SYM gross=-6857 mcost=0 net=-6857
+L2 breakdown center Σ over windows BEST_LAG1_LINEAR: official gross=26998 mcost=12528 net=14470 | SYM gross=26998 mcost=12528 net=14470
+L2 breakdown center Σ over windows YOKED_DATE_ADJ: official gross=-15926 mcost=26037 net=-41963 | SYM gross=-15926 mcost=26037 net=-41963
+L2 breakdown center Σ over windows BEST_LAGK_DIURNAL_FIR: official gross=47304 mcost=88984 net=-41680 | SYM gross=47304 mcost=88984 net=-41680
+L2 breakdown center Σ over windows DIURNAL_MEAN3: official gross=47120 mcost=0 net=47120 | SYM gross=33942 mcost=74336 net=-40394
+L2 breakdown center Σ over windows NO_CIRCADIAN: official gross=44277 mcost=28020 net=16257 | SYM gross=44277 mcost=28020 net=16257
+L2 breakdown center Σ over windows CIRCADIAN_ONLY: official gross=92764 mcost=54030 net=38734 | SYM gross=92764 mcost=54030 net=38734
+CIRC fld bias (sh_circ=1, validation windows 7..12 × 3 cities): updates=27648 odd-diff truncations=10379 mean bias=-0.1877 quantum/update (each odd diff −0.5 q; bound −1 q)
+REF (outside gates, sensitivity) sh_circ=2: INTACT combined ratios PERSISTENCE=0.5994 DIURNAL_PERSIST=0.7747 MEM_RESET=0.604 BEST_LAG1_LINEAR=0.7132 YOKED_DATE_ADJ=0.3898 | INTACT mean S_MAE sh1=0.5655 sh2=0.5461
+REF (outside gates, includes future windows) odd→even split combined ratios: PERSISTENCE=0.6465 DIURNAL_PERSIST=0.7546 MEM_RESET=0.6537 BEST_LAG1_LINEAR=0.7618 YOKED_DATE_ADJ=0.4275
+W3: digest diff=0 static_violations=0 ui_issues=0 innerHTML=0 guard_hits=0 (positive controls tripped: true, audit self-test: true) static(translator+UI)=0 → PASS
+W4: license violations=0 static violations=0 HTTP E2E=PASS (normal 6 routes OK, 7 rejections + bad resets + YOKED_DATE_ADJ 400 state-invariant, running reload 409 / t_max·t0 reload 200, locked eval2024 → 403)
+DEV verdict: PRE_DIAG=PASS W1=PASS W2-L1=FAIL W2-L2=FAIL (independent) W3=PASS W4=PASS → DEV_FAIL (75.5s)
+DEV_FAIL: safe stop; no weights written, eval2024 must not be fetched

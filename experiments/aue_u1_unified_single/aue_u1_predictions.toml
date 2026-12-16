@@ -1,0 +1,118 @@
+revision = "r1.2"
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+bias = "既知相対地形、無雑音経路積分、180位相×8状態生成モデル。初期位相、s,m,Z は未知"
+claim = "当該世界の連続身体・有償内部周期記憶・厳密離散EFEの共通代謝財布下での機能統合のみ"
+# S-R Round 2 B1 DECOUPLED_ROT90 結合回転 +90 / DECOUPLED_YOKED 別位相周辺×自己 8 状態直積
+# B2 U-G5② Wilcoxon 最小標本数 n >= 7
+# B3 U-G4 主指標 mean_life >= +250 && completed >= split 単独固定
+[seeds]
+wave = 12345
+calibration = [73124901,73124932]
+dev = [73124101,73124132]
+eval = [73124201,73124232]
+yoke_offset = 1000
+sha = [73124901,73124902,73124903]
+
+[world]
+N = 32
+origin = [16,16]
+targets = [[0,4],[0,-4],[-8,0],[8,0]]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+gamma = 0.25
+force = 0.25
+dt = 0.5
+speed = 0.5
+T_life = 3600
+period = 180
+boundaries = [0,60,120]
+jump_step = 1440
+jump = 90
+famine = 2160
+normal_pulse = 2200
+famine_pulse = 1450
+forcing = 4.0
+tv_interval = 6
+radius = 1.5
+damage = 5
+body = 2600
+capacity = 3200
+env = 120000
+membrane = 100
+intake = 80
+base = 3
+move = 4
+memory = 1
+circ = 1
+# 直前の場を拡散してから次時点の境界処理。摂取は半径1.5以内の最近接非空セル1個。
+# ORACLE は予兆・収穫中に正解へ、休止中は中央へ退避。BLIND_HARVEST は左固定、RANDOM は毎歩5方向一様。
+[model]
+states = 1440
+prior = 0.0006944444444444445
+epsilon_jump = 0.001
+threshold = 1.0
+gap = 6
+quiet = 0.98
+structured = 0.94
+tv_pair = 0.245
+# 両方開なら残りを他8または5対に均等配分。閉は単発(.01,.98,.01)、
+# 片方開なら開側の両開時周辺と閉側の積。跨年の新Zは一様に再展開。
+weak = [0.90,0.10]
+site = [0.96,0.04,0.92]
+# 収穫中の逆証拠は0、窓外の資源と衝撃は各.04
+urgent = 350
+forget_retention = 0.95
+forget_mix = 0.05
+macro_steps = 12
+horizon = 2
+fixed = 5
+reserve_steps = 60
+hazard_threshold = 50
+hazard = [0.5,0.05]
+empty = 0.35
+epsilon = 0.01
+# STAY 温存係数 = 1 - 現在収穫かつ12歩後に窓外の確率。継続候補は両GO。
+# PROBE は移動費にGOと同じreserve、6歩待機も固定費課金。到着は同一セル。
+# SIMPLE は12歩単位で左右巡回、各拠点で12歩待機。好奇心は各源直近8対の不一致率。
+# SIMPLE_BASELINE は c_mem = 0, c_circ = 0。毎歩 3 + 4*(dir != STILL)。
+# 静的財布は百分率整数。基礎費のみ不足分を他口座で補填。情報維持不能時も運動口座で採餌可能。
+# 自己消費済みの同じ拠点が空で衝撃なしの場合のみ負の更新を省く。
+# afterfood 解除または収穫窓確率 < 0.10 で ate_site を消去。予兆窓確率 < 0.10 で observed を消去。
+# 固有受容差分による停止位置予測。校正12345・位相0の5周期で対観測完了中央値1〜3回を予測。
+rho_grid = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+intervention = [2600,900]
+# dev 同率時は完走数、次に小さいρ。拡張後も探索範囲端なら失格。
+[gates]
+U-G1 = {error=0, fma=0, blanket=0, phases=180, sha=3, oracle_min=28, blind_max=10, random_max=4}
+U-G2 = {life=600, completed=12, interaction=300, log_gt=0.15}
+U-G3 = {life=600, completed=12, both=true}
+U-G4 = {life=250, completed=0, reversal=true}
+U-G5 = {window=[1801,2160], dead_error=90, dead_accuracy=0.0, survivors=16, median_alive=15, median_all=25, accuracy=0.70, normal=[721,1440], famine=[2161,3600], pairs=7, p_lt=0.01, drop=0.10, life=800, completed=14}
+U-G6 = {tv_mi=0.0, unified_lt=0.10, curiosity_gt=0.25}
+# 位相はMAP、各個体の窓内中央値。収穫中の各歩のZ周辺MAP正答率、観測なしは0。
+# 完走者の周期当たり費用差で片側正確検定（零差除外、中間順位）。低下率の通常費0は改善なし。
+[predictions]
+unit = "PASS"
+# 校正32体。正解への制動で ORACLE 29〜32、固定側は逆拠点の損傷で0〜6、乱歩0〜2完走。
+U-G1 = true
+# 時計無料群の節約や再学習で最小寿命差0〜450歩、完走差0〜8体。交互作用は−100〜300歩を想定。
+U-G2 = false
+# 位相の回転と別個体への同期は到着時刻を外す。両群に寿命差650〜1200歩、完走差12〜18体を期待。
+# 局所勾配だけで回復できれば過大予測となる。
+U-G3 = true
+# 最適静的比では基礎費補填が効くため寿命差−100〜200歩、完走差−3〜4体。飢饉で運動費が枯渇すると逆転し得る。
+U-G4 = false
+# 再同期後の生存者位相誤差5〜15歩、正答率0.65〜0.85。飢饉のプローブ費低下0〜12%。
+# 完走者12〜20体でも零差と符号のばらつきで片側Wilcoxon p<0.01 が最大の難所。巡回群の費用免除も差を縮める。
+U-G5 = false
+# 対の不一致を追う群はTV近傍に0.35〜0.75、構造を学ぶ群は0.03〜0.09。誤同定の長期化がリスク。
+U-G6 = true
+integration = false

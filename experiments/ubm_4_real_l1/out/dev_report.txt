@@ -1,0 +1,46 @@
+freeze (dev): OK (9/9) sha256=d4618a6dadd1163f786461be756ac9bfad75441dcfa14a86cc0134ac0921d7e0
+W1 data: dev2023 UTC-contiguous 8832h × 3, missing 0, duplicates 0, requantize bit-match OK (loader), data_type=ERA5 Reanalysis, dev_cache_sha256=21b9c5fda40e1fcf4efd2270ba34a7e1894563c9e7c0f3fc1b3f65bf04b532cd
+FIT windows 1..6 (leak-excluded maturity >= window-7 start): n_train(Δ=2/6/24)=[12954, 12942, 12888] scale_train_int(T 2/6/24, Rad 2/6/24)=[11, 28, 20, 93, 236, 52] e_med_pers=1236 sat_count=0
+PRE_DIAG: zero denominators=0 empty daytime sets=0 non-finite S_MAE=0 scale_train<=0=0 equilibrium violations=0 E_body range=PASS weight saturation=0 (0 expected) → PASS
+W1: cons_err_max=0 neg_pool=0 E_body_out_of_range=0 equilibrium_violations=0 oob=0 batch_diff(rerun)=0 engine_vs_batch_diff=0 post-issue revisions=0 future_prefix_diff(target & donor, t_split 120/360/600)=0 → PASS
+W2-L1 vs PERSISTENCE: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 3]/6 all=15/18 combined MAE ratio=0.7734 T ratio=0.7776 Rad ratio=0.8157 Rad daytime ratio=0.65 NA=false → FAIL
+W2-L1 vs DIURNAL_PERSIST: wins per city (Miami/Tokyo/Reykjavik)=[1, 3, 6]/6 all=10/18 combined MAE ratio=0.9997 T ratio=0.8179 Rad ratio=1.7822 Rad daytime ratio=1.2588 NA=false → FAIL
+W2-L1 vs MEM_RESET: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 5]/6 all=17/18 combined MAE ratio=0.7794 T ratio=0.8145 Rad ratio=0.7408 Rad daytime ratio=0.7342 NA=false → PASS
+W2-L1 vs BEST_LAG1_LINEAR: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 3]/6 all=15/18 combined MAE ratio=0.9203 T ratio=0.9202 Rad ratio=0.8918 Rad daytime ratio=0.8957 NA=false → FAIL
+W2-L1 vs YOKED_DATE_ADJ: wins per city (Miami/Tokyo/Reykjavik)=[6, 6, 6]/6 all=18/18 combined MAE ratio=0.4597 T ratio=0.3553 Rad ratio=0.814 Rad daytime ratio=0.771 NA=false → PASS
+W2-L1 physical MAE (window mean): INTACT T[°C]=0.86/1.559/1.587 Rad[W/m²]=58.06/105.72/54.44 Rad_day[W/m²]=82.14/134.63/80.63 | PERSISTENCE T[°C]=1.107/2.661/1.635 Rad[W/m²]=89.92/228.34/40.68 Rad_day[W/m²]=164.06/317.26/78.66 | DIURNAL_PERSIST T[°C]=1.63/1.631/1.635 Rad[W/m²]=40.96/40.81/40.68 Rad_day[W/m²]=78.95/78.69/78.66 | MEM_RESET T[°C]=1.074/2.331/1.629 Rad[W/m²]=96.51/190.08/51.14 Rad_day[W/m²]=149.41/208.58/80.03 | BEST_LAG1_LINEAR T[°C]=0.848/2.016/1.629 Rad[W/m²]=64.07/153.08/50.48 Rad_day[W/m²]=91.07/174.47/79.54 | YOKED_DATE_ADJ T[°C]=3.78/3.794/3.711 Rad[W/m²]=82.37/113.98/67.24 Rad_day[W/m²]=127.65/149.4/104.91 (Δ=2/6/24h)
+W2-L1 → FAIL
+W2-SUB INTACT vs BEST_LAGK_LINEAR (31-feature 24h FIR): wins=12/18 combined ratio=0.9623 T=0.9617 Rad=0.9318 day=0.9621
+W2-SUB ablation degradation (mean S_MAE / INTACT - 1): NO_FAST=0.0749 NO_MID=0.023 NO_SLOW=0.004 NO_CASCADE=0.0373 order(largest first)=NO_FAST>NO_CASCADE>NO_MID>NO_SLOW
+W2-SUB cascade gain=0.0373 (threshold 0.01) → cascade gain >= 1%
+W2-SUB INTACT vs YOKED_CITY_SHIFT1: wins=18/18 combined ratio=0.128
+W2-SUB INTACT vs YOKED_CITY_SHIFT2: wins=18/18 combined ratio=0.1273
+W2-SUB secondary INTACT: Pres[hPa]=0.88/1.558/3.476 Prec[mm/h]=0.207/0.252/0.279 (Δ=2/6/24h)
+W2-SUB secondary PERSISTENCE: Pres[hPa]=0.688/1.62/3.707 Prec[mm/h]=0.209/0.272/0.32 (Δ=2/6/24h)
+W2-SUB secondary DIURNAL_PERSIST: Pres[hPa]=3.697/3.698/3.707 Prec[mm/h]=0.319/0.32/0.32 (Δ=2/6/24h)
+W2-SUB secondary MEM_RESET: Pres[hPa]=0.941/1.74/3.579 Prec[mm/h]=0.222/0.268/0.3 (Δ=2/6/24h)
+W2-SUB secondary BEST_LAG1_LINEAR: Pres[hPa]=0.841/1.575/3.495 Prec[mm/h]=0.215/0.268/0.302 (Δ=2/6/24h)
+W2-SUB secondary YOKED_DATE_ADJ: Pres[hPa]=6.314/6.257/5.538 Prec[mm/h]=0.296/0.291/0.281 (Δ=2/6/24h)
+W2-L2 center (100,100) vs PERSISTENCE: ΔU>0 wins=13/18 median ΔU=2547.0 → PASS
+W2-L2 center (100,100) vs DIURNAL_PERSIST: ΔU>0 wins=3/18 median ΔU=-2661.0 → FAIL
+W2-L2 center (100,100) vs MEM_RESET: ΔU>0 wins=15/18 median ΔU=2036.0 → PASS
+W2-L2 center (100,100) vs BEST_LAG1_LINEAR: ΔU>0 wins=11/18 median ΔU=205.5 → PASS
+W2-L2 center (100,100) vs YOKED_DATE_ADJ: ΔU>0 wins=18/18 median ΔU=5.155049285e8 → PASS
+W2-L2 (ref) center (100,100) vs BEST_LAG1_FREE: ΔU>0 wins=6/18 median ΔU=-490.5 → FAIL
+W2-L2 (ref) center (100,100) vs BEST_LAGK_LINEAR: ΔU>0 wins=18/18 median ΔU=3.45002906e8 → PASS
+W2-L2 (ref) center (100,100) vs BEST_LAGK_FREE: ΔU>0 wins=2/18 median ΔU=-1024.0 → FAIL
+W2-L2 grid (r_num=85, s_num=85): wins=13/2/14/10/18 medians=1.45e8/-3633.0/1.09e8/69.5/4.43500726e8 → FAIL
+W2-L2 grid (r_num=85, s_num=100): wins=13/1/14/10/18 medians=1.135e8/-1.800021925e8/1.43e8/2.000108e6/3.65e8 → FAIL
+W2-L2 grid (r_num=85, s_num=115): wins=13/2/14/9/18 medians=4.8e7/-2.50001764e8/6.9e7/1.5e6/1.76e8 → FAIL
+W2-L2 grid (r_num=100, s_num=85): wins=13/3/14/11/18 medians=2215.0/-2226.0/1659.5/76.0/4.58006446e8 → FAIL
+W2-L2 grid (r_num=100, s_num=100): wins=13/3/15/11/18 medians=2547.0/-2661.0/2036.0/205.5/5.155049285e8 → FAIL
+W2-L2 grid (r_num=100, s_num=115): wins=14/3/15/11/18 medians=1.83501784e8/-4380.5/2.20001784e8/296.5/5.280036605e8 → FAIL
+W2-L2 grid (r_num=115, s_num=85): wins=14/3/14/11/18 medians=2397.0/-2018.0/1776.0/86.5/1.520112905e8 → FAIL
+W2-L2 grid (r_num=115, s_num=100): wins=14/3/15/11/18 medians=2786.0/-2425.0/2163.0/209.5/4.24009178e8 → FAIL
+W2-L2 grid (r_num=115, s_num=115): wins=14/3/15/11/18 medians=2765.0/-2861.0/2561.0/335.0/4.900076725e8 → FAIL
+W2-L2 → FAIL (grid cells_gate_ok = 0/9, cells_median_nonpos = 9/9; sign flips inside grid (median ΔU <= 0 in 9 cell(s)) → survival advantage reported as limited/conversion-dependent)
+REF (outside gates, includes future windows) odd→even split combined ratios: PERSISTENCE=0.7688 DIURNAL_PERSIST=0.8974 MEM_RESET=0.7775 BEST_LAG1_LINEAR=0.906 YOKED_DATE_ADJ=0.4738
+W3: digest diff=0 static_violations=0 ui_issues=0 innerHTML=0 guard_hits=0 (positive controls tripped: true, audit self-test: true) static(translator+UI)=0 → PASS
+W4: license violations=0 static violations=0 HTTP E2E=PASS (normal 6 routes OK, 7 rejections + bad resets + YOKED_DATE_ADJ 400 state-invariant, running reload 409 / t_max·t0 reload 200, locked eval2024 → 403)
+DEV verdict: PRE_DIAG=PASS W1=PASS W2-L1=FAIL W2-L2=FAIL (independent) W3=PASS W4=PASS → DEV_FAIL (24.5s)
+DEV_FAIL: safe stop; no weights written, eval2024 must not be fetched

@@ -1,0 +1,556 @@
+using Statistics, SHA, TOML, InteractiveUtils
+include("aue_u1v2_core.jl")
+const ROOT=@__DIR__
+const FILES=(joinpath(ROOT,"../../discussion/specs/S-AUE-U1v2-SHELTER-CIRCADIAN.md"),
+    joinpath(ROOT,"aue_u1v2_core.jl"),joinpath(ROOT,"run_aue_u1v2.jl"),
+    joinpath(ROOT,"aue_u1v2_predictions.toml"))
+const CONFIG=TOML.parsefile(FILES[4])
+const CAL=73125901:73125932
+const DEV=73125101:73125132
+const EVAL=73125201:73125232
+const DEVSTAMP=joinpath(ROOT,"dev_pass.stamp")
+const LOCK=joinpath(ROOT,"eval_started.stamp")
+const GRID=collect(10:10:90)
+const EXT=[1,5,95,99]
+hashes()=join((bytes2hex(open(sha256,f)) for f in FILES),",")
+function freezehash(io)
+    found=Dict{String,String}()
+    for line in eachline(io)
+        m=match(r"^([0-9a-f]{64}) [ *](.+)$",line)
+        m===nothing && return nothing
+        digest,path=m.captures
+        name=basename(path)
+        name in basename.(FILES) && !haskey(found,name) || return nothing
+        found[name]=digest
+    end
+    length(found)==length(FILES) || return nothing
+    join((found[basename(f)] for f in FILES),",")
+end
+function verifyfreeze(path,h)
+    @assert open(freezehash,path)==h==hashes() "凍結記録と実ファイルが不一致"
+end
+function permitted(h,expected,stamp,locked)
+    locked && return false
+    parts=split(strip(stamp)," ")
+    length(parts)==2 && h==expected==parts[1] && tryparse(Int,parts[2]) in [GRID;EXT] &&
+        !(tryparse(Int,parts[2]) in (1,99))
+end
+function exclusive(path,content)
+    fs=Base.Filesystem
+    f=fs.open(path,fs.JL_O_WRONLY|fs.JL_O_CREAT|fs.JL_O_EXCL,0o600)
+    try
+        write(f,content)
+    finally
+        close(f)
+    end
+end
+
+function u1()
+    # Independent reference: single-tick event traversal, diffusion once per real step.
+    for p=0:239
+        b=birth(12345,p)
+        ref=birth(12345,0)
+        if harvest(p)
+            ref.R[16+6*(2ref.z-3),16]=2800
+            ref.env-=2800
+            for _=1:p-60
+                diffuse!(ref)
+            end
+        end
+        @assert ref.R==b.R && ref.env==b.env && energy(b)==TOTAL
+        phase=p
+        for t=2:2640
+            if harvest(phase)
+                diffuse!(ref)
+            end
+            for _=1:(t==1440 ? 120 : 1)
+                phase=mod(phase+1,240)
+                if phase==0
+                    rand(ref.rng)>=.75 && (ref.z=3-ref.z)
+                elseif phase==60
+                    @assert all(iszero,ref.R)
+                    pulse=t<2400 ? 2800 : 2200
+                    ref.R[16+6*(2ref.z-3),16]=pulse
+                    ref.env-=pulse
+                elseif phase==120
+                    ref.env+=sum(ref.R)
+                    fill!(ref.R,0)
+                end
+            end
+            advance!(b,t)
+            @assert b.phase==phase && ref.z==b.z && ref.R==b.R && ref.env==b.env
+            @assert energy(b)==TOTAL && minimum(b.R)>=0
+        end
+        @assert rand(copy(ref.rng),UInt64)==rand(copy(b.rng),UInt64)
+        if p==59
+            f=birth(12345,p)
+            advance!(f,2400)
+            @assert sum(f.R)==2200 && energy(f)==TOTAL
+        end
+    end
+    b=birth(12345)
+    for t=1:3600
+        move!(b,DIRS[2+mod(div(t,117),4)])
+        auditprop(b)
+    end
+    println("U1 phases=240 jump=120 contamination=0 conservation=0 proprioception=0/3600")
+end
+function u1c()
+    b=birth(12345,0)
+    a=Agent(group=:UNIFIED)
+    velocity!(a,observe(b))
+    errors=zeros(3)
+    for k in (1,3,2,4,5,1,5), mode in (:travel,:hold,:stay)
+        u,v=TARGETS[k]
+        state=(b.dx,b.dy,b.vx,b.vy)
+        recovered=(b.dx,b.dy,a.velx,a.vely)
+        estimate=mode==:travel ? travel_exact(recovered...,u,v) :
+            mode==:hold ? hold_exact(recovered...,u,v,6) : stay_exact(recovered...,24)
+        path=mode==:travel ? travel_exact(state...,u,v) :
+            mode==:hold ? hold_exact(state...,u,v,6) : stay_exact(state...,24)
+        d=f=r=0
+        while d<(mode==:travel ? 80 : mode==:hold ? 6 : 24)
+            mode==:travel && arrived(observe(b),k) && break
+            dir=mode==:stay ? STILL : steer(b.dx,b.dy,b.vx,b.vy,u,v)
+            r+=sqdist(b.x-16,b.y-16,5)>2.25
+            f+=dir!=STILL
+            d+=1
+            move!(b,dir)
+            velocity!(a,observe(b))
+        end
+        last=(r,b.dx,b.dy,b.vx,b.vy)
+        @assert path===(mode==:travel ? (d,f,last...) : mode==:hold ? (f,last...) : last)
+        n=length(path)-4
+        @assert estimate[1:n]==path[1:n]
+        j=mode==:travel ? 1 : mode==:stay ? 2 : 3
+        errors[j]=max(errors[j],maximum(abs,estimate[n+1:end].-last[2:end]))
+    end
+    println("U1c true errors=0 velocity! steps/thrusts/outside errors=0 travel/stay/hold max state errors=",errors)
+end
+function u1d()
+    cfg=CONFIG["U1d"]
+    @assert cfg["oracle_start_e"]==1000 && cfg["camp_start_e"]==3400
+    for g in (:ORACLE,:CAMP_PROBE)
+        ledger=zeros(Int,7,2)
+        start_e=cfg[g==:ORACLE ? "oracle_start_e" : "camp_start_e"]
+        result=simulate(12345,g;initial=0,ledger,start_e)
+        @assert result.life==480
+        prev=start_e
+        for j=1:2
+            net=ledger[1,j]-sum(ledger[2:6,j])
+            @assert net==ledger[7,j]-prev
+            mean_net=(ledger[7,j]-start_e)/j
+            println("U1d ",g," cycle=",j," intake/base/expose/move/mem/circ/end=",ledger[:,j]," intake_rate=",ledger[1,j]/2800," net=",net," mean=",mean_net)
+            prev=ledger[7,j]
+            if g==:ORACLE
+                predicted=cfg["oracle_intake"]
+                println("U1d ORACLE cycle=",j," intake=",ledger[1,j]," predicted=",predicted," match=",ledger[1,j]==predicted)
+                @assert net>=100
+            else
+                @assert net<0
+            end
+        end
+    end
+end
+function u2()
+    b=birth(12345,0)
+    peak=0.
+    good=0
+    for t=1:240
+        t>1 && advance!(b,t)
+        wave!(b)
+        @assert all(isfinite,b.W)
+        peak=max(peak,maximum(abs,b.W))
+        y=signal(b.W[16,16+TARGETS[b.s][2]])
+        @assert observe(b).w_here===0.0
+        good+=t<=30 && y==b.m*pol(b.z)
+    end
+    @assert good==30 && maximum(abs,b.W)<1.
+    println("U2 seed=12345 peak=$peak structured=$good/30 shield=0 tail=",maximum(abs,b.W))
+end
+function u2b()
+    counts=map((:ORACLE,:CAMP_PROBE,:SHELTER_PEEK,:BLIND_HARVEST,:RANDOM)) do g
+        results=[simulate(s,g) for s in CAL]
+        n=count(x->x.completed,results)
+        println("U2b ",g," ",n,"/32 mean_life=",mean(x->x.life,results))
+        n
+    end
+    ok=counts[1]>=28 && counts[2]<=4 && counts[3]<=4 && counts[4]<=10 && counts[5]<=4
+    ok || error("U2b FAIL 設計差し戻し。unit PASS 予測は外れ")
+end
+function slowmi(q,k,d)
+    for _=1:d
+        r=zeros(8,240)
+        for i=1:8
+            r[i,:].=.001*(sum(q[i,:])+sum(q[partner(i),:]))/480
+        end
+        for j=1:240,i=1:8
+            v=q[i,j]
+            if j==240
+                r[i,1]+=.999*v*.75
+                r[partner(i),1]+=.999*v*.25
+            else
+                r[i,j+1]+=.999*v
+            end
+        end
+        q=r
+    end
+    ans=0.
+    for y=1:9
+        ls=[p>=234 ? .75*L[row(p,i,k),y]+.25*L[row(p,partner(i),k),y] :
+             L[row(p,i,k),y] for i=1:8,p=0:239]
+        py=sum(q.*ls)
+        ans+=sum(q.*ls.*log.(ls./py))
+    end
+    ans,q
+end
+function crossyear_error()
+    p1,p2=237,3
+    prior=(.8,.2)
+    worst=0.
+    for y in (-1,1)
+        a=Agent(group=:UNIFIED,sample=1,gap=1,first=0)
+        fill!(a.q,0.)
+        ref=zeros(2)
+        for z1=1:2,z2=1:2
+            joint=prior[z1]*(z1==z2 ? .75 : .25)
+            a.q[z2,p2+1]+=joint
+            ref[z2]+=joint*L[row(p1,z2,1),pairid(0,y)]
+        end
+        # The single-symbol phase factor is constant at known phase p2.
+        o=LocalObs(0.,3.,Float64(y),0,0,0,0,0,100,3400)
+        update!(a,o)
+        worst=max(worst,maximum(abs,a.q[1:2,p2+1].-ref./sum(ref)))
+    end
+    worst
+end
+function u3()
+    err=crossyear_error()
+    println("U3 p1=237 p2=3 posterior error=",err)
+    @assert err<1e-12
+    a=Agent(group=:UNIFIED)
+    @assert maximum(abs,sum(L,dims=2).-1)<1e-14
+    @assert sum(L[6,pairid(y,0)] for y=-1:1)≈.98
+    rng=Xoshiro(12345)
+    rand!(rng,a.q)
+    normalize!(a.q)
+    maxerr=0.
+    for k=1:2,d in (0,8,24,239,481,720)
+        ref,q=slowmi(a.q,k,d)
+        mi=first(probe!(a,a.q,k,(d,0,0,0.,3.,0.,0.),3400,100,(a.info,a.motor)))
+        @assert maximum(abs,a.buf.-q)<1e-13
+        maxerr=max(maxerr,abs(mi-ref))
+    end
+    fill!(a.q,0.)
+    a.q[1,29]=a.q[2,29]=.5
+    mi=first(probe!(a,a.q,1,(0,0,0,0.,3.,0.,0.),3400,100,(a.info,a.motor)))
+    maxerr=max(maxerr,abs(mi-first(slowmi(a.q,1,0))))
+    tv=first(probe!(a,a.q,2,(0,0,0,0.,-3.,0.,0.),3400,100,(a.info,a.motor)))
+    @assert tv===0. && maxerr<1e-12 && mi>0
+    a.observed=1
+    @assert first(probe!(a,a.q,1,(0,0,0,0.,3.,0.,0.),3400,100,(a.info,a.motor)))===0.
+    predict!(a.buf,a.q,1,a.marg)
+    alloc=@allocated predict!(a.buf,a.q,1,a.marg)
+    a.observed=0
+    allocmi=@allocated probe!(a,a.q,1,(8,0,0,0.,3.,0.,0.),3400,100,(a.info,a.motor))
+    stay!(a,a.q,0.,0.,0.,0.,3400,100,true)
+    allocstay=@allocated stay!(a,a.q,0.,0.,0.,0.,3400,100,true)
+    shelter!(a,a.q,0.,3.,0.,0.,3400,100,true)
+    allocsh=@allocated shelter!(a,a.q,0.,3.,0.,0.,3400,100,true)
+    @assert alloc==allocmi==allocstay==allocsh==0
+    println("U3 outcomes=9 max_abs_error=$maxerr phi28=$mi TV=$tv allocations=$alloc/$allocmi/$allocstay/$allocsh")
+    for f in (0.05,1.0), tiny in (0.,1e-310)
+        fill!(a.q,0.)
+        a.q[1,42]=1.
+        a.q[3,42]=tiny
+        forget!(a,f)
+        @assert all(isfinite,a.q) && sum(a.q)≈1.0
+        @assert a.q[3,42]≈0.125*f && a.q[4,42]≈0.125*f
+    end
+    splitagent=Agent(group=:BEST_STATIC_SPLIT,rho=50,info=0,motor=1000)
+    testpath=(0,0,0,0.,3.,0.,0.)
+    bal=budget(splitagent,(340000,0),0.,3.,0.,0.,1,6)
+    @assert bal[1]>0 && bal[2]==0
+    @assert last(probe!(splitagent,splitagent.q,1,testpath,3400,100,bal))==0.
+    @assert last(probe!(splitagent,splitagent.q,1,testpath,3400,100,(170000,170000)))>0.
+    @assert (@allocated probe!(splitagent,splitagent.q,1,testpath,3400,100,bal))==0
+    @assert !maintained(splitagent,0.,0.)
+    @assert debit!(splitagent,false,false,(1,0),3)==(1,0)
+    @assert splitagent.info==0 && splitagent.motor==300
+    @assert debit!(splitagent,false,false,(1,0),3)==STILL && splitagent.motor==0
+    r=reversal()
+    println("U3b ",r)
+    @assert r.high in (1,2) && r.low in (3,4) && r.offhigh in (3,4) && r.offlow==r.low
+    a.group=:DECOUPLED_ROT80
+    @assert planningbelief!(a,nothing)==circshift(a.q,(0,80))
+    a.group=:DECOUPLED_YOKED
+    other=fill(1/240,240)
+    @assert planningbelief!(a,other)≈sum(a.q,dims=2)*other'
+    completed_per_cycle=zeros(Int,5)
+    result=simulate(12345,:UNIFIED;initial=0,completed_per_cycle)
+    println("M4 seed=12345 steps=",result.life," completed_per_cycle=",completed_per_cycle,
+            " median=",median(completed_per_cycle))
+    @assert result.life==1200 && median(completed_per_cycle)>=1
+end
+
+function digest(seed)
+    io=IOBuffer()
+    simulate(seed,:UNIFIED;trace=io)
+    bytes2hex(sha256(take!(io)))
+end
+function u4()
+    policy=split(split(read(FILES[2],String),"# POLICY BEGIN")[2],"# POLICY END")[1]
+    # Ignore comments and the diagnostic field declaration only, never reads.
+    policy=replace(policy,r"(?m)#.*$|^    elapsed::Int=0$"=>"")
+    banned=r"\b(World|elapsed|reward|phase|t|observe)\b|\b(step|advance|wave)!|\.(x|y|vx|vy)\b"
+    @assert !occursin(banned,policy)
+    @assert fieldnames(LocalObs)==(:dx_prop,:dy_prop,:w_here,:r_here,:r_l,:r_r,:r_u,:r_d,:membrane,:e_body)
+    forbidden=r"llvm\.(fma|fmuladd)|\b(contract|fast)\b"
+    mat=Matrix{Float64}
+    path=Tuple{Int,Int,Int,Float64,Float64,Float64,Float64}
+    kin=Tuple{Float64,Float64,Float64,Float64,Int,Int}
+    rest=Tuple{Agent,mat,Float64,Float64,Float64,Float64,Int,Int,Bool}
+    for (f,types) in ((wave!,Tuple{World}),(move!,Tuple{World,Tuple{Int,Int}}),
+            (steer,kin),(travel_exact,kin),(stay_exact,Tuple{Float64,Float64,Float64,Float64,Int}),
+            (hold_exact,Tuple{kin.parameters...,Int}),(trajectory,Tuple{kin.parameters...,Int,Bool,Bool}),
+            (velocity!,Tuple{Agent,LocalObs}),(act!,Tuple{Agent,LocalObs,Nothing}),
+            (act!,Tuple{Agent,LocalObs,typeof(view(zeros(240,1),:,1))}),
+            (predict!,Tuple{mat,mat,Int,Vector{Float64}}),
+            (update!,Tuple{Agent,LocalObs}),(probe!,Tuple{Agent,mat,Int,path,Int,Int,Tuple{Int,Int}}),
+            (continuation!,Tuple{rest.parameters...,Tuple{Int,Int},Float64}),
+            (budget,Tuple{Agent,Tuple{Int,Int},kin.parameters...}),
+            (go,Tuple{Int,Int,Int,Int,Float64,Float64,Float64}),
+            (go,Tuple{Int,Int,Int,Int,Float64,Float64}),
+            (lost,Tuple{mat,Int}),(forget!,Tuple{Agent,Float64}),
+            (project!,Tuple{Agent,Bool}),(project!,Tuple{Agent}),
+            (debit!,Tuple{Agent,Bool,Bool,Tuple{Int,Int},Int}),(diffuse!,Tuple{World}),
+            (plan!,Tuple{Agent,LocalObs,Nothing,Bool}),(information,Tuple{Vector{Float64}}),
+            (stay!,rest),(shelter!,rest),(rest!,Tuple{rest.parameters...,Bool}),
+            (gofuture,Tuple{mat,Int,Int,Int,path,Int}))
+        llvm=sprint(io->code_llvm(io,f,types;debuginfo=:none))
+        @assert !occursin(forbidden,llvm) f
+    end
+    seeds=CONFIG["seeds"]["sha"]
+    localhash=digest.(seeds)
+    project=dirname(Base.active_project())
+    script="include("*repr(FILES[3])*"); foreach(s->println(digest(s)),CONFIG[\"seeds\"][\"sha\"])"
+    remote=readlines(`$(Base.julia_cmd()) --startup-file=no --project=$project -e $script`)
+    @assert remote==localhash && length(unique(remote))==3
+    println("U4 blanket=0 FMA/contract/fast=0 SHA-256=3/3 ",join(remote," "))
+end
+function u5()
+    for peak in (10,90,50,80)
+        visited=Int[]
+        score=r->begin
+            push!(visited,r)
+            (life=-abs(r-peak),completed=0)
+        end
+        @assert first(selectrho(score))==peak
+        @assert visited==(peak in (10,90) ? [GRID;EXT] : GRID)
+    end
+    println("U5 rho extension 10/90 only PASS")
+    sets=[band .+ offset for band in (CAL,DEV,EVAL,12345:12345) for offset in (0,1000,5000,6000)]
+    @assert CONFIG["seeds"]["sha"]==collect(CAL[1:3])
+    @assert all(isdisjoint(sets[i],sets[j]) for i in eachindex(sets) for j=1:i-1)
+    h=hashes()
+    manifest=join((d*"  "*f for (d,f) in zip(split(h,","),FILES)),"\n")
+    @assert freezehash(IOBuffer(manifest))==h
+    @assert freezehash(IOBuffer(manifest*"\n"*first(split(manifest,"\n"))))===nothing
+    stamp=h*" 50"
+    @assert permitted(h,h,stamp,false) && !permitted(h,h,stamp,true)
+    @assert !permitted(h,h,"",false) && !permitted(h,"",stamp,false)
+    for i=1:4
+        parts=String.(split(h,","))
+        bad=replace(manifest,parts[i]=>repeat("0",64))
+        @assert freezehash(IOBuffer(bad))!=h
+        parts[i]=repeat("0",64)
+        @assert !permitted(join(parts,","),h,stamp,false)
+    end
+    # Exercise O_EXCL against an existing path without creating a test file.
+    for path in FILES[2:3]
+        refused=false
+        try
+            exclusive(path,"")
+        catch ex
+            refused=ex isa Base.IOError && ex.code==Base.UV_EEXIST
+        end
+        @assert refused
+    end
+    @assert CONFIG["phenomenal_claim"]=="not_certified"
+    println("U5 disjoint PASS eval rejection PASS SHA256(spec,core,run,predictions)=",h)
+end
+function c4()
+    result=simulate(12345,:NO_CIRC_SAME_COST;diagnostic=true)
+    @assert result.completed || result.physical_death
+    b=birth(12345,0)
+    b.y=b.odo_y=16-2.49
+    b.dy=-2.49
+    b.vy=-.002
+    a=Agent(group=:UNIFIED,prev_dy=b.dy-b.vy*dt,has_prev=true)
+    @assert !arrived(observe(b),2)
+    steps=0
+    while steps<5 && !arrived(observe(b),2)
+        o=observe(b)
+        vx,vy=velocity!(a,o)
+        move!(b,steer(o.dx_prop,o.dy_prop,vx,vy,TARGETS[2]...))
+        steps+=1
+    end
+    @assert arrived(observe(b),2)
+    println("C4 diagnostic PASS life=",result.life," physical_death=",result.physical_death," steer PASS steps=",steps)
+end
+function unit()
+    u1()
+    u1c()
+    u1d()
+    u2()
+    u2b()
+    u3()
+    c4()
+    u4()
+    u5()
+    println("U1〜U5 ALL_UNIT_PASS prediction=",CONFIG["predictions"]["unit"])
+end
+
+# Exact one-sided signed ranks, doubled midranks for ties.
+function wilcoxon(d)
+    a=filter(!iszero,d)
+    ranks=[2count(x->abs(x)<abs(y),a)+count(x->abs(x)==abs(y),a)+1 for y in a]
+    positive=sum(ranks[a.>0])
+    ways=zeros(Int64,sum(ranks)+1)
+    ways[1]=1
+    for r in ranks
+        for j=length(ways):-1:r+1
+            ways[j]+=ways[j-r]
+        end
+    end
+    sum(ways[positive+1:end])/2.0^length(a)
+end
+function batch(seeds,g;rho=0,diagnostic=false)
+    function runone(seed)
+        donor=nothing
+        if g==:DECOUPLED_YOKED
+            donor=zeros(240,3600)
+            simulate(seed+1000,:UNIFIED;record=donor)
+        end
+        simulate(seed,g;rho,donor,diagnostic)
+    end
+    firstrow=runone(first(seeds))
+    rows=Vector{typeof(firstrow)}(undef,length(seeds))
+    rows[1]=firstrow
+    Threads.@threads for j=2:length(rows)
+        rows[j]=runone(seeds[j])
+    end
+    result=(life=mean(r->r.life,rows),completed=count(r->r.completed,rows),
+        loglife=mean(r->log(r.life),rows),tv=mean(r->r.noisy,rows),
+        shelter_rate=mean(r->r.shelter_rate,rows),probe_normal=mean(r->r.normal,rows),
+        probe_famine=mean(r->r.famine,rows),stay_rate=mean(r->r.stay_rate,rows),max_stay_run=maximum(r->r.max_stay_run,rows),
+        rest_flips=mean(r->r.rest_flips,rows),stay_cont_counts=sum(r->r.stay_cont_counts,rows))
+    if first(seeds)==first(DEV)
+        for key in ("stay_rate","shelter_rate","max_stay_run","rest_flips","probe_normal","probe_famine")
+            lo,hi=CONFIG["diagnostics"][key]
+            val=getproperty(result,Symbol(key))
+            println(g," ",key," actual=",val," predicted=",(lo,hi)," match=",lo<=val<=hi)
+        end
+    end
+    println(g," rho=",rho/100," elapsed=",diagnostic," ",result," lives=",getproperty.(rows,:life))
+    (;result...,rows)
+end
+function selectrho(score)
+    table=Dict(r=>score(r) for r in GRID)
+    best()=argmax(r->(table[r].life,table[r].completed,-r),collect(keys(table)))
+    if best() in (10,90)
+        for r in EXT
+            table[r]=score(r)
+        end
+    end
+    r=best()
+    println("BEST_STATIC_SPLIT selected=",r/100)
+    r,table[r]
+end
+function gates(data,rho)
+    u=data[:UNIFIED]
+    beats(g,d,n)=u.life-data[g].life>=d && u.completed-data[g].completed>=n
+    interaction(f)=f(u)-f(data[:RISK_ONLY])-f(data[:NO_CIRC_SAME_COST])+f(data[:NO_CIRC_RISK_ONLY])
+    raw=interaction(x->x.life)
+    logs=interaction(x->x.loglife)
+    g2=all(g->beats(g,600,12),(:NO_CIRC_SAME_COST,:NO_CIRC_FREE,:RISK_ONLY,:MEM_RESET)) &&
+        raw>=300 && logs>.15
+    g3=all(g->beats(g,600,12),(:DECOUPLED_ROT80,:DECOUPLED_YOKED))
+    g4=beats(:BEST_STATIC_SPLIT,250,0) && !(rho in (1,99))
+    reached=filter(x->x.reached,u.rows)
+    alive=isempty(reached) ? Inf : median(getproperty.(reached,:error))
+    allerr=median(getproperty.(u.rows,:error))
+    acc=isempty(reached) ? 0. : mean(x->x.accuracy,reached)
+    pairs=filter(x->x.completed,u.rows)
+    diff=[5*x.normal_total-3*x.famine_total for x in pairs]
+    drop=isempty(pairs) ? -Inf : median([x.normal_total>0 ? 1-(3*x.famine_total)/(5*x.normal_total) : 0. for x in pairs])
+    p=wilcoxon(diff)
+    g5=length(reached)>=16 && alive<=15 && allerr<=25 && acc>=.70 &&
+        length(pairs)>=7 && p<.01 && drop>=.10 && beats(:SIMPLE_BASELINE,800,14)
+    g6=u.tv<.10 && data[:CURIOSITY_ERR].tv>.25
+    println("interaction=",raw," log=",logs," famine completion delta=",u.completed-data[:BEST_STATIC_SPLIT].completed)
+    println("reached=",length(reached)," median alive/all=",alive,"/",allerr,
+        " accuracy alive/all=",acc,"/",mean(x->x.accuracy,u.rows),
+        " pairs=",length(pairs)," reduction=",drop," p=",p)
+    # U1, U2b, U3, U3b, U4 and U5 are mandatory before every batch.
+    outcomes=(true,g2,g3,g4,g5,g6)
+    for (j,ok) in enumerate(outcomes)
+        key="U-G$j"
+        pred=CONFIG["predictions"][key]
+        println(key," actual=",ok," prediction=",pred," match=",pred==ok)
+    end
+    metrics=(1.,raw,minimum(u.life-data[g].life for g in (:DECOUPLED_ROT80,:DECOUPLED_YOKED)),
+             u.life-data[:BEST_STATIC_SPLIT].life,length(reached),u.tv)
+    for (i,value) in enumerate(metrics)
+        lo,hi=CONFIG["ranges"]["U-G$i"]
+        println("U-G",i," metric=",value," range=",(lo,hi)," match=",lo<=value<=hi)
+    end
+    println("integration=",all(outcomes)," prediction=",CONFIG["predictions"]["integration"])
+    all(outcomes)
+end
+function main(args)
+    @assert length(args) in (2,4) && args[1]=="--mode" && args[2] in ("unit","dev","eval")
+    mode=args[2]
+    if mode=="unit"
+        @assert length(args)==2
+        return unit()
+    end
+    @assert length(args)==4 && args[3]=="--freeze"
+    path=args[4]
+    h=hashes()
+    verifyfreeze(path,h)
+    @assert !ispath(LOCK)
+    dev=mode=="dev"
+    stamp=isfile(DEVSTAMP) ? read(DEVSTAMP,String) : ""
+    if dev
+        @assert !ispath(DEVSTAMP)
+    else
+        @assert permitted(h,open(freezehash,path),stamp,ispath(LOCK))
+    end
+    unit()
+    verifyfreeze(path,h)
+    if dev
+        seeds=DEV
+        rho,splitresult=selectrho(r->batch(seeds,:BEST_STATIC_SPLIT;rho=r))
+    else
+        exclusive(LOCK,stamp)
+        rho=parse(Int,split(strip(stamp))[2])
+        seeds=EVAL
+        splitresult=batch(seeds,:BEST_STATIC_SPLIT;rho)
+    end
+    data=Dict(g=>(g==:BEST_STATIC_SPLIT ? splitresult : batch(seeds,g)) for g in GROUPS)
+    if dev
+        diag=batch(seeds,:NO_CIRC_SAME_COST;diagnostic=true)
+        delta=diag.life-data[:NO_CIRC_SAME_COST].life
+        lo,hi=CONFIG["diagnostics"]["elapsed_delta"]
+        println("dev elapsed delta=",delta," predicted=",(lo,hi)," match=",lo<=delta<=hi)
+    end
+    passed=gates(data,rho)
+    verifyfreeze(path,h)
+    if passed && dev
+        exclusive(DEVSTAMP,h*" "*string(rho))
+    elseif !dev && !passed
+        println("単体統合不成立")
+    end
+end
+abspath(PROGRAM_FILE)==(@__FILE__) && main(ARGS)

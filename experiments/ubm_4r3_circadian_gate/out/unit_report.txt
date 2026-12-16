@@ -1,0 +1,75 @@
+UBM-4r3 --mode unit（完全オフライン・合成気象と一時キャッシュのみ、実キャッシュ非参照）phenomenal_claim=not_certified
+  U1a fetch_weather.py --self-test: PASS  [[self-test] url_whitelist=OK redirect_prereject=OK freeze_strict=OK fetch_gate_eval_live=OK(neg=7,http_calls=0) no_overwrite=OK rounding=OK requantize_bitmatch=OK reject_missing_nan_dup_gap_unit_len=OK atomic=OK]
+  U1b Julia loader (mock 8832h dev + 8784h eval + 744h live, UTC-contiguous, requantize bit-match with Python, attribution): PASS [dev W12 tail 2023-12-27T00:00..2023-12-27T23:00, eval W1 warmup from 2023-12-29T00:00 (dev tail joined=true), eval W12 tail 2024-12-26T00:00..2024-12-26T23:00, oob dev=0 eval=0]
+  U1c negative control eval_without_dev_tail: DETECTED
+  U1c negative control mock_refused: DETECTED
+  U1c negative control quantized_tamper: DETECTED
+  U1c negative control raw_tamper: DETECTED
+  U1c negative control sidecar_tamper: DETECTED
+  U1c negative control utc_gap_slot_shift: DETECTED
+U1 → PASS (5.6s)
+  U2a conservation over 306 synthetic group-windows × 9 grid cells × 744 steps: cons_err_max=0 neg_pool=0 E_body_out_of_range=0 → PASS
+  U2b negative controls (tampered pools): cons_err=1 neg_detected=true body_range_detected=true → PASS
+  U2c equilibrium identity center (100,100), k_t=3, e_t=e_med: violations over e_med∈1..10000 = 0, at fitted e_med=1291: 0; off-center (115,100) negative control nonzero=10000/10000 → PASS
+  U2d mcost range windows: INTACT=(2, 8) LAGK=(3, 14) LAG1=(1, 1) MEM_RESET=(0, 0); extreme all-256 input (INTACT,LAGK,LAG1,MEM_RESET)=(14, 30, 2, 0) zero input=(0, 0, 0, 0) → PASS
+  U2e post-death (harsh conversion: scale_int=1, e_med=1): died t=109, afterwards issue/upkeep/memory/harvest=0 and only waste→env recycle(20); layer-1 count per (v,Δ)=720 and MAE identical to non-dying run=true → PASS
+  U2f predictions.toml constants == core constants: PASS
+  U2m circadian comb: slot=mod(step-1,24)+1 order=true init(first 24h copies x)=true update-then-read p_2/p_6/p_24=true half-life 1.0 day (0→256 step: day1=128 true, day2=192 true) sh_circ=2 reference (day1=64)=true → PASS
+  U2n fld downward bias: rising odd diff (0→1) stays 0 (−0.5 q)=true, falling odd diff (0→−3) gives −2 (−0.5 q)=true; synthetic windows 7–8 measured: updates=9216 odd=3234 mean bias=-0.1755 quantum/update, identity Σbias2 == −odd (no clamp binds)=true → PASS
+  U2o BEST_LAGK_DIURNAL_FIR(17) raw lags {18,22,48}h of T,Rad (steps 49..100, injective ramp)=true; FIR gate refs Rad {22,46}/{18,42}/{0,24}h inside the 48h ring=true; extra memory 0 (MemState fields == r2)=true → PASS
+  U2p held elements (all-256 input): intact=53→mcost 14 full37=73→mcost 19 lagkd17=99→mcost 25 diurnal_sym=48→mcost 12 mean3_sym=144→mcost 36; synthetic official ranges INTACT=(2, 8) NO_DARK_GATE=(2, 8) FULL_37_GATED=(3, 10) FIR17=(4, 14) FIR17_GATED=(4, 14) MEAN3=(0, 0); SYM max MEAN3=15 DIURNAL=6 → PASS
+  U2q DIURNAL_MEAN3 fld(y-24+y-48+y-72+1,3): t=1 out-of-range refs=0 (negative control without warmup=8) formula match=true → PASS
+  U2r L2 breakdown: net == gross − mcost (official & SYM, all group-windows)=true; U_sym == U where costs coincide=true; DIURNAL_PERSIST official mcost 0 / SYM mcost > 0=true → PASS
+  U2s r2 inheritance: r2 mem_step! fi/fl/sums == r3 first 37/37/11 for all 792 steps=PASS
+  U2t 1h gap → internal slot vs true UTC hour mismatches after the gap=65 (contiguous: 0) → slot drift detectable, loader rejects gaps → PASS
+  U2u gate wiring (synthetic windows 7..12): BEST_LAGK_DIURNAL_FIR_GATED: other-target diffs=0 Rad diffs when open=0 nonzero when fired=0 mcost diffs=0 fires=21060/38880 changed=12598; FULL_37_GATED: other-target diffs=0 Rad diffs when open=0 nonzero when fired=0 mcost diffs=0 fires=21060/38880 changed=11966; INTACT: other-target diffs=0 Rad diffs when open=0 nonzero when fired=0 mcost diffs=0 fires=21060/38880 changed=12617; negative controls detected: fire test swapped to :none=true (open diffs=12617), ungated NO_DARK_GATE checked as :circ=true (fired nonzero=12617); gate targets Rad only, primary controls ungated=true → PASS
+  U2v gate diagnostics identities (fires = leak_n + false_zero_n; net = leak gain − false-zero loss; false-zero loss >= 0): true; INTACT fires=21060 net=277019 FIR_GATED fires=21060 gate disagreement=0/38880 → PASS
+U2 → PASS (9.7s)
+  U3a future alteration (target_seg & yoked obs_seg, t_split ∈ 120/360/600, 17 groups × 6 windows): prefix diffs=0, ORACLE_PEEK negative control diffs=18 → PASS
+  U3b 24h maturity leak exclusion (window 7+ altered to extremes): W/μ/σ/scale_train/e_med_pers bit-identical=true, n_train=[12954, 12942, 12888]; negative control without exclusion changed=true → PASS
+  U3c NA guards: zero denominator → na=true pass=false; empty daytime → na=true rD=NA pass=false; empty S_MAE=NA; baseline na=false → PASS
+  U3d YOKED_CITY_SHIFT1=[2, 3, 1] SHIFT2=[3, 1, 2] self-pairs=0 inverse=true; YOKED_DATE_ADJ ±1 involution=true → PASS
+  U3x PRE-R2-MATCH (synthetic, r2 core read-only, sha256 checked before include): weight/μ/σ diffs=0 scale/e_med diff=0 window diffs=0/18 per-step prediction/mcost diffs=0/155520; negative control gated INTACT vs r2 CIRCADIAN_ONLY: weight diff=0 prediction diffs=12617 window diffs=18 → PASS
+U3 → PASS (17.2s)
+  U4a closed-form ridge determinism (2 fits bit-equal, 6 models × 12 targets): PASS (1.19s) sat_count=0 e_med_pers=1291 scale_train_int=[14, 37, 16, 110, 292, 30]
+  U4b intercept unpenalized: λ=1e15 → slopes=[0, 0] intercept pred=5000 (mean y=5000.084); λ=0 recovers slope 3.0 → W_q=3072 → PASS
+  U4c W_q saturation count: y=5000·x → sat=1 W_q[1]=1000000 (clamp ±1000000) → PASS
+  U4d 3×3 conversion grid: 9 cells evaluated, R_max_g=[34, 40, 46], E_body grid=[4486, 8659, 12850, 3566, 7697, 11868, 2690, 6787, 10920] → PASS
+  U4e layer-1 / layer-2 separated verdicts (L1 PASS + L2 FAIL → DEV_L1_ONLY_PASS; L2 never rescues L1): PASS
+  U4g ratio/rate NA guards (0, NaN, <0 denominators → NA) and grid gate-vs-sign separation: guard=PASS grid=PASS
+  U4f dev pipeline smoke on synthetic (no write, W4 skipped): completed=true prediag=PASS W1=PASS W2-L1=PASS W2-L2=FAIL W3=PASS verdict=DEV_FAIL (informational only) (40.8s) → PASS
+  U4h negative PRE-R2-MATCH mismatch (synthetic + r2_phys=true): prediag=FAIL verdict=DEV_FAIL evaluated groups=["NO_DARK_GATE"] INTACT evaluated=false GATE-WIRING run=false → PASS
+U4 → PASS (45.9s)
+  U5① engine sequential vs batch core (33 columns × 744 steps): diff=0 post-issue revisions=0 → PASS
+  U5② lookahead-0: YOKED_DATE_ADJ rejected in sequential mode=true, YOKED_PAST at window 1 rejected=true, ORACLE_PEEK rejected=true → PASS
+  U5③ translator: digest diff=0 static_violations=0 ui_issues=0 innerHTML=0 guard_hits=0 (positive controls tripped: true, audit self-test: true) → PASS
+  U5④ _d1 sign: -1→-0.1 -15→-1.5 0→0.0 253→25.3 → PASS
+  U5⑤ t=0 shows warmup-end weather only: state_json unchanged after extreme edit at k=WARMUP+1=true, positive control (t=1 shows edit)=true → PASS
+  U5⑥ circadian display toggle (ON vs OFF, 744 steps): state/pred/L2/session_digest diffs=0 ON shows circ_T=true OFF hides=true snapshot is a copy=true dark_gate_active/eval_status shown read-only=true → PASS
+U5 → PASS (6.0s)
+  U6a license isolation (git ls-files + experiments/ubm_* 64KB streaming scan): violations=0 
+  U6b scanner negative control boundary_straddle_64KB: DETECTED/OK
+  U6b scanner negative control npy_in_ubm: DETECTED/OK
+  U6b scanner negative control raw_json_in_ubm: DETECTED/OK
+  U6b scanner negative control read_error: DETECTED/OK
+  U6b scanner negative control trm_npy_excluded_only: DETECTED/OK
+  U6c static audit (external send code / translator isolation / UI / fetch URLs / translate handler): violations=0  negative control=DETECTED
+  U6h gate_w4 live isolation: mock live/tokyo.json.sha256 present=true gate_w4 e2e live_ok=false gate_w4 body reads live cache=false → PASS
+  U6d HTTP E2E (127.0.0.1, mock cache): PASS normal 6 routes OK, 7 rejections + bad resets + YOKED_DATE_ADJ 400 state-invariant, running reload 409 / t_max·t0 reload 200, locked eval2024 → 403 (1.1s)
+  U6e freeze-line check 10_lines_for_9_rejected: PASS
+  U6e freeze-line check 9_lines_for_10_rejected: PASS
+  U6e freeze-line check blank_line_inside_rejected: PASS
+  U6e freeze-line check canonical_accepted: PASS
+  U6e freeze-line check duplicate_rejected: PASS
+  U6e freeze-line check extra_blank_line_rejected: PASS
+  U6e freeze-line check missing_line_rejected: PASS
+  U6e freeze-line check no_trailing_newline_rejected: PASS
+  U6e freeze-line check sha_mismatch_rejected: PASS
+  U6e freeze-line check strict_10_accepted: PASS
+  U6e freeze-line check strict_9_accepted: PASS
+  U6e freeze-line check target_lists_9_10: PASS
+  U6f started.stamp O_EXCL: first=true second_rejected=true content_unchanged=true → PASS
+  U6g dev_cache_sha256 check: match_accepted=true mismatch_rejected=true missing_rejected=true → PASS
+U6 → PASS (1.8s)
+total time 86.2s
+ALL_UNIT_PASS

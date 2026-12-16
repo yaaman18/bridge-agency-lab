@@ -1,0 +1,138 @@
+revision = "r1.2-u1r2"
+# #133 新規 dev 73124301..73124332。eval は未開封。
+# 12歩待機後に両PROBEを追加。NO_CIRC は非シフト、静的分割は待機後残高で判定。
+# 停止予測のみ 0.5 → 0.25。拠点の逆尤度は資源・衝撃とも 0 → 1e-4。
+phenomenal_claim = "not_certified"
+external_reward = 0
+pretrained_weights = 0
+bias = "既知相対地形、無雑音経路積分、180位相×8状態生成モデル。初期位相、s,m,Z は未知"
+claim = "当該世界の連続身体・有償内部周期記憶・厳密離散EFEの共通代謝財布下での機能統合のみ"
+# S-R Round 2 B1 DECOUPLED_ROT90 結合回転 +90 / DECOUPLED_YOKED 別位相周辺×自己 8 状態直積
+# B2 U-G5② Wilcoxon 最小標本数 n >= 7
+# B3 U-G4 主指標 mean_life >= +250 && completed >= split 単独固定
+[seeds]
+wave = 12345
+calibration = [73124901,73124932]
+dev = [73124301,73124332]
+eval = [73124201,73124232]
+yoke_offset = 1000
+sha = [73124901,73124902,73124903]
+
+[world]
+N = 32
+origin = [16,16]
+targets = [[0,4],[0,-4],[-8,0],[8,0]]
+D_div = 64
+alpha = 0.25
+eta_w = 0.60
+mu_w = 0.25
+c1 = 1.15
+c2 = 0.40
+quantum = 0.0001
+gamma = 0.25
+force = 0.25
+dt = 0.5
+speed = 0.5
+T_life = 3600
+period = 180
+boundaries = [0,60,120]
+jump_step = 1440
+jump = 90
+famine = 2160
+normal_pulse = 2200
+famine_pulse = 1450
+forcing = 4.0
+tv_interval = 6
+radius = 1.5
+damage = 5
+body = 2600
+capacity = 3200
+env = 120000
+membrane = 100
+intake = 80
+base = 3
+move = 4
+memory = 1
+circ = 1
+# 直前の場を拡散してから次時点の境界処理。摂取は半径1.5以内の最近接非空セル1個。
+# ORACLE は予兆・収穫中に正解へ、休止中は中央へ退避。BLIND_HARVEST は左固定、RANDOM は毎歩5方向一様。
+[model]
+states = 1440
+prior = 0.0006944444444444445
+epsilon_jump = 0.001
+threshold = 1.0
+gap = 6
+quiet = 0.98
+structured = 0.94
+tv_pair = 0.245
+# 両方開なら残りを他8または5対に均等配分。閉は単発(.01,.98,.01)、
+# 片方開なら開側の両開時周辺と閉側の積。跨年の新Zは一様に再展開。
+weak = [0.90,0.10]
+site = [0.96,0.04,0.92]
+# 収穫中の逆証拠は0、窓外の資源と衝撃は各.04
+urgent = 350
+forget_retention = 0.95
+forget_mix = 0.05
+macro_steps = 12
+horizon = 2
+fixed = 5
+reserve_steps = 60
+hazard_threshold = 50
+hazard = [0.5,0.05]
+empty = 0.35
+epsilon = 0.01
+# STAY 温存係数 = 1 - 現在収穫かつ12歩後に窓外の確率。継続候補は両PROBEと両GO。
+# PROBE は移動費にGOと同じreserve、6歩待機も固定費課金。到着は同一セル。
+# SIMPLE は12歩単位で左右巡回、各拠点で12歩待機。好奇心は各源直近8対の不一致率。
+# SIMPLE_BASELINE は c_mem = 0, c_circ = 0。毎歩 3 + 4*(dir != STILL)。
+# 静的財布は百分率整数。基礎費のみ不足分を他口座で補填。情報維持不能時も運動口座で採餌可能。
+# 自己消費済みの同じ拠点が空で衝撃なしの場合のみ負の更新を省く。
+# afterfood 解除または収穫窓確率 < 0.10 で ate_site を消去。予兆窓確率 < 0.10 で observed を消去。
+# 固有受容差分による停止位置予測。校正12345・位相0の5周期で対観測完了中央値1〜3回を予測。
+rho_grid = [10,20,30,40,50,60,70,80,90]
+extension = [1,5,95,99]
+intervention = [2600,900]
+# dev 同率時は完走数、次に小さいρ。拡張後も探索範囲端なら失格。
+[gates]
+U-G1 = {error=0, fma=0, blanket=0, phases=180, sha=3, oracle_min=28, blind_max=10, random_max=4}
+U-G2 = {life=600, completed=12, interaction=300, log_gt=0.15}
+U-G3 = {life=600, completed=12, both=true}
+U-G4 = {life=250, completed=0, reversal=true}
+U-G5 = {window=[1801,2160], dead_error=90, dead_accuracy=0.0, survivors=16, median_alive=15, median_all=25, accuracy=0.70, normal=[721,1440], famine=[2161,3600], pairs=7, p_lt=0.01, drop=0.10, life=800, completed=14}
+U-G6 = {tv_mi=0.0, unified_lt=0.10, curiosity_gt=0.25}
+# 位相はMAP、各個体の窓内中央値。収穫中の各歩のZ周辺MAP正答率、観測なしは0。
+# 完走者の周期当たり費用差で片側正確検定（零差除外、中間順位）。低下率の通常費0は改善なし。
+[predictions]
+unit = "PASS"
+# r1で全完走したORACLEは制動変更後も29〜32体。逆側損傷で固定0〜5体、乱歩0〜2体。
+U-G1 = true
+# 共通の待機改善でRISK_ONLYとの差が縮む。4群中最小差−200〜350歩、完走差−2〜5体、交互作用−200〜250歩、対数−0.15〜0.14。
+U-G2 = false
+# 位相ずれは採餌を妨げるが自己の初期誤同定も残る。両対照への寿命差100〜550歩、完走差0〜8体。
+U-G3 = false
+# 基礎費補填と最適比選択が効き差−120〜200歩、完走差−2〜3体。高残高で探索、低残高で直行を予測。
+U-G4 = false
+# 跳躍後の再同期が遅れ到達6〜15体、生存者誤差8〜25歩、全体90歩、正答率0.55〜0.78。
+# 完走1〜6体、探索費減0〜15%で検定力不足。巡回との差200〜700歩、完走差1〜6体。
+U-G5 = false
+# 待機中も誤った源の近傍に残り得る。TV滞在率 UNIFIED 0.11〜0.25、誤差追従群0.35〜0.75。
+U-G6 = false
+integration = false
+
+[diagnostics]
+# 各行は個体平均STAY率、全個体中最長の連続STAY歩数、個体平均休止窓内1↔2直接切替数の順で上下限を記す。
+# 資源勾配時もdest=0。継続内訳は待機を決めた回数の群合計（北、南、左、右）。
+# UNIFIEDは次の予兆を待てるためr1比で切替激減、目標0近傍。NO_CIRC各群とRISK_ONLYも待機選択肢拡大で率上昇を予測。
+# 位相ずれや記憶消去では切替が残る。巡回の待機は短く、誤差追従は源に留まってもdestは非零。
+# 各区間外で当該予測を反証。比較可能なr1値で切替非減少・率非上昇なら各方向予測も棄却。関門には不使用。
+UNIFIED = [[0.20,0.65],[36,240],[0.0,1.0]]
+NO_CIRC_SAME_COST = [[0.05,0.40],[12,180],[0.0,5.0]]
+NO_CIRC_FREE = [[0.05,0.40],[12,180],[0.0,6.0]]
+RISK_ONLY = [[0.15,0.70],[36,300],[0.0,2.0]]
+NO_CIRC_RISK_ONLY = [[0.08,0.55],[12,240],[0.0,4.0]]
+MEM_RESET = [[0.15,0.60],[24,240],[0.0,4.0]]
+DECOUPLED_ROT90 = [[0.10,0.55],[24,240],[0.0,8.0]]
+DECOUPLED_YOKED = [[0.10,0.55],[24,240],[0.0,8.0]]
+BEST_STATIC_SPLIT = [[0.15,0.70],[36,360],[0.0,3.0]]
+SIMPLE_BASELINE = [[0.10,0.45],[12,120],[0.0,0.0]]
+CURIOSITY_ERR = [[0.0,0.0],[0,0],[0.0,15.0]]

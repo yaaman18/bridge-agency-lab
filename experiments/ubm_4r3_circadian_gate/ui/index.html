@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBM-4r3 REAL-L1-FINAL 実気象の多時間スケール予測と概日共鳴記憶＋推論時暗期ゲート（ローカル・オフライン）</title>
+<style>
+  :root { --bg:#0f1418; --panel:#171f25; --ink:#dde6ea; --dim:#8a9aa3; --acc:#4fb3d9; --warn:#e0a03a; --bad:#e05a5a; --ok:#5ac47a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  header { padding:10px 16px; border-bottom:1px solid #26323a; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  header h1 { font-size:15px; margin:0 12px 0 0; }
+  .badge { padding:2px 8px; border-radius:10px; font-size:11px; border:1px solid #3a4a54; }
+  .badge.claim { border-color:var(--warn); color:var(--warn); }
+  .badge.kind { border-color:var(--acc); color:var(--acc); }
+  .badge.interv { border-color:var(--bad); color:var(--bad); display:none; }
+  .badge.fc { border-color:#b58ae0; color:#b58ae0; display:none; }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:12px; padding:12px 16px; }
+  .panel { background:var(--panel); border:1px solid #26323a; border-radius:6px; padding:10px 12px; }
+  .panel h2 { font-size:13px; margin:0 0 8px; color:var(--acc); }
+  label { display:block; color:var(--dim); font-size:11px; margin-top:6px; }
+  select, input, button { background:#0f1418; color:var(--ink); border:1px solid #3a4a54; border-radius:4px; padding:4px 6px; font:inherit; }
+  button { cursor:pointer; margin:4px 4px 0 0; }
+  button:hover { border-color:var(--acc); }
+  table { border-collapse:collapse; width:100%; }
+  td { padding:2px 4px; border-bottom:1px solid #222c33; }
+  td.v { text-align:right; font-variant-numeric:tabular-nums; }
+  td.d { text-align:right; color:var(--bad); font-variant-numeric:tabular-nums; }
+  .cols { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+  .col h3 { margin:0 0 4px; font-size:13px; }
+  .bar { height:8px; background:#26323a; border-radius:4px; margin:2px 0 6px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--acc); width:0; }
+  .acts { font-family: ui-monospace, Menlo, monospace; font-size:11px; color:var(--dim); word-break:break-all; }
+  canvas { width:100%; background:#0b0f12; border-radius:4px; }
+  pre { white-space:pre-wrap; font-size:12px; background:#0b0f12; padding:8px; border-radius:4px; min-height:60px; }
+  footer { padding:8px 16px 16px; color:var(--dim); font-size:11px; }
+  .dead { color:var(--bad); }
+  .alive { color:var(--ok); }
+</style>
+</head>
+<body>
+<header>
+  <h1>UBM-3 実気象×生態サバイバル（3 尺度代謝記憶）</h1>
+</head>
+<body>
+<header>
+  <h1>UBM-4r3 REAL-L1-FINAL｜現実の未来値が採点する 17 特徴概日コア＋推論時暗期ゼロゲート（phenomenal_claim = not_certified）</h1>
+  <span class="badge claim" id="claimBadge">phenomenal_claim = not_certified</span>
+  <span class="badge kind" id="kindBadge">-</span>
+  <span class="badge fc" id="fcBadge">Live Operational Model（予報値）</span>
+  <span class="badge" id="consBadge">cons_err = -</span>
+  <div class="acts" id="evalBanner">eval2024 確定結果: -</div>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <h2>操作</h2>
+      <label>データ区分</label>
+      <select id="selSplit">
+        <option value="synthetic">synthetic（合成・実気象ではない）</option>
+        <option value="dev2023">dev2023（ERA5 Reanalysis）</option>
+        <option value="eval2024">eval2024（ERA5 Reanalysis、eval 開始後のみ）</option>
+        <option value="live">live（Live Operational Model）</option>
+      </select>
+      <label>都市</label>
+      <select id="selCity">
+        <option value="miami_beach">Miami Beach, FL</option>
+        <option value="tokyo">Tokyo, JP</option>
+        <option value="reykjavik">Reykjavik, IS</option>
+      </select>
+      <label>窓（30 日 × 12）</label>
+      <input id="inpWindow" type="number" min="1" max="12" value="1">
+      <label>右カラムの対照（過去だけを見る対照に限る、先読み 0）</label>
+      <select id="selRight">
+        <option value="PERSISTENCE">PERSISTENCE</option>
+        <option value="DIURNAL_PERSIST">DIURNAL_PERSIST</option>
+        <option value="BEST_LAG1_LINEAR">BEST_LAG1_LINEAR</option>
+        <option value="BEST_LAGK_LINEAR">BEST_LAGK_LINEAR（24h FIR）</option>
+        <option value="YOKED_PAST">YOKED_PAST（前窓の感覚入力）</option>
+        <option value="BEST_LAGK_DIURNAL_FIR">BEST_LAGK_DIURNAL_FIR（48h FIR 17 特徴・ゲートなし）</option>
+        <option value="BEST_LAGK_DIURNAL_FIR_GATED">BEST_LAGK_DIURNAL_FIR_GATED（17 特徴・同位相生ラグゲート）</option>
+        <option value="DIURNAL_MEAN3">DIURNAL_MEAN3（3 日同位相平均）</option>
+        <option value="NO_DARK_GATE">NO_DARK_GATE（17 特徴・ゲートなし＝r2 CIRCADIAN_ONLY 再現）</option>
+        <option value="FULL_37_GATED">FULL_37_GATED（r2 の 37 特徴＋暗期ゲート、参考）</option>
+      </select>
+      <div>
+        <button id="btnReset">リセット（切替）</button>
+      </div>
+      <div>
+        <button id="btnStep1">+1h</button>
+        <button id="btnStep24">+24h</button>
+        <button id="btnRun">自動再生</button>
+      </div>
+      <div id="msg" class="acts"></div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>現在の気象（センサー入力 5 変数）</h2>
+      <div id="whereWhen">-</div>
+      <table>
+        <tr><td>気温 °C</td><td class="v" id="wT"></td></tr>
+        <tr><td>湿度 %</td><td class="v" id="wRH"></td></tr>
+        <tr><td>降水 mm/h</td><td class="v" id="wP"></td></tr>
+        <tr><td>気圧 hPa</td><td class="v" id="wPr"></td></tr>
+        <tr><td>日射 W/m²</td><td class="v" id="wRad"></td></tr>
+      </table>
+    </div>
+  </section>
+  <section>
+    <div class="panel">
+      <h2>3 カラムの発報（2h / 6h / 24h 先）と満期時の物理 MAE</h2>
+      <div class="cols" id="cols"></div>
+      <label>E_body の推移（厳密保存則つき、中心換算 (100,100)）</label>
+      <canvas id="cvE" width="1000" height="180"></canvas>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h2>通訳（読み取り専用・一方向、系への入力にしない）</h2>
+      <button id="btnTr">要約を作る</button>
+      <pre id="trOut"></pre>
+    </div>
+  </section>
+</main>
+<footer>
+  <div id="attr">気象データ: Open-Meteo (ERA5 / national weather services)、ライセンス CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。非商用・研究用途の無料枠。</div>
+  <div>データ種別の境界: Archive は ERA5 Reanalysis（再解析値、直接観測値ではない）、live は Live Operational Model（現業解析・予報モデル値、取得日時と境界時刻を表示）。</div>
+  <div>本ページは 127.0.0.1 のローカルサーバだけと通信します（外部 CDN・外部通信なし）。phenomenal_claim = not_certified。体力・記憶費は保存則つきの操作的量で、主観的な状態を表しません。</div>
+</footer>
+<script>
+"use strict";
+const TOKEN = "__UBM4R2_TOKEN__";
+const $ = (id) => document.getElementById(id);
+const COLORS = ["#4fb3d9", "#e0a03a", "#b58ae0"];
+const HZ = ["2h", "6h", "24h"];
+let running = null;
+
+function setText(id, v) { $(id).textContent = String(v); }
+function d1(x) { const s = x < 0 ? "-" : ""; const a = Math.abs(x); return s + Math.floor(a / 10) + "." + (a % 10); }
+function fmtT(x) { return x === null ? "-" : d1(x); }
+function fmtM(x) { return x === null ? "-" : x.toFixed(2); }
+
+async function api(method, path, body) {
+  const opt = { method: method, headers: {} };
+  if (method === "POST") {
+    opt.headers["Content-Type"] = "application/json";
+    opt.headers["X-UBM4r3-Token"] = TOKEN;
+    opt.body = JSON.stringify(body || {});
+  }
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if (!r.ok) { throw new Error((j && j.error ? j.error : "error") + " " + r.status); }
+  return j;
+}
+
+function localTime(utc, tz) {
+  try {
+    const d = new Date(utc + ":00Z");
+    return new Intl.DateTimeFormat("ja-JP", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit" }).format(d);
+  } catch (e) { return "-"; }
+}
+
+function drawLines(cv, series, colors, ymax) {
+  const g = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#26323a"; g.lineWidth = 1;
+  for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(0, H * i / 4); g.lineTo(W, H * i / 4); g.stroke(); }
+  series.forEach((s, idx) => {
+    if (!s || s.length === 0) return;
+    g.strokeStyle = colors[idx]; g.lineWidth = 1.5;
+    g.beginPath();
+    const n = Math.max(s.length - 1, 1);
+    s.forEach((v, i) => {
+      const x = (i / n) * (W - 4) + 2;
+      const y = H - 2 - (v / Math.max(ymax, 1)) * (H - 4);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.stroke();
+  });
+}
+
+function cell(tr, txt, cls) { const td = document.createElement("td"); td.textContent = txt; if (cls) td.className = cls; tr.appendChild(td); }
+
+function render(s) {
+  setText("claimBadge", "phenomenal_claim = " + s.phenomenal_claim);
+  setText("kindBadge", s.split + "｜" + s.data_type + (s.fetched_at_utc ? "（取得 " + s.fetched_at_utc + " UTC）" : ""));
+  $("fcBadge").style.display = s.is_forecast ? "inline-block" : "none";
+  setText("consBadge", "cons_err = " + s.cons_err_max + "（E 総量 " + s.total_E + " 固定）");
+  setText("evalBanner", "eval2024 確定結果（表示専用・評価や再調整へ戻さない）: " + s.eval_status);
+  setText("whereWhen", s.city_name + "｜UTC " + s.utc + "｜現地 " + localTime(s.utc, s.city_tz) +
+    "｜t=" + s.t + "/" + s.t_max + "（発報 t≦" + s.n_issue + "）｜窓 " + s.window +
+    (s.observed_until_utc ? "｜解析/予報の境界 " + s.observed_until_utc + " UTC" : ""));
+  const w = s.weather;
+  setText("wT", d1(w.T_d1)); setText("wRH", w.RH); setText("wP", d1(w.Prec_d1)); setText("wPr", d1(w.Pres_d1)); setText("wRad", w.Rad);
+  const box = $("cols");
+  while (box.firstChild) box.removeChild(box.firstChild);
+  let emax = 1;
+  s.columns.forEach(c => c.E_hist.forEach(v => { if (v > emax) emax = v; }));
+  s.columns.forEach((c, i) => {
+    const d = document.createElement("div"); d.className = "col";
+    const h3 = document.createElement("h3"); h3.textContent = c.label; h3.style.color = COLORS[i]; d.appendChild(h3);
+    const st = document.createElement("div"); st.className = c.alive ? "alive" : "dead";
+    st.textContent = (c.alive ? "存続" : "停止") + "｜存続 " + c.alive_steps + " 歩｜E_body " + c.E_body; d.appendChild(st);
+    const tb = document.createElement("table");
+    const hd = document.createElement("tr"); cell(hd, "先"); cell(hd, "予測 °C", "v"); cell(hd, "予測 W/m²", "v");
+    cell(hd, "MAE °C", "v"); cell(hd, "MAE W/m²", "v"); tb.appendChild(hd);
+    for (let k = 0; k < 3; k++) {
+      const tr = document.createElement("tr"); cell(tr, HZ[k]);
+      cell(tr, fmtT(c.pred_issued.T_d1[k]), "v"); cell(tr, c.pred_issued.Rad[k] === null ? "-" : String(c.pred_issued.Rad[k]), "v");
+      cell(tr, fmtM(c.mae_matured.T_degC[k]), "v"); cell(tr, fmtM(c.mae_matured.Rad_Wm2[k]), "v");
+      tb.appendChild(tr);
+    }
+    d.appendChild(tb);
+    const pl = document.createElement("div"); pl.className = "acts";
+    pl.textContent = "pools [E_env,E_body,E_waste] = [" + c.pools.join(", ") + "]｜cons_err = " + c.cons_err + "｜記憶費 mcost = " + c.mcost;
+    d.appendChild(pl);
+    const dg = document.createElement("div"); dg.className = "acts";
+    dg.textContent = "暗期ゲート（読み取り専用）: " + c.dark_gate + "｜発火 2h/6h/24h = " + c.dark_gate_active.map(b => b ? "閉" : "開").join("/");
+    d.appendChild(dg);
+    ["fast", "mid", "slow", "casc"].forEach((nm, k) => {
+      const lb = document.createElement("div"); lb.className = "acts"; lb.textContent = nm + " |h| = " + c.mem_fast_mid_slow_casc[k];
+      const bar = document.createElement("div"); bar.className = "bar";
+      const fill = document.createElement("div"); fill.style.width = Math.min(100, c.mem_fast_mid_slow_casc[k] / 12.8) + "%";
+      bar.appendChild(fill); d.appendChild(lb); d.appendChild(bar);
+    });
+    if (c.circadian) {
+      // 概日プロファイル（読み取り専用の表示。系への入力にしない）: 24 スロット × (T, Rad)、正規化値 -256..256
+      const ch = document.createElement("div"); ch.className = "acts";
+      ch.textContent = "概日プロファイル（読み取り専用）｜現在スロット " + c.circadian.circ_slot + " / 24";
+      d.appendChild(ch);
+      [["T", c.circadian.circ_T], ["Rad", c.circadian.circ_Rad]].forEach(([nm, arr]) => {
+        const row = document.createElement("div"); row.style.display = "flex"; row.style.alignItems = "flex-end"; row.style.height = "34px"; row.style.gap = "1px";
+        arr.forEach((v, k) => {
+          const b = document.createElement("div"); b.style.flex = "1"; b.style.height = Math.max(1, Math.abs(v) / 256 * 32) + "px";
+          b.style.background = (k + 1 === c.circadian.circ_slot) ? "#ffd166" : (v < 0 ? "#6c8ebf" : "#8fbf6c");
+          b.title = nm + "[" + (k + 1) + "] = " + v; row.appendChild(b);
+        });
+        const lb = document.createElement("div"); lb.className = "acts"; lb.textContent = nm + " circ（slot 1..24）";
+        d.appendChild(lb); d.appendChild(row);
+      });
+    }
+    box.appendChild(d);
+  });
+  drawLines($("cvE"), s.columns.map(c => c.E_hist), COLORS, emax);
+}
+
+async function refresh() { try { render(await api("GET", "/api/state")); } catch (e) { setText("msg", String(e)); } }
+async function step(n) {
+  try { render(await api("POST", "/api/step", { steps: n })); }
+  catch (e) { setText("msg", String(e)); stopRun(); }
+}
+function stopRun() { if (running) { clearInterval(running); running = null; setText("btnRun", "自動再生"); } }
+
+$("btnStep1").addEventListener("click", () => step(1));
+$("btnStep24").addEventListener("click", () => step(24));
+$("btnRun").addEventListener("click", () => {
+  if (running) { stopRun(); return; }
+  setText("btnRun", "停止");
+  running = setInterval(() => step(1), 250);
+});
+$("btnReset").addEventListener("click", async () => {
+  stopRun();
+  try {
+    render(await api("POST", "/api/reset", { split: $("selSplit").value, city: $("selCity").value,
+      window: parseInt($("inpWindow").value, 10) || 1, right: $("selRight").value }));
+    setText("msg", "リセット完了");
+  } catch (e) { setText("msg", String(e)); }
+});
+$("btnTr").addEventListener("click", async () => {
+  try { const r = await api("POST", "/api/translate", {}); setText("trOut", r.summary_ja); }
+  catch (e) { setText("trOut", String(e)); }
+});
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+# Stage P2 AUE 有償記憶 × 結合 8 状態厳密離散 EFE 事前予測・固定定数・関門（凍結対象）
+# 仕様正本: discussion/specs/S-EFE-P2-DISCRETE-EFE.md (r1.2)
+# 承認: decisions-log.md #121
+
+[meta]
+experiment = "efe_p2_active_efe"
+spec = "discussion/specs/S-EFE-P2-DISCRETE-EFE.md"
+spec_revision = "r1.2"
+phenomenal_claim = "not_certified"
+
+[seeds]
+calib_seed = 12345
+dev_start = 73121101
+dev_end = 73121132
+eval_start = 73121201
+eval_end = 73121232
+
+[physics]
+grid_n = 32
+dx = 1.0
+dt = 0.5
+t_cyc = 180
+n_cyc = 10
+u_explore_end = 70
+u_release = 71
+site_dist = 8
+probe_dist = 4
+probe_obs_gap = 6
+probe_amp = 4.0
+probe_obs_thresh = 1.0
+d_div = 64
+e_body_init = 1200
+e_body_max = 1300
+e_env_init = 800000
+r_pulse = 1800
+intake_max = 80
+intake_radius = 1.5
+hazard_radius = 1.5
+hazard_membrane_dmg = 60
+membrane_max = 100
+c_base = 4
+c_move = 4
+c_mem = 2
+e_forget_thresh = 350
+wave_alpha = 0.25
+wave_damp = 0.60
+wave_mu = 0.25
+wave_sensor_scale = 10000.0
+body_drag = 0.25
+body_thrust = 0.25
+body_dt = 0.5
+
+[efe]
+eps_base = 0.01
+h_plan_base = 2
+eps_grid = [0.001, 0.01, 0.05]
+h_plan_grid = [1, 2, 3]
+t_macro_max = 24
+p_info_match = 0.94
+p_res_match = 0.98
+
+[gates]
+cons_err_max = 0
+calib_info_match_min = 0.95
+calib_noise_match_max = 0.70
+calib_center_max = 0.50
+noisy_stay_max = 0.10
+noisy_stay_margin_vs_risk = 0.05
+curiosity_noisy_stay_min = 0.25
+dark_room_max_complete = 0
+risk_only_lr_acc_min = 0.35
+risk_only_lr_acc_max = 0.65
+info_visit_rate_min = 0.80
+intact_min_complete_of_32 = 24
+intact_min_mean_correct = 8.0
+e4_min_complete_gap = 18
+e4_min_mean_correct_gap = 4.0
+e5_min_grid_pass_of_9 = 6
+m_uncertain_stop_max_rate = 0.20
+
+[predictions]
+pred_intact_complete_dev = 30
+pred_risk_only_complete_dev = 0
+pred_mem_reset_complete_dev = 0
+pred_yoked_complete_dev = 0
+pred_passive_complete_dev = 0
+pred_curiosity_err_complete_dev = 0
+pred_dark_room_complete_dev = 0
+pred_intact_noisy_stay_dev = 0.02
+pred_intact_info_visit_dev = 0.95
+pred_e5_grid_pass_dev = 9
+pred_intact_complete_eval = 30
+pred_risk_only_complete_eval = 0
+pred_e5_grid_pass_eval = 9
