@@ -1,0 +1,190 @@
+# Stage AT1（S-AT1-SINGLE-WALLET 確定版 r1.1）全固定定数・関門・実装の読み・事前予測。
+# 予測は --mode unit の最終実行前に書き、以後書き換えない（外れは外れとして報告する）。
+# DEV 73152101..32 / EVAL 73152201..32 は凍結・dev_pass.stamp 発行まで不接触。
+
+[meta]
+experiment = "at1_single_wallet"
+spec = "discussion/specs/S-AT1-SINGLE-WALLET.md"
+spec_revision = "r1.1"
+phenomenal_claim = "not_certified"
+freeze = "freeze-at1-single-wallet.txt"
+
+[seeds]
+calib_seed = 12345
+cal_start = 73152901
+cal_end = 73152932
+dev_start = 73152101
+dev_end = 73152132
+eval_start = 73152201
+eval_end = 73152232
+# U1 の別プロセス SHA-256 照合・U3 の本走＝高速経路の一致照合に使う校正シード（dev / eval 帯は使わない）
+sha_seeds = [12345, 73152901]
+
+[task]
+p_obs = 0.98
+p_tv = 0.50
+k_max = 3
+p_max = 1
+n_cycles = 120
+n_inputs = 360
+n_worlds = 240
+T = 360
+T1 = 100
+f_C1 = 0.85
+f_C2 = 0.05
+# 公開事前到達率 p_hit(k)（k = 0, 1, 2）＝ P(r = k+1 | r > k)、r 分布 [0.6, 0.3, 0.1] から
+p_hit = [0.6, 0.75, 1.0]
+u_eps = 1e-6
+
+# 厳密 Int64 3 プール（E_env + E_body + E_diss === TOTAL）
+[energy]
+Y = 100
+D = 100
+c_base = 66
+c_think = 16
+c_obs = 36
+c_mlp = 51
+c_learn = 0
+E_init = 2000
+E_max = 30000
+E_env_init = 100000
+TOTAL = 102000
+
+[budget]
+trm_mac_limit = 120
+trm_mac = 115
+mlp_mac = 120
+# 推論 MAC の数え方: THINK 1 反復 = 36（P v）、その試行で 1 反復以上したら読出し 7（Σ b_i h_i と p）を 1 回。最大 3·36 + 7 = 115
+think_mac = 36
+readout_mac = 7
+
+# 学習則（Step -1r2 完全継承）。TRM_SHARED と NONREC_MLP_120 で同一予算・同一試行列・同一再生バッファ・同一 Adam・同一 L2
+[training]
+loss = "all_trials_bce_with_rem_half"
+optimizer = "adam"
+steps_per_trial = 50
+batch = "full_replay"
+lr = 0.03
+beta1 = 0.9
+beta2 = 0.999
+adam_eps = 1e-8
+p_floor = 1e-12
+trm_init_scale = 0.01
+mlp_init_scale = 0.2357022603955158  # 1/sqrt(18)
+l2_wd = 0.0003
+# f̂_C: 各試行末、更新直後の P_trans で現在入力 o_t を前向き計算した h_0,t（相殺節点の到達質量）の EMA。
+# この前向き計算は学習側の計算として train MAC に数える（推論 MAC・行動費には入れない）
+alpha_C = 0.15
+fC_init = 0.5
+
+[planner]
+forced_probe_until = 0.99
+forced_probe = 1
+action_order = ["GO_+1", "GO_-1", "PROBE_1", "PROBE_2", "THINK"]
+# 実装の読み（Codex 審査対象）:
+# - Q は試行内の今後の収支だけ（c_base・支払済み費は埋没）。同点は action_order の先。
+# - 観測済みの THINK 仮想枝は非正規化重み Bern_p'(y) q(s) L(obs|y,s) の V を事前枝重み (r/2, r/2, 1-r) で足し、現在の質量で割る（再加重）。
+# - THINK の先読み内の PROBE 可否は THINK 支払後の残高（E_body - c_think > c_obs、SPLIT はさらに専用財布 >= 100*c_obs）で判定する。
+# - FIXED_K3 は払える限り k < 3 を強制 THINK（u = 0 でも払う＝早期打切り禁止）、FIXED_K1 は思考上限のみ kmax = 1（0 段即 PROBE / GO は許可）、その後は GO / PROBE を Q で選ぶ。
+# - ALWAYS_PROBE は思考 0 段、払える限り必ず 1 回プローブ（強制探索中は PROBE_1、以後は Q(PROBE_1) >= Q(PROBE_2) なら 1）、その後 GO を Q で選ぶ。
+# - 強制探索（max q(s) < 0.99、未観測、PROBE_1 が払える）は強制 THINK の後、各決定点で優先。NO_PROBE には適用しない。
+
+# NONREC_MLP_120 の計画器（実装の読み、Codex 審査対象）: 推論前は p = 0.5・u = 1。
+# INFER（c_mlp = 51、120 MAC）の Q は TRM の THINK と同じ閉形式で p' ∈ {1, 0}（重み r/2 ずつ）・0.5（重み 1-r）、
+# r = γ_m ＝ 各試行末の更新直後 MLP の現在入力での確信度 |2p-1| の EMA（α = alpha_C、初期 0.5、train MAC に数える）。
+# 推論しない（即 PROBE / GO）選択権あり。推論は試行あたり高々 1 回。
+[mlp_planner]
+gamma_init = 0.5
+
+# CURIOSITY_TV（実装の読み）: Q の計算と「プローブするか」の判断は AT1 と同じ（q(s) 使用）。
+# プローブを実行するとき、どちらを引くかだけを直近の観測不一致率 EMA（プローブごと、観測した側だけ α_C で更新、初期 0.5）の大きい側にする（同点は PROBE_1）。
+[curiosity]
+mismatch_init = 0.5
+
+[split]
+# 100 倍整数配分: 思考財布 a（ρ 側、c_think 専用）とプローブ財布 b（1-ρ 側、c_obs 専用）。ρ は百分率の整数
+rho_grid = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]
+# U6 で CAL 73152901..32 のオンライン学習 SPLIT_WALLET 19 点から辞書順（完走数 → 残高中央値 → 残高平均 → 最小 ρ）で選定
+# CAL 確定値（U6）: 20:22/32 完走（中央値 606、平均 668.0）が完走数最大で一意
+rho_star = 20
+# U6 Step 0（既知 (π, s) 適応台本）の SPLIT_WALLET(ρ*_script)、同じ辞書順
+# CAL 確定値（U6）: 20:31/32 完走（中央値 1354）が完走数最大で一意
+rho_star_script = 20
+
+[gates]
+n_seeds = 32
+# Step 0（U6、CAL）
+step0_complete_min = 31
+margin = 500
+wins_min = 28
+# A2
+complete_min = 28
+# A4（期間: ①は t = 1..100、②③は t = 121..360、④は t = 101..360）
+a4_p1_probe_min = 0.80
+a4_p2_from = 121
+a4_ab_diff_min = 0.8
+a4_b_probe_max = 0.15
+a4_c_probe_min = 0.85
+a4_tv_max = 0.10
+a4_tv_curiosity_min = 0.25
+# A5
+k_fail_max = 2
+eps_total = 0.20
+unit_value_tol = 1e-12
+grad_tol = 1e-6
+
+[predictions.unit]
+pi_unknown_max_acc = 0.5
+c_upper = 0.5
+r_dist = [0.6, 0.3, 0.1]
+trm_mac = 115
+mlp_mac = 120
+
+# DEV / EVAL の事前予測（2026-12-17 claude-lab 先書き、最終の --mode unit 実行前。DEV / EVAL 帯は不接触）。
+# 形: 真偽・整数は一致で照合、[lo, hi] は区間で照合。
+# 根拠（推論）: CAL 73152901..32 の参考集計（U6、判定に使わない）で AT1_UNIFIED 29/32 完走・中央値 2858、SPLIT(ρ*=20) 22/32・中央値 606、
+#   A2〜A4 は全 PASS、A5 は k_fail = 3/32（CP 上界 0.225 > 0.20）で FAIL。死亡 3 本は第 1 期（f_C = 0.85）に TRM が
+#   少数の A/B 例で確信だけ高まり（列確信度 γ ≈ 0.6〜0.95）、f̂_C を過小（≈ 0.2〜0.4）に推定して THINK → 誤った GO を重ねる型（校正 12345 も同型で t = 50 に死亡）。
+#   この型の率を CAL の 3/32 ≈ 9% と見る。仕様 §2 の設計試算（AT1 完走 ≈ 97.8%）より低いと予測する（外れれば外れとして報告）。
+#   NONREC_MLP_120 は c_mlp = 51 では INFER の Q（≤ 100 - 51 = 49）が s 既知の PROBE（60）を超えないため、ほぼ推論せず ALWAYS_PROBE 型になる。
+#   CURIOSITY_TV は第 1 期に雑音プローブで C 局面を外し t ≈ 23 で全滅するので、A4 ④ の比較値は全生存試行の TV 率（実装の読み）で 0.6〜0.8。
+[predictions.dev]
+verdict = false
+A2 = true
+A3 = true
+A4 = true
+A5 = false
+at1_complete = 29
+split_complete = 22
+a5_k_fail = 3
+a3_wins = 29
+at1_median_endE = [2600.0, 3100.0]
+a3_med = [1800.0, 2500.0]
+a4_p1_probe = [0.95, 1.0]
+a4_kA = [0.95, 1.05]
+a4_kB = [2.1, 2.4]
+a4_probeB = [0.0, 0.05]
+a4_probeC = [0.95, 1.0]
+a4_tv_at1 = [0.0, 0.02]
+a4_tv_curiosity = [0.6, 0.8]
+
+# EVAL は DEV が全 PASS して dev_pass.stamp が出たときだけ開く。予測は DEV と同じ分布から（同じ値）
+[predictions.eval]
+verdict = false
+A2 = true
+A3 = true
+A4 = true
+A5 = false
+at1_complete = 29
+split_complete = 22
+a5_k_fail = 3
+a3_wins = 29
+at1_median_endE = [2600.0, 3100.0]
+a3_med = [1800.0, 2500.0]
+a4_p1_probe = [0.95, 1.0]
+a4_kA = [0.95, 1.05]
+a4_kB = [2.1, 2.4]
+a4_probeB = [0.0, 0.05]
+a4_probeC = [0.95, 1.0]
+a4_tv_at1 = [0.0, 0.02]
+a4_tv_curiosity = [0.6, 0.8]

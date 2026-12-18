@@ -1456,3 +1456,63 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
 - 保全確認: 全 16 正規凍結マニフェスト（61/61 OK）・保存ブランチ `art/efe-p4-cpc-live` (`a67b10e`)・`~/bridge-protocol/` 非変更。
 - 元に戻す方法: `discussion/STAGE-U1-CLOSING-SUMMARY.md` と本項を戻せば閉鎖前の状態へ戻せる（コード・凍結ファイルへの影響なし）。
 - ユーザー: 承認済み（2026-12-16、「じゃあ案１で進めようか。」）。
+
+
+## #144 Stage AT1 Step -1（`at1_pre_deterministic`：財布・2D 物理分離下の基礎 4 段決定論プレ検証）着工承認（2026-12-17）
+- 種別: ユーザー承認（「手堅くルート１から仮説検証を立てて行って」→「パスを通るのが確率論的なんて実際の開発としてはありえんやろ。一段手前からなぜ低確率領域で止まるのかを検証しないと」→「とりあえずやってみてくれ」2026-12-17）および 3 系統並列 D-round 2 往復（Round 1・Round 2 とも `claude-lab`・`codex-lab` 両者 `CONDITIONALLY ACCEPT`、全 Must-Fix を仕様書 `S-AT1-PRE-DETERMINISTIC.md` r1.1 へ反映）に基づく決定論的プレ検証の着工承認。
+- 仕様の核（`discussion/specs/S-AT1-PRE-DETERMINISTIC.md` r1.1）:
+  1. **完全対称最小有限課題（240 世界 × 360 初期入力）**: 事前検算で `P3r3` の 6 候補に短絡漏れ（$\pi$ 未知 `mean=0.5833, max=0.8333`）を発見したため、全 120 通りの 6-cycle × 2 プローブ役割（240 世界）× 一様マーク $M$（60/30/10）へ改訂し、全 360 入力すべてで $\pi$ 未知最適正答率厳密 `0.5000` を保証。
+  2. **単一共通収支 `F` と展開情報開示規則**: $Y=D=1.0, c_{\text{think}}=0.05, c_{\text{obs}}=0.20, p_{\text{obs}}=0.95$。思考反復 $k \in \{0..3\}$ ごとの展開情報のみ利用可能とし、全決定状態で最小分離幅 $\Delta_{\min} = 0.125 \ge 0.10$。
+  3. **基礎 4 段決定論プレ検証（`Step -1.1 〜 -1.4`）**: `-1.1` 全列挙（$\varepsilon_1=0$）、`-1.2` `BAYES_240` による非同点 $|\Delta Q| \ge 0.05$ 符号正答率 $\ge 95\%$、`-1.3` 同 120 MAC 上限下での共有重み `TRM_SHARED`（残存質量 $0.5$ 補完・全試行 BCE 単一凍結）vs `NONREC_MLP_120` の必要標本数 $N_{\text{TRM}}$ と財布探索上限 $M=88$ 比較、`-1.4` 32 独立反復の排反初回失敗集計による片側 95% 失敗確率上界 $\varepsilon_{\text{emp}} \le 0.20$（全通過 $\ge 80\%$）。
+  4. **隔離フォルダ・新規シード帯・役割分担**: `experiments/at1_pre_deterministic/`、`DEV 73151101..32`・`CAL 73151901..32`・保護 `EVAL 73151201..32`（不接触）。2D 連続物理なし・書き手とレビュアー分離規律順守のため、実装全体＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。
+- 反証条件: `Step -1.1 〜 -1.4` のいずれかで Go 基準を外した場合は Step 0 / 本系サバイバルへ進まず、失敗した層を確定して構造設計を見直す。
+- 元に戻す方法: `discussion/specs/S-AT1-PRE-DETERMINISTIC.md`・`experiments/at1_pre_deterministic/`・`experiments/freeze-at1-pre.txt`・本項を戻す（既存全凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-17、「とりあえずやってみてくれ」）。
+
+
+## #145 Stage AT1 Step -1r2（`at1_pre_r2_deterministic`：対称 L2 正則化 `λ_wd = 0.0003` のみの最終最小改訂、`r3` 禁止・2026-12-17）
+- 種別: ユーザー承認（「案１でやって」2026-12-17）および 3 系統並列 D-round（`claude-lab`・`codex-lab` 両者 `CONDITIONALLY ACCEPT`、全 Must-Fix 反映）に基づく `Stage AT1 Step -1` の最終最小改訂（`r3` 禁止）。
+- 変更内容（世界・課題・全関門閾値・`N_eval=80`・更新歩数 `50`・`W_0=120`・`M=88` は r1.2 と 0 差分据え置き）：
+  1. `TRM_SHARED`・`NONREC_MLP_120` の両方の損失へ同一の損失加算 L2 正則化 `+ 0.5 * λ_wd * ||θ||²`（`λ_wd = 0.0003`、`DEV` 不接触で `CAL 73151901..08` の事前選定基準により唯一 `both=8/8, N_TRM med 36.5→27.5, max 66→50, max|W|@15 mean 6.21→5.21` で選出）を追加。
+  2. 隔離フォルダ `experiments/at1_pre_r2_deterministic/`、凍結 `experiments/freeze-at1-pre-r2.txt`、新規未使用 `DEV 73151301..32`（`OLD_DEV 73151101..32` 除外、`EVAL 73151201..32` 未開封保護）。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。
+- 反証条件: 新規 `DEV 73151301..32` で `AT1_PRE_R2_NO_GO`（`k_fail >= 2` またはいずれかの段が `false`）なら `r3` 禁止により本アプローチを停止。
+- 元に戻す方法: `discussion/specs/S-AT1-PRE-R2-DETERMINISTIC.md`・`experiments/at1_pre_r2_deterministic/`・`experiments/freeze-at1-pre-r2.txt`・本項を戻す（既存全 17 凍結 65/65 OK へ影響なし）。
+- ユーザー: 承認済み（2026-12-17、「案１でやって」）。
+
+
+## #146 Stage AT1（`at1_single_wallet`：単一厳密保存財布 `E_body` × 共有重み `TRM_SHARED` × `AUE` 閉ループ統合）着工承認（2026-12-17）
+- 種別: ユーザー承認（「案１をやってみて」2026-12-17）および 3 系統並列 D-round 3 往復（Round 1〜3 で全 Must-Fix を反映し仕様書 `S-AT1-SINGLE-WALLET.md` r1.1 確定）に基づく、ルート 1 単一財布閉ループ統合の着工承認。
+- 仕様の核（`discussion/specs/S-AT1-SINGLE-WALLET.md` r1.1）:
+  1. **完全対称 2 期生成則＆厳密 `Int64` 3 プール保存**: 240 世界（全 120 通りの 6-cycle × 2 プローブ役割、$p_{\text{obs}}=0.98$, Noisy TV `0.50`）× 360 入力、第 1 期（`t=1..100`, $f_{C1}=0.85$）→ 第 2 期（`t=101..360`, $f_{C2}=0.05$）。定数 `Y=100, D=100, c_base=66, c_think=16, c_obs=36, E_init=2000, E_max=30000, E_env_init=100000 (TOTAL=102000)`。吸収境界 `E_body <= 0` を全控除直後に適用（支払可能条件 `E_body > c`）。
+  2. **チートゼロ自律意思決定＆行動非依存学習**: `TRM_SHARED`（L2 `λ_wd = 0.0003`, 推論 `<=120` MAC）を毎試行末の局所確定ラベルで更新し、副産物 $h_{0,t}$ の EMA（$\alpha_C = 0.15$）で $\hat{f}_C$ をオンライン推定。Codex P1 閉形式により追加行列積 0 MAC・マルチンゲール性保証で `THINK / PROBE / GO` を自律選択。
+  3. **全 8 群・5 関門 A1〜A5**: `AT1_UNIFIED` vs `NONREC_MLP_120`（MAC 比例課金 `c_mlp=51`, 推論スキップ権あり）・`FIXED_K3`・`FIXED_K1`・`ALWAYS_PROBE`・`NO_PROBE`・対称比例配分 `SPLIT_WALLET`（`CAL 73152901..32` 辞書順選定 `ρ*` 固定）・`CURIOSITY_TV`。群間関門 A2〜A4 と 1 シード同時成功確率保証 A5（`k_fail <= 2/32`, 片側 95% CP 上界 `<= 0.184 <= 0.20`）を分離。
+  4. **隔離フォルダ・新規未使用シード帯・役割分離**: `experiments/at1_single_wallet/`、`experiments/freeze-at1-single-wallet.txt`、`CAL 73152901..32`・`DEV 73152101..32`・完全未見 `EVAL 73152201..32`（`DEV` 全関門 PASS かつ `dev_pass.stamp` 発行後のみ 1 回限り解放）。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。
+- 反証条件: `DEV` で A1〜A5 のいずれかが未達なら `EVAL 73152201..32` を開封せず停止（改訂は最大 1 回 `r2` まで、`r3` 禁止）。
+- 元に戻す方法: `discussion/specs/S-AT1-SINGLE-WALLET.md`・`experiments/at1_single_wallet/`・`experiments/freeze-at1-single-wallet.txt`・本項を戻す（既存全 18 凍結 69/69 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-17、「案１をやってみて」）。
+
+
+## #147 Stage AT1-r2（`at1_r2_single_wallet`：初期較正 2 点修正のみの最終最小改訂、`r3` 禁止・2026-12-18）
+- 種別: ユーザー承認（「案１でやってくれ」2026-12-18）および 3 系統並列 D-round 2 往復（Round 1〜2 の全 Must-Fix を仕様書 `S-AT1-R2-SINGLE-WALLET.md` r2.0 へ反映）に基づく、`Stage AT1` の最終最小改訂（`r3` 禁止）。
+- 変更内容（世界生成・エネルギー物理定数・全 8 実験群・全 5 関門 A1〜A5 の閾値および欠測規則は r1.1 と 0 差分据え置き）：
+  1. **変更 ①（`forced_probe` 対称化・案 A1）**: $\max(q(1), q(2)) < 0.99$ 時の強制プローブ先を `PROBE_1` 固定から `q[1] >= q[2] ? 1 : 2`（同点のみ `PROBE_1` 固定）へ変更し、全対象群へ対称適用。
+  2. **変更 ②（オンライン実測較正信頼度 $\kappa_t$・案 B1 改・0 追加展開）**: `train!` 更新直前の既計算正例確率 $p_{\text{pre}, t}$（$y_t \in \{-1, +1\}$、C/非 C の分岐なし）から非正規化指数割引和（$\alpha_\kappa = 0.05, \delta_c = 1.0$ 固定）で $\kappa_t = \mathrm{clamp}(\text{num}_t / (\text{den}_t + \delta_c), 0, 1)$ を試行末更新（試行内固定）。計画器へ線形収縮 $\tilde{p} = 0.5 + \kappa_{t-1}(p - 0.5)$, $\tilde{u} = \kappa_{t-1} u$ と実効 C 率 $\hat{f}_{C,\text{eff}} = 1 - \kappa_{t-1}(1 - \hat{f}_{C,\text{raw}})$ を全群対称適用（`NONREC_MLP_120` へも同式適用）。
+  3. **隔離フォルダ・新規完全未使用シード帯・2 段階実行**: `experiments/at1_r2_single_wallet/`、`experiments/freeze-at1-r2-single-wallet.txt`、`CAL 73153901..32`・`DEV 73153101..32`・`EVAL 73153201..32`。4 ファイル凍結後、まず旧消費済み 96 シード回帰（`--mode diag-r1`, 旧 `ρ*=20` 固定）で事前予測・反証停止を確認し、通過時のみ `--mode dev` →（全 PASS 時のみ 1 回限り）`--mode eval` を実行。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。
+- 反証条件: `diag-r1` で旧死亡 8 体中 2 体以上残存または新規死亡 `>= 2`、あるいは新規 `DEV` / `EVAL` のいずれかで A1〜A5 未達なら、`r3` 禁止により現行単一財布モデルでの安定化仮説を閉鎖する。
+- 元に戻す方法: `discussion/specs/S-AT1-R2-SINGLE-WALLET.md`・`experiments/at1_r2_single_wallet/`・`experiments/freeze-at1-r2-single-wallet.txt`・本項を戻す（既存全 19 凍結 73/73 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-18、「案１でやってくれ」）。
+
+
+## #148 Stage AT1-r2.1（凍結前数式バグ修正・監視指標改訂・完全未使用帯 `73154xxx` 全面移設、`r3` 禁止・2026-12-18）
+- 種別: ユーザー承認（「案１でやってくれ」2026-12-18）および 3 系統並列 D-round 1 往復（`claude-lab`・`codex-lab` 両者条件付き `ACCEPT`、全 Must-Fix を `S-AT1-R2-SINGLE-WALLET.md` r2.1 へ反映）に基づく、凍結前の数式バグ修正承認。
+- 経緯（外れた予測と事前監視の正常作動の記録）:
+  - r2.0 の凍結前 `--mode unit`（`CAL 73153901..32` のみ、新 `DEV`/`EVAL`・`diag-r1` 完全未実行）で、`AT1_UNIFIED` 完走 `32/32`・A2/A3/A5 全 PASS（`k_fail=0/32`）を達成した一方、事前予測（`κ(t=100) ≈ 0.75`）が外れ、事前監視 ①（`κ(t=100) = 0.096 < 0.50`）が正常作動して凍結前安全停止（A4 ③ `probe_B = 0.1826 > 0.15` のみ未達）。
+  - 原因はデータ非依存の純粋な代数バグ 2 点（① `V(GO)=100κ` と `r` への `κ` 二重乗算による `κ > 0.908` 解放壁、② `α_κ=0.05`＋定数床 `δ_c=1.0` の遅延・`0.95` 頭打ち）と確定。
+- 変更内容（世界・物理・8 群・A1〜A5 閾値は r1.1 と 0 差分据え置き）：
+  1. **`κ` の二重乗算廃止**: 線形収縮 $\tilde{p}, \tilde{u}$ のみとし、到達重み $r = p_{\text{hit}}(k)\gamma(1 - \hat{f}_C)$（`κ < 0.60` 保護定理は維持、解放閾値 `0.8807`）。
+  2. **高速忘却＋減衰型初期事前**: `α_κ = 0.15`, `den_0 = 2.0`, `δ_eps = 0.05`（定常 `κ ≈ 0.992`、初期 2 連続高確信的中まで `< 0.60` 保護）。
+  3. **結果確認後の監視指標改訂の明記**: 第 1 期は非 C 15% で TRM が学習途上であるため、監視 ① を `κ(t=100) < 0.50` から A4 評価窓直前値 **`κ_{120}`（`t=121` 行動直前値）の中央値 `< 0.881`** へ改訂。
+  4. **全面新シード帯**: 閲覧済み `73153901..32` および未実行 `73153101..32 / 73153201..32` は破棄し、完全未使用の **`CAL 73154901..32 / DEV 73154101..32 / EVAL 73154201..32`** へ全面移設。
+- 反証条件: `U6` 監視 ①② の発動、`diag-r1` 停止、または新 `DEV` / `EVAL` のいずれかで A1〜A5 未達なら、`r3` 禁止により本ラインを閉鎖する。
+- 元に戻す方法: `discussion/specs/S-AT1-R2-SINGLE-WALLET.md`・`experiments/at1_r2_single_wallet/`・`experiments/freeze-at1-r2-single-wallet.txt`・本項を戻す（既存全 19 凍結 73/73 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-18、「案１でやってくれ」）。
