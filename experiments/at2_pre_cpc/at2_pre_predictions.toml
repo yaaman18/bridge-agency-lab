@@ -1,0 +1,153 @@
+# Stage AT2 Step -1（S-AT2-PRE-CPC r1.1）全固定定数・関門・事前予測。
+# 予測は --mode unit の最終実行前に書き、以後書き換えない（外れは外れとして報告する）。
+
+[meta]
+experiment = "at2_pre_cpc"
+spec = "discussion/specs/S-AT2-PRE-CPC.md"
+spec_revision = "r1.1"
+phenomenal_claim = "not_certified"
+freeze = "freeze-at2-pre-cpc.txt"
+
+[seeds]
+calib_seed = 12345
+cal_start = 73156901
+cal_end = 73156932
+# r1.0 の帯 73155xxx は破棄（再利用禁止）。DEV は 4 ファイル凍結後 1 回限り。EVAL は本段では開封しない（--mode eval は常に拒否）
+dev_start = 73156101
+dev_end = 73156132
+eval_start = 73156201
+eval_end = 73156232
+# U1 の別プロセス SHA-256 照合に使う校正シード（dev / eval 帯は使わない）
+sha_seeds = [12345, 73156901]
+
+[task]
+n_cycles = 120
+n_xm = 60
+n_train = 720
+n_unseen = 360
+k_max = 3
+N1 = 80
+N2 = 300
+
+# 話し手 A の推論器（TRM_SHARED / FIXED_K1 / NONREC_MLP_120 / LIN_ORACLE / NONREC_MLP_ONEHOT_240 で同一の学習予算:
+# 同じ試行列・同じ再生バッファ・同じ段数・同じ Adam・同じ L2）。出力はすべて到達属性の 2 軸分布 (p1, p2) ∈ Δ³ × Δ³。
+# 各試行の後、その試行の (obsA, g1*, g2*) を再生バッファに足し、バッファ全体の平均 2 軸 NLL（-log p1(g1*) - log p2(g2*)）
+# + 0.5 λ_wd Σθ² で steps_per_trial 回 Adam を更新する。
+# TRM は p_d(a) = Σ_{v∈M, c_d(v)=a} h_v + R/3（h_v: k 段までに v ∈ M に吸収された質量、R: 未到達の残存質量）。
+# 学習は全 TRM 群で k_max 段（FIXED_K1 も第 1 期は同一）、FIXED_K1 の第 2 期・評価だけ k = 1 段。
+# trm_init_scale は AT1 と同じ。MLP120 と LIN は 18 次元入力なので 1/sqrt(18)、MLP240 は 42 次元入力なので 1/sqrt(42)
+# （仕様 §3。LIN の初期化幅は仕様に定めがなく、同じ入力の MLP120 に揃えた実装の読み）。
+[training]
+optimizer = "adam"
+batch = "full_replay"
+steps_per_trial = 50
+lr = 0.03
+beta1 = 0.9
+beta2 = 0.999
+adam_eps = 1e-8
+l2_wd = 0.0003
+p_floor = 1e-12
+trm_init_scale = 0.01
+mlp_init_scale = 0.23570226039551587  # 1/sqrt(18)
+lin_init_scale = 0.23570226039551587  # 1/sqrt(18)
+mlp240_init_scale = 0.1543033499620919  # 1/sqrt(42)
+mlp_hidden = 5
+
+# CPC 語彙（A: 1 bit REINFORCE、B: 局所逆置換の平滑化カウント）。b0 = 1/9、周辺正則化なし
+[cpc]
+lr_A = 0.8
+alpha_b = 0.1
+u_decay = 0.995
+b0 = 0.1111111111111111
+beta_bal = 0.0
+cB_init = 0.1
+b_decay = 0.95
+
+[budget]
+mac_limit = 120
+
+# 判定は整数の正答数で行う（未見 360・既見 720・遮断 3×360=1080）。
+# Step -1.4 の ⑤⑥ は「超」なので個別差 > 54 / > 72（正答数）、Step -1.3 の平均差は >= 54 / >= 72 × 32
+[gates]
+n_seeds = 32
+acc_unseen = 0.90
+acc_seen = 0.90
+inj_rate = 0.90
+mask_keep = 0.90
+mask_cut = 0.45
+cross_max = 0.35
+# Step -1.2 ⑥ 線形抜け道の監査: LIN_ORACLE の未見 32 シード平均 < 0.50（仕様 §4。Step -1.2 の条件に入れる）
+lin_max = 0.50
+margin_k1 = 0.15
+margin_other = 0.20
+wins_required = 30
+k_fail_max = 2
+eps_total = 0.20
+grad_tol = 1e-6
+
+# 有理数の全列挙で確かめる厳密値（仕様 §4 Step -1.1）
+[predictions.unit]
+n_cycles = 120
+n_xm = 60
+n_train = 720
+n_unseen = 360
+marginal = "1//3"
+pi_unknown_acc = "1//3"
+r_dist = ["3//5", "3//10", "1//10"]
+offdiag_policy_unseen = "0//1"
+fixed_k1_upper = "11//15"
+known_pi_k3 = "1//1"
+holistic_sym_unseen = "1//3"
+frozen_fixed_max = "1//3"
+frozen_random_decode = "1//9"
+node_indep = "1//3"
+trm_mac = 120
+k1_mac = 48
+mlp_mac = 120
+lin_mac = 108
+mlp240_mac = 240
+mlp_params = 131
+lin_params = 114
+mlp240_params = 251
+
+[predictions.dev]
+# 2026-12-19 claude-lab 先書き（--mode unit 最終実行前。DEV 73156101..32 / EVAL 73156201..32 不接触）。
+# 根拠は CAL 73156901..32 の参考集計（判定外、unit の末尾に出力）と U1 の厳密列挙。数値の予測は CAL の丸めで、一致判定（差 <= 1e-9）は
+# 整数・真偽・厳密値のほかは外れと出る前提（形の予測として読む）。
+# Step -1.1 は学習則に依らない厳密列挙（11/15・1/3・1/3・1/3）。
+step11_fixed_k1_upper = 0.7333333333333333
+step11_pi_unknown = 0.3333333333333333
+step11_holistic_sym = 0.3333333333333333
+step11_frozen_max = 0.3333333333333333
+step11_go = true
+# Step -1.2: CAL は AT2_2STAGE の未見・既見 98.96%（31/32 本が満点、1 本が 240/360 で片軸が非単射）、両軸単射 31/32、
+# 遮断は MASK_1 (1/3, 1)・MASK_2 (0.99, 1/3)。異ペア交換 11.06%（偶然 1/9 付近）、偶然完全一致 20/992（理論 27.6）。
+# LIN_ORACLE の未見は 8.82%（< 50%、線形抜け道なし）。DEV も同じ形で Step -1.2 は GO と予測
+step12_unseen_mean = 0.99
+step12_seen_mean = 0.99
+step12_injective = 31
+step12_mask1_ax1 = 0.3333333333333333
+step12_mask1_ax2 = 1.0
+step12_mask2_ax1 = 0.99
+step12_mask2_ax2 = 0.3333333333333333
+step12_cross_mean = 0.11
+step12_cross_match = 20
+step12_lin_unseen_mean = 0.09
+step12_lin_ok = true
+step12_go = true
+# Step -1.3: CAL で FIXED_K1 に +20.42pt・31/32 勝（学習済み P の k = 1 打ち切りは 78.54%、r = 3 で 1%）、
+# NONREC_MLP_120 は未見 6.22%（既見 15.10%、80 試行の学習で到達順を獲得できない）に +92.73pt、HOLISTIC_9 +98.96pt、A_FROZEN_VOCAB +89.58pt。
+# DEV も全 4 主対照に PASS と予測（FIXED_K1 の 30/32 勝は余裕が小さい）
+step13_diff_FIXED_K1 = 0.20
+step13_wins_FIXED_K1 = 31
+step13_diff_NONREC_MLP_120 = 0.93
+step13_wins_NONREC_MLP_120 = 32
+step13_diff_HOLISTIC_9 = 0.99
+step13_wins_HOLISTIC_9 = 32
+step13_diff_A_FROZEN_VOCAB = 0.90
+step13_wins_A_FROZEN_VOCAB = 32
+step13_go = true
+# Step -1.4: CAL は k_fail = 5/32（条件 ⑤ FIXED_K1 に +15pt 超で 4 本、条件 ① 未見で 1 本）、CP 95% 上界 0.30 > 0.20。
+# DEV も k_fail = 5 前後で k_fail_max = 2 を超え NO_GO（VERDICT: AT2_PRE_NO_GO）と予測
+step14_k_fail = 5
+step14_go = false
