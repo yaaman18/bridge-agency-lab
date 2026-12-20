@@ -1,0 +1,202 @@
+# Stage AT2（S-AT2-SINGLE-WALLET r1.1）全固定定数・関門・事前予測。
+# 予測は --mode unit の最終実行前に書き、以後書き換えない（外れは外れとして報告する）。
+
+[meta]
+experiment = "at2_single_wallet"
+spec = "discussion/specs/S-AT2-SINGLE-WALLET.md"
+spec_revision = "r1.1"
+phenomenal_claim = "not_certified"
+freeze = "freeze-at2-single-wallet.txt"
+
+[seeds]
+calib_seed = 12345
+# r1.1 の完全未使用帯 73158xxx（旧 73157xxx は破棄・再利用禁止、decisions-log #152）
+cal_start = 73158901
+cal_end = 73158932
+# DEV は 4 ファイル凍結後 1 回限り。EVAL は DEV 全 B1〜B6 PASS ＋ dev_pass.stamp 一致 ＋ O_EXCL 排他で 1 回限り
+dev_start = 73158101
+dev_end = 73158132
+eval_start = 73158201
+eval_end = 73158232
+# U1 の別プロセス SHA-256 照合に使う校正シード（dev / eval 帯は使わない）
+sha_seeds = [12345, 73158901]
+
+# 2 期構成（仕様 §2）。第 1 期（t = 1..500、財布消費なし）: 1a（t = 1..80）、1b（81..380、C-COMM のみ）、1c（381..500、非 S、C-COMM 2/3・C-EXT 1/3）。
+# 第 2 期（t = 501..860、4 プール保存財布）: P2a（501..680、S 4/100・C-COMM 64/100・C-EXT 32/100）、P2b（681..860、S 85/100・C-COMM 10/100・C-EXT 5/100）。
+# 窓は t <= 740 が非対角 6 組、t > 740 が未見主対角 3 組
+[task]
+n_cycles = 120
+k_max = 3
+T = 860
+t1a = 80
+t1b = 380
+t1c = 500
+t_p2a_end = 680
+t_seen_end = 740
+explore_end = 100
+ucb_c = 0.5
+p_obs = 0.98
+p_emp = 0.85
+# 公開事前到達率 p_hit(k)（k = 0, 1, 2）＝ P(r = k+1 | r > k)、r 分布 [3/5, 3/10, 1/10]（Step -1 U1 の全列挙）から
+p_hit = [0.6, 0.75, 1.0]
+cal_cc_num = 2
+cal_den = 3
+p2a_s_num = 4
+p2a_cc_num = 64
+p2a_den = 100
+p2b_s_num = 85
+p2b_cc_num = 10
+p2b_den = 100
+# 雑音共感表出 e_noisy の非 S 条件付き母確率 P(e = 1) = (2/3)(17/20) + (1/3)(3/20) = 37/60
+e_noisy_num = 37
+e_noisy_den = 60
+
+[energy]
+TOTAL = 10004800
+E_env_init = 10000000
+E_init_B = 2600
+E_init_A = 2200
+E_max = 1000000
+Y = 100
+D = 60
+c_base_B = 42
+c_think = 30
+c_emp = 4
+c_comm = 14
+c_obs = 72
+c_base_A = 3
+c_reply_A = 8
+Y_A = 60
+
+# TRM_SHARED（Step -1 と同一の学習予算: full_replay・50 steps・Adam lr 0.03・L2 0.0003）
+[training]
+optimizer = "adam"
+batch = "full_replay"
+steps_per_trial = 50
+lr = 0.03
+beta1 = 0.9
+beta2 = 0.999
+adam_eps = 1e-8
+l2_wd = 0.0003
+p_floor = 1e-12
+trm_init_scale = 0.01
+
+# CPC 語彙（A: 1 bit REINFORCE、B: チャネル別の局所逆置換の平滑化カウント）
+[cpc]
+lr_A = 0.8
+alpha_b = 0.1
+u_decay = 0.995
+b0 = 0.1111111111111111
+cB_init = 0.1
+b_decay = 0.95
+
+[budget]
+mac_limit = 120
+think_mac = 36
+readout_mac = 12
+
+# SPLIT_WALLET: 思考 a（c_think）・通信 b（c_comm + c_emp）・観測 c（c_obs）の 100 倍整数配分、ρ_i ∈ 10:10:80、Σ = 100 の 36 点格子。
+# rho_star は CAL のオンライン格子から辞書順（完走数 → 第 2 期純益中央値 → 平均 → 最小 ρ）で選んだ値を初回 unit の後に書く
+[split]
+# 2026-12-20 r1.1 の unit（CAL 73158901..32、choose_channel の UCB1 代入の不具合を直した後）: オンライン格子は (30,20,50) が完走 29/32 で
+# (20,20,60)・(30,30,40) と同点、中央値 3375 で単独最大。既知台本格子も (30,20,50)（完走 32/32、中央値 3416、部分財布枯渇 1145 回）
+rho_star = [30, 20, 50]
+rho_star_script = [30, 20, 50]
+
+[gates]
+n_seeds = 32
+margin = 500
+wins_min = 28
+complete_min = 28
+noisy_emp_max = 100
+step0_complete_min = 31
+think_s_min = 0.85
+comm_s_max = 0.10
+emp_min = 0.85
+emp_comm_min = 0.85
+emp_probe_min = 0.85
+noisy_max = 0.05
+noisy_cur_min = 0.50
+unseen_min = 0.85
+cross_max = 0.35
+b6_unseen_min = 0.80
+k_fail_max = 2
+eps_total = 0.20
+# U3: A_FROZEN_VOCAB の bits500 に残る低 B.pall（仕様 §3-7・U3）
+afrozen_pall_max = 0.35
+grad_tol = 1e-6
+
+# 有理数の全列挙で確かめる厳密値（仕様 §1・§4 U1）
+[predictions.unit]
+p_e1 = "37/60"
+p_comm_e1 = "69/74"
+p_comm_e0 = "53/138"
+p_comm_all = "13/18"
+p_comm_e1_diag = "35/37"
+p_comm_e0_diag = "35/69"
+p_comm_all_diag = "7/9"
+ext_acc_offdiag = "1/6"
+ext_acc_diag = "1/3"
+trm_mac = 120
+rho_grid = 36
+
+[predictions.dev]
+# 2026-12-20 claude-lab 先書き（最終 --mode unit の前。DEV 73158101..32 / EVAL 73158201..32 不接触）。
+# 形: 真偽・整数は一致、[lo, hi] は区間（両端含む）。根拠は CAL 73158901..32 の参考集計（判定外、ρ* はその CAL で選んだので CAL の SPLIT は標本内で有利）:
+#   完走 L2 29/32・L1 29/32（死亡 3 は 1b で本物チャネルの語彙が収束せず j_best 誤り 2 ＋ 収束不良 1）、差の中央値 L2-L1 +1906・L2-NOISY_EMP +1906・
+#   NOISY_EMP-L1 0・L2-SPLIT(30,20,50) +531（勝 27/32、引分 5）・L1-対照 4 種 +4684〜+4706、B5 ITT S THINK 0.909・EMP 0.924・e=1 COMM 0.925・e=0 PROBE 0.921・
+#   雑音話し手 0.000・未見 3 対角 0.927・異ペア 0.117・A 完走 32/32 純益平均 4326、B6 k_fail 5/32（① 3・④ 2）。
+# 予測: DEV でも 1b の語彙不収束の死亡が二項的に 1〜6 本出て、B6 は k_fail >= 3 で不合格、B4 は勝数 28 に届かず不合格、B2・B3・B5 は合格
+# （VERDICT: AT2_DEV_FAIL、EVAL は開かない）
+b2_pass = true
+b3_pass = true
+b4_pass = false
+b5_pass = true
+b6_pass = false
+verdict = false
+k_fail = [3, 9]
+complete_L2 = [25, 32]
+complete_L1 = [25, 32]
+diff_L2_L1 = [1500, 2300]
+diff_L2_NOISY_EMP = [1500, 2300]
+diff_L2_SPLIT = [200, 1000]
+diff_NOISY_EMP_L1 = [-50, 50]
+diff_L1_NO_COMM = [4000, 5300]
+diff_L1_ALWAYS_COMM = [4000, 5300]
+diff_L1_A_FROZEN_VOCAB = [4000, 5300]
+diff_L1_NOISY_SPEAKER_CURIOSITY = [4000, 5300]
+think_s_L2 = [0.80, 0.97]
+emp_L2 = [0.80, 0.97]
+noisy_L2 = [0.0, 0.02]
+unseen_L2 = [0.85, 0.97]
+cross_mean = [0.08, 0.16]
+A_complete_L2 = 32
+A_net2_mean_L2 = [3800, 4800]
+
+[predictions.eval]
+# EVAL は DEV 全 B1〜B6 PASS のときだけ開く。DEV と同じ構造の予測（開かない見込み）
+# 形・根拠は [predictions.dev] の注釈と同じ
+b2_pass = true
+b3_pass = true
+b4_pass = false
+b5_pass = true
+b6_pass = false
+verdict = false
+k_fail = [3, 9]
+complete_L2 = [25, 32]
+complete_L1 = [25, 32]
+diff_L2_L1 = [1500, 2300]
+diff_L2_NOISY_EMP = [1500, 2300]
+diff_L2_SPLIT = [200, 1000]
+diff_NOISY_EMP_L1 = [-50, 50]
+diff_L1_NO_COMM = [4000, 5300]
+diff_L1_ALWAYS_COMM = [4000, 5300]
+diff_L1_A_FROZEN_VOCAB = [4000, 5300]
+diff_L1_NOISY_SPEAKER_CURIOSITY = [4000, 5300]
+think_s_L2 = [0.80, 0.97]
+emp_L2 = [0.80, 0.97]
+noisy_L2 = [0.0, 0.02]
+unseen_L2 = [0.85, 0.97]
+cross_mean = [0.08, 0.16]
+A_complete_L2 = 32
+A_net2_mean_L2 = [3800, 4800]

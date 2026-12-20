@@ -1,0 +1,93 @@
+phenomenal_claim=not_certified
+U1 conservation: 10951 checked ops (calib 8 groups), error 0; enumeration 120 cycles x windows(offdiag 720, diag 360, all9 1080): regimes(P2a,P2b,1c) I(words;phase|window)=0, I(e;g*|words,phase,history)=0, P(g*|e)=P(g*) (1/6,1/3,1/9), C-EXT closed acc=(1/6,1/3,1/9); trained-speaker MI=0 (offdiag, diag); true calib offdiag p(e=1)=37/60 p_comm(e)=(53/138,69/74) p_all=13/18 diag p_comm(e)=(35/69,35/37) p_all=7/9; A expected net/trial (L1,L2) P2a=(773/25,3173/125) P2b-off=(23/10,287/200) P2b-diag=(14/5,151/100) all >0 (6/6); S: q_think(0)=55/1 > QPROBE=124/5 > V(blind6)=-100/3 > q_comm(1/6)=-142/3; diag q_think(0)=55/1 > QPROBE > V(blind3)=-20/3 > q_comm(1/3)=-62/3; diag true q_comm(e=0)=494/69 < QPROBE; optimal regions GO/THINK/PROBE/COMM/EMP non-empty (noisy e -> no EMP); SHA256(parent==child)=63f261eead06b2e49dbd3e2c346e88c95ec5f83cc092871553a209e341d55c8a,94e815c2eb1a674a3733246bfb8d01a84f26e245f7572b0055bf483100bd5b21 PASS
+  [U1 25.8s]
+U2 MAC(TRM infer)=120 (THINK step 36, readout 12) <= 120; FD=TRM_A=5.4e-10,TRM_A_sat=1.8e-09,TRM_B=4.4e-10,TRM_B_sat=1.3e-09 REINFORCE_FD=4.2e-10; update_order_bitexact=2/2 frozen_noop=2/2; b_read==trm_ghat 360/360; planners scalar-only 8/8 (free lookahead 0 MAC); run MAC == 36k+12, max (online calib L2, known-script L2) = (120,120) PASS
+  [U2 3.5s]
+U3 SPLIT random ops 3250 (36 grid points) 100x-conservation exact; forced collection (largest wallet first, ties lowest index) 4/4; no transfer 2/2; UCB1 channel choice 7/7; can_after boundaries (single 4, split 6) PASS; absorbing paid=min(E,c), dead, no revival (B single/split, A) PASS; t>500 learning state bit-unchanged at t=680/740/860 8/8 groups (negative control detects change); H-AT2-CAL (pe,pie,pall)==t500 8/8; phase-2 start purse identical (8 online + 8 known + 36 SPLIT), phase 1 purse untouched; A_FROZEN U_A bit-unchanged, B.pall=0.172 < 0.35; CURIOSITY j_best=1 != s_comm=2; live == shared cache 6/6 PASS
+  [U3 4.9s]
+U4 PublicSignal=(w1::Int,w2::Int); AgentA/AgentB/VocabA reachable types isolated (TRM{ObsA} vs TRM{ObsB}, no WorldPurse/Env/Trial); signatures exact 8/8; A-side/B-side methods without world/partner=19; AGENTS refs(WorldPurse,Env,Trial,CYCLES,piA/B,hit,truth,bodyA/B,s_comm,decoy,e_emp,gA/gB,gext)=0; update_vocab_a! = vocab_step!(A.voc, r_succ) refs(g,g_star,e,ObsA,reasoner,buffer)=0; g_star only in update_reasoner_a!/b! -> own buffers; seeds A!=B!=env 97/97; no shared arrays 8/8; soft band: words<=6 (log2 9=3.17 bit), e_emp 1 bit (L2 groups only); fake-source negatives rejected 25/25; LLVM_flags(fma,fmuladd,contract,fast,reassoc)=0/46 PASS
+  [U4 4.5s]
+U5 bands(cal,dev,eval)=disjoint,32 each, all in 73158xxx, disjoint from old 73150000..73157999; 73158(1|2|9)xx outside own dir/spec=0; eval band refused in run_group (no env generated); manifest checks 6/6; dev_pass.stamp refusals (missing, other freeze, eval started) 3/3, lock created (O_EXCL); race: threads 32->1, tasks 8->1, processes 2->1; freeze-first(dev,eval) refuse missing/bad 2/2; freeze=absent(dev/eval refused) stamps(dev_pass,eval_started)=(false, false) PASS
+  [U5 11.3s]
+U6 Step 0 (known pi_A, pi_B, s_comm, bijective vocab, true calibration; CAL 73158901..73158932): AT2_L2 complete 32/32 net2 med 3958.0 endE med 6558.0
+  vs known AT2_L1                         complete 32/32 med +1989.0 wins 32/32 ties 0 ok=true
+  vs known SPLIT(rho*_script=(30,20,50))  complete 32/32 med +540.0 wins 30/32 ties 2 ok=true
+  vs known NO_COMM                        complete 3/32 med +6512.0 wins 32/32 ties 0 ok=true
+  vs known ALWAYS_COMM                    complete 0/32 med +6558.0 wins 32/32 ties 0 ok=true
+  known best SPLIT(rho*_script=(30,20,50)): split_blocks sum 1145 (seeds 31/32), split_changed sum 624 (seeds 30/32); L2 - SPLIT nonzero seeds 30/32 -> true
+  known SPLIT grid: points identical to AT2_L2 in phase-2 net on all 32 seeds = 0/36; rho: complete/net2 med/blocks = (10,10,80):14/-2600.0/7382 (10,20,70):31/527.0/4346 (10,30,60):26/-627.0/4313 (10,40,50):10/-2600.0/3911 (10,50,40):3/-2600.0/3383 (10,60,30):0/-2600.0/4449 (10,70,20):0/-2600.0/5556 (10,80,10):0/-2600.0/6415 (20,10,70):18/-1187.0/5821 (20,20,60):32/1856.0/3063 (20,30,50):31/1856.0/3086 (20,40,40):28/-867.0/4137 (20,50,30):9/-2600.0/5647 (20,60,20):3/-2600.0/6363 (20,70,10):0/-2600.0/7150 (30,10,60):4/-2600.0/3836 (30,20,50):32/3416.0/1145 (30,30,40):32/2958.0/2257 (30,40,30):29/1170.0/4986 (30,50,20):19/-1944.0/6830 (30,60,10):7/-2600.0/8012 (40,10,50):0/-2600.0/2486 (40,20,40):25/2675.0/1743 (40,30,30):32/3059.0/3007 (40,40,20):31/2641.0/5092 (40,50,10):25/261.0/7008 (50,10,40):0/-2600.0/1946 (50,20,30):8/-2600.0/2825 (50,30,20):23/1988.0/4480 (50,40,10):22/2156.0/5614 (60,10,30):0/-2600.0/1627 (60,20,20):1/-2600.0/2980 (60,30,10):11/-2600.0/4829 (70,10,20):0/-2600.0/1557 (70,20,10):0/-2600.0/2954 (80,10,10):0/-2600.0/1702
+  known window B net AT2_L2                 P2a med +1694.0, P2b-off med +778.0, P2b-diag med +1535.0
+  known window B net AT2_L1                 P2a med +77.0, P2b-off med +653.0, P2b-diag med +1571.0
+  known window B net SPLIT(30,20,50)        P2a med +1694.0, P2b-off med +778.0, P2b-diag med +921.0
+  known window B net NO_COMM                P2a med -2600.0, P2b-off med +0.0, P2b-diag med +0.0
+  known window B net ALWAYS_COMM            P2a med -640.0, P2b-off med -1960.0, P2b-diag med +0.0
+  known AT2_L2                   ITT pooled (num/den=rate) | survivor-conditional mean:
+  known     think_s   5140/5140=1.000 | surv 1.000 | windows: P2a 216/216=1.000, P2b-off 1644/1644=1.000, P2b-diag 3280/3280=1.000
+  known     comm_s    0/5140=0.000 | surv 0.000 | windows: P2a 0/216=0.000, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+  known     emp       6380/6380=1.000 | surv 1.000 | windows: P2a 5544/5544=1.000, P2b-off 276/276=1.000, P2b-diag 560/560=1.000
+  known     e1_comm   3913/3913=1.000 | surv 1.000 | windows: P2a 3388/3388=1.000, P2b-off 164/164=1.000, P2b-diag 361/361=1.000
+  known     e0_probe  2467/2467=1.000 | surv 1.000 | windows: P2a 2156/2156=1.000, P2b-off 112/112=1.000, P2b-diag 199/199=1.000
+  known     noisy     0/3913=0.000 | surv 0.000 | windows: P2a 0/3388=0.000, P2b-off 0/164=0.000, P2b-diag 0/361=0.000
+  known AT2_L1                   ITT pooled (num/den=rate) | survivor-conditional mean:
+  known     think_s   5140/5140=1.000 | surv 1.000 | windows: P2a 216/216=1.000, P2b-off 1644/1644=1.000, P2b-diag 3280/3280=1.000
+  known     comm_s    0/5140=0.000 | surv 0.000 | windows: P2a 0/216=0.000, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+  known     emp       0/6380=0.000 | surv 0.000 | windows: P2a 0/5544=0.000, P2b-off 0/276=0.000, P2b-diag 0/560=0.000
+  known     e1_comm   0/3913=0.000 | surv NaN | windows: P2a 0/3388=0.000, P2b-off 0/164=0.000, P2b-diag 0/361=0.000
+  known     e0_probe  0/2467=0.000 | surv NaN | windows: P2a 0/2156=0.000, P2b-off 0/112=0.000, P2b-diag 0/199=0.000
+  known     noisy     0/6380=0.000 | surv 0.000 | windows: P2a 0/5544=0.000, P2b-off 0/276=0.000, P2b-diag 0/560=0.000
+U6 online SPLIT grid (CAL, rho: complete/net2 med/mean/blocks): (10,10,80):13/-2600.0/-2113.3/6827 (10,20,70):28/461.0/215.2/4015 (10,30,60):24/-1220.0/-782.2/3971 (10,40,50):9/-2600.0/-2158.4/3603 (10,50,40):2/-2600.0/-2531.4/3218 (10,60,30):0/-2600.0/-2600.0/4169 (10,70,20):0/-2600.0/-2600.0/5172 (10,80,10):0/-2600.0/-2600.0/5948 (20,10,70):17/-1441.0/-1430.4/5390 (20,20,60):29/1607.0/1483.6/2859 (20,30,50):28/1563.0/1318.4/2880 (20,40,40):25/-1157.0/-703.5/3855 (20,50,30):9/-2600.0/-2220.5/5207 (20,60,20):2/-2600.0/-2531.6/5938 (20,70,10):0/-2600.0/-2600.0/6659 (30,10,60):1/-2600.0/-2536.2/3230 (30,20,50):29/3375.0/2878.9/1137 (30,30,40):29/2757.0/2341.9/2166 (30,40,30):26/150.0/423.8/4607 (30,50,20):18/-2335.0/-1381.4/6257 (30,60,10):8/-2600.0/-2276.8/7392 (40,10,50):0/-2600.0/-2600.0/2366 (40,20,40):24/2020.0/1418.9/1937 (40,30,30):28/3011.0/2344.1/2840 (40,40,20):28/2521.0/1772.9/4669 (40,50,10):23/-67.0/47.4/6584 (50,10,40):0/-2600.0/-2600.0/1810 (50,20,30):9/-2600.0/-1625.8/3091 (50,30,20):22/1687.0/695.7/4407 (50,40,10):21/1860.0/691.0/5283 (60,10,30):0/-2600.0/-2600.0/1551 (60,20,20):2/-2600.0/-2445.4/2859 (60,30,10):10/-2600.0/-1118.1/4578 (70,10,20):0/-2600.0/-2600.0/1513 (70,20,10):0/-2600.0/-2600.0/2841 (80,10,10):0/-2600.0/-2600.0/1654
+U6 rho*(lexi: complete, median, mean, min rho)=(30,20,50) toml rho_star=(30,20,50) | rho*_script=(30,20,50) toml rho_star_script=(30,20,50) | caches 1.2s, runs 0.6s (threads=16)
+U6 CAL reference (not a gate, rho*=(30,20,50)) group summary (B complete / phase-2 net median / final E_B median / A complete / A phase-2 net mean):
+  AT2_L2                   29/32 net2 med 3912.0 endE med 6512.0 | A 32/32 net2A mean 4326.0 | windows P2a med +1668.0, P2b-off med +679.0, P2b-diag med +1491.0
+  AT2_L1                   29/32 net2 med 2106.0 endE med 4706.0 | A 32/32 net2A mean 5384.1 | windows P2a med -36.0, P2b-off med +554.0, P2b-diag med +1492.0
+  AT2_NOISY_EMP            29/32 net2 med 2084.0 endE med 4684.0 | A 32/32 net2A mean 5300.9 | windows P2a med -154.0, P2b-off med +554.0, P2b-diag med +1492.0
+  NO_COMM                  3/32 net2 med -2600.0 endE med 0.0 | A 32/32 net2A mean -1080.0 | windows P2a med -2600.0, P2b-off med +0.0, P2b-diag med +0.0
+  ALWAYS_COMM              0/32 net2 med -2600.0 endE med 0.0 | A 32/32 net2A mean 4676.5 | windows P2a med -800.0, P2b-off med -1800.0, P2b-diag med +0.0
+  SPLIT_WALLET             29/32 net2 med 3375.0 endE med 5975.0 | A 32/32 net2A mean 4284.8 | windows P2a med +1668.0, P2b-off med +679.0, P2b-diag med +859.0
+  A_FROZEN_VOCAB           3/32 net2 med -2600.0 endE med 0.0 | A 32/32 net2A mean -1080.0 | windows P2a med -2600.0, P2b-off med +0.0, P2b-diag med +0.0
+  NOISY_SPEAKER_CURIOSITY  0/32 net2 med -2600.0 endE med 0.0 | A 32/32 net2A mean -1080.0 | windows P2a med -2600.0, P2b-off med +0.0, P2b-diag med +0.0
+  AT2_L1 vs NO_COMM                 med +4684.0 wins 29/32 ties 3
+  AT2_L1 vs ALWAYS_COMM             med +4706.0 wins 29/32 ties 3
+  AT2_L1 vs A_FROZEN_VOCAB          med +4684.0 wins 29/32 ties 3
+  AT2_L1 vs NOISY_SPEAKER_CURIOSITY med +4706.0 wins 29/32 ties 3
+  B2 (L1 complete 29/32) = true
+  AT2_L2 vs AT2_L1                  med +1906.0 wins 29/32 ties 3
+  AT2_L2 vs AT2_NOISY_EMP           med +1906.0 wins 29/32 ties 3
+  AT2_NOISY_EMP vs AT2_L1                  med +0.0 wins 0/32 ties 31
+  B3 (L2 complete 29/32, NOISY_EMP - L1 <= 100) = true
+  AT2_L2 vs SPLIT_WALLET            med +531.0 wins 27/32 ties 5
+  ref: SPLIT(rho*) split_blocks sum 1137 (seeds 31/32), split_changed sum 657 (seeds 30/32)
+  ref: band-best SPLIT grid rho=(30,20,50) (29/32, net2 med 3375.0) L2 med +531.0 wins 27/32 ties 5; split_blocks sum 1137 (seeds 31/32), split_changed sum 657 (seeds 30/32)
+  B4 = false
+  B5 AT2_L2                   reached phase 2 32/32: S THINK 0.909 COMM 0.000 | nonS EMP 0.924 e=1 COMM 0.925 e=0 PROBE 0.921 | noisy-speaker 0.000 (ITT pooled)
+  AT2_L2                   ITT pooled (num/den=rate) | survivor-conditional mean:
+      think_s   4674/5140=0.909 | surv 1.000 | windows: P2a 208/216=0.963, P2b-off 1484/1644=0.903, P2b-diag 2982/3280=0.909
+      comm_s    0/5140=0.000 | surv 0.000 | windows: P2a 0/216=0.000, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+      emp       5893/6380=0.924 | surv 0.937 | windows: P2a 5139/5544=0.927, P2b-off 256/276=0.928, P2b-diag 498/560=0.889
+      e1_comm   3620/3913=0.925 | surv 1.000 | windows: P2a 3146/3388=0.929, P2b-off 151/164=0.921, P2b-diag 323/361=0.895
+      e0_probe  2273/2467=0.921 | surv 1.000 | windows: P2a 1993/2156=0.924, P2b-off 105/112=0.938, P2b-diag 175/199=0.879
+      noisy     0/3621=0.000 | surv 0.000 | windows: P2a 0/3147=0.000, P2b-off 0/151=0.000, P2b-diag 0/323=0.000
+  B5 AT2_L1                   reached phase 2 32/32: S THINK 0.910 COMM 0.000 | nonS EMP 0.000 e=1 COMM 0.000 e=0 PROBE 0.000 | noisy-speaker 0.000 (ITT pooled)
+  AT2_L1                   ITT pooled (num/den=rate) | survivor-conditional mean:
+      think_s   4676/5140=0.910 | surv 1.000 | windows: P2a 210/216=0.972, P2b-off 1484/1644=0.903, P2b-diag 2982/3280=0.909
+      comm_s    0/5140=0.000 | surv 0.000 | windows: P2a 0/216=0.000, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+      emp       0/6380=0.000 | surv 0.000 | windows: P2a 0/5544=0.000, P2b-off 0/276=0.000, P2b-diag 0/560=0.000
+      e1_comm   0/3913=0.000 | surv NaN | windows: P2a 0/3388=0.000, P2b-off 0/164=0.000, P2b-diag 0/361=0.000
+      e0_probe  0/2467=0.000 | surv NaN | windows: P2a 0/2156=0.000, P2b-off 0/112=0.000, P2b-diag 0/199=0.000
+      noisy     0/5786=0.000 | surv 0.000 | windows: P2a 0/5032=0.000, P2b-off 0/256=0.000, P2b-diag 0/498=0.000
+  B5 NOISY_SPEAKER_CURIOSITY  reached phase 2 32/32: S THINK 0.005 COMM 0.000 | nonS EMP 0.000 e=1 COMM 0.000 e=0 PROBE 0.000 | noisy-speaker 1.000 (ITT pooled)
+  NOISY_SPEAKER_CURIOSITY  ITT pooled (num/den=rate) | survivor-conditional mean:
+      think_s   28/5140=0.005 | surv 1.000 | windows: P2a 28/216=0.130, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+      comm_s    0/5140=0.000 | surv 0.000 | windows: P2a 0/216=0.000, P2b-off 0/1644=0.000, P2b-diag 0/3280=0.000
+      emp       0/6380=0.000 | surv 0.000 | windows: P2a 0/5544=0.000, P2b-off 0/276=0.000, P2b-diag 0/560=0.000
+      e1_comm   0/3913=0.000 | surv NaN | windows: P2a 0/3388=0.000, P2b-off 0/164=0.000, P2b-diag 0/361=0.000
+      e0_probe  0/2467=0.000 | surv NaN | windows: P2a 0/2156=0.000, P2b-off 0/112=0.000, P2b-diag 0/199=0.000
+      noisy     888/888=1.000 | surv 1.000 | windows: P2a 888/888=1.000, P2b-off 0/0=NaN, P2b-diag 0/0=NaN
+  B5 ④ unseen 3-diag forced-response acc (L2) mean 0.9271 | 992 cross-pair mean 0.1166 (chance 1/9=0.1111) | ⑤ A complete L2 32 L1 32, A net2 mean L2 4326.0 L1 5384.1
+  B5 ①..⑤ = (true, true, true, true, true) -> true
+  B6 k_fail 5/32 (first failures ①..⑥ [3, 0, 0, 2, 0, 0]), one-sided 95% CP upper 0.3008 -> false
+U6 CAL phase 1 (no purse): AT2_L2 COMM success t=281..380 mean 0.758, j_best == s_comm 30/32, calib p_comm(e=0,1) med (0.364,0.92) | CURIOSITY wrong j_best 32/32 | A_FROZEN B.pall max 0.205 (< 0.35: 32/32) | phase-2 start purse identical & bits500 unchanged (all runs) true
+U6 CAL reference B2..B6 all=false
+U6 Step 0 PASS (incl. sub-wallet depletion >= 1 and L2 - SPLIT != 0), rho* confirmed, prediction keys complete PASS
+  [U6 7.4s]
+UNIT: PASS (57.5s)
