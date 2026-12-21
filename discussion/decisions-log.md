@@ -1586,3 +1586,31 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
 - 反証条件（`r3` 禁止）: `DEV 73159101..32` 未達なら新旧 `EVAL` とも未開封のまま保護停止し、`EVAL 73159201..32` 未達時も現行設計での単一財布統合仮説を公式に閉鎖する。
 - 元に戻す方法: `discussion/specs/S-AT2-R2-SINGLE-WALLET.md`・`experiments/at2_r2_single_wallet/`・`experiments/freeze-at2-r2-single-wallet.txt`・本項を戻す（既存全 22 凍結 85/85 OK・`~/bridge-protocol/` へ影響なし）。
 - ユーザー: 承認済み（2026-12-20、「案１をやってください」）。
+
+
+## #154 Stage AT3 Step -1（`at3_pre_nonopt`：単一厳密保存財布の壁 × 4 世界 2×2 × 計画器外・決定的順序論理による非最適化探索）着工承認（2026-12-21）
+- 種別: ユーザー承認（「では実装開始」2026-12-21、メモ §9 対応の 4 点承認：① 非評価手への単一財布課金・間接死亡容認、② 新規世界・完全未使用帯 `73160xxx` 着工、③ Lab 内仮定 `H-AT3`・`~/bridge-protocol/`/`H8` 非変更・行 4 範囲外、④ §1 縁評価は別枠）および一次論文 3 本精読（書誌訂正 2 件反映済み）・3 系統並列 D-round 計 3 往復（ドラフト 2 往復＋最終数値確認 1 往復、Codex/Claude 両者条件付き `ACCEPT`・全 Must-Fix を仕様書 `S-AT3-PRE-NONOPT.md` 確定版 r1.0 へ反映）に基づく着工承認。
+- 仕様の核（`discussion/specs/S-AT3-PRE-NONOPT.md` 確定版 r1.0）:
+  1. **4 世界 2×2 要因計画・10 択 3 チャネル・6×6 完全均衡**: `K = 10`（$y_t \in \{1..10\}$）、`T = 500`（初期同定 `T_init = 12` 各 4 回）、6 順列 × 6 切替時刻 `T_shift ∈ {120,140,160,180,200,220}` の直積 36 組を各帯 `N = 36` へ 1 対 1 割り当て（CRN 対合）。A（$p_A = 0.84$）、B（閉鎖期定数 `1`［変化率 `0.0`］→ 開放期 $p_B = 0.99$）、C（永久 Noisy TV 一様 `1..10`［変化率 `0.90`］）。
+  2. **厳密 `Int64` 3 プール単一保存財布＆対称漏洩積分**: `E_env = 10_000_000, E_init = 1_600, E_diss = 0, TOTAL = 10_001_600`、`Y = 100, D = 10, c_obs = 4, c_low = 70, c_high = 91`。計画器は型分離 `PlannerInput` で体内状態を完全不可視（静的＋動的反事実二重監査 `U2`）。純収支 `dE` のみの厳密 `Int64` 漏洩積分 `z_def = clamp(div(z_def*63,64)-dE, 0, 2500)` / `z_sur = clamp(div(z_sur*63,64)+dE, 0, 2500)` により `Z_DEFICIT`（`z_def >= 520` 突入・`<= 120` 解除・`cd = 10`）と `Z_SURPLUS`（`E_body >= 3000 && z_sur >= 300` 突入・`cd = 45`）が同一の順序論理ラッチ `ALT_PROBE`（`L_max = 14`, 1 誤答即切替, `latch_ch ∈ S_top` 即解除, 厳密 $\Delta Q > 0$）を駆動。
+  3. **厳選 8 比較群＋副対照 2 群・5 関門 G1〜G5**: `OPTIMIZER / Z_DEFICIT / Z_SURPLUS / TIE_BREAK (ε=0, 10) / COMB_TRIGGER / EXT_PERIODIC (主 P_ext=70 + 副スイープ {40,70,100,140} + EXT_YOKED_COUNT + EXT_ORACLE_T1) / ERR_SEEK (u_j = m_j * v_j) / COST_DRAIN (対応 EXT(70) 実 ALT_PROBE 同時刻追加散逸)`。G1（保存・無漏洩・固着・分離・`zero_dq==0`）、G2（W11 4 対照 `>= 31/36`＋DiD `endE > +300 [>= 27/36]`・集団 RMST DiD `> 0`・シード別生存時間 DiD 中央値 `>= 0`・全 4 周期スイープ `> +300`＋副指標 W11 単独 `>= 27/36`）、G3（W11 `Z_DEF > Z_SUR >= 31/36` ＆ W01 `Z_SUR > Z_DEF / OPT >= 31/36` 二重解離）、G4（順序論理 `Z_DEF > COMB >= 31/36`）、G5（1 シード同時成功 `k_fail <= 2/36`、片側 95% CP 上界は 6×6 固定層別設計の参考値＋層別内訳開示）。
+  4. **未凍結設計探索履歴の透明開示（独立検証非算入）**: 仮帯 `500001..500500`（外部重複 0 件）で計 10 組の 500 回事前 MC を実施し `v9r` を確定。6×6 層別再抽出 2,000 回で全関門同時 PASS 検出力 `85.0%`（G2 `99.4%`・G3 `98.2%`・G4 `100.0%`・G5 `85.9%`・W11 単独 `99.6%`）を事前確認。
+  5. **隔離フォルダ・新規凍結・新完全未使用帯・役割分離**: `experiments/at3_pre_nonopt/`・`experiments/freeze-at3-pre-nonopt.txt`（4 ファイル）・`CAL 73160901..36 / DEV 73160101..36 / EVAL 73160201..36`（外部 `grep` 0 件確認済み）。既存全 23 凍結（89/89 OK）・`~/bridge-protocol/` は完全非変更。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。改訂上限は凍結後最大 1 回（`r2` まで、`r3` 禁止）。
+- 反証条件: `DEV 73160101..36` で G1〜G5 のいずれかが未達なら、`EVAL 73160201..36` は 1 バイトも開封せず保護停止し、消費済み `DEV` で原因診断する。
+- 元に戻す方法: `discussion/specs/S-AT3-PRE-NONOPT.md`・`experiments/at3_pre_nonopt/`・`experiments/freeze-at3-pre-nonopt.txt`・本項を戻す（既存全 23 凍結 89/89 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-21、「では実装開始」）。
+
+
+## #155 Stage AT3 Step -1 r2（`at3_pre_r2_nonopt`：最終最小改訂・外部対照位相割当の均等被覆化、`r3` 禁止・完全未使用新帯 `73161xxx`）着工承認（2026-12-21）
+- 種別: ユーザー承認（「じゃあ案Aで進めていって」2026-12-21）および 3 系統並列 D-round 1 往復（Codex 総合 `ACCEPT`・Claude 条件付き `ACCEPT`、全指摘を仕様書 `S-AT3-PRE-R2-NONOPT.md` r2.0 へ反映）に基づく、`Stage AT3 Step -1` の最終最小改訂承認（`r3` 禁止）。
+- 経緯（r1.0 `DEV 73160101..36` `AT3_PRE_DEV_FAIL` の消費済み診断）:
+  - r1.0（`freeze-at3-pre-nonopt.txt` 4/4 OK、`EVAL 73160201..36` 完全未開封保護）は G1 PASS・G3 PASS（`36/36×3`）・G4 PASS（`36/36`）・G5 PASS（`k_fail = 0/36`）・G2 主対照 `EXT_70`（`+770 [32/36]`, RMST DiD `+33.64`, W11 単独 `32/36`）・`EXT_40 (+1540)`・`EXT_100 (+990)` をすべて突破した一方、副スイープ `EXT_140` のみ `endE DiD = +220.0 <= 300` で未達（予測 `27/30` 的中）。原因は `phase_ext(idx, 140) = mod(idx - 1, 140)` が `N=36` で位相帯 `0..35`（25.7%）のみに偏在し、`T_shift` 層と単調相関して 18/36 シードで切替直後へロックオンした位相エイリアシングに特定された。
+- 変更内容（全 29 物理/学習/順序論理定数・8 群＋副 2 群・CRN・G1〜G5 全関門閾値・事前予測 30 項目は r1.0 と厳密 0 差分据え置き、`U5` でホワイトリスト差分比較＆機械検証）:
+  1. **外部対照位相割当規則 1 点のみ改訂**: `p = perm_idx(idx) - 1`, `s = shift_idx(idx) - 1` に対し全単射 6 ブロック均衡ランク `phase_rank(idx) = 6 * mod(p + s, 6) + s`（`0..35`）と `phase_ext(idx, P) = div(phase_rank(idx) * P, 36)` を採用（`P ∈ {40,70,100,140}` 全周期で `36/36` 一意・`[0, P)` 均等被覆；微細位相 `r mod 6 = s` に弱い相関が残る点は仕様 §1 に明記）。
+  2. **事前検出力（仮帯 `500001..500500`, 6×6 層別再抽出 `B=2,000, N=36`、独立検証非算入）**: `P140 > 300` `98.2%`、G2 `96.4%`、G3 `98.2%`、G4 `100.0%`、G5 `87.7%`、全関門同時 PASS `85.0%`。
+  3. **隔離フォルダ・新規凍結・新完全未使用帯・役割分離**: `experiments/at3_pre_r2_nonopt/`・`experiments/freeze-at3-pre-r2-nonopt.txt`（4 ファイル）・`CAL 73161901..36 / DEV 73161101..36 / EVAL 73161201..36`（厳密 8 桁外部 `grep` 0 件確認済み）。旧 `experiments/at3_pre_nonopt/` および既存全 27 正規凍結マニフェスト（145/145 OK）・`~/bridge-protocol/` は 1 バイトも変更しない（`U5` で機械検証）。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。
+- 反証条件（`r3` 禁止）: 新 `DEV 73161101..36` 未達なら新旧 `EVAL` とも 1 バイトも開封せず封印停止し、新 `EVAL 73161201..36` 未達時も本設計での `Stage AT3 Step -1` を公式閉鎖する（事後救済なし）。
+- 元に戻す方法: `discussion/specs/S-AT3-PRE-R2-NONOPT.md`・`experiments/at3_pre_r2_nonopt/`・`experiments/freeze-at3-pre-r2-nonopt.txt`・本項を戻す（既存全 27 凍結 145/145 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-21、「じゃあ案Aで進めていって」）。
+
+

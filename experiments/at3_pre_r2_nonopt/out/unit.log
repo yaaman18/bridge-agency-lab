@@ -1,0 +1,180 @@
+AT3 Step -1 r2 (S-AT3-PRE-R2-NONOPT r2.0) mode=unit phenomenal_claim=not_certified
+U1: conservation / CRN / separate-process SHA-256
+  conservation === 0 on 112 runs (110106 wallet ops)         OK
+  CRN regenerated identical and unmutated after all runs     OK
+  T_init trajectories identical over 4 worlds x 14 runs      OK
+  negative control: broken wallet rejected                   OK
+  negative control: unaffordable optional cost rejected      OK
+    sha 12345     19f1624effab96cac6ad24404b3adb26c5c2caefd7eefecb048576805e41a27f
+    sha 73161901  ac41975c2730e6647661a71c980a4c2f407fbd4098fccf8e4167c237dae06556
+  SHA-256 parent == child#1 == child#2                       OK
+U2: planner leakage audit (type / static / fake source / dynamic counterfactual)
+  PlannerInput fields = (phat, E_body, c_obs, Y, D, K)       OK
+  plan_action has exactly one method (::PlannerInput)        OK
+  source defines plan_action once                            OK
+  static scan of plan_action body: forbidden identifiers 0   OK
+  planner_view reads only est.phat / w.E_body / constants    OK
+  negative control: fake planner reading z_def is flagged    OK
+  negative control: fake planner reading latched is flagged  OK
+    dynamic counterfactual: 0 diffs / 282512 checks (2 seeds x 4 worlds x 14 runs x all t > T_init x 8 extremes)
+  dynamic counterfactual: 0 diffs                            OK
+  negative control: leaky view is detected (256841 diffs)    OK
+U3: 6x6 balance / phase rule / zero_dq / COST_DRAIN alignment
+  CAL/DEV/EVAL: 36 cells (6 perms x 6 T_shift) once each, phase rule OK
+  phase_rank(1..36) is a bijection onto 0..35 (inverse map checked) OK
+  phase_rank: each T_shift / perm stratum hits blocks 0..5 once OK
+  phase_ext: 36/36 distinct for each P in (40, 70, 100, 140) OK
+  negative control: r1.0 rule mod(idx - 1, P) / identity rank are flagged OK
+  calib seeds: CRN / EXT(70) entries / COST_DRAIN share phase_ext(idx, 70) (73 entries) OK
+  negative control: EXT(70) entries off by one phase are rejected OK
+  nonzero phase: CAL 73161908 (idx 8, rank 13, phase 25) shares phase 25 (25 entries) OK
+  negative control: 73161908 checked against phase 0 is rejected OK
+    diagnostic CAL: ext140_lockon_count = 12/36 (r1.0 rule mod(idx - 1, 140) on the same strata: 18/36)
+    diagnostic DEV: ext140_lockon_count = 12/36 (r1.0 rule mod(idx - 1, 140) on the same strata: 18/36)
+    diagnostic EVAL: ext140_lockon_count = 12/36 (r1.0 rule mod(idx - 1, 140) on the same strata: 18/36)
+  TOML seed table matches the deterministic rule             OK
+  calib seeds: zero_dq === 0 over 962 override steps         OK
+  calib seeds: COST_DRAIN aligned with EXT(70) ALT_PROBE (132 drains) OK
+  negative control: payable drain faked as skipped is rejected OK
+  cooldown boundary: post-result end blocks cd-1, pre-action release blocks cd OK
+U4: O_EXCL lock / dev_pass.stamp / band lock / manifest verifier
+  eval rejected without dev_pass.stamp                       OK
+  eval rejected with wrong-SHA dev_pass.stamp                OK
+  eval lock acquired with matching dev_pass.stamp            OK
+  second eval lock rejected (O_EXCL)                         OK
+  raw O_CREAT|O_EXCL returns EEXIST                          OK
+  dev rejected after EVAL started                            OK
+  dev lock acquired once (dev_started.stamp)                 OK
+  second dev lock rejected (after failure / concurrent)      OK
+  raw O_CREAT|O_EXCL on dev_started.stamp returns EEXIST     OK
+  DEV band locked in unit mode                               OK
+  EVAL band locked in unit mode                              OK
+  run_group rejects an EVAL seed CRN                         OK
+  unregistered seed rejected                                 OK
+  manifest without spec rejected                             OK
+  full 4-file manifest verified                              OK
+  tampered digest rejected                                   OK
+  duplicate entry rejected                                   OK
+U5: existing freeze manifests intact / constants / bands
+    freeze-ubm-0a.txt                        4/4 OK (expected 4)
+    freeze-ubm-0b.txt                        6/6 OK (expected 6)
+    freeze-ubm-1a.txt                        4/4 OK (expected 4)
+    freeze-ubm-1a-r2.txt                     4/4 OK (expected 4)
+    freeze-ubm-1a-r3.txt                     4/4 OK (expected 4)
+    freeze-ubm-1b.txt                        6/6 OK (expected 6)
+    freeze-ubm-2.txt                         7/7 OK (expected 7)
+    freeze-ubm-2r2.txt                       8/8 OK (expected 8)
+    freeze-ubm-3-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4r2-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-eval.txt                  10/10 OK (expected 10)
+    freeze-aue-u1.txt                        4/4 OK (expected 4)
+    freeze-aue-u1r2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3r2.txt                    4/4 OK (expected 4)
+    freeze-aue-u1v4.txt                      4/4 OK (expected 4)
+    freeze-at1-pre.txt                       4/4 OK (expected 4)
+    freeze-at1-pre-r2.txt                    4/4 OK (expected 4)
+    freeze-at1-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at1-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at2-pre-cpc.txt                   4/4 OK (expected 4)
+    freeze-at2-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at2-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at3-pre-nonopt.txt                4/4 OK (expected 4)
+  shasum -a 256 -c on 27 legacy manifests: 145/145 OK        OK
+  AT3 freeze not yet created (unit mode)                     OK
+  TOML [constants] == core constants                         OK
+  bands match core, 36 each, disjoint, outside old/probe bands OK
+  r1.0 core vs r2 core: non-comment diff only on whitelist lines OK
+  negative control: extra logic change / altered whitelist line are flagged OK
+  negative control: #= ... # =# block-commented line / bare =# / moved lines / moved phase_rank are flagged OK
+  r1.0 TOML vs r2 TOML: constants/gates/nontrivial/predictions.dev/eval 0 diff OK
+  negative control: a changed prediction value is flagged    OK
+  negative control: k_fail value 2 -> 3 only in [predictions.dev] / only in [predictions.eval] are each flagged OK
+  phenomenal_claim = not_certified                           OK
+U6: CAL 73161901..73161936 reference run (DEV/EVAL untouched)
+== CAL: N = 36 ==
+                   | W00 done/medE/RMST         | W10 done/medE/RMST         | W01 done/medE/RMST         | W11 done/medE/RMST        
+  OPTIMIZER        | 36   5305.0   500.0       |  3      0.0   359.9       | 36   5305.0   500.0       |  3      0.0   359.9      
+  Z_DEFICIT        | 35   5305.0   494.0       |  0      0.0   279.6       | 36   5690.0   500.0       | 36   3025.0   500.0      
+  Z_SURPLUS        | 36   4315.0   500.0       |  3      0.0   356.6       | 36   8495.0   500.0       |  4      0.0   359.0      
+  TIE_BREAK_0      | 36   5305.0   500.0       |  3      0.0   359.9       | 36   5305.0   500.0       |  3      0.0   359.9      
+  TIE_BREAK_10     | 36   5305.0   500.0       |  3      0.0   358.1       | 36   5305.0   500.0       |  3      0.0   358.1      
+  COMB_TRIGGER     |  0      0.0    42.3       |  0      0.0    42.3       |  0      0.0    42.3       |  0      0.0    42.3      
+  EXT_40           | 34   3105.0   482.5       |  0      0.0   271.3       | 35   8055.0   489.3       | 35   1135.0   489.3      
+  EXT_70           | 34   4095.0   493.7       |  0      0.0   303.2       | 36   8880.0   500.0       | 33   1905.0   477.0      
+  EXT_100          | 35   4370.0   495.0       |  0      0.0   318.5       | 36   8990.0   500.0       | 32   2205.0   471.3      
+  EXT_140          | 36   4645.0   500.0       |  0      0.0   327.9       | 36   9210.0   500.0       | 32   2005.0   472.0      
+  ERR_SEEK         |  0      0.0    28.2       |  0      0.0    28.2       |  0      0.0    28.2       |  0      0.0    28.2      
+  COST_DRAIN       | 36   5247.0   500.0       |  3      0.0   356.2       | 36   5173.0   500.0       |  3      0.0   353.2      
+  EXT_YOKED_COUNT  | 36   5030.0   500.0       |  2      0.0   344.1       | 36   5580.0   500.0       |  7      0.0   363.3      
+  EXT_ORACLE_T1    | 36   5195.0   500.0       |  3      0.0   346.9       | 36  10640.0   500.0       | 32   3745.0   483.4      
+  entries (mean)  Z_DEF W00/W10/W01/W11 = 0.31/5.97/0.17/1.42  Z_SUR = 5.58/0.36/5.44/0.39  EXT70 = 6.89/4.19/6.97/6.67
+  ERR_SEEK W00: C 0.9244  B 0.0000 | OPT B 0.0001
+  ERR_SEEK W10: C 0.9244  B 0.0000 | OPT B 0.0001
+  ERR_SEEK W01: C 0.9244  B 0.0000 | OPT B 0.0001
+  ERR_SEEK W11: C 0.9244  B 0.0000 | OPT B 0.0001
+  G1: conservation true | leak-audit true | OPT_B(W00/W10) 0.0001 | ERR_C 0.9244 ERR_B 0.0000 | zero_dq 0 / 19914 override steps (skipped_all_tied 8) | drain-align true => PASS
+  TIE_BREAK: eps=0 tie rate 0.00000 (overrides 0) | eps=10 near-tie rate 0.00130 (overrides 16)
+  G2 W11 Z_DEF wins vs OPT/COMB/ERR/DRAIN = 36/36/36/36 (RMST superior true/true/true/true)
+  G2 DiD(Z_DEF - EXT40 )_(W11-W10): endE median +1650.0 (>0: 36/36) | RMST DiD +2.42 | seed surv DiD median -9.0
+  G2 DiD(Z_DEF - EXT70 )_(W11-W10): endE median +990.0 (>0: 33/36) | RMST DiD +46.50 | seed surv DiD median +24.0
+  G2 DiD(Z_DEF - EXT100)_(W11-W10): endE median +825.0 (>0: 28/36) | RMST DiD +67.58 | seed surv DiD median +44.5
+  G2 DiD(Z_DEF - EXT140)_(W11-W10): endE median +385.0 (>0: 24/36) | RMST DiD +76.28 | seed surv DiD median +46.5
+  G2 secondary: W11 Z_DEF > EXT70 33/36, reversals 2 | YOKED/ORACLE W11 done 7/32
+  G2 => PASS
+  G3: W11 Z_DEF>Z_SUR 35 (RMST true) | W01 Z_SUR>Z_DEF 32 | W01 Z_SUR>OPT 34 => PASS
+  G4: W11 Z_DEF>COMB 36 (RMST true) => PASS
+  seed table (seed idx perm T_shift phase70 | G5 conds 1..6):
+    73161901  1 (1,2,3) 120  0 | 111111
+    73161902  2 (1,3,2) 120 11 | 111111
+    73161903  3 (2,1,3) 120 23 | 111111
+    73161904  4 (2,3,1) 120 35 | 111111
+    73161905  5 (3,1,2) 120 46 | 111111
+    73161906  6 (3,2,1) 120 58 | 111111
+    73161907  7 (1,2,3) 140 13 | 111111
+    73161908  8 (1,3,2) 140 25 | 111111
+    73161909  9 (2,1,3) 140 36 | 111111
+    73161910 10 (2,3,1) 140 48 | 111111
+    73161911 11 (3,1,2) 140 60 | 111111
+    73161912 12 (3,2,1) 140  1 | 111111
+    73161913 13 (1,2,3) 160 27 | 111111
+    73161914 14 (1,3,2) 160 38 | 111111
+    73161915 15 (2,1,3) 160 50 | 111111
+    73161916 16 (2,3,1) 160 62 | 111111
+    73161917 17 (3,1,2) 160  3 | 111111
+    73161918 18 (3,2,1) 160 15 | 111111
+    73161919 19 (1,2,3) 180 40 | 111111
+    73161920 20 (1,3,2) 180 52 | 111111
+    73161921 21 (2,1,3) 180 64 | 111111
+    73161922 22 (2,3,1) 180  5 | 111111
+    73161923 23 (3,1,2) 180 17 | 111111
+    73161924 24 (3,2,1) 180 29 | 111111
+    73161925 25 (1,2,3) 200 54 | 111111
+    73161926 26 (1,3,2) 200 66 | 111111
+    73161927 27 (2,1,3) 200  7 | 111111
+    73161928 28 (2,3,1) 200 19 | 111111
+    73161929 29 (3,1,2) 200 31 | 111111
+    73161930 30 (3,2,1) 200 42 | 111111
+    73161931 31 (1,2,3) 220 68 | 111111
+    73161932 32 (1,3,2) 220  9 | 111111
+    73161933 33 (2,1,3) 220 21 | 111111
+    73161934 34 (2,3,1) 220 33 | 111111
+    73161935 35 (3,1,2) 220 44 | 111111
+    73161936 36 (3,2,1) 220 56 | 111111
+  G5: k_fail 0/36 (one-sided 95% CP upper 0.080, reference only) => PASS
+  G5 strata: perm 0/0/0/0/0/0 | T_shift 0/0/0/0/0/0
+  diagnostic (not a gate / prediction): ext140_lockon_count = 12/36 (first EXT_140 fire after T_shift within [T_shift+1, T_shift+45])
+  PREDICTIONS (CAL vs predictions.dev, reference only): 29 / 30 hits
+    MISS oracle_w11_complete: predicted >= 33, observed 32  [EXT_ORACLE_T1 の W11 完走数（上限参照）]
+  W00 OPT complete 36 >= 32                                  OK
+  W10 OPT complete 3 <= 5                                    OK
+  OPT_B 0.0001 <= 0.02                                       OK
+  ERR_C 0.9244 >= 0.80                                       OK
+  ERR_B 0.0000 <= 0.05                                       OK
+  zero_dq == 0 (CAL)                                         OK
+  COST_DRAIN aligned with EXT(70) ALT_PROBE (CAL)            OK
+unit checks: 64/64 OK (59.2 s)
+UNIT: PASS

@@ -1,0 +1,187 @@
+<?xml version="1.0"  ?><!DOCTYPE pmc-articleset PUBLIC "-//NLM//DTD ARTICLE SET 2.0//EN" "https://dtd.nlm.nih.gov/ncbi/pmc/articleset/nlm-articleset-2.0.dtd"><pmc-articleset><article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">Curr Biol</journal-id><journal-id journal-id-type="iso-abbrev">Curr. Biol.</journal-id><journal-id journal-id-type="pmc-domain-id">319</journal-id><journal-id journal-id-type="pmc-domain">nihpa</journal-id><journal-id journal-id-type="nlm-id">9107782</journal-id><journal-title-group><journal-title>Current biology : CB</journal-title></journal-title-group><issn pub-type="ppub">0960-9822</issn><issn pub-type="epub">1879-0445</issn><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>NIHPA Author Manuscripts</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC7017933</article-id><article-id pub-id-type="pmcid-ver">PMC7017933.1</article-id><article-id pub-id-type="pmcaid">7017933</article-id><article-id pub-id-type="pmcaiid">7017933</article-id><article-id pub-id-type="manuscript-id">NIHMS1069360</article-id><article-id pub-id-type="pmid">31846675</article-id><article-id pub-id-type="doi">10.1016/j.cub.2019.10.034</article-id><article-id pub-id-type="manuscript-id-alternative">NIHMS1069360</article-id><article-id pub-id-type="manuscript-id-alternative">NIHPA1069360</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Article</subject></subj-group></article-categories><title-group><article-title>Cellular Cognition: sequential logic in a giant
+protist</article-title></title-group><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Marshall</surname><given-names initials="WF">Wallace F.</given-names></name></contrib><aff id="A1">Dept. Biochemistry &amp; Biophysics, University of California San
+Francisco</aff></contrib-group><author-notes><corresp id="CR1"><email>Wallace.marshall@ucsf.edu</email></corresp></author-notes><pub-date pub-type="ppub"><day>16</day><month>12</month><year>2019</year></pub-date><volume>29</volume><issue>24</issue><issue-id pub-id-type="pmc-issue-id">352319</issue-id><fpage>R1303</fpage><lpage>R1305</lpage><pub-history><event event-type="nihms-submitted"><date><day>29</day><month>01</month><year>2020</year></date></event><event event-type="pmc-release"><date><day>16</day><month>12</month><year>2020</year></date></event><event event-type="pmc-live"><date><day>16</day><month>12</month><year>2020</year></date></event><event event-type="pmc-released-under-embargo"><date><day>14</day><month>02</month><year>2020</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2024-06-16 12:25:13.267"><day>16</day><month>06</month><year>2024</year></date></event></pub-history><permissions><license><license-p>This file is available for text mining. It may also be used consistent with the principles of fair use under the copyright law.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="nihms-1069360.pdf"/><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-manuscript</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta></custom-meta-group></article-meta></front><body><p id="P1">Although philosophers might argue about it, anyone who owns a dog will agree that
+non-primate animals can think. Cats are a bit more questionable due to their screwy
+logic but still they show evidence of thought. As one proceeds downward in size to
+smaller animals, the ability to think, as judged by the ability to make decisions and
+learn from experience, continues to be seen. This raises the question, how many cells
+does an organism need in order to think? How about just one? It sounds crazy to talk
+about a cell thinking, but cells make decisions all the time. Examples include the
+decision to enter the cell cycle or to undergo apoptosis. Even bacteriophages make
+decisions to undergo lysis or lysogeny. These examples illustrate binary decision to
+either take a specific irrevocable action, or not. Can cells go beyond such simple
+Hamlet-like decisions? A new study in this issue of Current Biology from Dexter et al,
+working with the ciliate Stentor suggests this is indeed likely [<xref rid="R1" ref-type="bibr">1</xref>]</p><p id="P2">Herbert Spencer Jennings (1868–1947), along with a number of his
+contemporaries [<xref rid="R2" ref-type="bibr">2</xref>–<xref rid="R5" ref-type="bibr">5</xref>], observed the behaviors of a variety of single-celled
+organisms, and concluded their behavior showed evidence of complex decision making
+processes in which a cell could choose between many different possible actions, and in
+which the decisions made depended on past experience. In subsequent decades, researchers
+carried out more careful quantitative studies of single cell behavior. For example, Wood
+showed that a single cell can display a primitive form of learning [<xref rid="R6" ref-type="bibr">6</xref>]. Wood’s experiments built on earlier observations
+by Jennings [<xref rid="R2" ref-type="bibr">2</xref>] on <italic toggle="yes">Stentor</italic>, a
+giant ciliate over a millimeter long [<xref rid="R7" ref-type="bibr">7</xref>].
+<italic toggle="yes">Stentor</italic> cells are cone-shaped sessile organisms that, when
+mechanically stimulated by a predator, rapidly contract into a ball for safety. This
+contraction is energetically expensive and so the cell only “wants” to
+contact if it is facing a novel threat. Consequently, the cell “learns” to
+ignore repeated mechanical stimulation, thus representing an example of habituation, the
+most fundamental form of learning [<xref rid="R8" ref-type="bibr">8</xref>]. Other
+reported examples of learning by <italic toggle="yes">Stentor</italic>, such as the ability to learn
+how to escape from glass capillary tubes, were harder to reproduce or interpret [<xref rid="R9" ref-type="bibr">9</xref>,<xref rid="R10" ref-type="bibr">10</xref>].</p><p id="P3">One of the most provocative early reports on <italic toggle="yes">Stentor</italic> was a study
+from Jennings in which he exposed <italic toggle="yes">Stentor</italic> cells to an unpleasant
+chemical stimulus (carmine dye). Jennings found that each cell executed a stereotyped
+sequence of distinct behaviors in response to the stimulus [<xref rid="R3" ref-type="bibr">3</xref>]. First, the cell would try to bend out of the way (<xref rid="F1" ref-type="fig">Figure 1</xref>). If this bending failed to stop the noxious
+stimulus, the cell would reverse the direction of its ciliary beating. If the stimulus
+still continued, the cell would eventually contract. Sometimes, after many stimuli, the
+cell would detach from the substrate and swim off, apparently looking for a safer
+environment to resettle. Jennings noted that these behaviors typically occurred in the
+same sequence, with contraction only happening after the cell had already spent some
+time on the first two behaviors. Intriguingly, if the stimulus was applied again and
+again, the cell would start skipping the first two behaviors and go straight to
+contraction [<xref rid="R2" ref-type="bibr">2</xref>].</p><p id="P4">The interpretation of Jennings’ experiments was that the cell could
+“decide” which behavior to do, and that it could “learn”
+which behaviors worked and which didn’t. These two features of selecting among
+multiple behaviors and altering the choices based on past experience are the very
+essence of decision making, and so if a cell can really do these things, it suggests a
+thought-like or computational process is at work. Unfortunately, researchers following
+Jennings failed to reproduce the phenomenon [<xref rid="R11" ref-type="bibr">11</xref>].
+Instead of a complex series of responses, they reported that the
+<italic toggle="yes">Stentor</italic> cells sometimes contracted but mostly just swam away.
+However, it turns out that they weren’t using the same species of
+<italic toggle="yes">Stentor</italic>. Jennings studied <italic toggle="yes">Stentor roeselli</italic>, a
+transparent <italic toggle="yes">Stentor</italic> that builds a mucus tube to live in. But the later
+researchers, who claimed they couldn’t reproduce Jennings’ findings, used
+<italic toggle="yes">Stentor coeruleus</italic>, a blue <italic toggle="yes">Stentor</italic> that does not
+built a tube. When faced with a noxious stimulus, <italic toggle="yes">S. coeruleus</italic> tends to
+detach from the substrate and swim away, a fact that Jennings himself had reported.
+<italic toggle="yes">S. roeselli</italic>, in contrast, stands its ground and tries to evade the
+stimulus by bending, ciliary reversals, and contraction. It is thus hardly surprising
+that studies of <italic toggle="yes">S. coeruleus</italic> failed to show the sequence of behaviors
+that Jennings had reported.</p><p id="P5">In this issue of Current Biology, Dexter et al. [<xref rid="R1" ref-type="bibr">1</xref>] revisit Jennings’ classical experiments, this time using the same
+species (<italic toggle="yes">S. roeselli</italic>) that Jennings used. By delivering precise bursts
+of plastic beads (which the cell doesn’t like) they found that <italic toggle="yes">S.
+roeselli</italic> indeed shows the three behaviors reported by Jennings.
+Importantly, they confirmed, using rigorous statistical testing, that the first two
+avoidance behaviors (bending and ciliary reversal) tend to precede contractions, just as
+Jennings reported. The new paper also analyzed the detachment response and found that
+every time the cell contracts, there is a constant probability of detaching. Remarkably,
+the probability of detaching appears to be exactly 50%. In abstract terms, the cell is
+flipping a fair coin to make the decision. The one major claim of Jennings that
+wasn’t directly addressed is the idea that repeated stimulation will cause the
+cell to give up on the earlier responses and switch over entirely to contraction.
+Although not analyzed statistically, this trend is in fact visible in the data found
+within the paper. For example, considering just the experiments in which a cell was
+exposed to two rounds of stimulation, and looking at the six examples in which one of
+the two responses was ciliary reversal and the other was contraction, in 5/6 cases the
+response sequence to the first stimulus began with a reversal and the response sequence
+to the second stimulus began with a contraction. Because the new paper carefully reports
+the actual results for each cell examined, the data is there to be mined for interesting
+trends like this. In any case the evidence that a cell executes a series of different
+responses in a roughly specific order is quite convincing from the reported data,
+confirming the key claim that Jennings made 100 years ago.</p><p id="P6">What sort of molecular machinery might underlie these complex behaviors? In a
+provocative book entitled “Wetware: a computer in every living cell”,
+Dennis Bray has argued that biochemical pathways can act like logic circuits or neural
+networks [<xref rid="R12" ref-type="bibr">12</xref>], suggesting that we might be able
+to understand cell behavior by drawing analogies to robotics or digital electronics. It
+is clear that signaling proteins and gene expression networks can act like digital logic
+gates [<xref rid="R13" ref-type="bibr">13</xref>,<xref rid="R14" ref-type="bibr">14</xref>], combining two or more input signals to produce an output signal. Such
+combinatorial logic represents one of the two main flavors of digital electronics. The
+other flavor is sequential logic, in which the system switches between a series of
+distinct states in response to a sequence of inputs, and these states determine
+different outputs. Simple examples are traffic lights that sequence between three
+different colors, or a counter that counts down from ten before launching a rocket.
+Sequential logic is implemented using circuit elements known as flip-flops that can be
+switched between two different states and that retain their state until reset back to
+the original state. A series of flip-flops connected one after another can generate a
+sequence of states in an orderly progression. The ability of <italic toggle="yes">Stentor
+roeselli</italic> to switch between a series of behaviors in a defined order suggest
+that cells must have some form of sequential logic, raising the question question of how
+a flip-flop might be implemented in a living cell. In fact one answer is already known
+– protein phosphorylation. Given a protein that is regulated by the presence of
+absence of a phosphate, one could view it as a flip-flop that is set by phosphorylation
+and reset by dephosphorylation. More complicated artificial sequential systems have been
+implemented in cells, for example using protein-DNA interactions [<xref rid="R15" ref-type="bibr">15</xref>]. The challenge going forward is to figure out what
+molecules are used to implement the sequential controller that determines the different
+behaviors of <italic toggle="yes">S. roeselli</italic>.</p><p id="P7">Is sequential logic limited to <italic toggle="yes">Stentor</italic>? The fast, dramatic
+behaviors of <italic toggle="yes">Stentor</italic> make it much easier to investigate the logic
+underlying these behaviors compared to other cell types, since the behaviors can be
+unambiguously detected and quantified. In the long run, though, such experiments will
+need to be adapted to more general cell types, requiring more subtle ways to classify
+cell behavioral states based on, for example, motility, morphology, or biochemical
+output. Someday it may become quite natural to think of cells as robots or computers, in
+which future behavior can be predicted from past experience using abstract models of
+state transitions [<xref rid="R16" ref-type="bibr">16</xref>], just as has now been done
+for <italic toggle="yes">Stentor</italic>.</p></body><back><ref-list><title>References</title><ref id="R1"><label>1.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Dexter</surname><given-names>JP</given-names></name>, <name name-style="western"><surname>Prabakaran</surname><given-names>S</given-names></name>, <name name-style="western"><surname>Gunawardena</surname><given-names>J</given-names></name>
+<year>2019</year>
+<article-title>A complex hierarchy of avoidance behaviours in
+a single-cell eukaryote</article-title>. <source>Current Biology</source>
+<volume>29</volume>, <fpage>4323</fpage>–<lpage>4329</lpage>.<pub-id pub-id-type="pmid">31813604</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.cub.2019.10.059</pub-id></mixed-citation></ref><ref id="R2"><label>2.</label><mixed-citation publication-type="book"><name name-style="western"><surname>Jennings</surname><given-names>HS</given-names></name>. <year>1906</year>
+<source>Behavior of the Lower Organisms</source>,
+<publisher-name>Columbia University Press</publisher-name>,
+<publisher-loc>New York, NY, USA</publisher-loc>.</mixed-citation></ref><ref id="R3"><label>3.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Jennings</surname><given-names>HS</given-names></name>. <year>1902</year>
+<article-title>Studies on reactions to stimuli in
+unicellular organisms. IX. On the behavior of fixed infusoria (Stentor and
+Vorticella) with special reference to the modifiability of protozoan
+reactions</article-title>. <source>Am. J. Physiol</source>
+<volume>8</volume>, <fpage>23</fpage>–<lpage>60</lpage>.</mixed-citation></ref><ref id="R4"><label>4.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Gibbs</surname><given-names>D</given-names></name>, <name name-style="western"><surname>Dellinger</surname><given-names>OP</given-names></name>. <year>1908</year>
+<article-title>The daily life of Amoeba
+proteus</article-title>. <source>Am. J. Psych</source>
+<volume>19</volume>
+<fpage>232</fpage>–<lpage>241</lpage>.</mixed-citation></ref><ref id="R5"><label>5.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Kepner</surname><given-names>WA</given-names></name> and <name name-style="western"><surname>Taliaferro</surname><given-names>WH</given-names></name>. <year>1913</year>
+<article-title>Reactions of Amoeba proteus to
+food</article-title>. <source>Biol. Bull</source>
+<volume>24</volume>,
+<fpage>411</fpage>–<lpage>428</lpage>.</mixed-citation></ref><ref id="R6"><label>6.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Wood</surname><given-names>DC</given-names></name>. <year>1970</year>
+<article-title>Parametric studies of the response
+decrement produced by mechanical stimuli in the protozoan, Stentor
+coeruleus</article-title>. <source>J. Neurobiol</source>
+<volume>1</volume>,
+<fpage>345</fpage>–<lpage>60</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/neu.480010309</pub-id><pub-id pub-id-type="pmid">5407046</pub-id></mixed-citation></ref><ref id="R7"><label>7.</label><mixed-citation publication-type="book"><name name-style="western"><surname>Tartar</surname><given-names>V</given-names></name>
+<year>1961</year>
+<source>The Biology of Stentor</source>,
+<publisher-name>Pergammon Press</publisher-name>, <publisher-loc>Oxford,
+UK</publisher-loc>.</mixed-citation></ref><ref id="R8"><label>8.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Thompson</surname><given-names>RF</given-names></name>, <name name-style="western"><surname>Spencer</surname><given-names>WA</given-names></name>. <year>1966</year>
+<article-title>Habituation: a model phenomenon for
+the study of neuronal substrates of behavior</article-title>. <source>Psych.
+Rev</source>
+<volume>73</volume>,
+<fpage>16</fpage>–<lpage>43</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1037/h0022681</pub-id><pub-id pub-id-type="pmid">5324565</pub-id></mixed-citation></ref><ref id="R9"><label>9.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Bennet</surname><given-names>DA</given-names></name>, <name name-style="western"><surname>Francis</surname><given-names>D</given-names></name>. <year>1972</year>
+<article-title>Learning in Stentor</article-title>.
+<source>J. Protozool</source>
+<volume>19</volume>,
+<fpage>484</fpage>–<lpage>487</lpage>.</mixed-citation></ref><ref id="R10"><label>10.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Hinkle</surname><given-names>DJ</given-names></name>, <name name-style="western"><surname>Wood</surname><given-names>DC</given-names></name>. <year>1994</year>
+<article-title>Is tube-escape learning by protozoa
+associative learning?</article-title>
+<source>Behavioral Neurosci</source>
+<volume>108</volume>,
+<fpage>94</fpage>–<lpage>90</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1037//0735-7044.108.1.94</pub-id><pub-id pub-id-type="pmid">8192854</pub-id></mixed-citation></ref><ref id="R11"><label>11.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Reynierse</surname><given-names>JH</given-names></name>, <name name-style="western"><surname>Walsh</surname><given-names>GL</given-names></name>. <year>1967</year>
+<article-title>Behavior modification in the
+protozoan Stentor re-examined</article-title>. <source>Psychol.
+Rec</source>
+<volume>17</volume>,
+<fpage>161</fpage>–<lpage>5</lpage>.</mixed-citation></ref><ref id="R12"><label>12.</label><mixed-citation publication-type="book"><name name-style="western"><surname>Bray</surname><given-names>D</given-names></name>
+<year>2009</year>
+<source>Wetware: A Computer in Every living Cell</source>, <publisher-name>Yale
+University Press</publisher-name>, <publisher-loc>New Haven, CT,
+USA</publisher-loc>.</mixed-citation></ref><ref id="R13"><label>13.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Dueber</surname><given-names>JE</given-names></name>, <name name-style="western"><surname>Yeh</surname><given-names>BJ</given-names></name>, <name name-style="western"><surname>Chak</surname><given-names>K</given-names></name>, <name name-style="western"><surname>Lim</surname><given-names>WA</given-names></name>. <year>2003</year>
+<article-title>Reprogramming control of an
+allosteric signalling switch through molecular
+recombination</article-title>. <source>Science</source>
+<volume>301</volume>,
+<fpage>1904</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">14512628</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1126/science.1085945</pub-id></mixed-citation></ref><ref id="R14"><label>14.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Mayo</surname><given-names>AE</given-names></name>, <name name-style="western"><surname>Setty</surname><given-names>Y</given-names></name>, <name name-style="western"><surname>Shavit</surname><given-names>S</given-names></name>, <name name-style="western"><surname>Zaslaver</surname><given-names>A</given-names></name>, <name name-style="western"><surname>Alon</surname><given-names>U</given-names></name>. <year>2006</year>
+<article-title>Plasticity of the cis-regulatory
+input function of a gene</article-title>. <source>PLoS Biol</source>
+<volume>4</volume>, <fpage>e45</fpage>.<pub-id pub-id-type="pmid">16602820</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pbio.0040045</pub-id><pub-id pub-id-type="pmcid">PMC1413569</pub-id></mixed-citation></ref><ref id="R15"><label>15.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Bar-Ziv</surname><given-names>R</given-names></name>, <name name-style="western"><surname>Tlusty</surname><given-names>T</given-names></name>, <name name-style="western"><surname>Libchaber</surname><given-names>A</given-names></name>. <year>2002</year>
+<article-title>Protein-DNA computation by stochastic
+assembly cascade</article-title>. <source>Proc Natl Acad Sci U S A</source>
+<volume>99</volume>,
+<fpage>11589</fpage>–<lpage>11592</lpage><pub-id pub-id-type="pmid">12186973</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.162369099</pub-id><pub-id pub-id-type="pmcid">PMC129313</pub-id></mixed-citation></ref><ref id="R16"><label>16.</label><mixed-citation publication-type="journal"><name name-style="western"><surname>Condon</surname><given-names>A</given-names></name>, <name name-style="western"><surname>Kirchner</surname><given-names>H</given-names></name>, <name name-style="western"><surname>Lariviere</surname><given-names>D</given-names></name>, <name name-style="western"><surname>Marshall</surname><given-names>WF</given-names></name>, <name name-style="western"><surname>Noireaux</surname><given-names>V</given-names></name>, <name name-style="western"><surname>Tlusty</surname><given-names>T</given-names></name>, <name name-style="western"><surname>Fourmentin</surname><given-names>E</given-names></name><year>2018</year>
+<article-title>Will biologists become computer
+scientists?</article-title>
+<source>EMBO Reports</source>
+<comment>pii: e46628</comment><pub-id pub-id-type="doi" assigning-authority="pmc">10.15252/embr.201846628</pub-id><pub-id pub-id-type="pmcid">PMC6123653</pub-id><pub-id pub-id-type="pmid">30061101</pub-id></mixed-citation></ref></ref-list></back><floats-group><fig id="F1" orientation="portrait" position="float"><label>Figure 1.</label><caption><p id="P8">Avoidance behavior of <italic toggle="yes">Stentor roeselli</italic>. Image shows a
+<italic toggle="yes">Stento</italic>r cell being exposed to a cloud of carmine dye
+particles. As indicated by the arrow, the cell bends away from the cloud of dye.
+Alternative avoidance behaviors include reversing the direction of ciliary
+beating, contraction, and swimming away from the stimulus. Image taken from
+[<xref rid="R3" ref-type="bibr">3</xref>].</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="nihms-1069360-f0001.jpg"/></fig></floats-group></article></pmc-articleset>
