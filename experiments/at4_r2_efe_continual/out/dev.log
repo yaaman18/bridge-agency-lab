@@ -1,0 +1,301 @@
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+UNIT seed 700501 (design-exploration band; 73166xxx untouched). phenomenal_claim = not_certified
+  run AT4_EFE                      alive=false surv=511 E_end=0 act=(263, 24, 0, 224) writes=10 nok=229 cons_err=0 bayes_max=1
+  run NO_SALIENCE                  alive=false surv=704 E_end=0 act=(1, 0, 0, 703) writes=0 nok=0 cons_err=0 bayes_max=0
+  run NO_NOVELTY                   alive=false surv=647 E_end=0 act=(1, 25, 0, 621) writes=0 nok=0 cons_err=0 bayes_max=1
+  run Q_LINEAR_PLUS_I              alive=false surv=162 E_end=0 act=(159, 1, 0, 2) writes=6 nok=151 cons_err=0 bayes_max=1
+  run Q_LOGUTIL_2STEP              alive=false surv=703 E_end=0 act=(1, 0, 0, 702) writes=0 nok=0 cons_err=0 bayes_max=0
+  run Q_LINEAR_2STEP               alive=false surv=703 E_end=0 act=(1, 0, 0, 702) writes=0 nok=0 cons_err=0 bayes_max=0
+  run PRAG_ONLY                    alive=false surv=704 E_end=0 act=(1, 0, 0, 703) writes=0 nok=0 cons_err=0 bayes_max=0
+  run EPI_ONLY                     alive=false surv=164 E_end=0 act=(106, 58, 0, 0) writes=6 nok=99 cons_err=0 bayes_max=1
+  run CURIOSITY_ERR                alive=false surv=417 E_end=0 act=(1, 0, 174, 242) writes=0 nok=0 cons_err=0 bayes_max=0
+  run Q_1STEP                      alive=false surv=704 E_end=0 act=(1, 0, 0, 703) writes=0 nok=0 cons_err=0 bayes_max=0
+  run UCB1_MF                      alive=false surv=675 E_end=0 act=(2, 9, 9, 655) writes=1 nok=0 cons_err=0 bayes_max=1
+  run FROZEN_TRM                   alive=false surv=511 E_end=0 act=(264, 30, 0, 217) writes=6 nok=228 cons_err=0 bayes_max=1
+  run NAIVE_ONLINE                 alive=false surv=512 E_end=0 act=(261, 31, 0, 220) writes=0 nok=224 cons_err=0 bayes_max=1
+  run NONREC_MLP_EFE               alive=false surv=419 E_end=0 act=(87, 25, 0, 307) writes=27 nok=32 cons_err=0 bayes_max=1
+  run FIXED_K1_EFE                 alive=false surv=421 E_end=0 act=(95, 24, 0, 302) writes=32 nok=34 cons_err=0 bayes_max=1
+  run SPLIT_WALLET                 alive=false surv=416 E_end=0 act=(75, 29, 0, 312) writes=8 nok=41 cons_err=0 bayes_max=1
+  run DIAG_A_KNOWN_LOGUTIL_2STEP   alive=false surv=680 E_end=0 act=(1, 0, 0, 679) writes=0 nok=0 cons_err=0 bayes_max=0
+  run DIAG_OPT_PRIOR_2STEP         alive=false surv=703 E_end=0 act=(1, 0, 0, 702) writes=0 nok=0 cons_err=0 bayes_max=0
+U1: exact Int64 4-pool conservation, storm, death, no resurrection
+  ok   all 18 groups: max |(E_init + E_in) - (E_agent + E_diss)| == 0 every step
+  ok   single: think 16 then penalty min(484, 550) -> E_body 0, dead at once, E_diss += 500
+  ok   split: penalty empties E_act -> dead, remaining E_mem 777 dissipated at once
+  ok   split: c_base empties E_act -> dead, E_mem dissipated
+  ok   single: unaffordable probe pays nothing; c_mem min(3, 5) empties E_body -> dead before c_base
+  ok   storm single: 5000 -> 1100, E_diss += 3900
+  ok   storm split rho=10: total 5000 -> E_mem 110, E_act 990, E_diss += 3900
+  ok   storm split rho=33: E_mem div(1100*33,100) = 363, E_act 737 (sum exactly 1100)
+  ok   storm below the cap changes nothing
+  ok   absorbed death: a dead agent's step! is a no-op (no resurrection)
+  ok   every dead run ends with E_agent == 0
+U2: no leak to the planner (static + dynamic), one Bayes update per step, planner = executor kernel
+  ok   static: shared kernel section found and free of 15 forbidden tokens (hits: String[])
+  ok   static: argument names of the 10 planner/kernel functions exclude t, ph, cid_true, PH_CID, PH_LEN, schedule (bad: Symbol[])
+  ok   model_lik signature is (θ, x0, r, n_ok, kfix, is_mlp, P)
+  ok   dynamic: every non-UCB planner's choice is invariant to the step index t (5 vs 900)
+  ok   dynamic: at most 1 Bayes update per step in all 18 runs
+  ok   dynamic: executed step == one of the planner's branches (wallet, belief, |M|, death) for all 9756 traced steps
+U3: r = 3 direct teacher 0, state-free pure SGD, MAC fairness, Salience of uniform noise, H_noise
+  ok   r3_teacher_uses == 0 in all 18 runs
+  ok   r <= 2 examples were used (AT4_EFE wrote and updated)
+  ok   mem_push! with r = 3 errors and is counted
+  ok   sgd! / trm_grad! / mlp_grad! reject an r = 3 example
+  ok   pure SGD has no hidden optimizer state (same θ, batch -> bit-identical after another update elsewhere)
+  ok   params TRM 276 / MLP 414; MAC MLP 384 >= TRM max 342
+  ok   Salience(PROBE_NOISY) === 0 and Salience(SAFE_ACT) === 0 (known uniform noise)
+  ok   H_noise(0.008) = 0.0508 (|. - 0.050798| < 1e-4)
+  ok   gamma = 0 for all z gives L = 1/6 exactly (no OOD overconfidence through W0)
+U4: Codex P1 direct contrast (same belief, same task) and Claude 8 information-gain ratio
+    slot 1 learned (n_ok = 20, 6 entries; A learned, B unlearned), q = (0.01, 0.98, 0.01), x0 = 1, r = 1, c_base = 160: AT4@1100=SAFE_ACT QLIN+I@1100=ACT AT4@10000=ACT QLIN+I@10000=ACT
+      disclosure x0 = 1..6: [(:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT)]
+  ok   slot 1, c_base = 160: E = 1100 AT4_EFE -> SAFE_ACT and Q_LINEAR_PLUS_I -> ACT; E = 10000 both ACT
+    slot 1 learned (n_ok = 20, 6 entries; A learned, B unlearned), q = (0.01, 0.98, 0.01), x0 = 1, r = 1, c_base = 460: AT4@1100=SAFE_ACT QLIN+I@1100=ACT AT4@10000=ACT QLIN+I@10000=ACT
+      disclosure x0 = 1..6: [(:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT)]
+  ok   slot 1, c_base = 460: E = 1100 AT4_EFE -> SAFE_ACT and Q_LINEAR_PLUS_I -> ACT; E = 10000 both ACT
+    slot 2 learned (n_ok = 20, 6 entries; B learned), q = (0.01, 0.98, 0.01), x0 = 1, r = 1, c_base = 160: AT4@1100=SAFE_ACT QLIN+I@1100=ACT AT4@10000=ACT QLIN+I@10000=ACT
+      disclosure x0 = 1..6: [(:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT)]
+  ok   slot 2, c_base = 160: E = 1100 AT4_EFE -> SAFE_ACT and Q_LINEAR_PLUS_I -> ACT; E = 10000 both ACT
+    slot 2 learned (n_ok = 20, 6 entries; B learned), q = (0.01, 0.98, 0.01), x0 = 1, r = 1, c_base = 460: AT4@1100=SAFE_ACT QLIN+I@1100=ACT AT4@10000=ACT QLIN+I@10000=ACT
+      disclosure x0 = 1..6: [(:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT), (:SAFE_ACT, :ACT, :ACT, :ACT)]
+  ok   slot 2, c_base = 460: E = 1100 AT4_EFE -> SAFE_ACT and Q_LINEAR_PLUS_I -> ACT; E = 10000 both ACT
+  ok   band_g14 on the unit seed agrees with the per-case checks
+    A learned in slot 1 (n_ok = 20): I(Z;Y|ACT) = 0.3208 (mean over x0 = 1..6, r = 1), I(Z;O_ctx|PROBE_CTX) = 0.9312, ratio = 0.3445
+  ok   Claude 8 ratio 0.3445 < 0.50
+  ok   canonical states are learned (argmax correct on all 6 inputs at r = 1, 2, 3 for the learned slot)
+U5: determinism and 4 independent RNG streams
+  ok   same seed twice: identical RunRes and state hash (θ, M, q, n_ok, wallet, 4 RNG states)
+  ok   a run consumes none of the 4 shared streams (agents copy rng_init)
+  ok   zero-shot measurement on the frozen copy leaves the state hash unchanged
+  ok   perturbing one stream changes only its own draws (env / r / init / obs)
+  ok   schedule: T = 1090, PH_END = (160, 410, 510, 610, 790, 890, 990, 1090), first 12 steps x0 = mod1(t, 6), r = 1
+  ok   3 distinct laws; odd idx (A, B, C), even idx (A, C, B)
+  ok   CTX unit vectors with pairwise inner product +0.5 (same as Stage AT3b)
+U6: learning shortfall skips write + SGD + payment; split floor division; E_mem == 0 is not death
+  ok   kernel: lpurse == c_learn (1166 - 16 - 550 = 600) -> skipped, no c_learn
+  ok   kernel: lpurse = 601 > c_learn -> learned, c_learn paid, |M| + 1 (E_body 1 then c_mem 1 -> dead before c_base)
+  ok   kernel: E = 1800 -> learned and alive (1800 - 16 - 550 - 600 - 1 - 460 = 173)
+  ok   kernel split: E_mem == 600 -> skipped (E_act cannot pay c_learn)
+  ok   executor E = 1166: no write, no SGD, no c_learn (θ, M unchanged, learn_skips = 1)
+  ok   executor E = 1167: write + SGD + c_learn (θ changed, |M| = 1, writes = 1, E_diss += 1167)
+  ok   executor E = 1800: write + SGD + c_learn (θ changed, |M| = 1, writes = 1, E_diss += 1327)
+  ok   split rho = 33 reward: E_mem += div(540*33,100) = 178, E_act += 362 (sum exactly 540)
+  ok   split rho = 33 SAFE_ACT: E_mem += 105, E_act += 215
+  ok   split E_mem == 0 with 5 entries: all 5 trimmed, alive (no asymmetric stop valve)
+  ok   split E_mem = 3 with 5 entries: 2 trimmed, then pays 3 -> E_mem 0, alive
+U7: zero denominators are conservative FAIL (G3.1 / G3.2 / G3.3 / G4), single- and multi-seed
+  ok   synthetic good case passes G3.1, G3.2, G3.3, G4.1, G4.2
+  ok   n_sw == 0 -> G3.1 FAIL
+  ok   n_cm == 0 -> G3.1 FAIL
+  ok   n_can_probe == 0 -> G3.2 FAIL
+  ok   n_lo == 0 -> G3.3 FAIL
+  ok   n_hi == 0 -> G3.3 FAIL
+  ok   writes == 0 -> G4.1 FAIL
+  ok   nok_inc == 0 -> G4.2 FAIL
+  ok   72 good seeds pass G3.1, G3.2, G3.3
+  ok   1 of 72 seeds with AT4 n_cm == 0 -> G3.1 FAIL (mean-only rule would PASS)
+  ok   1 of 72 seeds with AT4 n_sw == 0 -> G3.1 FAIL (mean-only rule would PASS)
+  ok   1 of 72 seeds with AT4 n_can_probe == 0 -> G3.2 FAIL (mean-only rule would FAIL)
+  ok   1 of 72 seeds with CURIOSITY_ERR n_can_probe == 0 -> G3.2 FAIL (mean-only rule would PASS)
+  ok   1 of 72 seeds with AT4 n_lo == 0 -> G3.3 FAIL (mean-only rule would PASS)
+  ok   1 of 72 seeds with AT4 n_hi == 0 -> G3.3 FAIL (mean-only rule would PASS)
+  ok   1 of 72 seeds with Q_LINEAR_PLUS_I n_lo == 0 -> G3.3 FAIL (mean-only rule would PASS)
+  ok   G5 seed with n_can_probe == 0 is not a success
+U8: existing 32 freeze manifests intact, AT4 not yet frozen, band lock, stamps, freeze verifier, one-shot guards
+    freeze-ubm-0a.txt                        4/4 OK (expected 4)
+    freeze-ubm-0b.txt                        6/6 OK (expected 6)
+    freeze-ubm-1a.txt                        4/4 OK (expected 4)
+    freeze-ubm-1a-r2.txt                     4/4 OK (expected 4)
+    freeze-ubm-1a-r3.txt                     4/4 OK (expected 4)
+    freeze-ubm-1b.txt                        6/6 OK (expected 6)
+    freeze-ubm-2.txt                         7/7 OK (expected 7)
+    freeze-ubm-2r2.txt                       8/8 OK (expected 8)
+    freeze-ubm-3-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4r2-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-eval.txt                  10/10 OK (expected 10)
+    freeze-aue-u1.txt                        4/4 OK (expected 4)
+    freeze-aue-u1r2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3r2.txt                    4/4 OK (expected 4)
+    freeze-aue-u1v4.txt                      4/4 OK (expected 4)
+    freeze-at1-pre.txt                       4/4 OK (expected 4)
+    freeze-at1-pre-r2.txt                    4/4 OK (expected 4)
+    freeze-at1-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at1-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at2-pre-cpc.txt                   4/4 OK (expected 4)
+    freeze-at2-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at2-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at3-pre-nonopt.txt                4/4 OK (expected 4)
+    freeze-at3-pre-r2-nonopt.txt             4/4 OK (expected 4)
+    freeze-at3-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at3b-continual-trace.txt          4/4 OK (expected 4)
+    freeze-at3b-r2-continual-trace.txt       4/4 OK (expected 4)
+    freeze-at4-efe-continual.txt             4/4 OK (expected 4)
+  ok   shasum -a 256 -c on 32 legacy manifests: 165/165 OK
+  ok   legacy manifests themselves match the reference SHA-256: 32/32
+  ok   band lock: CAL / DEV / EVAL seeds rejected while locked, other 73166xxx always rejected
+  ok   retired r1.0 bands 73165xxx always rejected (CAL / DEV / unopened EVAL / edges)
+  ok   bands: CAL 73166701..72, DEV 73166101..72, EVAL 73166401..72 (N = 72 each, disjoint)
+  ok   CAL rho* tie-break: lexicographic max, ties -> smallest rho
+  ok   stamps are O_EXCL
+  ok   freeze verifier accepts a correct 4-file manifest
+  ok   freeze verifier rejects a tampered digest
+  ok   freeze verifier rejects an incomplete manifest
+  ok   DEV guard passes on an empty out/ and refuses when out/dev.log exists
+  ok   DEV refused without cal_done.stamp (even with cal_rho_star.txt)
+  ok   DEV accepts a matching cal_done.stamp (rho_star 10)
+  ok   DEV refused when cal_rho_star.txt disagrees with cal_done.stamp
+  ok   DEV refused when cal_done.stamp carries another freeze SHA-256
+  ok   EVAL refused without dev_pass.stamp
+  ok   EVAL accepted with a matching dev_pass.stamp (rho_star 10 = cal_done)
+  ok   EVAL refused when rho_star in cal_done.stamp is rewritten after DEV (20 != 10)
+  ok   EVAL refused when rho_star in dev_pass.stamp is rewritten (20 != 10)
+  ok   EVAL refused when run_at4_r2.jl no longer matches dev_pass.stamp
+  ok   EVAL refused when out/eval.log exists
+  ok   freeze verifier rejects a modified file
+  ok   issue_cal_done! / issue_dev_pass! issue when nothing changed
+  ok   swapped (consistent) freeze after start: verifier passes but differs from start
+  ok   issue_cal_done! refuses after a mid-run consistent swap (no cal_done.stamp)
+  ok   issue_dev_pass! refuses after a mid-run consistent swap (no dev_pass.stamp)
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+  ok   verify_freeze returns the digest of the bytes it checked (A), not the swapped-in B
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+  ok   issue_cal_done! / issue_dev_pass! refuse B after an in-verify swap (no stamps)
+U9: r1.0 bit-exact compatibility (AT4R2Core with P_r1 = r1.0 BASE_P vs frozen r1.0 AT4Core), seed 700501 idx 1, 18 groups
+  ok   AT4R2Core.BASE_P.tau == 140.0 (r1.0: 175.0)
+  ok   the other 8 BASE_P fields equal r1.0 exactly
+  ok   P_r1 equals r1.0 BASE_P field by field
+  ok   group lists identical (16 + 2)
+    AT4_EFE                      rho 50  RunRes =  state_hash =  406ec7daa767797e
+    NO_SALIENCE                  rho 50  RunRes =  state_hash =  e7a1dc69ea736273
+    NO_NOVELTY                   rho 50  RunRes =  state_hash =  47fb46005af1743d
+    Q_LINEAR_PLUS_I              rho 50  RunRes =  state_hash =  5955dcbd24e72896
+    Q_LOGUTIL_2STEP              rho 50  RunRes =  state_hash =  32717057e1f0ea11
+    Q_LINEAR_2STEP               rho 50  RunRes =  state_hash =  32717057e1f0ea11
+    PRAG_ONLY                    rho 50  RunRes =  state_hash =  e7a1dc69ea736273
+    EPI_ONLY                     rho 50  RunRes =  state_hash =  5afabb2315ff573b
+    CURIOSITY_ERR                rho 50  RunRes =  state_hash =  6f006ecd2221d38c
+    Q_1STEP                      rho 50  RunRes =  state_hash =  e7a1dc69ea736273
+    UCB1_MF                      rho 50  RunRes =  state_hash =  749be95490d2bee0
+    FROZEN_TRM                   rho 50  RunRes =  state_hash =  08edbf6e0145fa36
+    NAIVE_ONLINE                 rho 50  RunRes =  state_hash =  193073e4e16b57ce
+    NONREC_MLP_EFE               rho 50  RunRes =  state_hash =  ef704129fe464fe9
+    FIXED_K1_EFE                 rho 50  RunRes =  state_hash =  d6bb60d3fd742e05
+    SPLIT_WALLET                 rho 10  RunRes =  state_hash =  64ee5713a142f45b
+    DIAG_A_KNOWN_LOGUTIL_2STEP   rho 50  RunRes =  state_hash =  fadd96c38490b428
+    DIAG_OPT_PRIOR_2STEP         rho 50  RunRes =  state_hash =  9763d7686b60a9a8
+  ok   RunRes (all fields) and state_hash bit-identical to r1.0: 18/18 groups
+  ok   negative control: RunRes with NaN payloads 0x...01 vs 0x...02 in a_ab are NOT bit-equal (same-bit NaN pair is)
+UNIT: PASS (102/102)
+dev_started.stamp created (O_EXCL). DEV 73166101..73166172 rho_star=10 freeze=826c7afcfb22828ffc9f4ba42776ee16fa4d8f8cf7cfdbe15b8908572fe3d389
+DEV runs done in 50.0599 s
+-- per group (N = 72) --
+group                        alive  medE      RMST     wins strict p_wins    bothAlive(n, medDiff)  tv     p_sw   p_cm   sLo    sHi    pollu  nMis   A@B(s/0) B(s/0) C(s/0)
+AT4_EFE                       65  38430.5   1030.4306   0   0    -         (0, NaN)  0.0 0.0368 0.0 0.9205 0.0377 0.0593 0.0051 1.0/1.0 0.956/0.956 1.0/0.9028
+NO_SALIENCE                    0  0.0       704.1667  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9441 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+NO_NOVELTY                     0  0.0       647.0278  65  65    3.48e-13  (0, NaN)  0.0 0.0718 0.0008 0.9422 0.9618 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+Q_LINEAR_PLUS_I                0  0.0       163.5417  72  65    2.12e-22  (0, NaN)  0.0 0.0122 0.0 0.0263 0.0074 0.0 0.0033 NaN/0.0 NaN/0.0 NaN/0.0
+Q_LOGUTIL_2STEP                0  0.0       703.6944  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9441 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+Q_LINEAR_2STEP                 0  0.0       703.6944  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9441 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+PRAG_ONLY                      0  0.0       704.1667  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9441 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+EPI_ONLY                       0  0.0       163.7778  72  65    2.12e-22  (0, NaN)  0.0 0.571 0.3105 0.0 0.0 0.0 0.0009 NaN/0.0 NaN/0.0 NaN/0.0
+CURIOSITY_ERR                  0  0.0       417.4167  71  65    1.55e-20  (0, NaN)  0.4171 0.0 NaN 0.6353 0.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+Q_1STEP                        0  0.0       704.1528  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.944 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+UCB1_MF                        0  0.0       672.625   65  65    3.48e-13  (0, NaN)  0.0134 0.0329 0.0174 0.9595 0.9697 0.0 NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+FROZEN_TRM                     0  0.0       724.7361  65  65    3.48e-13  (0, NaN)  0.0 0.0505 0.0001 0.8737 0.5989 0.0 0.0026 1.0/1.0 0.1852/0.1852 NaN/0.0
+NAIVE_ONLINE                   0  0.0       551.7083  69  65    1.32e-17  (0, NaN)  0.0 0.1614 0.0 0.8977 0.0196 NaN 0.0555 0.1852/0.1852 0.9514/0.9514 1.0/0.0833
+NONREC_MLP_EFE                 0  0.0       426.9861  69  65    1.32e-17  (0, NaN)  0.0 0.07 0.0 0.8755 0.1561 0.0237 0.0084 0.0231/0.0231 0.0394/0.0394 NaN/0.0
+FIXED_K1_EFE                   0  0.0       417.7778  70  65    5.57e-19  (0, NaN)  0.0 0.0593 0.0 0.848 0.0461 0.0051 0.0175 0.0/0.0 0.0/0.0 NaN/0.0
+SPLIT_WALLET(10)              37  21771.5   884.5556  58  57    8.23e-08  (34, 9897.0)  0.0 0.0534 0.0078 0.8772 0.3164 0.058 0.0043 0.8218/0.8218 0.8889/0.8889 1.0/0.6667
+DIAG_A_KNOWN_LOGUTIL_2STEP     0  0.0       680.3889  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9271 1.0 NaN 1.0 1.0/1.0 0.1852/0.1852 NaN/0.0
+DIAG_OPT_PRIOR_2STEP           0  0.0       704.0278  65  65    3.48e-13  (0, NaN)  0.0 0.0 NaN 0.9417 1.0 NaN NaN 0.1667/0.1667 0.1667/0.1667 NaN/0.0
+-- nMis distribution per seed (seeds with nok_inc > 0: n, min, q25, median, q75, max) --
+AT4_EFE                      n=72 0.0 0.001 0.0021 0.0042 0.1719
+NO_SALIENCE                  n=0 NaN NaN NaN NaN NaN
+NO_NOVELTY                   n=0 NaN NaN NaN NaN NaN
+Q_LINEAR_PLUS_I              n=72 0.0 0.0 0.0 0.0065 0.0196
+Q_LOGUTIL_2STEP              n=0 NaN NaN NaN NaN NaN
+Q_LINEAR_2STEP               n=0 NaN NaN NaN NaN NaN
+PRAG_ONLY                    n=0 NaN NaN NaN NaN NaN
+EPI_ONLY                     n=72 0.0 0.0 0.0 0.0 0.0106
+CURIOSITY_ERR                n=0 NaN NaN NaN NaN NaN
+Q_1STEP                      n=0 NaN NaN NaN NaN NaN
+UCB1_MF                      n=0 NaN NaN NaN NaN NaN
+FROZEN_TRM                   n=72 0.0 0.0 0.0 0.0043 0.0219
+NAIVE_ONLINE                 n=72 0.0 0.0126 0.0336 0.0691 0.3633
+NONREC_MLP_EFE               n=72 0.0 0.0 0.0 0.0128 0.0758
+FIXED_K1_EFE                 n=72 0.0 0.0 0.0 0.0323 0.1538
+SPLIT_WALLET                 n=72 0.0 0.0 0.0037 0.0057 0.0435
+DIAG_A_KNOWN_LOGUTIL_2STEP   n=6 1.0 1.0 1.0 1.0 1.0
+DIAG_OPT_PRIOR_2STEP         n=0 NaN NaN NaN NaN NaN
+-- deaths per phase (phase 1..8) / learn events / skips / writes / sgd_mis --
+AT4_EFE                      deaths=[0, 0, 4, 2, 1, 0, 0, 0] sgd=1618 skips=0 writes=1618 sgd_mis=96 act=(65134, 543, 0, 8514)
+NO_SALIENCE                  deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(82, 0, 0, 50618)
+NO_NOVELTY                   deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(52, 1771, 0, 44763)
+Q_LINEAR_PLUS_I              deaths=[0, 72, 0, 0, 0, 0, 0, 0] sgd=432 skips=11 writes=432 sgd_mis=0 act=(11562, 80, 0, 133)
+Q_LOGUTIL_2STEP              deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(80, 0, 0, 50586)
+Q_LINEAR_2STEP               deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(80, 0, 0, 50586)
+PRAG_ONLY                    deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(82, 0, 0, 50618)
+EPI_ONLY                     deaths=[0, 72, 0, 0, 0, 0, 0, 0] sgd=432 skips=7 writes=432 sgd_mis=0 act=(7960, 3832, 0, 0)
+CURIOSITY_ERR                deaths=[0, 0, 72, 0, 0, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(79, 0, 12528, 17447)
+Q_1STEP                      deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(82, 0, 0, 50617)
+UCB1_MF                      deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=71 skips=0 writes=71 sgd_mis=0 act=(196, 648, 648, 46937)
+FROZEN_TRM                   deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=432 skips=0 writes=432 sgd_mis=0 act=(18156, 1319, 0, 32706)
+NAIVE_ONLINE                 deaths=[0, 0, 20, 40, 6, 6, 0, 0] sgd=1876 skips=17 writes=0 sgd_mis=555 act=(31058, 1610, 0, 7055)
+NONREC_MLP_EFE               deaths=[0, 0, 72, 0, 0, 0, 0, 0] sgd=2238 skips=0 writes=2238 sgd_mis=53 act=(10342, 1644, 0, 18757)
+FIXED_K1_EFE                 deaths=[0, 0, 72, 0, 0, 0, 0, 0] sgd=1974 skips=0 writes=1974 sgd_mis=10 act=(6547, 1755, 0, 21778)
+SPLIT_WALLET                 deaths=[0, 0, 8, 4, 12, 7, 2, 2] sgd=1484 skips=54 writes=1484 sgd_mis=86 act=(42722, 1011, 0, 19955)
+DIAG_A_KNOWN_LOGUTIL_2STEP   deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=1 writes=0 sgd_mis=0 act=(100, 0, 0, 48888)
+DIAG_OPT_PRIOR_2STEP         deaths=[0, 0, 0, 0, 72, 0, 0, 0] sgd=0 skips=0 writes=0 sgd_mis=0 act=(85, 0, 0, 50605)
+-- G5 per seed: 57/72 (one-sided exact binomial p = 3.27e-07)
+-- G2.3 forgetting separation: conservative (AT4 dead 0.0, NAIVE dead 1.0) = 0.8148, survivors-only (both alive at t = 410) = 0.8148
+-- disclosure DIAG_A_KNOWN_LOGUTIL_2STEP: alive rate = 0.0
+-- disclosure DIAG_OPT_PRIOR_2STEP: alive rate = 0.0
+-- G1.4 over the band: Codex P1 direct contrast (slot 1, 2 x c_base 160, 460) 72/72; Claude 8 ratio (min, mean, max) = (0.3336, 0.3449, 0.3486)
+G1.1  PASS
+G1.2  PASS
+G1.3  PASS
+G1.4  PASS
+G2.1  PASS
+G2.2  PASS
+G2.3  PASS
+G2.4  PASS
+G3.1  PASS
+G3.2  PASS
+G3.3  PASS
+G4.1  PASS
+G4.2  PASS
+G5    PASS
+P1   hit
+P2   hit
+P3   hit
+P4   hit
+P5   hit
+P6   hit
+P7   hit
+P8   hit
+P9   hit
+P10  hit
+P11  hit
+P12  hit
+P13  hit
+P14  hit
+P15  hit
+P16  hit
+P17  hit
+P18  MISS
+P19  hit
+P20  hit
+P21  hit
+P22  MISS
+P23  hit
+P24  hit
+gates 14/14 PASS; predictions 22/24 hit
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+VERDICT: AT4_R2_DEV_PASS (dev_pass.stamp issued)

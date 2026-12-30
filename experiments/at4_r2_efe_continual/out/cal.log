@@ -1,0 +1,38 @@
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+CAL 73166701..73166772 (N = 72) SPLIT_WALLET rho grid [10, 20, 30, 40, 50, 60, 70, 80, 90] freeze=826c7afcfb22828ffc9f4ba42776ee16fa4d8f8cf7cfdbe15b8908572fe3d389
+rho=10 alive=38 medE=19916.0 RMST=900.9028
+rho=20 alive=0 medE=0.0 RMST=740.3333
+rho=30 alive=0 medE=0.0 RMST=566.125
+rho=40 alive=0 medE=0.0 RMST=279.9583
+rho=50 alive=0 medE=0.0 RMST=164.8056
+rho=60 alive=0 medE=0.0 RMST=36.4306
+rho=70 alive=0 medE=0.0 RMST=22.8333
+rho=80 alive=0 medE=0.0 RMST=17.0
+rho=90 alive=0 medE=0.0 RMST=8.1944
+rho_star = 10 (lexicographic max of (alive, median E_end, mean RMST), tie -> smallest rho)
+-- sensitivity disclosure (not a gate): AT4_EFE and Q_LINEAR_PLUS_I --
+baseline    AT4_EFE          alive=64/72 medE=36332.5 pollution=0.0665 nMis=0.007 A@B=1.0 B=0.9838 C=0.9583 tv=0.0 p_cm=0.0
+baseline    Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+tau-20%     AT4_EFE          alive=63/72 medE=35428.0 pollution=0.065 nMis=0.009 A@B=1.0 B=0.9861 C=0.9606 tv=0.0 p_cm=0.0
+tau-20%     Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+tau+20%     AT4_EFE          alive=63/72 medE=39374.5 pollution=0.0664 nMis=0.0075 A@B=0.9861 B=0.9722 C=0.9583 tv=0.0 p_cm=0.0
+tau+20%     Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+Eref-20%    AT4_EFE          alive=65/72 medE=39178.0 pollution=0.0567 nMis=0.0068 A@B=1.0 B=0.9792 C=0.9583 tv=0.0 p_cm=0.0
+Eref-20%    Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+Eref+20%    AT4_EFE          alive=63/72 medE=40031.0 pollution=0.0672 nMis=0.007 A@B=1.0 B=0.9722 C=0.9167 tv=0.0 p_cm=0.0
+Eref+20%    Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+klin-20%    AT4_EFE          alive=64/72 medE=39230.5 pollution=0.0575 nMis=0.0067 A@B=0.9954 B=0.9861 C=0.9167 tv=0.0 p_cm=0.0006
+klin-20%    Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+klin+20%    AT4_EFE          alive=64/72 medE=38344.5 pollution=0.0594 nMis=0.0073 A@B=1.0 B=0.9699 C=0.9583 tv=0.0 p_cm=0.0
+klin+20%    Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0138 nMis=0.0187 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+theta=0.80  AT4_EFE          alive=66/72 medE=39261.5 pollution=0.1126 nMis=0.0116 A@B=0.9745 B=0.9769 C=0.9861 tv=0.0 p_cm=0.0
+theta=0.80  Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.047 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+theta=0.95  AT4_EFE          alive=64/72 medE=41109.5 pollution=0.0182 nMis=0.0063 A@B=1.0 B=0.9583 C=0.9167 tv=0.0 p_cm=0.0
+theta=0.95  Q_LINEAR_PLUS_I  alive=0/72 medE=0.0 pollution=0.0137 nMis=0.0185 A@B=0.0 B=0.0 C=0.0 tv=0.0 p_cm=0.0
+-- Claude 8 ratio disclosure (A learned in slot 1, n_ok = 20; q = (0.50, 0.25, 0.25); per CAL seed) --
+ratio mean=0.3446 min=0.3399 median=0.3447 max=0.3482 (< 0.50 in 72/72)
+-- auxiliary diagnostics (not a gate) --
+DIAG_A_KNOWN_LOGUTIL_2STEP   alive=0/72 medE=0.0 RMST=680.25 act=(90, 0, 0, 48888)
+DIAG_OPT_PRIOR_2STEP         alive=0/72 medE=0.0 RMST=704.125 act=(93, 0, 0, 50604)
+freeze freeze-at4-r2-efe-continual.txt: shasum -a 256 -c 4/4 OK
+cal_done.stamp created (O_EXCL): rho_star 10 freeze=826c7afcfb22828ffc9f4ba42776ee16fa4d8f8cf7cfdbe15b8908572fe3d389
