@@ -16,7 +16,7 @@ OUT="$LOG/$(date +%Y%m%d-%H%M%S)-$EFFORT.jsonl"
 
 # 2026-11-06 節約の改訂: 受信箱の読み取りと返信の送信はこのスクリプトがやる。Codex に agmsg を触らせると、
 # 毎手 agmsg の SKILL.md（約20〜43KB）と agmsg-spec-challenge の SKILL.md を読み込み、それが後の呼び出しのたびに再送されていた。
-MSG="$(bash "$HOME/.agents/skills/agmsg/scripts/inbox.sh" agency-lab codex-lab 2>&1 || true)"
+MSG="$(env -u TMUX -u TMUX_PANE bash "$HOME/.agents/skills/agmsg/scripts/inbox.sh" agency-lab codex-lab 2>&1 || true)"
 printf '%s' "$MSG" | grep -q -E 'claude-lab|neon-lab' || { echo "codex-lab の受信箱に claude-lab・neon-lab からのメッセージがない。走らせない。"; exit 1; }
 LAST="$OUT.last"
 PROMPT=$(cat <<P
@@ -38,7 +38,7 @@ RC=$?
 set -e
 if [ $RC -eq 0 ] && [ -s "$LAST" ]; then
   for TO in $(printf '%s' "$REPLY_TO" | tr ',' ' '); do
-    bash "$HOME/.agents/skills/agmsg/scripts/send.sh" agency-lab codex-lab "$TO" --body - < "$LAST" >/dev/null && echo "返信を $TO に送った。"
+    env -u TMUX -u TMUX_PANE bash "$HOME/.agents/skills/agmsg/scripts/send.sh" agency-lab codex-lab "$TO" --body - < "$LAST" >/dev/null && echo "返信を $TO に送った。"
   done
 fi
 

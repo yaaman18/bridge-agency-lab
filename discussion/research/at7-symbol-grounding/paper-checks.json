@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-30T12:32:12+00:00",
+  "papers": {
+    "doi:10.48550/arxiv.2403.11940": {
+      "key": "doi:10.48550/arxiv.2403.11940",
+      "name": "levine-stone-2024-multistep-inverse",
+      "source_file": "levine-stone-2024-multistep-inverse.md",
+      "doi": "10.48550/arxiv.2403.11940",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:45+00:00"
+    },
+    "doi:10.1109/iccv.2019.00996": {
+      "key": "doi:10.1109/iccv.2019.00996",
+      "name": "ji-2019-iic",
+      "source_file": "ji-2019-iic.md",
+      "doi": "10.1109/iccv.2019.00996",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [],
+      "checked_at": "2026-12-30T12:31:47+00:00"
+    },
+    "doi:10.48550/arxiv.1807.03748": {
+      "key": "doi:10.48550/arxiv.1807.03748",
+      "name": "oord-2018-cpc",
+      "source_file": "oord-2018-cpc.md",
+      "doi": "10.48550/arxiv.1807.03748",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:49+00:00"
+    },
+    "doi:10.48550/arxiv.1911.05815": {
+      "key": "doi:10.48550/arxiv.1911.05815",
+      "name": "misra-2020-homer",
+      "source_file": "misra-2020-homer.md",
+      "doi": "10.48550/arxiv.1911.05815",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:50+00:00"
+    },
+    "doi:10.48550/arxiv.2110.08847": {
+      "key": "doi:10.48550/arxiv.2110.08847",
+      "name": "efroni-2022-ppe-exobmdp",
+      "source_file": "efroni-2022-ppe-exobmdp.md",
+      "doi": "10.48550/arxiv.2110.08847",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:52+00:00"
+    },
+    "doi:10.48550/arxiv.2207.08229": {
+      "key": "doi:10.48550/arxiv.2207.08229",
+      "name": "lamb-2022-ac-state",
+      "source_file": "lamb-2022-ac-state.md",
+      "doi": "10.48550/arxiv.2207.08229",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:54+00:00"
+    },
+    "doi:10.48550/arxiv.2211.00164": {
+      "key": "doi:10.48550/arxiv.2211.00164",
+      "name": "islam-2023-acro",
+      "source_file": "islam-2023-acro.md",
+      "doi": "10.48550/arxiv.2211.00164",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:56+00:00"
+    },
+    "doi:10.48550/arxiv.2206.15477": {
+      "key": "doi:10.48550/arxiv.2206.15477",
+      "name": "wang-2022-denoised-mdp",
+      "source_file": "wang-2022-denoised-mdp.md",
+      "doi": "10.48550/arxiv.2206.15477",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:58+00:00"
+    },
+    "doi:10.48550/arxiv.2006.10742": {
+      "key": "doi:10.48550/arxiv.2006.10742",
+      "name": "zhang-2021-dbc",
+      "source_file": "zhang-2021-dbc.md",
+      "doi": "10.48550/arxiv.2006.10742",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:31:59+00:00"
+    },
+    "doi:10.48550/arxiv.2403.13765": {
+      "key": "doi:10.48550/arxiv.2403.13765",
+      "name": "misra-2024-video-repr",
+      "source_file": "misra-2024-video-repr.md",
+      "doi": "10.48550/arxiv.2403.13765",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:01+00:00"
+    },
+    "doi:10.48550/arxiv.2410.03016": {
+      "key": "doi:10.48550/arxiv.2410.03016",
+      "name": "levine-2025-fast-mixing-exbmdp",
+      "source_file": "levine-2025-fast-mixing-exbmdp.md",
+      "doi": "10.48550/arxiv.2410.03016",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:03+00:00"
+    },
+    "doi:10.1038/s41467-017-02388-1": {
+      "key": "doi:10.1038/s41467-017-02388-1",
+      "name": "mardt-2018-vampnets-natcomms",
+      "source_file": "mardt-2018-vampnets-natcomms.md",
+      "doi": "10.1038/s41467-017-02388-1",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [],
+      "checked_at": "2026-12-30T12:32:05+00:00"
+    },
+    "doi:10.48550/arxiv.2102.06810": {
+      "key": "doi:10.48550/arxiv.2102.06810",
+      "name": "tian-2021-ssl-dynamics-ar5iv",
+      "source_file": "tian-2021-ssl-dynamics-ar5iv.md",
+      "doi": "10.48550/arxiv.2102.06810",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:07+00:00"
+    },
+    "doi:10.48550/arxiv.2411.16550": {
+      "key": "doi:10.48550/arxiv.2411.16550",
+      "name": "zhao-2024-vq-repr-collapse",
+      "source_file": "zhao-2024-vq-repr-collapse.md",
+      "doi": "10.48550/arxiv.2411.16550",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:09+00:00"
+    },
+    "doi:10.48550/arxiv.2602.18896": {
+      "key": "doi:10.48550/arxiv.2602.18896",
+      "name": "lu-2026-beyond-stationarity-vq",
+      "source_file": "lu-2026-beyond-stationarity-vq.md",
+      "doi": "10.48550/arxiv.2602.18896",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:10+00:00"
+    },
+    "doi:10.48550/arxiv.2105.04906": {
+      "key": "doi:10.48550/arxiv.2105.04906",
+      "name": "bardes-2022-vicreg",
+      "source_file": "bardes-2022-vicreg.md",
+      "doi": "10.48550/arxiv.2105.04906",
+      "status": "no_open_data",
+      "status_label": "公開データなし",
+      "status_line": "データ整合性: 公開データなし",
+      "checked_items": [
+        "retraction_notice"
+      ],
+      "checked_labels": [
+        "撤回・懸念表明照合"
+      ],
+      "data_files": [],
+      "retraction_state": "clear",
+      "anomalies": [],
+      "mekiki_used": false,
+      "warnings": [
+        "Crossref 照会失敗: HTTP Error 404: Not Found"
+      ],
+      "checked_at": "2026-12-30T12:32:12+00:00"
+    }
+  }
+}

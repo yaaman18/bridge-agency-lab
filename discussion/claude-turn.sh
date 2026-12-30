@@ -34,8 +34,10 @@ P
 
 set +e
 printf '%s' "$PROMPT" | (cd "$LAB" && ENABLE_CLAUDEAI_MCP_SERVERS=false claude -p --model opus --effort "$EFFORT" \
+  --settings '{"disableAllHooks":true}' \
   --tools Read,Grep,Glob --permission-mode dontAsk --setting-sources project --no-session-persistence \
-  --strict-mcp-config --mcp-config '{"mcpServers":{}}' --disallowedTools 'mcp__*' \
+  --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
+  --disallowedTools 'mcp__*,Monitor,CronCreate,CronDelete,CronList,ScheduleWakeup,RemoteTrigger,SendMessage,ListAgents' \
   --add-dir "$HOME/bridge-protocol" --output-format json) > "$JSON" 2> "$LOG/$TS.err"
 RC=$?
 set -e

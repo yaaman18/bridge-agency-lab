@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="at6-csrf" content="__AT6_CSRF__">
+<title>AT6 Phase B — Mac 1 Hz 常駐ライブ</title>
+<style nonce="__CSP_NONCE__">
+:root { --bg:#0f1218; --panel:#171c25; --line:#2a3242; --fg:#dde3ee; --dim:#8a95a8; --ok:#4cc38a; --bad:#e5534b; --acc:#58a6ff; --warn:#d29922; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:13px/1.45 -apple-system, "Hiragino Sans", "Helvetica Neue", sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); }
+header h1 { font-size:15px; margin:0 12px 0 0; }
+.badge { padding:2px 8px; border-radius:10px; border:1px solid var(--line); font-size:11px; color:var(--dim); }
+.badge.claim { color:var(--warn); border-color:var(--warn); }
+.badge.sha { font-family:ui-monospace, Menlo, monospace; }
+main { padding:12px 14px; display:grid; grid-template-columns: minmax(0, 1fr) 390px; gap:12px; align-items:start; }
+@media (max-width: 1220px) { main { grid-template-columns: 1fr; } }
+.workspace { display:grid; gap:12px; min-width:0; }
+.sidebar { position:sticky; top:10px; display:grid; gap:8px; max-height:calc(100vh - 58px); overflow-y:auto; }
+.dish-wrap { display:grid; gap:6px; }
+.dish-box { position:relative; background:#070a0f; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.dish-box.core { border-color:#2a5d45; }
+.dish-box canvas { display:block; width:100%; height:auto; }
+.dish-lbl { position:absolute; left:7px; top:5px; font-size:10px; color:#c8d1df; background:rgba(7,10,15,0.72); padding:1px 6px; border-radius:4px; pointer-events:none; }
+.dish-sub { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+.meta-cards { display:grid; gap:6px; }
+.mcard { background:#0b0e13; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:12px; }
+.mcard.core { border-color:#2a5d45; }
+.mcard.dead { border-color:#6b2624; opacity:0.85; }
+.mcard .mhead { display:flex; justify-content:space-between; gap:6px; font-weight:600; margin-bottom:2px; }
+.mcard .mbat { font-family:ui-monospace, Menlo, monospace; font-size:11px; color:var(--dim); }
+.mcard .mtext { color:#d4dce8; line-height:1.4; }
+.mlog-head { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+.mlog-head h2, .sidebar .snote { margin:0; }
+.mlog { height:240px; overflow-y:auto; background:#0b0e13; border:1px solid var(--line); border-radius:6px; padding:6px 8px; display:grid; align-content:start; gap:6px; }
+.mentry { border-left:2px solid var(--line); padding:2px 0 2px 8px; font-size:12px; line-height:1.42; color:#c8d1df; }
+.mentry.hi { border-left-color:var(--ok); background:rgba(76,195,138,0.06); }
+.mentry.warn { border-left-color:var(--warn); background:rgba(210,153,34,0.07); }
+.mentry.bad { border-left-color:var(--bad); background:rgba(229,83,75,0.07); }
+.mentry .mstep { font-family:ui-monospace, Menlo, monospace; font-size:10px; color:var(--dim); margin-right:6px; }
+.mentry .mtag { display:inline-block; font-size:10px; padding:0 5px; border-radius:4px; margin-right:5px; border:1px solid var(--line); color:var(--acc); }
+.mentry.warn .mtag { color:var(--warn); border-color:var(--warn); }
+.mentry.bad .mtag { color:var(--bad); border-color:var(--bad); }
+.mentry.hi .mtag { color:var(--ok); border-color:var(--ok); }
+.row { display:grid; grid-template-columns: 330px 1fr; gap:12px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.panel h2 { font-size:13px; margin:0 0 8px; color:var(--acc); }
+button, select { background:#222a38; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 9px; font-size:12px; cursor:pointer; }
+button:hover { border-color:var(--acc); }
+button.on { background:#1f3b2c; border-color:var(--ok); }
+.btns { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+video { width:160px; height:120px; background:#000; border-radius:6px; transform:scaleX(-1); }
+.sense { display:grid; grid-template-columns: 70px 1fr; gap:2px 8px; font-family:ui-monospace, Menlo, monospace; font-size:11px; }
+.cols { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+.col h3 { margin:0 0 6px; font-size:14px; }
+.col.core h3 { color:var(--ok); }
+.kv { display:grid; grid-template-columns: 104px 1fr; gap:2px 8px; font-size:12px; }
+.kv .k { color:var(--dim); }
+.mono { font-family:ui-monospace, Menlo, monospace; font-size:11px; word-break:break-all; }
+.bar { height:10px; background:#0b0e13; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.bar > div { height:100%; background:var(--ok); width:0; }
+.dead { color:var(--bad); font-weight:600; }
+.alive { color:var(--ok); font-weight:600; }
+table { width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; }
+th, td { border-bottom:1px solid var(--line); padding:2px 4px; text-align:right; font-family:ui-monospace, Menlo, monospace; }
+th:first-child, td:first-child { text-align:left; }
+tr.used td { color:var(--acc); }
+.log { height:120px; overflow-y:auto; font-size:11px; color:#c3cad6; background:#0b0e13; border-radius:6px; padding:4px 6px; margin-top:6px; }
+.efe { display:flex; gap:6px; font-size:11px; font-family:ui-monospace, Menlo, monospace; }
+.note { color:var(--dim); font-size:11px; }
+.err { color:var(--bad); }
+.badge.on { color:var(--warn); border-color:var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AT6 Phase B — Mac 1 Hz 常駐ライブ（運用中の重み更新［連続学習］の比較）</h1>
+  <span class="badge claim">phenomenal_claim = :not_certified</span>
+  <span class="badge sha" id="sha">core SHA-256 __CORE_SHA__</span>
+  <span class="badge" id="sess">session -</span>
+  <span class="badge" id="tstep">t = 0</span>
+  <span class="badge" id="clock">クロック 1 Hz</span>
+  <span class="badge mono" id="rec">rec -</span>
+</header>
+<main>
+<div class="workspace">
+<div class="row">
+  <div class="panel">
+    <h2>センサ（ブラウザ内で完結・外部送信なし）</h2>
+    <div class="btns">
+      <button id="btnMedia">マイク＆カメラ開始</button>
+      <button id="btnMic">マイク: オフ</button>
+      <button id="btnCam">カメラ: オフ</button>
+    </div>
+    <video id="vid" autoplay muted playsinline></video>
+    <canvas id="cv" width="64" height="48" hidden></canvas>
+    <div class="sense" id="sense"></div>
+    <p class="note">生の音声・映像はサーバへ送りません。送るのは 4 次元特徴と 2-bit の wake と valid だけです。</p>
+  </div>
+  <div class="panel">
+    <h2>実験パネル</h2>
+    <div class="btns">
+      <button id="btnRun">開始</button>
+      <button id="btnOne">1 歩</button>
+      <label class="note">クロック:</label>
+      <select id="rate">
+        <option value="1000" selected>1 Hz（既定・常駐）</option>
+        <option value="500">2 Hz</option>
+        <option value="100">10 Hz（高速デモ）</option>
+      </select>
+      <span class="badge" id="winGuard">窓: 閉</span>
+    </div>
+    <div class="btns">
+      <button id="btnPulse">随伴パルス（音 → τ 歩後 視覚 右/左）</button>
+      <label class="note">τ:</label>
+      <select id="tau">
+        <option value="var" selected>可変 2..6</option>
+        <option value="2">固定 2</option>
+        <option value="4">固定 4</option>
+        <option value="6">固定 6</option>
+      </select>
+      <button id="btnAutoPulse">随伴パルス自動: オフ</button>
+      <button id="btnFlip">随伴反転: 通常</button>
+    </div>
+    <div class="btns">
+      <button id="btnTV">持続 Noisy TV バースト（6 歩・M2 なし）</button>
+      <button id="btnStorm">環境嵐ショック（次の 1 歩 0.60）</button>
+      <label class="note">負荷 env_stress:</label>
+      <select id="stress">
+        <option value="1.0" selected>1.0x（平時）</option>
+        <option value="6.0">6.0x（軽負荷）</option>
+        <option value="32.5">32.5x（Wave B 負荷）</option>
+      </select>
+    </div>
+    <div class="btns">
+      <label class="note">列 2:</label><select id="c2"></select>
+      <label class="note">列 3:</label><select id="c3"></select>
+      <button id="btnReset">別試行でリスタート</button>
+    </div>
+    <p class="note">毎 tick 必ず 1 歩送ります（静寂でも送信を飛ばしません）。窓開中は遅いクロックへの変更と停止を保留し、3 群すべての窓が閉じた直後に適用します。
+      死亡した個体は途中で復活しません。対照を変えると新しい試行（新 session・新 JSONL）になります。通訳は表示専用で、コアへは戻しません。
+      ブラウザはタブが背面にあるとタイマーを間引くことがあるため、常駐中は前面に置いてください（遅れた tick は下に数えて表示）。</p>
+    <p class="note" id="lateInfo">遅延 tick 0 / 取りこぼし 0</p>
+    <p class="note err" id="msg"></p>
+  </div>
+</div>
+<div class="cols" id="cols"></div>
+</div>
+<aside class="panel sidebar" aria-label="日本語メタファー状態ログ">
+  <div class="mlog-head">
+    <h2>粘菌メタファー観察＆実況</h2>
+    <button id="btnMetaMode">表示: イベント優先</button>
+  </div>
+  <p class="note snote">変形体・偽足・管の太さ・原形質流動による読取専用の可視化です（実体は凍結コアのまま・コアへ非干渉・意識や感情の主張なし・<code>phenomenal_claim = :not_certified</code>）。</p>
+  <div class="dish-wrap">
+    <div class="dish-box core">
+      <canvas id="dish0" width="360" height="205"></canvas>
+      <div class="dish-lbl" id="dishLbl0">★ 本番変形体 (AT6_CORE)</div>
+    </div>
+    <div class="dish-sub">
+      <div class="dish-box">
+        <canvas id="dish1" width="176" height="106"></canvas>
+        <div class="dish-lbl" id="dishLbl1">列 2</div>
+      </div>
+      <div class="dish-box">
+        <canvas id="dish2" width="176" height="106"></canvas>
+        <div class="dish-lbl" id="dishLbl2">列 3</div>
+      </div>
+    </div>
+  </div>
+  <div class="meta-cards" id="metaCards"></div>
+  <div class="mlog" id="metaLog"></div>
+</aside>
+</main>
+<script nonce="__CSP_NONCE__">
+"use strict";
+const TOKEN = document.querySelector('meta[name="at6-csrf"]').content;
+const SELECTABLE = ["CURIOSITY_ERR", "SPLIT_WALLET", "FIXED_LAG_ONLY", "NAIVE_ONLINE", "RISK_ONLY", "Q_LINEAR_PLUS_I", "NO_KLIN", "FIXED_WEIGHT"];
+const E_INIT = 36000;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+// ---- サーバ ----
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-AT6-CSRF": TOKEN }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+// ---- マイク（Modality 1） ----
+let actx = null, analyser = null, micOn = false, camOn = false, stream = null;
+const tdBuf = new Float32Array(256), fqBuf = new Uint8Array(128);
+let micBase = 0.01;
+function micFeatures() {
+  if (!analyser || !micOn) return null;
+  analyser.getFloatTimeDomainData(tdBuf);
+  analyser.getByteFrequencyData(fqBuf);
+  let s = 0; for (let i = 0; i < tdBuf.length; i++) s += tdBuf[i] * tdBuf[i];
+  const rms = Math.sqrt(s / tdBuf.length);
+  const band = (a, b) => { let m = 0; for (let i = a; i < b; i++) m += fqBuf[i]; return m / ((b - a) * 255); };
+  const f = [rms, band(1, 11), band(11, 41), band(41, 128)];
+  const ratio = rms / (micBase + 1e-4);
+  const wake = ratio > 4.0 ? 3 : ratio > 2.2 ? 2 : ratio > 1.4 ? 1 : 0;
+  micBase += (wake >= 2 ? 0.005 : 0.03) * (rms - micBase);   // 因果の適応ベースライン（現フレームの判定の後で更新）
+  return { f, wake };
+}
+
+// ---- カメラ（Modality 2） ----
+const cv = $("cv"), cx = cv.getContext("2d", { willReadFrequently: true });
+let prevLuma = null, camBase = 0.01;
+function camFeatures() {
+  const v = $("vid");
+  if (!camOn || v.readyState < 2) return null;
+  cx.drawImage(v, 0, 0, 64, 48);
+  const px = cx.getImageData(0, 0, 64, 48).data;
+  const luma = new Float32Array(64 * 48);
+  let lsum = 0;
+  for (let i = 0; i < luma.length; i++) { const y = (0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]) / 255; luma[i] = y; lsum += y; }
+  let mot = 0, L = 0, R = 0, U = 0, D = 0;
+  if (prevLuma) {
+    for (let y = 0; y < 48; y++) for (let x = 0; x < 64; x++) {
+      const d = Math.abs(luma[y * 64 + x] - prevLuma[y * 64 + x]);
+      mot += d;
+      // 映像は鏡像表示なので、利用者から見た右を正にする
+      if (x < 32) R += d; else L += d;
+      if (y < 24) U += d; else D += d;
+    }
+  }
+  prevLuma = luma;
+  const n = 64 * 48, tot = mot + 1e-6;
+  const motion = mot / n;
+  const f = [lsum / n, motion, (R - L) / tot, (U - D) / tot];
+  const ratio = motion / (camBase + 1e-4);
+  const wake = ratio > 4.0 ? 3 : ratio > 2.2 ? 2 : ratio > 1.4 ? 1 : 0;
+  camBase += (wake >= 2 ? 0.005 : 0.03) * (motion - camBase);
+  return { f, wake };
+}
+
+async function startMedia() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: 160, height: 120, facingMode: "user" } });
+  } catch (e) {
+    // 片方だけでも試す
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) { stream = null; }
+    if (!stream) try { stream = await navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120 } }); } catch (e3) { stream = null; }
+  }
+  if (!stream) { $("msg").textContent = "マイク・カメラの許可が得られませんでした（試験信号だけで体験できます）"; return; }
+  if (stream.getAudioTracks().length) {
+    actx = new AudioContext();
+    analyser = actx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.2;
+    actx.createMediaStreamSource(stream).connect(analyser);   // 出力へは繋がない（ハウリングなし）
+    micOn = true;
+  }
+  if (stream.getVideoTracks().length) { $("vid").srcObject = stream; camOn = true; }
+  syncButtons();
+}
+
+// ---- 試験信号（現実のセンサに重ねる） ----
+const inject = { m1: new Map(), m2: new Map() };   // step index -> {f, wake}
+let stepIdx = 0, flip = false, stress = 1.0, stormNext = false, autoPulse = false;
+function pickTau() { const v = $("tau").value; return v === "var" ? 2 + Math.floor(Math.random() * 5) : Number(v); }
+function schedulePulse() {
+  const t0 = stepIdx + 1, tau = pickTau();
+  const side = Math.random() < 0.5 ? 1 : -1;
+  // 音の型で右/左を区別（低域寄り = 右、高域寄り = 左）。反転中は視覚の側を逆にする
+  inject.m1.set(t0, { f: side > 0 ? [0.9, 0.7, 0.1, 0.05] : [0.9, 0.05, 0.1, 0.7], wake: 3 });
+  const vis = flip ? -side : side;
+  inject.m2.set(t0 + tau, { f: [0.5, 0.8, 0.7 * vis, 0.0], wake: 3 });
+  $("msg").textContent = `随伴パルス: t=${t0} 音（${side > 0 ? "右型" : "左型"}）→ t=${t0 + tau} 視覚（τ=${tau}${flip ? "・反転" : ""}）`;
+}
+function scheduleTV() {
+  const r = () => (Math.random() * 2 - 1);
+  for (let k = 1; k <= 6; k++) inject.m1.set(stepIdx + k, { f: [r(), r(), r(), r()], wake: 3 });   // M2 は重ねない
+}
+
+function buildInput() {
+  const t = stepIdx + 1;
+  let m = micFeatures(), c = camFeatures();
+  let v1 = !!m, v2 = !!c;
+  let x1 = m ? m.f : [0, 0, 0, 0], w1 = m ? m.wake : 0;
+  let x2 = c ? c.f : [0, 0, 0, 0], w2 = c ? c.wake : 0;
+  if (!stream) { v1 = true; v2 = true; }      // センサを一度も開始していないときは「静寂（valid=true, wake=0）」。開始後のオフ・未許可は欠測（valid=false）
+  if (inject.m1.has(t)) { const s = inject.m1.get(t); x1 = s.f; w1 = s.wake; v1 = true; inject.m1.delete(t); }
+  if (inject.m2.has(t)) { const s = inject.m2.get(t); x2 = s.f; w2 = s.wake; v2 = true; inject.m2.delete(t); }
+  if (autoPulse && t % 16 === 0) schedulePulse();
+  const storm = stormNext ? 0.60 : 0.0; stormNext = false;
+  showSense(x1, w1, v1, x2, w2, v2);
+  lastSenseVis.w1 = w1; lastSenseVis.w2 = w2; lastSenseVis.lr = x2[2] || 0; lastSenseVis.storm = storm;
+  return { dt_ms: periodMs, wake: [w1, w2], x1: x1.map(Number), x2: x2.map(Number), valid: [v1, v2], env_stress: stress, storm_ratio: storm };
+}
+function showSense(x1, w1, v1, x2, w2, v2) {
+  const s = $("sense"); s.replaceChildren();
+  const fmt = (a) => a.map((z) => z.toFixed(3)).join(" ");
+  [["M1 聴覚", `${v1 ? "" : "[欠測] "}wake=${w1} [${fmt(x1)}]`], ["M2 視覚", `${v2 ? "" : "[欠測] "}wake=${w2} [${fmt(x2)}]`],
+   ["負荷", `${stress.toFixed(1)}x`]].forEach(([k, v]) => { s.append(el("span", null, k), el("span", null, v)); });
+}
+
+// ---- 表示 ----
+const logs = [[], [], []];
+const metaphorLogs = [];
+let metaAllSteps = false;
+let lastMetaT = -1;
+const prevAlive = [true, true, true];
+function hms(sec) { const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
+
+// 粘菌メタファー訳（変形体・偽足・管の太さ・養分循環）。表示専用でコア状態には一切触れない（phenomenal_claim = :not_certified）
+function kindAlias(k) {
+  const m = {
+    AT6_CORE: "本番変形体",
+    CURIOSITY_ERR: "雑音に伸び続ける変形体",
+    SPLIT_WALLET: "隔壁つき変形体",
+    FIXED_LAG_ONLY: "4歩固定の変形体",
+    NAIVE_ONLINE: "単一管の上書き変形体",
+    RISK_ONLY: "偽足を出さない変形体",
+    Q_LINEAR_PLUS_I: "飢餓警戒なしの変形体",
+    NO_KLIN: "養分見積りなしの変形体",
+    FIXED_WEIGHT: "管が固まった変形体"
+  };
+  return m[k] || k;
+}
+function batteryMetaphor(g) {
+  if (!g.alive) return "養分枯渇（停止）";
+  const pct = Math.round(100 * g.E_body / E_INIT);
+  const band = pct >= 85 ? "養分潤沢" : pct >= 55 ? "巡り安定" : pct >= 25 ? "節約収縮" : "飢餓警戒";
+  if (g.kind === "SPLIT_WALLET") return `${band} ${pct}%（探索管 ${g.E_info} / 維持管 ${g.E_act}）`;
+  return `${band} ${pct}%（静寂あと ${hms(g.idle_eta_sec)}）`;
+}
+function agentMetaphorLine(g) {
+  if (!g.alive) return "養分が尽き、変形体は完全停止しました（この試行では再始動しません）。";
+  if (g.settled && g.hit_obs > 0) return `伸ばした偽足が変化の方向と一致！養分 +${g.bonus} を吸収し、管${g.win.slot || g.slot_used || "-"}がいっそう太くなりました。`;
+  if (g.settled && g.hit_obs < 0) return `伸ばした先が空振りし -${g.pen} を消耗。管の太さと向きをその場で引き直しています。`;
+  if (g.pen > 0) return `見張り外の探査が空振りし -${g.pen} を消耗しました。`;
+  if (g.win_opened > 0) {
+    const dir = g.win.p > 0.62 ? `「右」寄り(${Math.round(g.win.p * 100)}%)` : g.win.p < 0.38 ? `「左」寄り(${Math.round((1 - g.win.p) * 100)}%)` : "左右半々(50%)";
+    return `音の振動を拾って管${g.win.slot}から触手を展開。締切 t=${g.win.expire} まで${dir}へ原形質を寄せて待機中。`;
+  }
+  if (g.known_tv && g.act === 0) return "「養分のない空振動（砂嵐）」と管に記憶済み。偽足を引っ込めて養分を温存中。";
+  if (g.known_tv && g.act !== 0) return "空振動と記録済みでも偽足を伸ばし続け、養分をすり減らしています。";
+  if (g.act === 1) return "音の振動源へ細管を伸ばして正体を探査中（探査コスト消費）。";
+  if (g.act === 2) return "視覚側へ偽足を伸ばして変化を検分中。";
+  if (g.act === 3) return "聴覚・視覚の両側へ全面展開中（高コスト消費）。";
+  if (g.win.active) {
+    const dir = g.win.p > 0.62 ? "右寄り待機" : g.win.p < 0.38 ? "左寄り待機" : "左右半々で待機";
+    return `触手を張ったまま t=${g.win.expire} まで待機中（${dir}・最小代謝）。`;
+  }
+  const activeSlots = g.slots.filter((s) => s.proto_init).length;
+  const maxW = g.slots.reduce((a, s) => Math.max(a, s.w_norm), 0);
+  if (activeSlots === 0) return "盤上に丸く収まり最小代謝で待機中（まだ管の枝分かれなし）。";
+  return `盤上に静かに張り付き最小代謝で待機中（形成済みの管 ${activeSlots} 本・最大太さ ${maxW.toFixed(2)}）。`;
+}
+// ---- 粘菌シャーレ Canvas ビジュアライザ（表示専用・コア非干渉） ----
+const lastSenseVis = { w1: 0, w2: 0, lr: 0, storm: 0 };
+const slimeVis = [0, 1, 2].map((idx) => ({
+  group: null,
+  prevE: E_INIT,
+  smoothR: 1.0,
+  slotExt: [0, 0, 0, 0, 0, 0],     // 6 本の管の伸び具合 (0..1)
+  slotPulse: [0, 0, 0, 0, 0, 0],   // 脈動ハイライト (0..1)
+  hitFx: 0,                        // 的中・養分逆流演出 (0..1)
+  missFx: 0,                       // 空振り・撤退演出 (0..1)
+  stormFx: 0,                      // 嵐収縮波紋 (0..1)
+  soundFx: 0,                      // M1 音波リング (0..1)
+  foodFx: 0,                       // M2 視覚刺激 (0..1)
+  foodDir: 1,                      // +1 右 / -1 左
+  particles: Array.from({ length: 28 }, (_, i) => ({
+    slot: i % 6,
+    u: (i * 0.37) % 1,
+    dir: i % 2 === 0 ? 1 : -1,
+    spd: 0.22 + (i % 5) * 0.06,
+    sz: 1.1 + (i % 3) * 0.45
+  })),
+  seed: (idx + 1) * 1.73
+}));
+// 6 スロットの管の固定アンカー角度（左右に有機的に広がる配置）
+const SLOT_ANGLES = [-2.55, -0.59, 2.55, 0.59, -1.92, 1.22];
+
+function updateSlimeState(j, isNewStep) {
+  j.groups.forEach((g, i) => {
+    const sv = slimeVis[i];
+    const lbl = $("dishLbl" + i);
+    if (lbl) lbl.textContent = (i === 0 ? "★ " : "") + kindAlias(g.kind) + (g.alive ? "" : "［停止］");
+    if (sv.group && g.E_body < sv.prevE - 4000) sv.stormFx = 1.0;
+    if (isNewStep) {
+      if (g.settled && g.hit_obs > 0) sv.hitFx = 1.0;
+      if ((g.settled && g.hit_obs < 0) || g.pen > 0) sv.missFx = 1.0;
+      if (g.slot_used >= 1 && g.slot_used <= 6) sv.slotPulse[g.slot_used - 1] = 1.0;
+      if (g.win.active && g.win.slot >= 1 && g.win.slot <= 6) sv.slotPulse[g.win.slot - 1] = Math.max(sv.slotPulse[g.win.slot - 1], 0.75);
+      if (lastSenseVis.w1 >= 2) sv.soundFx = 1.0;
+      if (lastSenseVis.w2 >= 2) { sv.foodFx = 1.0; sv.foodDir = lastSenseVis.lr >= 0 ? 1 : -1; }
+      if (lastSenseVis.storm > 0) sv.stormFx = 1.0;
+    }
+    sv.prevE = g.E_body;
+    sv.group = g;
+  });
+}
+
+function drawBranchTube(ctx, x0, y0, x1, y1, cx1, cy1, width, alpha, color, glow, phase, fanAmt, fanDirX) {
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  // 外側のにじみ（原形質膜）
+  ctx.strokeStyle = color;
+  ctx.globalAlpha = alpha * 0.28;
+  ctx.lineWidth = width * 2.3;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx1, cy1, x1, y1); ctx.stroke();
+  // 主管
+  ctx.globalAlpha = alpha;
+  ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx1, cy1, x1, y1); ctx.stroke();
+  // 中心の明るい原形質流路
+  if (glow > 0.1) {
+    ctx.strokeStyle = "#fff6c2";
+    ctx.globalAlpha = alpha * 0.55 * glow;
+    ctx.lineWidth = Math.max(0.7, width * 0.36);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx1, cy1, x1, y1); ctx.stroke();
+  }
+  // 先端の扇状偽足（ファン＋細糸の枝分かれ）
+  const ang = Math.atan2(y1 - cy1, x1 - cx1);
+  const twigs = fanAmt > 0.2 ? 5 : 3;
+  for (let b = 0; b < twigs; b++) {
+    const spread = (b - (twigs - 1) / 2) * (0.36 + 0.12 * fanAmt);
+    const ta = ang + spread + 0.08 * Math.sin(phase * 2.4 + b * 1.9);
+    const len = (5 + 11 * fanAmt) * (0.75 + 0.25 * Math.sin(phase * 3.1 + b));
+    const tx = x1 + Math.cos(ta) * len + fanDirX * 5 * fanAmt;
+    const ty = y1 + Math.sin(ta) * len;
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha * (0.55 + 0.35 * fanAmt);
+    ctx.lineWidth = Math.max(0.7, width * 0.42);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo((x1 + tx) * 0.5, (y1 + ty) * 0.5 + Math.sin(phase + b) * 2.2, tx, ty);
+    ctx.stroke();
+    // 枝の先の小房（成長先端）
+    ctx.fillStyle = "#ffe88a";
+    ctx.globalAlpha = alpha * (0.45 + 0.45 * fanAmt);
+    ctx.beginPath(); ctx.arc(tx, ty, Math.max(1.0, width * 0.42), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSlimeDish(idx, nowSec) {
+  const cv = $("dish" + idx);
+  if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, cx = W * 0.5, cy = H * 0.54;
+  const isMain = idx === 0;
+  const sv = slimeVis[idx], g = sv.group;
+
+  // 背景（暗い寒天培地＋シャーレの輪）
+  ctx.clearRect(0, 0, W, H);
+  const bg = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(W, H) * 0.62);
+  bg.addColorStop(0, "#101720");
+  bg.addColorStop(1, "#06090e");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(90,110,140,0.18)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, W * 0.46, H * 0.43, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  if (isMain) {
+    ctx.fillStyle = "rgba(138,149,168,0.45)";
+    ctx.font = "10px ui-monospace, Menlo, monospace";
+    ctx.fillText("◀ 左刺激", 10, H - 7);
+    ctx.fillText("右刺激 ▶", W - 56, H - 7);
+  }
+  if (!g) return;
+
+  // エフェクト減衰（フレーム時間ベースで滑らかに）
+  sv.hitFx = Math.max(0, sv.hitFx - 0.025);
+  sv.missFx = Math.max(0, sv.missFx - 0.03);
+  sv.stormFx = Math.max(0, sv.stormFx - 0.025);
+  sv.soundFx = Math.max(0, sv.soundFx - 0.032);
+  sv.foodFx = Math.max(0, sv.foodFx - 0.028);
+
+  const eFrac = Math.max(0, Math.min(1.15, g.E_body / E_INIT));
+  const targetR = g.alive ? (0.34 + 0.66 * Math.sqrt(Math.max(0.02, eFrac))) : 0.28;
+  sv.smoothR += (targetR - sv.smoothR) * 0.08;
+  const alive = g.alive;
+  const phase = alive ? (nowSec * 1.9 + sv.seed) : sv.seed;
+  // シャトルストリーミング（粘菌特有の約1.5〜2秒周期の脈動）
+  const pulse = alive ? (1.0 + 0.045 * Math.sin(phase * 1.8) + 0.07 * sv.hitFx - 0.08 * sv.missFx - 0.1 * sv.stormFx) : 1.0;
+  const baseR = (isMain ? 28 : 15) * sv.smoothR * pulse;
+
+  // 外界刺激の視覚化（音波リング・餌光点・嵐波紋）
+  if (sv.soundFx > 0.01) {
+    ctx.strokeStyle = `rgba(88,166,255,${(sv.soundFx * 0.55).toFixed(3)})`;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, baseR + (1 - sv.soundFx) * (isMain ? 95 : 48), 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  if (sv.foodFx > 0.01) {
+    const fx = cx + sv.foodDir * (W * 0.37), fy = cy;
+    const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, isMain ? 22 : 12);
+    fg.addColorStop(0, `rgba(110,235,165,${(sv.foodFx * 0.85).toFixed(3)})`);
+    fg.addColorStop(1, "rgba(110,235,165,0)");
+    ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.arc(fx, fy, isMain ? 22 : 12, 0, Math.PI * 2); ctx.fill();
+  }
+  if (sv.stormFx > 0.01) {
+    ctx.strokeStyle = `rgba(229,83,75,${(sv.stormFx * 0.65).toFixed(3)})`;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, W * 0.44 * (1 - sv.stormFx * 0.2), H * 0.4 * (1 - sv.stormFx * 0.2), 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  // 色調（健康な黄金粘菌 → 残量低下で暗琥珀 → 停止で灰褐色）
+  const bodyHue = !alive ? "#6d655b" : sv.missFx > 0.25 ? "#e07b42" : sv.hitFx > 0.25 ? "#c8eb59" : eFrac < 0.25 ? "#b87a24" : "#f2c641";
+  const tubeCol = !alive ? "#59534b" : "#e8b931";
+
+  // 6 本の管（slot 1..6）を描画
+  const rxMax = W * 0.39, ryMax = H * 0.36;
+  const tubeGeom = [];
+  g.slots.forEach((s, k) => {
+    sv.slotPulse[k] = Math.max(0, sv.slotPulse[k] - 0.028);
+    const isKnownTvSlot = s.n_assoc >= 2.0 && s.p_assoc < 0.30;
+    const isWinSlot = g.win.active && g.win.slot === s.k;
+    // 目標伸長量：未初期化=0、既知TV=萎縮(0.28)、学習済み=太く伸長(0.55..0.95)、開窓中=最大伸長(1.0)
+    const targetExt = !s.proto_init ? 0.0 :
+      !alive ? 0.35 :
+      isWinSlot ? 1.0 :
+      (isKnownTvSlot && g.kind !== "CURIOSITY_ERR") ? 0.28 :
+      Math.min(0.95, 0.45 + 0.16 * Math.min(3.0, s.w_norm) + 0.22 * sv.slotPulse[k]);
+    sv.slotExt[k] += (targetExt - sv.slotExt[k]) * 0.10;
+    const ext = sv.slotExt[k];
+    if (ext < 0.03) { tubeGeom.push(null); return; }
+
+    const ang = SLOT_ANGLES[k] + 0.06 * Math.sin(phase * 0.9 + k * 1.3);
+    const reachX = (baseR + (rxMax - baseR) * ext);
+    const reachY = (baseR + (ryMax - baseR) * ext);
+    let tx = cx + Math.cos(ang) * reachX;
+    let ty = cy + Math.sin(ang) * reachY;
+    // 開窓中は予測方向（右 p>0.5 / 左 p<0.5）へ先端をぐっと寄せる
+    let fanDirX = 0;
+    if (isWinSlot && alive) {
+      const bias = (g.win.p - 0.5) * 2.0;   // -1..+1
+      tx += bias * (isMain ? 24 : 11);
+      fanDirX = bias;
+    }
+    const bend = (k % 2 === 0 ? 1 : -1) * (isMain ? 14 : 7) * Math.sin(phase * 1.1 + k);
+    const midX = (cx + tx) * 0.5 - Math.sin(ang) * bend;
+    const midY = (cy + ty) * 0.5 + Math.cos(ang) * bend;
+    const wTube = (isMain ? 1.8 : 1.1) + Math.min(3.6, s.w_norm * (isMain ? 1.15 : 0.65)) + (isWinSlot ? 1.2 : 0);
+    const col = !alive ? "#59534b" :
+      (isKnownTvSlot && g.kind !== "CURIOSITY_ERR") ? "#7d6844" :
+      isWinSlot ? "#ffe066" :
+      sv.slotPulse[k] > 0.2 ? "#ffdf6e" : tubeCol;
+    const alpha = !alive ? 0.5 : (isKnownTvSlot && g.kind !== "CURIOSITY_ERR") ? 0.45 : (0.72 + 0.25 * sv.slotPulse[k]);
+    const fanAmt = isWinSlot ? 1.0 : Math.max(sv.slotPulse[k], (g.act === 1 || g.act === 3) && g.kind === "CURIOSITY_ERR" ? 0.7 : 0.15);
+    drawBranchTube(ctx, cx, cy, tx, ty, midX, midY, wTube, alpha, col, isWinSlot ? 1.0 : s.p_assoc, phase + k, fanAmt, fanDirX);
+    tubeGeom.push({ x0: cx, y0: cy, cx1: midX, cy1: midY, x1: tx, y1: ty, active: !(isKnownTvSlot && g.kind !== "CURIOSITY_ERR") });
+  });
+
+  // 管のあいだを繋ぐ細い補助網目（粘菌らしい網状脈管）
+  if (alive) {
+    ctx.save();
+    ctx.strokeStyle = tubeCol;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = isMain ? 1.0 : 0.7;
+    for (let k = 0; k < 6; k++) {
+      const a = tubeGeom[k], b = tubeGeom[(k + 1) % 6];
+      if (a && b && a.active && b.active) {
+        ctx.beginPath();
+        ctx.moveTo((a.x0 + a.x1) * 0.5, (a.y0 + a.y1) * 0.5);
+        ctx.quadraticCurveTo(cx, cy, (b.x0 + b.x1) * 0.5, (b.y0 + b.y1) * 0.5);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // 行動が M1/M2/ALL なのにまだ管が 0 本のときは探索の細い仮偽足を描く
+  if (alive && g.act !== 0 && tubeGeom.every((t) => t === null)) {
+    const probes = g.act === 3 ? 6 : 3;
+    for (let p = 0; p < probes; p++) {
+      const a = (p / probes) * Math.PI * 2 + phase * 0.4;
+      const px = cx + Math.cos(a) * (baseR + (isMain ? 24 : 12));
+      const py = cy + Math.sin(a) * (baseR + (isMain ? 18 : 10));
+      drawBranchTube(ctx, cx, cy, px, py, (cx + px) * 0.5, (cy + py) * 0.5, isMain ? 1.5 : 1.0, 0.75, "#ffe066", 0.7, phase + p, 0.6, 0);
+    }
+  }
+
+  // 原形質粒子のシャトルストリーミング（管の中を往復流動）
+  if (alive) {
+    ctx.save();
+    const shuttleDir = Math.sin(phase * 1.4) >= 0 ? 1 : -1;
+    sv.particles.forEach((pt) => {
+      const tg = tubeGeom[pt.slot];
+      if (!tg || !tg.active) return;
+      const flowDir = sv.hitFx > 0.2 ? -1 : sv.missFx > 0.2 ? -1 : shuttleDir * pt.dir;
+      pt.u = (pt.u + flowDir * pt.spd * 0.016 + 1) % 1;
+      const u = pt.u, iu = 1 - u;
+      const px = iu * iu * tg.x0 + 2 * iu * u * tg.cx1 + u * u * tg.x1;
+      const py = iu * iu * tg.y0 + 2 * iu * u * tg.cy1 + u * u * tg.y1;
+      ctx.fillStyle = sv.hitFx > 0.2 ? "#9ef59b" : "#fff4b8";
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.arc(px, py, isMain ? pt.sz : pt.sz * 0.7, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // 中央の変形体ボディ（有機的な波打ち輪郭）
+  ctx.save();
+  const N = 32;
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    const wob = 1.0 + 0.11 * Math.sin(a * 3 + phase * 1.3) + 0.07 * Math.cos(a * 5 - phase * 1.7) + 0.04 * Math.sin(a * 7 + phase * 2.1);
+    const r = baseR * wob;
+    const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.92;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  const cg = ctx.createRadialGradient(cx - baseR * 0.22, cy - baseR * 0.22, baseR * 0.1, cx, cy, baseR * 1.25);
+  cg.addColorStop(0, alive ? "#fff5b8" : "#8c847a");
+  cg.addColorStop(0.55, bodyHue);
+  cg.addColorStop(1, alive ? "rgba(180,115,18,0.82)" : "rgba(70,64,58,0.8)");
+  ctx.fillStyle = cg;
+  ctx.fill();
+  ctx.strokeStyle = alive ? "rgba(255,240,165,0.65)" : "rgba(130,120,110,0.4)";
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // SPLIT_WALLET は中央に「隔壁」を描いて探索管/維持管の分離を見せる
+  if (g.kind === "SPLIT_WALLET") {
+    ctx.strokeStyle = "rgba(229,83,75,0.85)";
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([3, 2]);
+    ctx.beginPath(); ctx.moveTo(cx, cy - baseR * 0.9); ctx.lineTo(cx, cy + baseR * 0.9); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.restore();
+}
+
+function animSlimeLoop(ts) {
+  const nowSec = ts * 0.001;
+  drawSlimeDish(0, nowSec);
+  drawSlimeDish(1, nowSec);
+  drawSlimeDish(2, nowSec);
+  requestAnimationFrame(animSlimeLoop);
+}
+requestAnimationFrame(animSlimeLoop);
+
+function renderMetaphorSidebar(j) {
+  const isNewStep = j.t > 0 && j.t !== lastMetaT;
+  updateSlimeState(j, isNewStep);
+  const cards = $("metaCards");
+  cards.replaceChildren();
+  j.groups.forEach((g, i) => {
+    const c = el("div", "mcard" + (i === 0 ? " core" : "") + (g.alive ? "" : " dead"));
+    const h = el("div", "mhead");
+    h.append(el("span", null, `${i === 0 ? "★ " : ""}${kindAlias(g.kind)}`), el("span", "mbat", batteryMetaphor(g)));
+    c.append(h, el("div", "mtext", agentMetaphorLine(g)));
+    cards.append(c);
+  });
+  if (j.t > 0 && j.t !== lastMetaT) {
+    lastMetaT = j.t;
+    const g0 = j.groups[0], g1 = j.groups[1], g2 = j.groups[2];
+    const items = [];
+    // 新規停止検知
+    j.groups.forEach((g, i) => {
+      if (prevAlive[i] && !g.alive) items.push({ cls: "bad", tag: "停止", txt: `${kindAlias(g.kind)}の養分が尽き活動停止。` });
+      prevAlive[i] = g.alive;
+    });
+    // 本番変形体イベント
+    if (g0.settled && g0.hit_obs > 0) {
+      items.push({ cls: "hi", tag: "養分吸収", txt: `${kindAlias(g0.kind)}: 偽足が的中し +${g0.bonus} 吸収（残養分 ${g0.E_body}）。` });
+    } else if (g0.settled && g0.hit_obs < 0) {
+      items.push({ cls: "warn", tag: "管の引き直し", txt: `${kindAlias(g0.kind)}: 空振りで -${g0.pen} 消耗。管の重みを更新。` });
+    } else if (g0.win_opened > 0) {
+      items.push({ cls: "hi", tag: "触手展開", txt: `${kindAlias(g0.kind)}: 振動を拾い管${g0.win.slot}を展開（締切 t=${g0.win.expire}）。` });
+    } else if (g0.known_tv && g0.act === 0 && (g1.act !== 0 || g2.act !== 0)) {
+      const chaser = [g1, g2].filter((x) => x.act !== 0).map((x) => kindAlias(x.kind)).join("・");
+      items.push({ cls: "warn", tag: "空振動スルー差", txt: `${kindAlias(g0.kind)}は空振動に偽足を引っ込めて温存。一方 ${chaser} は伸び続けて養分消費。` });
+    } else if (g0.known_tv && g0.act === 0) {
+      items.push({ cls: "", tag: "空振動スルー", txt: `${kindAlias(g0.kind)}: 既知の空振動を無視して養分を温存。` });
+    }
+    // 対照群との顕著な分岐
+    [g1, g2].forEach((gx) => {
+      if (gx.settled && gx.hit_obs > 0) {
+        items.push({ cls: "", tag: "対照吸収", txt: `${kindAlias(gx.kind)}: 偽足が的中 (+${gx.bonus})。` });
+      } else if (gx.settled && gx.hit_obs < 0) {
+        items.push({ cls: "warn", tag: "対照空振り", txt: `${kindAlias(gx.kind)}: 空振り (-${gx.pen})。` });
+      } else if (g0.act === 0 && gx.act !== 0 && !g0.known_tv) {
+        items.push({ cls: "warn", tag: "枝分かれ差", txt: `${kindAlias(g0.kind)}は収縮待機中、${kindAlias(gx.kind)}だけ ${gx.act_label} 側へ伸長。` });
+      }
+    });
+    // 静寂歩の扱い（全歩表示オン、または 10 歩ごとの定時脈動）
+    if (items.length === 0 && (metaAllSteps || j.t === 1 || j.t % 10 === 0)) {
+      const tag = j.t % 10 === 0 ? "定時脈動" : "待機";
+      items.push({ cls: "", tag, txt: `${kindAlias(g0.kind)}は${agentMetaphorLine(g0)}（残養分 ${g0.E_body}）` });
+    }
+    items.forEach((it) => metaphorLogs.unshift({ t: j.t, ...it }));
+    if (metaphorLogs.length > 150) metaphorLogs.length = 150;
+  }
+  const ml = $("metaLog");
+  ml.replaceChildren();
+  if (metaphorLogs.length === 0) {
+    ml.append(el("div", "note", "「開始」または「1 歩」を押すと、ここに粘菌（変形体・偽足・管・養分）の比喩実況が流れます。"));
+  } else {
+    metaphorLogs.forEach((m) => {
+      const row = el("div", "mentry" + (m.cls ? " " + m.cls : ""));
+      row.append(el("span", "mstep", `t=${m.t}`), el("span", "mtag", m.tag), document.createTextNode(m.txt));
+      ml.append(row);
+    });
+  }
+}
+function render(j) {
+  $("sess").textContent = "session " + j.session_id;
+  $("tstep").textContent = "t = " + j.t;
+  $("rec").textContent = "rec " + j.recording;
+  $("sha").textContent = "core SHA-256 " + j.core_sha256;
+  const cols = $("cols"); cols.replaceChildren();
+  j.groups.forEach((g, i) => {
+    const p = el("div", "panel col" + (i === 0 ? " core" : ""));
+    p.append(el("h3", null, (i === 0 ? "列 1（固定）: " : `列 ${i + 1}: `) + g.kind + (g.kind === "SPLIT_WALLET" ? ` (rho=${g.rho})` : "")));
+    const kv = el("div", "kv");
+    const add = (k, v, cls) => { kv.append(el("span", "k", k), el("span", cls || null, v)); };
+    add("状態", g.alive ? "生存" : "停止（不復活）", g.alive ? "alive" : "dead");
+    if (g.kind === "SPLIT_WALLET") add("E_info / E_act", `${g.E_info} / ${g.E_act}`);
+    else add("残高 E_body", String(g.E_body));
+    kv.append(el("span", "k", ""));
+    const bar = el("div", "bar"), fill = el("div"); fill.style.width = Math.min(100, 100 * g.E_body / E_INIT) + "%";
+    if (!g.alive) fill.style.background = "#e5534b";
+    bar.append(fill); kv.append(bar);
+    add("静寂見込み", `${hms(g.idle_eta_sec)}（1 Hz 換算 E_body÷2 秒）`);
+    add("保存誤差", String(g.cons_err), g.cons_err === 0 ? "alive" : "dead");
+    add("行動", g.act_label + (g.settled ? (g.hit_obs > 0 ? `・決済 当たり +${g.bonus}` : `・決済 外れ -${g.pen}`) : ""));
+    const lagStart = g.kind === "FIXED_LAG_ONLY" ? 4 : 1;
+    add("因果時間窓", g.win.active ? `開 [${g.win.open + lagStart}..${g.win.expire}] slot ${g.win.slot} p=${g.win.p.toFixed(3)}` : "閉");
+    add("立上りラッチ", `M1 ${g.latches.m1_armed ? "待機" : "発火済"} / M2 ${g.latches.m2_armed ? "待機" : "発火済"}`);
+    add("既知 TV 判定", g.known_tv ? "はい（聴覚の精査を控える）" : "いいえ");
+    add("claim", "phenomenal_claim = :not_certified");
+    p.append(kv);
+    const efe = el("div", "efe");
+    efe.append(el("span", null, "EFE:"), el("span", null, "Risk " + g.efe.risk.toFixed(3)), el("span", null, "Sal " + g.efe.salience.toFixed(3)),
+               el("span", null, "Nov " + g.efe.novelty.toFixed(3)));
+    p.append(efe);
+    const tb = el("table"); const hr = el("tr");
+    ["slot", "init", "p_assoc", "g_gain", "n_assoc", "n_law", "‖w‖"].forEach((h) => hr.append(el("th", null, h))); tb.append(hr);
+    g.slots.forEach((s) => {
+      const tr = el("tr", s.k === g.slot_used ? "used" : "");
+      [String(s.k), s.proto_init ? "●" : "·", s.p_assoc.toFixed(3), s.g_gain.toFixed(3), s.n_assoc.toFixed(1), s.n_law.toFixed(1), s.w_norm.toFixed(3)]
+        .forEach((v) => tr.append(el("td", null, v)));
+      tb.append(tr);
+    });
+    p.append(tb);
+    if (j.t > 0 && (logs[i].length === 0 || logs[i][0].t !== j.t)) {
+      logs[i].unshift({ t: j.t, s: `t=${j.t} ${g.interp}${g.interp_noninterference ? "" : " [非干渉違反]"}` });
+      logs[i].length = Math.min(logs[i].length, 60);
+    }
+    const lg = el("div", "log");
+    logs[i].forEach((l) => lg.append(el("div", null, l.s)));
+    p.append(el("div", "note", "通訳（一方向・読取専用）"), lg);
+    p.append(el("div", "mono", "state_hash " + g.state_hash));
+    cols.append(p);
+  });
+  renderMetaphorSidebar(j);
+}
+
+// ---- クロック（既定 1 Hz、窓開中は遅くしない） ----
+const DEFAULT_PERIOD_MS = 1000;
+let periodMs = DEFAULT_PERIOD_MS, pendingPeriodMs = null, pendingStop = false, lastAnyWin = false;
+let stateUnknown = false;   // 再同期の失敗などで any_win_active が未確定の間は true（旧 lastAnyWin で判断しない）
+let running = false, inFlight = false, timer = null, lastTick = 0, lateTicks = 0, missedTicks = 0;
+function setPeriod(ms) {
+  periodMs = ms;
+  if (running) { clearInterval(timer); timer = setInterval(tick, periodMs); }
+  showClock();
+}
+// 遅いクロックへの変更（間引き）は、3 群のいずれかの窓が開いている間は保留する。速くする変更はすぐ適用する
+// 応答待ち（inFlight）中は旧 lastAnyWin で判断せず必ず保留し、応答で lastAnyWin を更新した直後に再判定する
+function requestPeriod(reqMs) {
+  if (reqMs > periodMs && (lastAnyWin || inFlight || stateUnknown)) { pendingPeriodMs = reqMs; showClock(); return; }
+  pendingPeriodMs = null; setPeriod(reqMs);
+}
+function applyPending() {
+  if (inFlight || stateUnknown) return;
+  if (pendingPeriodMs !== null && lastAnyWin !== true) { const p = pendingPeriodMs; pendingPeriodMs = null; setPeriod(p); }
+  if (pendingStop && lastAnyWin !== true) { pendingStop = false; stopLoop(); }
+}
+function showClock() {
+  const hz = (1000 / periodMs).toFixed(periodMs > 1000 ? 2 : 0);
+  $("clock").textContent = `クロック ${hz} Hz${pendingPeriodMs !== null ? `（変更保留 → ${(1000 / pendingPeriodMs).toFixed(0)} Hz）` : ""}${pendingStop ? "（停止保留）" : ""}`;
+  const held = pendingPeriodMs !== null || pendingStop;
+  $("winGuard").textContent = lastAnyWin === true ? (held ? "窓開中（変更保留）" : "窓開中（クロック維持）") : "窓: 閉";
+  $("winGuard").classList.toggle("on", lastAnyWin === true);
+  $("rate").value = String(pendingPeriodMs !== null ? pendingPeriodMs : periodMs);
+}
+async function stepOnce() {
+  if (inFlight) { missedTicks++; showLate(); return; }
+  inFlight = true; syncButtons();
+  let data = null;
+  try {
+    data = await post("/api/step", buildInput());
+  } catch (e) { $("msg").textContent = "step 失敗: " + e.message; }
+  if (data !== null) { inFlight = false; stateUnknown = false; stepIdx = data.t; lastAnyWin = Boolean(data.any_win_active); render(data); applyPending(); syncButtons(); return; }
+  // 失敗・409 は状態不明: 保留を維持したまま /api/status で再同期し、確定した any_win_active で初めて再判定する
+  // inFlight = true を保ったまま再同期を待ち、遅れた status が次の歩の開窓状態を上書きする競合を防ぐ
+  stateUnknown = true; syncButtons();
+  const ok = await syncStatus();
+  inFlight = false;
+  if (ok) applyPending();
+  syncButtons();
+}
+// /api/status で再同期する（成功で true）。開窓中は最後に成功した歩の周期へ戻し、409 の繰り返しを避ける
+async function syncStatus() {
+  let j;
+  try {
+    const r = await fetch("/api/status");
+    if (r.status !== 200) throw new Error("HTTP " + r.status);
+    j = await r.json();
+  } catch (e) { $("msg").textContent = "status 失敗: " + e.message; stateUnknown = true; return false; }
+  stateUnknown = false; stepIdx = j.t; lastAnyWin = Boolean(j.any_win_active);
+  if (j.any_win_active && Number.isInteger(j.last_dt_ms) && j.last_dt_ms > 0 && j.last_dt_ms < periodMs) {
+    const v = String(j.last_dt_ms);
+    if (![...$("rate").options].some((o) => o.value === v)) $("rate").append(new Option(`${(1000 / j.last_dt_ms).toFixed(2)} Hz（復元）`, v));
+    setPeriod(j.last_dt_ms);
+  }
+  $("c2").value = j.groups[1].kind; $("c3").value = j.groups[2].kind; render(j);
+  return true;
+}
+function showLate() { $("lateInfo").textContent = `遅延 tick ${lateTicks} / 取りこぼし ${missedTicks}`; }
+function tick() {
+  const now = performance.now();
+  if (lastTick > 0 && now - lastTick > 1.5 * periodMs) { lateTicks++; showLate(); }
+  lastTick = now;
+  stepOnce();
+}
+function startLoop() { running = true; lastTick = 0; timer = setInterval(tick, periodMs); syncButtons(); }
+function stopLoop() { running = false; clearInterval(timer); syncButtons(); }
+function syncButtons() {
+  $("btnRun").textContent = running ? (pendingStop ? "停止保留中（窓開中）" : "一時停止") : "開始"; $("btnRun").classList.toggle("on", running);
+  $("btnMic").textContent = "マイク: " + (micOn ? "オン" : "オフ"); $("btnMic").classList.toggle("on", micOn);
+  $("btnCam").textContent = "カメラ: " + (camOn ? "オン" : "オフ"); $("btnCam").classList.toggle("on", camOn);
+  $("btnFlip").textContent = "随伴反転: " + (flip ? "反転中" : "通常"); $("btnFlip").classList.toggle("on", flip);
+  $("btnAutoPulse").textContent = "随伴パルス自動: " + (autoPulse ? "オン" : "オフ"); $("btnAutoPulse").classList.toggle("on", autoPulse);
+  $("btnReset").disabled = lastAnyWin || inFlight || stateUnknown;
+  showClock();
+}
+$("btnRun").onclick = () => {
+  if (!running) { pendingStop = false; startLoop(); return; }
+  if (lastAnyWin || inFlight || stateUnknown) { pendingStop = !pendingStop; syncButtons(); return; }   // 窓開中の停止も間引きなので保留する
+  stopLoop();
+};
+$("btnOne").onclick = () => { if (!running) stepOnce(); };
+$("rate").onchange = () => requestPeriod(Number($("rate").value));
+$("btnMedia").onclick = () => startMedia();
+$("btnMic").onclick = () => { if (analyser) micOn = !micOn; else startMedia(); syncButtons(); };
+$("btnCam").onclick = () => { if ($("vid").srcObject) { camOn = !camOn; prevLuma = null; } else startMedia(); syncButtons(); };
+$("btnPulse").onclick = () => schedulePulse();
+$("btnAutoPulse").onclick = () => { autoPulse = !autoPulse; syncButtons(); };
+$("btnMetaMode").onclick = () => { metaAllSteps = !metaAllSteps; $("btnMetaMode").textContent = "表示: " + (metaAllSteps ? "全歩" : "イベント優先"); };
+$("btnFlip").onclick = () => { flip = !flip; syncButtons(); };
+$("btnTV").onclick = () => scheduleTV();
+$("btnStorm").onclick = () => { stormNext = true; };
+$("stress").onchange = () => { stress = Number($("stress").value); };
+$("btnReset").onclick = async () => {
+  const c2 = $("c2").value, c3 = $("c3").value;
+  if (c2 === c3) { $("msg").textContent = "列 2 と列 3 は別の群を選んでください"; return; }
+  if (running) { $("msg").textContent = "リスタートの前にループを停止してください"; return; }
+  if (lastAnyWin || inFlight || stateUnknown) { $("msg").textContent = "窓開中・応答待ち・状態不明のためリスタートできません（窓が閉じてから）"; return; }
+  inFlight = true; syncButtons();
+  try {
+    const j = await post("/api/reset", { controls: [c2, c3] });
+    stateUnknown = false; stepIdx = 0; lastAnyWin = j.any_win_active === true; inject.m1.clear(); inject.m2.clear(); logs.forEach((l) => l.length = 0);
+    metaphorLogs.length = 0; lastMetaT = -1; prevAlive[0] = true; prevAlive[1] = true; prevAlive[2] = true;
+    slimeVis.forEach((sv) => { sv.slotExt.fill(0); sv.slotPulse.fill(0); sv.hitFx = 0; sv.missFx = 0; sv.stormFx = 0; sv.soundFx = 0; sv.foodFx = 0; sv.prevE = E_INIT; });
+    render(j); showClock(); $("msg").textContent = "";
+  } catch (e) { $("msg").textContent = "reset 失敗: " + e.message; stateUnknown = true; }
+  inFlight = false; syncButtons();
+};
+for (const id of ["c2", "c3"]) SELECTABLE.forEach((g) => $(id).append(new Option(g, g)));
+// 初回読込の再同期中も inFlight と stateUnknown で歩進・停止・減速・リセットを止める
+stateUnknown = true; inFlight = true; syncButtons();
+syncStatus().then(() => { inFlight = false; applyPending(); syncButtons(); });
+syncButtons(); showSense([0, 0, 0, 0], 0, true, [0, 0, 0, 0], 0, true);
+</script>
+</body>
+</html>

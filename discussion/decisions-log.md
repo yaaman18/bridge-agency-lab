@@ -1727,3 +1727,16 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
 - 反証・停止条件（`r3` 禁止）: `DEV 73168101..72` で 1 関門でも未達なら `EVAL 73168401..72` を永久封印し認証済み Phase B 接続へ進まず閉鎖、`EVAL` 未達時も `r3` 禁止により閉鎖。Phase B 認証接続は `EVAL` 全 10 関門 PASS と `U8` 同一 SHA を必要条件とする。
 - 元に戻す方法: `discussion/specs/S-AT5-R2-REAL-EMBODIED-CORE.md`・`discussion/notes/D-AT5-R2-*`・`experiments/at5_r2_real_core/`・`experiments/freeze-at5-r2-real-core.txt`・本項を戻す（既存全 34 凍結・`~/bridge-protocol/` へ影響なし）。
 - ユーザー: 承認済み（2026-12-29、「案１でやってみて」）。
+
+
+## #163 Stage AT6（`at6_persistent_core`：現実常駐スケール極低平時散逸 $b=2$/歩［5 時間 @ 1 Hz］× 厳密因果時間窓 `[t+1, t+8]` × 厳密対称 `FWD/REV` 順序反転対、完全未使用新帯 `73169xxx`）着工・認証・Phase B 接続承認（2026-12-30）
+- 種別: ユーザー承認（「その調子でやってくれ」2026-12-30）および 3 系統並列 D-round（Round 1〜3b、`claude-lab` `.claude-turns/20261230-114449-low.json`・`codex-lab` `.codex-turns/20261230-114915-low.jsonl` 双方 **`VERDICT: APPROVE_TO_SPEC`**、全指摘を仕様書 `discussion/specs/S-AT6-PERSISTENT-REAL-CORE.md` 確定版 r1.0 へ反映）に基づく、`Stage AT6` 着工・凍結・`CAL/DEV/EVAL` 認証および（`EVAL PASS` 時の）無改変コア直結 Phase B（`experiments/at6_mac_live/`）接続の承認。
+- 仕様の核（`discussion/specs/S-AT6-PERSISTENT-REAL-CORE.md` r1.0）:
+  1. **現実常駐スケール代謝 × M1 precariousness 維持（宿主停止ごまかしゼロ）**: `E_INIT = 36,000`, `C_REST = 1`, `C_MEM_SLOT = 1`（平穏時 $D=0$ の `AT6_CORE` 基礎散逸 `b = 2/歩 > 0` → `L = 17,999` 歩生存・`18,000` 歩目厳密死亡＝1 Hz で 5.0 時間）、`C_A1 = 150, C_A2 = 60, C_ALL = 210`, `BONUS_SCALE = 1,500.0`, `C_WRONG_PEN = 1,600`（初期残高 4.4%・非即死かつ 50/50 罠期待収支負）。外生負荷関数 `action_cost(act, stress, hm)` で $bL < E \le bH + D(H)$ を同一無改変コアで両立。`ACT_A1` 備蓄期待項を線形価値へ修正、無音微小項 `0.01`。
+  2. **厳密な因果時間窓 `[t+1, t+8]`・毎有効歩立上りラッチ・処理順 ①〜⑨**: 欠測非解除の `m1_armed / m2_armed`、`τ = 0` 因果決済除外（共起別計数）、最終歩決済優先、全窓 `valid[2]` 有効かつ未発火時のみ TV 負更新、`FIXED_LAG_ONLY` は `t == win_open + 4` の 1 歩評価、①・④・⑧各直後の吸収死確定（⑧死亡時は⑨補充禁止）、③直前の `alive_pre_act` 記録。
+  3. **厳密対称 `FWD / REV` 順序反転対（`T = 2,750`）・全 13 群・全 10 関門**: 独立サブストリームで波単位移送（`Wave A: E_info 集中` ↔ `Wave B: E_act 集中`、`Ph4(1791)/Ph5(2151)` 開始時刻・総外生列・総負荷 $D(H)$ 完全一致）。全 10 関門（`G1.1/1.2`, `G2.1/2.2 [全 12 対照 p<0.01]`, `G3.1..3.5 [G3.4 生存歩限定 tv_alive 対称閾値・分母 0 強制 FAIL]`, `G4`）を **`FWD / REV` 両側同時達成**で認証。
+  4. **段階分割と〔判断点 O-AT6-1..3〕**: ③維持費連動自律忘却・②予測逸脱型再確認・連続指数トレース（仮定 `H-AT6b-TRACE`）は `Stage AT6b` 以降へ分割。実録画 `session_20261230_090227_ac3604.jsonl` は検証 A 帰無比較により遅延分布根拠に使わず、連続発火長と餓死実態の証拠に限定。
+  5. **完全隔離・新完全未使用帯 `73169xxx`（消費 0 確認済み）・既存全 35 凍結不変**: `experiments/at6_persistent_core/`・`experiments/freeze-at6-persistent-core.txt`（4 ファイル）・`CAL 73169701..72 / DEV 73169101..72 / EVAL 73169401..72`。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定、用語は「運用中の重み更新（連続学習）」。改訂上限は **`r2` まで（`r3` 禁止）**。
+- 反証・停止条件: `DEV 73169101..72`（`FWD / REV` 両側）で 1 関門でも未達なら `dev_pass.stamp` を発行せず **完全未見 `EVAL 73169401..72` を 1 バイトも開封せず即停止**する。Phase B 接続は `EVAL` 全 10 関門 PASS を必須条件とする。
+- 元に戻す方法: `discussion/specs/S-AT6-PERSISTENT-REAL-CORE.md`・`discussion/notes/D-AT6-*`・`discussion/notes/I-AT6-*`・`experiments/at6_persistent_core/`・`experiments/at6_mac_live/`・`experiments/freeze-at6-persistent-core.txt`・本項を戻す（既存全 35 正規凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-30、「その調子でやってくれ」）。

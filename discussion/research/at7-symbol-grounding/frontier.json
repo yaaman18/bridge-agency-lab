@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "question": "連続観測から自己組織化した離散状態の上で共有遷移行列を回すとき、表現崩壊（壁1）と高分散外来ノイズ吸着（壁2）の間を通す条件は何か（小規模オンライン純粋SGD）",
+  "gear": 2,
+  "seq": 5,
+  "created_at": "2026-12-30T12:28:53+00:00",
+  "updated_at": "2026-12-30T12:33:10+00:00",
+  "budget": {
+    "max_workers": 20,
+    "wall_seconds": 900,
+    "max_gates": 4
+  },
+  "max_branch_concurrency": 1,
+  "insight_requested": false,
+  "no_auto_gear3": true,
+  "issues": [
+    {
+      "id": "I1",
+      "question": "崩壊防止：時間的相互情報量・対照学習（IIC, CPC, HOMER, VICReg系）はどの数式・仮定で壁1を防ぎ i.i.d. ノイズを落とすか",
+      "status": "satisfied",
+      "has_refutes": false,
+      "refutes_refs": [],
+      "needs_freshness_or_comparison": false
+    },
+    {
+      "id": "I2",
+      "question": "外来ノイズ分離の理論限界：EX-BMDP/PPE, AC-State, ACRO, Denoised MDP, DBC, Levine&Stone の前提（受動観測/行動制御/報酬アンカー）",
+      "status": "satisfied",
+      "has_refutes": false,
+      "refutes_refs": [],
+      "needs_freshness_or_comparison": false
+    },
+    {
+      "id": "I3",
+      "question": "二時間尺度オンライン離散化：Online VQ・codebook collapse 対策・bisimulation・PSR の小規模オンラインSGDへの移植可否と前提",
+      "status": "satisfied",
+      "has_refutes": false,
+      "refutes_refs": [],
+      "needs_freshness_or_comparison": false
+    }
+  ],
+  "predictions": [],
+  "nodes": {
+    "R1": {
+      "node_id": "R1",
+      "parent_id": null,
+      "origin": "seed",
+      "route": "scholar",
+      "lang": "en",
+      "target_aspect": "I1 temporal MI / contrastive discrete",
+      "issue_id": null,
+      "status": "active",
+      "paused_reason": null,
+      "attempts_count": 1,
+      "empty_streak": 0,
+      "gen_children_count": 0,
+      "children": [],
+      "outcome_counts": {
+        "grounded": 1,
+        "no_hit": 0,
+        "irrelevant": 0,
+        "walled": 0,
+        "image_locked": 0
+      },
+      "last_outcome": "grounded",
+      "grounded_new_origins": [
+        {
+          "origin_key": "arxiv:1807.06653",
+          "url_key": "arxiv:1807.06653",
+          "issue_id": "I1",
+          "prediction_id": null,
+          "seq": 1,
+          "quote_ref": {
+            "file": "ji-2019-iic.md",
+            "line": 52
+          }
+        },
+        {
+          "origin_key": "arxiv:2110.08847",
+          "url_key": "arxiv:2110.08847",
+          "issue_id": "I1",
+          "prediction_id": null,
+          "seq": 1,
+          "quote_ref": {
+            "file": "efroni-2022-ppe-exobmdp.md",
+            "line": 98
+          }
+        },
+        {
+          "origin_key": "arxiv:2102.06810",
+          "url_key": "arxiv:2102.06810",
+          "issue_id": "I1",
+          "prediction_id": null,
+          "seq": 1,
+          "quote_ref": {
+            "file": "tian-2021-ssl-dynamics-ar5iv.md",
+            "line": 38
+          }
+        }
+      ],
+      "ungrounded_new_origins": [
+        "arxiv:1807.03748"
+      ],
+      "discriminating_measurements": [],
+      "lease": null,
+      "expired_leases": 0,
+      "created_seq": 0
+    },
+    "R2": {
+      "node_id": "R2",
+      "parent_id": null,
+      "origin": "seed",
+      "route": "scholar",
+      "lang": "en",
+      "target_aspect": "I2 exogenous noise theory",
+      "issue_id": null,
+      "status": "active",
+      "paused_reason": null,
+      "attempts_count": 1,
+      "empty_streak": 0,
+      "gen_children_count": 0,
+      "children": [],
+      "outcome_counts": {
+        "grounded": 1,
+        "no_hit": 0,
+        "irrelevant": 0,
+        "walled": 0,
+        "image_locked": 0
+      },
+      "last_outcome": "grounded",
+      "grounded_new_origins": [
+        {
+          "origin_key": "arxiv:2403.13765",
+          "url_key": "arxiv:2403.13765",
+          "issue_id": "I2",
+          "prediction_id": null,
+          "seq": 2,
+          "quote_ref": {
+            "file": "misra-2024-video-repr.md",
+            "line": 224
+          }
+        },
+        {
+          "origin_key": "arxiv:2403.11940",
+          "url_key": "arxiv:2403.11940",
+          "issue_id": "I2",
+          "prediction_id": null,
+          "seq": 2,
+          "quote_ref": {
+            "file": "levine-stone-2024-multistep-inverse.md",
+            "line": 45
+          }
+        },
+        {
+          "origin_key": "arxiv:2410.03016",
+          "url_key": "arxiv:2410.03016",
+          "issue_id": "I2",
+          "prediction_id": null,
+          "seq": 2,
+          "quote_ref": {
+            "file": "levine-2025-fast-mixing-exbmdp.md",
+            "line": 45
+          }
+        },
+        {
+          "origin_key": "arxiv:2211.00164",
+          "url_key": "arxiv:2211.00164",
+          "issue_id": "I2",
+          "prediction_id": null,
+          "seq": 2,
+          "quote_ref": {
+            "file": "islam-2023-acro.md",
+            "line": 68
+          }
+        }
+      ],
+      "ungrounded_new_origins": [],
+      "discriminating_measurements": [],
+      "lease": null,
+      "expired_leases": 0,
+      "created_seq": 0
+    },
+    "R3": {
+      "node_id": "R3",
+      "parent_id": null,
+      "origin": "seed",
+      "route": "scholar",
+      "lang": "en",
+      "target_aspect": "I3 online VQ codebook collapse",
+      "issue_id": null,
+      "status": "active",
+      "paused_reason": null,
+      "attempts_count": 1,
+      "empty_streak": 0,
+      "gen_children_count": 0,
+      "children": [],
+      "outcome_counts": {
+        "grounded": 1,
+        "no_hit": 0,
+        "irrelevant": 0,
+        "walled": 0,
+        "image_locked": 0
+      },
+      "last_outcome": "grounded",
+      "grounded_new_origins": [
+        {
+          "origin_key": "arxiv:2411.16550",
+          "url_key": "arxiv:2411.16550",
+          "issue_id": "I3",
+          "prediction_id": null,
+          "seq": 3,
+          "quote_ref": {
+            "file": "zhao-2024-vq-repr-collapse.md",
+            "line": 40
+          }
+        },
+        {
+          "origin_key": "arxiv:2602.18896",
+          "url_key": "arxiv:2602.18896",
+          "issue_id": "I3",
+          "prediction_id": null,
+          "seq": 3,
+          "quote_ref": {
+            "file": "lu-2026-beyond-stationarity-vq.md",
+            "line": 41
+          }
+        }
+      ],
+      "ungrounded_new_origins": [
+        "doi:10.1038/s41467-017-02388-1"
+      ],
+      "discriminating_measurements": [],
+      "lease": null,
+      "expired_leases": 0,
+      "created_seq": 0
+    }
+  },
+  "origins": {
+    "arxiv:1807.06653": {
+      "kind": "grounded",
+      "node_id": "R1",
+      "seq": 1
+    },
+    "arxiv:2110.08847": {
+      "kind": "grounded",
+      "node_id": "R1",
+      "seq": 1
+    },
+    "arxiv:2102.06810": {
+      "kind": "grounded",
+      "node_id": "R1",
+      "seq": 1
+    },
+    "arxiv:1807.03748": {
+      "kind": "ungrounded",
+      "node_id": "R1",
+      "seq": 1
+    },
+    "arxiv:2403.13765": {
+      "kind": "grounded",
+      "node_id": "R2",
+      "seq": 2
+    },
+    "arxiv:2403.11940": {
+      "kind": "grounded",
+      "node_id": "R2",
+      "seq": 2
+    },
+    "arxiv:2410.03016": {
+      "kind": "grounded",
+      "node_id": "R2",
+      "seq": 2
+    },
+    "arxiv:2211.00164": {
+      "kind": "grounded",
+      "node_id": "R2",
+      "seq": 2
+    },
+    "arxiv:2411.16550": {
+      "kind": "grounded",
+      "node_id": "R3",
+      "seq": 3
+    },
+    "arxiv:2602.18896": {
+      "kind": "grounded",
+      "node_id": "R3",
+      "seq": 3
+    },
+    "doi:10.1038/s41467-017-02388-1": {
+      "kind": "ungrounded",
+      "node_id": "R3",
+      "seq": 3
+    }
+  },
+  "measurements": {},
+  "handoffs": [],
+  "overview_entities": [],
+  "probes": [
+    {
+      "probe_seq": 4,
+      "at": "2026-12-30T12:33:00+00:00",
+      "due_reason": "issues_satisfied",
+      "total_hits": 0,
+      "known_hits": 0,
+      "known_rate": null,
+      "threshold": 0.75,
+      "stop_candidate": false,
+      "block_reasons": [
+        "insufficient_sample",
+        "single_route"
+      ],
+      "routes": []
+    },
+    {
+      "probe_seq": 5,
+      "at": "2026-12-30T12:33:10+00:00",
+      "due_reason": null,
+      "total_hits": 10,
+      "known_hits": 10,
+      "known_rate": 1.0,
+      "threshold": 0.75,
+      "stop_candidate": false,
+      "block_reasons": [
+        "single_route"
+      ],
+      "routes": [
+        "openalex"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "seq": 1,
+      "kind": "hit",
+      "node_id": "R1",
+      "url": "https://arxiv.org/abs/1807.06653",
+      "also": []
+    },
+    {
+      "seq": 1,
+      "kind": "hit",
+      "node_id": "R1",
+      "url": "https://arxiv.org/abs/1807.03748",
+      "also": []
+    },
+    {
+      "seq": 1,
+      "kind": "hit",
+      "node_id": "R1",
+      "url": "https://arxiv.org/abs/2110.08847",
+      "also": []
+    },
+    {
+      "seq": 1,
+      "kind": "hit",
+      "node_id": "R1",
+      "url": "https://arxiv.org/abs/2102.06810",
+      "also": []
+    },
+    {
+      "seq": 2,
+      "kind": "hit",
+      "node_id": "R2",
+      "url": "https://arxiv.org/abs/2403.13765",
+      "also": []
+    },
+    {
+      "seq": 2,
+      "kind": "hit",
+      "node_id": "R2",
+      "url": "https://arxiv.org/abs/2403.11940",
+      "also": []
+    },
+    {
+      "seq": 2,
+      "kind": "hit",
+      "node_id": "R2",
+      "url": "https://arxiv.org/abs/2110.08847",
+      "also": []
+    },
+    {
+      "seq": 2,
+      "kind": "hit",
+      "node_id": "R2",
+      "url": "https://arxiv.org/abs/2410.03016",
+      "also": []
+    },
+    {
+      "seq": 2,
+      "kind": "hit",
+      "node_id": "R2",
+      "url": "https://arxiv.org/abs/2211.00164",
+      "also": []
+    },
+    {
+      "seq": 3,
+      "kind": "hit",
+      "node_id": "R3",
+      "url": "https://arxiv.org/abs/2411.16550",
+      "also": []
+    },
+    {
+      "seq": 3,
+      "kind": "hit",
+      "node_id": "R3",
+      "url": "https://arxiv.org/abs/2602.18896",
+      "also": []
+    },
+    {
+      "seq": 3,
+      "kind": "hit",
+      "node_id": "R3",
+      "url": "https://doi.org/10.1038/s41467-017-02388-1",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.48550/arxiv.2212.13835",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.52202/079017-1165",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.48550/arxiv.2403.13765",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.1109/tpami.2024.3420937",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.34133/space.0267",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.1109/jproc.2021.3058954",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.48550/arxiv.2604.10967",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.48550/arxiv.2110.08847",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.52202/068431-2776",
+      "also": []
+    },
+    {
+      "seq": 5,
+      "kind": "probe",
+      "node_id": null,
+      "url": "https://doi.org/10.1145/3731447",
+      "also": []
+    }
+  ],
+  "thaws": [],
+  "escalations": []
+}
