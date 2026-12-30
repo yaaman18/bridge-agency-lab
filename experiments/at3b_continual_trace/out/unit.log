@@ -1,0 +1,98 @@
+full runs on unit seeds (all 13 groups, probes on, rho=50) ...
+  smoke AT3B_L2L           seed=700001 alive=true surv=1210 E_end=37249 upds=22 writes=22 | seed=700002 alive=true surv=1210 E_end=55069 upds=18 writes=18
+  smoke FROZEN_TRM         seed=700001 alive=false surv=322 E_end=0 upds=6 writes=6 | seed=700002 alive=false surv=319 E_end=0 upds=6 writes=6
+  smoke NAIVE_ONLINE       seed=700001 alive=false surv=525 E_end=0 upds=37 writes=0 | seed=700002 alive=false surv=642 E_end=0 upds=39 writes=0
+  smoke RESET_ON_SWITCH    seed=700001 alive=false surv=506 E_end=0 upds=37 writes=0 | seed=700002 alive=false surv=632 E_end=0 upds=40 writes=0
+  smoke RANDOM_MEM_FIFO    seed=700001 alive=true surv=1210 E_end=10569 upds=28 writes=805 | seed=700002 alive=true surv=1210 E_end=25047 upds=24 writes=830
+  smoke PERIODIC_REPLAY    seed=700001 alive=false surv=915 E_end=0 upds=39 writes=28 | seed=700002 alive=false surv=1035 E_end=0 upds=47 writes=29
+  smoke ALWAYS_REPLAY      seed=700001 alive=false surv=259 E_end=0 upds=33 writes=14 | seed=700002 alive=false surv=254 E_end=0 upds=35 writes=12
+  smoke NONREC_MLP_L2L     seed=700001 alive=false surv=35 E_end=0 upds=13 writes=13 | seed=700002 alive=false surv=69 E_end=0 upds=12 writes=14
+  smoke FIXED_K1_L2L       seed=700001 alive=false surv=35 E_end=0 upds=13 writes=14 | seed=700002 alive=false surv=31 E_end=0 upds=13 writes=14
+  smoke PLASTICITY_DECAY   seed=700001 alive=false surv=762 E_end=0 upds=37 writes=37 | seed=700002 alive=false surv=759 E_end=0 upds=41 writes=42
+  smoke SPLIT_WALLET       seed=700001 alive=false surv=148 E_end=0 upds=7 writes=7 | seed=700002 alive=false surv=149 E_end=0 upds=6 writes=6
+  smoke RANDOM_MEM_P03     seed=700001 alive=false surv=767 E_end=0 upds=38 writes=12 | seed=700002 alive=true surv=1210 E_end=40188 upds=24 writes=30
+  smoke M_LOOKUP           seed=700001 alive=false surv=394 E_end=0 upds=0 writes=24 | seed=700002 alive=false surv=432 E_end=0 upds=0 writes=24
+U1: exact Int64 conservation (3-pool / 4-pool)
+  ok   underpay pays only the balance
+  ok   exact payment leaves exactly 0
+  ok   single-step scan E=1..1500: dead iff E_body==0, conserved
+  ok   scan covers truncated deaths and exact-zero (non-truncated) deaths
+  ok   single wallet absorbing death, no revival
+  ok   split initial allocation E_mem=div(E_init*rho,100)
+  ok   split absorbing death moves remaining E_mem to E_diss in the same step
+  ok   split dead agent never revives
+  ok   split mem shortfall: popfirst! to affordable length, then pay
+  ok   split penalty E_act==0: same-step death, E_mem -> E_diss in full, θ and M untouched (0 writes, 0 updates)
+  ok   OPEN-2 wallet equalization (AT3B_L2L): E_eq=min, |E1-E2| dissipated exactly
+  ok   OPEN-2 wallet equalization (SPLIT_WALLET): E_eq=min, |E1-E2| dissipated exactly
+  ok   OPEN-2 probe branches stay conserved
+  ok   full runs: every step conservation-checked, dead have E_end=0
+U2: r = 3 direct teacher use is zero
+  ok   mem_push! rejects r=3
+  ok   sgd! rejects r=3 in batch
+  ok   trm_grad! rejects r=3
+  ok   mlp_grad! rejects r=3
+  ok   an r=3 step writes nothing and updates nothing
+  ok   full runs: teach_r3 == 0 and no r=3 in M, all groups
+  ok   full runs: learning groups did use r<=2 (non-vacuous)
+U3: no lookup at inference & MAC fairness
+  ok   infer_trm(θ, x0, k, cid) has no memory argument
+  ok   infer_mlp(θ, x0, r, cid) has no memory argument
+  ok   params: TRM 276, MLP 414
+  ok   MAC: MLP 384 > TRM max 342 (mean 306)
+  ok   only M_LOOKUP looks up
+  ok   TRM predictions are independent of M (bitwise)
+  ok   M_LOOKUP predictions do depend on M (control is non-vacuous)
+U4: pure D1 FIFO
+  ok   duplicates are kept (no dedup), capped at 28
+  ok   overflow evicts the oldest, order kept
+U5: R1 uses pre-update p_y; eval leaves (θ, M, E, RNG) hash unchanged
+  ok   p_y returned == pre-update v[y], write+update fired on p_y<0.5
+  ok   snapshot / dist_q / open2 / trace_pair do not change the SHA-256 state hash
+  ok   state_hash covers the full RNG state: one draw on any of the 5 streams changes it (non-vacuous)
+U6: five RNG streams are separated
+  ok   extra rm/probe draws leave laws, x0, r, y_guess bit-identical
+  ok   ... while u_rand and probe material do change (non-vacuous)
+  ok   probe u: lengths 40/80 in [0,1), drawn from rng_probe (not the main u)
+  ok   RANDOM_MEM_P03 writes inside OPEN-2 follow probe u (< 0.03 on r<=2), and some fire (non-vacuous)
+  ok   counterbalance: odd idx (A,B,C), even idx (A,C,B)
+  ok   first 12 steps: x0=mod1(t,6), r=1; probe laws distinct and unseen
+  ok   OPEN-2/TRACE probes do not perturb the main trajectory
+  ok   RANDOM_MEM_* runs do not mutate the stream arrays
+G3 regression: death before the phase end restores right-censoring (T_CENS = 180)
+  ok   baseline reaches 12-in-a-row early enough in both B and C (non-vacuous)
+  ok   B: reach at TB, then death inside P2 => TB == 180 (TC == 180)
+  ok   C: reach at TC, then death inside P6 => TC == 180, TB kept
+  ok   death after P2 ends keeps TB (control)
+U7: TRACE-1 r6 identities I1..I5
+  ok   I1: two copies (incl. byte-rebuilt θ) on the same sequence: hash equal, D === 0.0
+  ok   I2: no flip (y_twin == y_true) => D === 0.0 at every horizon
+  ok   I2: downward closed: once twin == main (full state, bitwise), stays equal
+  ok   I2: trace-set inclusion is a preorder (reflexive, transitive)
+  ok   I3: TV in [0,1], symmetric, triangle, d(p,p) === 0
+  ok   I3: witness soundness: D(t') > 0 => twin != main at every t <= t'
+  ok   I3: non-vacuous: some flip leaves a positive witness
+  ok   I4: RESET_ON_SWITCH: across the switch at t=391 predictor is bit-identical and D === 0.0
+  ok   I4: identity: wherever predictor is bit-identical, D === 0.0
+  ok   I4: non-vacuous: trace was positive before the switch
+  ok   I5: FROZEN_TRM (funded fixture, alive at s=215..800): any single flip in P2+ leaves trace === 0.0
+  ok   I5: non-vacuous: AT3B_L2L at the same points has trace > 0
+U8: stamps (O_EXCL), dev_pass gate, CAL tie-break, freeze verifier, band lock
+  ok   eval rejected without dev_pass.stamp
+  ok   dev lock acquired once
+  ok   second dev lock rejected (O_EXCL)
+  ok   eval rejected with a dev_pass.stamp of another freeze
+  ok   eval lock acquired with matching dev_pass.stamp
+  ok   second eval lock rejected (O_EXCL)
+  ok   dev lock rejected once eval started
+  ok   raw JL_O_CREAT|JL_O_EXCL returns EEXIST
+  ok   cal_started.stamp is O_EXCL too
+  ok   freeze verifier accepts a correct 4-file manifest
+  ok   freeze verifier rejects a tampered digest
+  ok   freeze verifier rejects an incomplete manifest
+  ok   freeze verifier rejects a modified file
+  ok   CAL: lexicographic max, tie -> smallest rho, reproducible
+  ok   CAL: all tied -> rho=10
+  ok   band lock: DEV/EVAL/CAL seeds rejected while locked; other 73163xxx always rejected
+  ok   phenomenal_claim fixed at :not_certified
+UNIT: PASS (74/74 checks, 7.6286 s)

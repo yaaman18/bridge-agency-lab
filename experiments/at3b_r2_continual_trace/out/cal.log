@@ -1,0 +1,11 @@
+CAL 73164701..73164808 SPLIT_WALLET rho grid [10, 20, 30, 40, 50, 60, 70, 80, 90] freeze=758c82c80d8ec9f8fdc6d6216fd0710510c0efd5d11fb77fdc3c86e495c85e6f
+rho=10 alive=0 medE=0.0 RMST=80.5
+rho=20 alive=0 medE=0.0 RMST=525.6296
+rho=30 alive=0 medE=0.0 RMST=546.4537
+rho=40 alive=0 medE=0.0 RMST=306.0741
+rho=50 alive=0 medE=0.0 RMST=151.4444
+rho=60 alive=0 medE=0.0 RMST=76.1667
+rho=70 alive=0 medE=0.0 RMST=41.5185
+rho=80 alive=0 medE=0.0 RMST=21.5556
+rho=90 alive=0 medE=0.0 RMST=8.1852
+rho_star = 30 (lexicographic max of (alive, median E_end, mean RMST), tie -> smallest rho)

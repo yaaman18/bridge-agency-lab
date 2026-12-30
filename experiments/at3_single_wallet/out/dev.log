@@ -1,0 +1,219 @@
+AT3 (S-AT3-SINGLE-WALLET r1.0) mode=dev phenomenal_claim=not_certified
+freeze verified: freeze-at3-single-wallet.txt 077d9fd80afef663bff2917e0d5932186e7ae548626cd0fe1972b6dd618291ac
+U1: conservation (3 / 4 pools) / frozen weights / CRN / separate-process SHA-256
+  conservation === 0 on 136 runs (146706 wallet ops, 3-pool and 4-pool)  OK
+  frozen weights: SHA-256 after phase 2 == at freeze == retrained        OK
+  negative control: a 1e-12 weight change alters the weight SHA-256      OK
+  CRN regenerated identical and unmutated after all runs                 OK
+  T_init: same actions over 4 worlds x 17 runs, same E_body over TRM groups OK
+  negative control: broken 3-pool wallet (+1) rejected                   OK
+  negative control: broken 4-pool wallet (-1) rejected                   OK
+  negative control: unaffordable optional cost rejected (3-pool)         OK
+  negative control: obs + think beyond E_body rejected (30 + 10 with E_body 40) OK
+  negative control: unaffordable think from E_thk rejected (4-pool)      OK
+    sha 12345     a84d26b544b158f03eff10c9b876bbb2ff4ef7e1245312c812466ba001706c4b
+    sha 73162901  497b969e586afab35ae1877f299486b41b78d1e547bd8b7c4c47d2f1d8765424
+  SHA-256 parent == child#1 == child#2                                   OK
+U2: planner leakage audit / inference audit (no world permutation, no unrolling, no table cache)
+  PlannerInput fields = (phat, r_t, E_obs, E_thk, c_obs_vec, c_think, Y, D, M, is_split, k_eff) OK
+  plan_joint has exactly one method (::PlannerInput)                     OK
+  source defines plan_joint once                                         OK
+  static scan of plan_joint body: forbidden identifiers 0                OK
+  planner_view reads only est.phat / wallet pools / cvec / constants     OK
+  negative control: fake planner reading z_def / fsm is flagged          OK
+    dynamic counterfactual: 0 diffs / 411372 checks (2 seeds x 4 worlds x 17 runs x all t > T_init x 12 extremes)
+  dynamic counterfactual: 0 diffs                                        OK
+  negative control: leaky view is detected (314202 diffs)                OK
+  infer has exactly 2 methods (TRMModel / MLPModel), each defined once   OK
+  static scan of infer bodies + helpers: world permutation / unrolling / cache identifiers 0 OK
+  model structs hold weights only: TRMModel (θ, P[6,6,M]), MLPModel (θ, nin, H, thermo) OK
+  negative control: fake infer via permutation / matrix power / table cache is flagged OK
+  measured MAC per call: TRM 36k (k = 1..3, max 108), NONREC_SCALAR 114, NONREC_THERMO 105 OK
+  run-level MAC of AT3_UNIFIED == 36 * sum(r_t) over thinking steps (4 worlds) OK
+  parameter counts: TRM 216, NONREC_SCALAR 126, NONREC_THERMO 116        OK
+U3: 6x6 balance / phase rule / 3-state transitions / split wallets / SPLIT_2PHASE / COST_DRAIN
+  CAL/DEV/EVAL: 36 cells (6 perms x 6 T_shift) once each, phase rule     OK
+  phase_rank(1..36) is a bijection onto 0..35 (inverse map checked)      OK
+  phase_rank: each T_shift / perm stratum hits blocks 0..5 once          OK
+  phase_ext: 36/36 distinct for each P in (40, 70, 100, 140)             OK
+  negative control: identity rank / mod(idx - 1, P) are flagged          OK
+  TOML seed table (36 rows) matches the deterministic rule               OK
+  calib seeds: CRN / EXT_70 entries / COST_DRAIN share phase_ext(idx, 70) (70 entries) OK
+  negative control: EXT_70 entries off by one phase are rejected         OK
+  nonzero phase: CAL 73162908 (idx 8, rank 13, phase 25)                 OK
+  world: 120 six-cycles in lexicographic order, 6 distinct picks per seed OK
+  negative control: a 2+4 cycle / identity are not 6-cycles              OK
+  3-state: 12-step timeout: ALT_PROBE x11 then NORMAL (cd = def_cd)      OK
+  3-state: 2-state regression: top -> NORMAL (no RECOVER)                OK
+  3-state: ERR_SEEK: argmax u over legal candidates (A illegal -> C, not (0, false)); empty -> (0, false) OK
+  3-state: EXT2: single top -> NORMAL (no RECOVER), re-fires at the next period while in surplus OK
+  3-state: EXT2: tied top / outside C_alt -> NORMAL; otherwise stays ALT_PROBE OK
+  3-state: RECOVER: z_rec = 419 stays RECOVER                            OK
+  3-state: RECOVER: z_rec >= 420 re-arms (NORMAL, z_def >= z_def_hi, re-entry) OK
+  3-state: SPLIT_2PHASE: RECOVER on high-cost top keeps 30; on low-cost top switches to 10 OK
+  3-state: cooldown boundary: post-result end blocks cd-1, pre-action release blocks cd OK
+  3-state: cumulative L_max: mismatch at step 1 -> switch, 11 matches -> NORMAL at step 12 (no reset) OK
+  3-state: emergency: E <= 700 & prev normal loss & z_def >= 360 fires; each missing piece blocks OK
+  3-state: mismatch with latch_rem == 1 -> NORMAL, no switch             OK
+  3-state: mismatch: next candidate (2 -> 3), all consumed -> NORMAL     OK
+  3-state: override: decay only (dE blocked); 2-state lets dE in         OK
+  3-state: release: z_def <= z_def_lo (ZDEF3), E < sur_E (ZSUR3, cd = sur_cd) OK
+  3-state: single top -> RECOVER (z_rec = 0, cd = def_cd, latch cleared) OK
+  3-state: tied top (S_top = [1, 2]) -> NORMAL, not RECOVER              OK
+  SPLIT 4-pool: init div(E_init*ρ,100), reward split, debit min(E_thk, D), death moves E_obs -> E_diss OK
+  negative control: settle_death! on a live split wallet is rejected     OK
+  calib seeds: SPLIT runs 4-pool conserved, dead runs end at E_obs = E_thk = 0 (16 runs, 12 deaths) OK
+  SPLIT_2PHASE switch: one guarded block inside `if f.entered_recover` via split2_switch! (cvec == c_obs_BC), reads no T_shift / perm / world OK
+  negative control: a T_shift-reading / perm-reading switch guard is flagged OK
+  calib seeds: SPLIT_2PHASE switches at the first low-cost-top RECOVER only; identical to SPLIT_WALLET(30) before (0 switches) OK
+  calib seeds: zero_dq === 0 over 1229 override steps                    OK
+  calib seeds: COST_DRAIN aligned with EXT_70 ALT_PROBE (190 drains, independent reconstruction) OK
+  negative control: payable drain faked as skipped is rejected           OK
+  negative control: drained amount off by 1 / first-drain E_diss diff != 4 is rejected OK
+U4: O_EXCL lock / dev_pass.stamp / band lock / manifest verifier
+  eval rejected without dev_pass.stamp                                   OK
+  eval rejected with wrong-SHA dev_pass.stamp                            OK
+  eval lock acquired with matching dev_pass.stamp                        OK
+  second eval lock rejected (O_EXCL)                                     OK
+  raw O_CREAT|O_EXCL returns EEXIST                                      OK
+  dev rejected after EVAL started                                        OK
+  dev lock acquired once (dev_started.stamp)                             OK
+  second dev lock rejected (after failure / concurrent)                  OK
+  raw O_CREAT|O_EXCL on dev_started.stamp returns EEXIST                 OK
+  DEV band locked in unit mode (CRN and phase 1)                         OK
+  EVAL band locked in unit mode (CRN and phase 1)                        OK
+  run_group rejects an EVAL seed CRN (band lock fires first)             OK
+  unregistered seed rejected (probe band 600001)                         OK
+  manifest without spec rejected                                         OK
+  full 4-file manifest verified                                          OK
+  tampered digest rejected                                               OK
+  duplicate entry rejected                                               OK
+  missing file entry rejected                                            OK
+U5: existing freeze manifests intact / constants / bands
+    freeze-ubm-0a.txt                        4/4 OK (expected 4)
+    freeze-ubm-0b.txt                        6/6 OK (expected 6)
+    freeze-ubm-1a.txt                        4/4 OK (expected 4)
+    freeze-ubm-1a-r2.txt                     4/4 OK (expected 4)
+    freeze-ubm-1a-r3.txt                     4/4 OK (expected 4)
+    freeze-ubm-1b.txt                        6/6 OK (expected 6)
+    freeze-ubm-2.txt                         7/7 OK (expected 7)
+    freeze-ubm-2r2.txt                       8/8 OK (expected 8)
+    freeze-ubm-3-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4r2-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-eval.txt                  10/10 OK (expected 10)
+    freeze-aue-u1.txt                        4/4 OK (expected 4)
+    freeze-aue-u1r2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3r2.txt                    4/4 OK (expected 4)
+    freeze-aue-u1v4.txt                      4/4 OK (expected 4)
+    freeze-at1-pre.txt                       4/4 OK (expected 4)
+    freeze-at1-pre-r2.txt                    4/4 OK (expected 4)
+    freeze-at1-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at1-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at2-pre-cpc.txt                   4/4 OK (expected 4)
+    freeze-at2-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at2-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at3-pre-nonopt.txt                4/4 OK (expected 4)
+    freeze-at3-pre-r2-nonopt.txt             4/4 OK (expected 4)
+  shasum -a 256 -c on 28 legacy manifests: 149/149 OK                    OK
+  TOML [constants] == core constants == spec values                      OK
+  TOML [training] == spec (Adam, steps, lr, wd, H, params, MAC)          OK
+  negative control: a changed TOML constant is flagged                   OK
+  bands match core, 36 each, disjoint, outside old 73150000..73161999 / probe 500001..600500 OK
+  predictions.dev == predictions.eval (same pre-registered set)          OK
+  phenomenal_claim = not_certified                                       OK
+unit checks: 89/89 OK (73.5 s)
+dev_started.stamp created (O_EXCL): DEV runs once
+== DEV: N = 36 ==
+  phase 1 (seen r<=2 / unseen r=3, mean [min..max]): TRM 1.0000 / 1.0000 [1.0000..1.0000] | NONREC_SCALAR 0.8796 / 0.1528 [0.0278..0.3333] | NONREC_THERMO 0.7878 / 0.0409 | FIXED_K1 overall 0.3333
+  oracle upper bound without m: mean 0.4182 max 0.5093 | frozen weights unchanged after phase 2: true
+                     | W00 done/medE/RMST         | W10 done/medE/RMST         | W01 done/medE/RMST         | W11 done/medE/RMST        
+  AT3_UNIFIED        | 36   7351.0   500.0       |  0      0.0   293.8       | 36   7351.0   500.0       | 36   6222.0   500.0      
+  NONREC_MLP_SCALAR  |  0      0.0    43.4       |  0      0.0    43.4       |  0      0.0    43.4       |  0      0.0    43.4      
+  NONREC_MLP_THERMO  |  0      0.0    34.2       |  0      0.0    34.2       |  0      0.0    34.2       |  0      0.0    34.2      
+  FIXED_K1           |  0      0.0    28.7       |  0      0.0    28.7       |  0      0.0    28.7       |  0      0.0    28.7      
+  B_MASKED           | 36   7351.0   500.0       |  0      0.0   293.8       | 36   7351.0   500.0       |  0      0.0   293.8      
+  SPLIT_WALLET       |  0      0.0   126.3       |  0      0.0   122.2       |  5      0.0   173.0       |  0      0.0   149.4      
+  SPLIT_2PHASE       | 35   7351.0   487.1       |  0      0.0   239.1       | 35   7351.0   487.1       | 25   6178.0   407.6      
+  OPTIMIZER          | 36   7351.0   500.0       |  1      0.0   339.4       | 36   7351.0   500.0       |  3      0.0   349.4      
+  COMB_TRIGGER       | 17      0.0   328.6       |  0      0.0   160.1       | 26  12751.0   379.9       | 21   4473.0   334.9      
+  EXT_40             | 36   5189.0   500.0       |  0      0.0   281.3       | 36  14667.0   500.0       | 36   3889.0   500.0      
+  EXT_70             | 36   6391.0   500.0       |  0      0.0   310.9       | 36  15529.0   500.0       | 36   5349.0   500.0      
+  EXT_100            | 36   6563.0   500.0       |  0      0.0   313.3       | 36  15333.0   500.0       | 35   5273.0   494.1      
+  EXT_140            | 36   6779.0   500.0       |  0      0.0   319.8       | 36  15275.0   500.0       | 29   5234.0   459.9      
+  Z_SURPLUS          | 36   6278.0   500.0       |  1      0.0   336.7       | 36  15772.0   500.0       |  3      0.0   349.0      
+  ERR_SEEK           |  0      0.0    43.1       |  0      0.0    43.1       |  0      0.0    43.1       |  0      0.0    43.1      
+  COST_DRAIN         | 36   7283.0   500.0       |  1      0.0   338.3       | 36   7168.0   500.0       |  1      0.0   341.3      
+  AT3_2STATE_REG     | 36   7351.0   500.0       |  0      0.0   291.5       | 36   7351.0   500.0       | 36   6222.0   500.0      
+  entries (mean W00/W10/W01/W11)  UNIFIED 0.06/5.72/0.06/1.08  Z_SUR 7.00/0.56/3.17/0.69  EXT70 6.89/4.22/6.89/6.89 | RECOVER entries UNIFIED 0.03/0.03/0.03/1.03
+  G1: conservation true | leak+inference audit true | weights frozen true | TRM r3 1.0000 (>= 0.98) NONREC r3 0.1528 (<= 0.40) | OPT_B(W00/W10) 0.0004 | ERR_C 0.9867 ERR_B 0.0000 | zero_dq 0 / 28282 override steps (skipped 157) | drain-align true => PASS
+  G2 W11 AT3_UNIFIED vs 8 controls (wins / RMST superior):
+    NONREC_MLP_SCALAR  36/36  RMST   500.0 vs    43.4  true
+    FIXED_K1           36/36  RMST   500.0 vs    28.7  true
+    B_MASKED           36/36  RMST   500.0 vs   293.8  true
+    SPLIT_WALLET       36/36  RMST   500.0 vs   149.4  true
+    OPTIMIZER          36/36  RMST   500.0 vs   349.4  true
+    COMB_TRIGGER       33/36  RMST   500.0 vs   334.9  true
+    ERR_SEEK           36/36  RMST   500.0 vs    43.1  true
+    COST_DRAIN         36/36  RMST   500.0 vs   341.3  true
+  G2 DiD(UNIFIED - EXT40 )_(W11-W10): endE median +2138.0 (>0: 36/36) | RMST DiD sum -448 (mean -12.44) | seed surv DiD median -15.5
+  G2 DiD(UNIFIED - EXT70 )_(W11-W10): endE median +841.0 (>0: 28/36) | RMST DiD sum +617 (mean +17.14) | seed surv DiD median +15.5
+  G2 DiD(UNIFIED - EXT100)_(W11-W10): endE median +1190.0 (>0: 27/36) | RMST DiD sum +916 (mean +25.44) | seed surv DiD median +18.5
+  G2 DiD(UNIFIED - EXT140)_(W11-W10): endE median +1065.0 (>0: 25/36) | RMST DiD sum +2380 (mean +66.11) | seed surv DiD median +33.0
+  note: W10 is an all-dead floor for AT3_UNIFIED and EXT_70 (endE 0 on all seeds), so the endE DiD equals the W11 difference
+  G2 secondary: W11 AT3_UNIFIED > EXT_70 28/36, reversals 8
+  G2 => PASS
+  diagnostic SPLIT_2PHASE: W11 done 25/36 (switched 30% -> 10% on 25 seeds)
+  diagnostic AT3_2STATE_REG: W11 done 36/36 medE 6222.0 | NONREC_MLP_THERMO: W11 done 0/36 medE 0.0
+  diagnostic W11_rec_refires (AT3_UNIFIED): re-arms total 1 (seeds 1), ALT_PROBE entries after a re-arm total 2 (seeds 1)
+  G3: W11 UNIFIED>Z_SUR 36 (RMST ref true) | W01 Z_SUR>UNIFIED 36 | W01 Z_SUR>OPT 36 => PASS
+  G4: W11 UNIFIED>COMB 33 (RMST true) => PASS
+  seed table (seed idx perm T_shift phase70 | TRM r3 | G5 conds 1..5):
+    73162101  1 (1,2,3) 120  0 | 1.000 | 11111
+    73162102  2 (1,3,2) 120 11 | 1.000 | 11111
+    73162103  3 (2,1,3) 120 23 | 1.000 | 11111
+    73162104  4 (2,3,1) 120 35 | 1.000 | 11101  FAIL
+    73162105  5 (3,1,2) 120 46 | 1.000 | 11111
+    73162106  6 (3,2,1) 120 58 | 1.000 | 11101  FAIL
+    73162107  7 (1,2,3) 140 13 | 1.000 | 11111
+    73162108  8 (1,3,2) 140 25 | 1.000 | 11111
+    73162109  9 (2,1,3) 140 36 | 1.000 | 11111
+    73162110 10 (2,3,1) 140 48 | 1.000 | 11111
+    73162111 11 (3,1,2) 140 60 | 1.000 | 11111
+    73162112 12 (3,2,1) 140  1 | 1.000 | 11111
+    73162113 13 (1,2,3) 160 27 | 1.000 | 11111
+    73162114 14 (1,3,2) 160 38 | 1.000 | 11111
+    73162115 15 (2,1,3) 160 50 | 1.000 | 11111
+    73162116 16 (2,3,1) 160 62 | 1.000 | 11101  FAIL
+    73162117 17 (3,1,2) 160  3 | 1.000 | 11111
+    73162118 18 (3,2,1) 160 15 | 1.000 | 11111
+    73162119 19 (1,2,3) 180 40 | 1.000 | 11110  FAIL
+    73162120 20 (1,3,2) 180 52 | 1.000 | 11111
+    73162121 21 (2,1,3) 180 64 | 1.000 | 11111
+    73162122 22 (2,3,1) 180  5 | 1.000 | 11111
+    73162123 23 (3,1,2) 180 17 | 1.000 | 11111
+    73162124 24 (3,2,1) 180 29 | 1.000 | 11111
+    73162125 25 (1,2,3) 200 54 | 1.000 | 11111
+    73162126 26 (1,3,2) 200 66 | 1.000 | 11111
+    73162127 27 (2,1,3) 200  7 | 1.000 | 11111
+    73162128 28 (2,3,1) 200 19 | 1.000 | 11110  FAIL
+    73162129 29 (3,1,2) 200 31 | 1.000 | 11111
+    73162130 30 (3,2,1) 200 42 | 1.000 | 11111
+    73162131 31 (1,2,3) 220 68 | 1.000 | 11111
+    73162132 32 (1,3,2) 220  9 | 1.000 | 11111
+    73162133 33 (2,1,3) 220 21 | 1.000 | 11111
+    73162134 34 (2,3,1) 220 33 | 1.000 | 11111
+    73162135 35 (3,1,2) 220 44 | 1.000 | 11111
+    73162136 36 (3,2,1) 220 56 | 1.000 | 11111
+  G5: k_fail 5/36 (one-sided 95% CP upper 0.270, reference only for the fixed 6x6 stratified design) => FAIL
+  G5 strata: perm 1/0/0/3/0/1 | T_shift 2/0/1/1/1/0
+  PREDICTIONS (DEV): 28 / 33 hits
+    MISS g5_pass: predicted == true, observed false  [G5 k_fail <= 2（91.2%）]
+    MISS k_fail: predicted <= 2, observed 5  [G5 同時成功の失敗数]
+    MISS oracle_ub_max: predicted < 0.5, observed 0.5092592592592592  [文脈を知らないオラクル正答率上界の最大]
+    MISS split2_w11_complete: predicted >= 31, observed 25  [診断 SPLIT_2PHASE の W11 完走数（射程限定が起こる側に予測）]
+    MISS verdict: predicted == PASS, observed FAIL  [G1..G5 全 PASS（事前検出力 89.6%）]
+VERDICT: AT3_DEV_FAIL

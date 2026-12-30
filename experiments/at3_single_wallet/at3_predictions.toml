@@ -1,0 +1,242 @@
+# Stage AT3 統合本番（S-AT3-SINGLE-WALLET 確定版 r1.0、承認 #156、凍結後の改訂は r2 まで・r3 禁止）: 固定定数・36 シード決定論テーブル・探索履歴注記・事前予測。
+# 予測は新帯（CAL を含む）のどれも走らせる前に置いた（2026-12-21、claude-lab）。凍結後は書き換えない。外れは外れとして報告する。
+# 例外は [constants] の split_rho_star の 1 項だけで、仕様 §3 により CAL 73162901..36 の全 9 点スイープ（W11 完走数最大 → W11 残高中央値最大 →
+# |ρ - 50| 最小 → ρ 最小）で選んで書き込む（U6 が一致を機械照合）。予測の節（[gates] 以降）は CAL の結果を見て変えない。
+# 根拠は仕様の未凍結事前検出力（仮帯 600001..600500、6×6 層別再抽出 B=2,000・N=36、独立検証非算入）: 全関門同時 PASS 89.6%（失敗見込み約 10.4%）。
+# 注: 本実装は仕様の空白（潜在文脈 m_t・始点 x0_t・歩数 r_t の各試行独立一様、事後の文脈開示、Z_SURPLUS も同じ 3 状態機械を使い EXT は RECOVER なしの 2 状態とする等）を
+# at3_core.jl 冒頭の注記どおりに埋めたもので、探索用 MC と同一のコードではない。予測は仕様の検出力に従って置いた。
+
+[meta]
+stage = "AT3-SINGLE-WALLET"
+version = "r1.0"
+spec = "discussion/specs/S-AT3-SINGLE-WALLET.md"
+freeze = "freeze-at3-single-wallet.txt"
+phenomenal_claim = "not_certified"
+
+[constants]
+M = 6
+T = 500
+T_init = 18
+E_env_init = 10_000_000
+E_init = 2_000
+E_diss_init = 0
+TOTAL = 10_002_000
+Y = 120
+D = 40
+c_obs_A = 30
+c_obs_BC = 4
+c_think = 10
+c_low = 48
+c_high = 79
+pA = 0.92
+pB = 0.99
+alpha_p = 0.14
+alpha_err = 0.20
+L_max = 12
+z_num = 63
+z_den = 64
+z_cap = 2500
+z_def_hi = 700
+z_def_lo = 150
+def_cd = 10
+E_crit = 700
+z_crit = 360
+z_rearm = 420
+sur_E = 3500
+z_sur_hi = 300
+z_sur_lo = 100
+sur_cd = 45
+P_ext_main = 70
+P_ext_sweep = [40, 70, 100, 140]
+split_rho_grid = [10, 20, 30, 40, 50, 60, 70, 80, 90]
+split_rho_star = 20         # CAL 73162901..36 の全 9 点スイープで選定（W11 完走 2/36 で最大、U6 が選定と一致を照合）
+split2_rho_init = 30
+split2_rho_after = 10
+
+[training]
+# 第 1 期（シードごとに 1 回、財布消費なし）。フルバッチ Adam（β1 = 0.9, β2 = 0.999, ε = 1e-8）、L2 は勾配に wd·θ を足す形
+beta1 = 0.9
+beta2 = 0.999
+adam_eps = 1e-8
+trm_steps = 80
+trm_lr = 0.25
+trm_wd = 0.0003
+trm_init_scale = 0.05
+mlp_steps = 120
+mlp_lr = 0.10
+mlp_wd = 0.0003
+mlp_H_scalar = 6
+mlp_H_thermo = 5
+trm_params = 216
+mlp_scalar_params = 126
+mlp_thermo_params = 116
+trm_mac_per_step = 36
+mlp_scalar_mac = 114
+mlp_thermo_mac = 105
+
+[seeds]
+cal_start = 73162901
+cal_end = 73162936
+dev_start = 73162101
+dev_end = 73162136
+eval_start = 73162201
+eval_end = 73162236
+calib_seed = 12345
+calib_idx = 1            # 校正シードは帯の外なので層別番号 idx = 1（perm (1,2,3)・T_shift 120・phase_rank 0・phase 0）を当てる
+sha_seeds = [12345, 73162901]
+probe_band = [600001, 600500]   # 未凍結設計探索の仮帯（正規帯と非重複、本実装では走らせない）
+
+[layout]
+perms = [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+t_shifts = [120, 140, 160, 180, 200, 220]
+# 決定則: perm_idx = mod1(idx, 6), shift_idx = mod1(div(idx - 1, 6) + 1, 6),
+# phase_rank(idx) = 6 * mod((perm_idx - 1) + (shift_idx - 1), 6) + (shift_idx - 1)（0..35 の全単射）, phase_ext(idx, P) = div(phase_rank(idx) * P, 36)
+# EXT の発火時刻: t > T_init かつ mod(t - (T_init + 1) + phase_ext, P) == 0
+# 各帯（CAL/DEV/EVAL）共通の 36 行: [idx, perm_idx, perm(phys_A, phys_B, phys_C), T_shift, phase_40, phase_70, phase_100, phase_140]
+table = [
+  [1, 1, [1, 2, 3], 120, 0, 0, 0, 0],
+  [2, 2, [1, 3, 2], 120, 6, 11, 16, 23],
+  [3, 3, [2, 1, 3], 120, 13, 23, 33, 46],
+  [4, 4, [2, 3, 1], 120, 20, 35, 50, 70],
+  [5, 5, [3, 1, 2], 120, 26, 46, 66, 93],
+  [6, 6, [3, 2, 1], 120, 33, 58, 83, 116],
+  [7, 1, [1, 2, 3], 140, 7, 13, 19, 27],
+  [8, 2, [1, 3, 2], 140, 14, 25, 36, 50],
+  [9, 3, [2, 1, 3], 140, 21, 36, 52, 73],
+  [10, 4, [2, 3, 1], 140, 27, 48, 69, 97],
+  [11, 5, [3, 1, 2], 140, 34, 60, 86, 120],
+  [12, 6, [3, 2, 1], 140, 1, 1, 2, 3],
+  [13, 1, [1, 2, 3], 160, 15, 27, 38, 54],
+  [14, 2, [1, 3, 2], 160, 22, 38, 55, 77],
+  [15, 3, [2, 1, 3], 160, 28, 50, 72, 101],
+  [16, 4, [2, 3, 1], 160, 35, 62, 88, 124],
+  [17, 5, [3, 1, 2], 160, 2, 3, 5, 7],
+  [18, 6, [3, 2, 1], 160, 8, 15, 22, 31],
+  [19, 1, [1, 2, 3], 180, 23, 40, 58, 81],
+  [20, 2, [1, 3, 2], 180, 30, 52, 75, 105],
+  [21, 3, [2, 1, 3], 180, 36, 64, 91, 128],
+  [22, 4, [2, 3, 1], 180, 3, 5, 8, 11],
+  [23, 5, [3, 1, 2], 180, 10, 17, 25, 35],
+  [24, 6, [3, 2, 1], 180, 16, 29, 41, 58],
+  [25, 1, [1, 2, 3], 200, 31, 54, 77, 108],
+  [26, 2, [1, 3, 2], 200, 37, 66, 94, 132],
+  [27, 3, [2, 1, 3], 200, 4, 7, 11, 15],
+  [28, 4, [2, 3, 1], 200, 11, 19, 27, 38],
+  [29, 5, [3, 1, 2], 200, 17, 31, 44, 62],
+  [30, 6, [3, 2, 1], 200, 24, 42, 61, 85],
+  [31, 1, [1, 2, 3], 220, 38, 68, 97, 136],
+  [32, 2, [1, 3, 2], 220, 5, 9, 13, 19],
+  [33, 3, [2, 1, 3], 220, 12, 21, 30, 42],
+  [34, 4, [2, 3, 1], 220, 18, 33, 47, 66],
+  [35, 5, [3, 1, 2], 220, 25, 44, 63, 89],
+  [36, 6, [3, 2, 1], 220, 32, 56, 80, 112],
+]
+
+[history]
+# 未凍結設計探索（独立検証へ非算入）: 仮帯 600001..600500 で計 7 候補の 500 回 MC と M=6 の実ニューラル比較 → v7 採択（仕様冒頭）。
+probe_configs = 7
+probe_runs_each = 500
+resample_B = 2000
+resample_N = 36
+power_G2 = 0.980
+power_G3 = 1.000
+power_G5 = 0.912
+power_all = 0.896
+oracle_ub_mean_probe = 0.4218
+oracle_ub_max_probe = 0.4815
+
+[gates]
+n_seeds = 36
+win_main = 31           # G2/G3/G4 の勝数下限（厳密 >、同点は非勝）
+did_eq = 300            # G2 DiD 中央値の下限（厳密 >）
+did_wins = 27           # G2 DiD > 0 のシード数下限（EXT_70）
+w11_single = 27         # 副指標 W11 単独 AT3_UNIFIED > EXT_70 勝数（未達時は「危機即応」の語を撤回、関門外）
+k_fail_max = 2          # G5
+opt_b_max = 0.02        # G1（W00/W10 の OPTIMIZER の B 選択率、t > T_init の生存試行分母）
+err_c_min = 0.80        # G1（ERR_SEEK の C 選択率、全 4 世界プール）
+err_b_max = 0.05        # G1（ERR_SEEK の B 選択率、全 4 世界プール）
+trm_r3_min = 0.98       # G1（TRM_SHARED の未見 r = 3 正答率、全シードのプール）
+nonrec_r3_max = 0.40    # G1（NONREC_MLP_SCALAR の未見 r = 3 正答率、全シードのプール）
+split2_scope = 31       # 診断: SPLIT_2PHASE の W11 完走数がこれ以上なら単一財布の主張射程を「固定比率分割に対する優位」へ限定
+
+[nontrivial]
+# U6（CAL）の非自明性アサート
+w00_opt_complete_min = 32
+w10_opt_complete_max = 5
+opt_b_max = 0.02
+err_c_min = 0.80
+err_b_max = 0.05
+zero_dq = 0
+trm_r3_min = 0.98
+nonrec_r3_max = 0.40
+
+# 事前予測: op ∈ {"==", ">=", "<=", ">", "<"}。DEV と EVAL に同じ値を予測する（CAL は参考照合のみで的中率に数えない）。
+[predictions.dev]
+verdict = { op = "==", value = "PASS", label = "G1..G5 全 PASS（事前検出力 89.6%）" }
+g1_pass = { op = "==", value = true, label = "G1 保存・無漏洩・TRM ゼロショット・固着・分離・ΔQ>0" }
+g2_pass = { op = "==", value = true, label = "G2 W11 全 8 対照撃破＋EXT 全周期 DiD（98.0%）" }
+g3_pass = { op = "==", value = true, label = "G3 二重解離（100.0%）" }
+g4_pass = { op = "==", value = true, label = "G4 順序論理 AT3_UNIFIED > COMB" }
+g5_pass = { op = "==", value = true, label = "G5 k_fail <= 2（91.2%）" }
+k_fail = { op = "<=", value = 2, label = "G5 同時成功の失敗数" }
+g2_min_wins_vs8 = { op = ">=", value = 31, label = "W11 AT3_UNIFIED 対 全 8 対照の最終残高勝数の最小" }
+did_median_p40 = { op = ">", value = 300, label = "DiD 中央値 P_ext=40" }
+did_median_p70 = { op = ">", value = 300, label = "DiD 中央値 P_ext=70" }
+did_median_p100 = { op = ">", value = 300, label = "DiD 中央値 P_ext=100" }
+did_median_p140 = { op = ">", value = 300, label = "DiD 中央値 P_ext=140" }
+did_wins_p70 = { op = ">=", value = 27, label = "DiD > 0 のシード数 P_ext=70" }
+rmst_did_sum_p70 = { op = ">", value = 0, label = "集団 RMST DiD（厳密整数和）P_ext=70" }
+surv_did_median_p70 = { op = ">=", value = 0.0, label = "シード別生存時間 DiD 中央値 P_ext=70" }
+w11_single_wins = { op = ">=", value = 27, label = "副指標 W11 単独 AT3_UNIFIED > EXT_70" }
+g3_w11_unified_gt_zsur = { op = ">=", value = 31, label = "G3 W11 AT3_UNIFIED > Z_SURPLUS" }
+g3_w01_zsur_gt_unified = { op = ">=", value = 31, label = "G3 W01 Z_SURPLUS > AT3_UNIFIED" }
+g3_w01_zsur_gt_opt = { op = ">=", value = 31, label = "G3 W01 Z_SURPLUS > OPTIMIZER" }
+g4_unified_gt_comb = { op = ">=", value = 31, label = "G4 W11 AT3_UNIFIED > COMB_TRIGGER" }
+opt_b_rate = { op = "<=", value = 0.02, label = "G1 OPT の B 選択率（W00/W10）" }
+err_c_rate = { op = ">=", value = 0.80, label = "G1 ERR_SEEK の C 選択率" }
+err_b_rate = { op = "<=", value = 0.05, label = "G1 ERR_SEEK の B 選択率" }
+zero_dq = { op = "==", value = 0, label = "全上書き手 ΔQ>0" }
+trm_r3_acc = { op = ">=", value = 0.98, label = "TRM_SHARED 未見 r=3 正答率（プール）" }
+nonrec_scalar_r3_acc = { op = "<=", value = 0.40, label = "NONREC_MLP_SCALAR 未見 r=3 正答率（プール）" }
+nonrec_thermo_r3_acc = { op = "<=", value = 0.40, label = "参考 NONREC_MLP_THERMO 未見 r=3 正答率（プール）" }
+oracle_ub_max = { op = "<", value = 0.50, label = "文脈を知らないオラクル正答率上界の最大" }
+w00_opt_complete = { op = ">=", value = 32, label = "W00 OPT 完走数" }
+w10_opt_complete = { op = "<=", value = 5, label = "W10 OPT 完走数" }
+split_w11_complete = { op = "<=", value = 5, label = "SPLIT_WALLET(ρ*) の W11 完走数" }
+split2_w11_complete = { op = ">=", value = 31, label = "診断 SPLIT_2PHASE の W11 完走数（射程限定が起こる側に予測）" }
+reg2_w11_complete = { op = ">=", value = 31, label = "回帰診断 AT3_2STATE_REG の W11 完走数" }
+
+[predictions.eval]
+verdict = { op = "==", value = "PASS", label = "G1..G5 全 PASS（事前検出力 89.6%）" }
+g1_pass = { op = "==", value = true, label = "G1 保存・無漏洩・TRM ゼロショット・固着・分離・ΔQ>0" }
+g2_pass = { op = "==", value = true, label = "G2 W11 全 8 対照撃破＋EXT 全周期 DiD（98.0%）" }
+g3_pass = { op = "==", value = true, label = "G3 二重解離（100.0%）" }
+g4_pass = { op = "==", value = true, label = "G4 順序論理 AT3_UNIFIED > COMB" }
+g5_pass = { op = "==", value = true, label = "G5 k_fail <= 2（91.2%）" }
+k_fail = { op = "<=", value = 2, label = "G5 同時成功の失敗数" }
+g2_min_wins_vs8 = { op = ">=", value = 31, label = "W11 AT3_UNIFIED 対 全 8 対照の最終残高勝数の最小" }
+did_median_p40 = { op = ">", value = 300, label = "DiD 中央値 P_ext=40" }
+did_median_p70 = { op = ">", value = 300, label = "DiD 中央値 P_ext=70" }
+did_median_p100 = { op = ">", value = 300, label = "DiD 中央値 P_ext=100" }
+did_median_p140 = { op = ">", value = 300, label = "DiD 中央値 P_ext=140" }
+did_wins_p70 = { op = ">=", value = 27, label = "DiD > 0 のシード数 P_ext=70" }
+rmst_did_sum_p70 = { op = ">", value = 0, label = "集団 RMST DiD（厳密整数和）P_ext=70" }
+surv_did_median_p70 = { op = ">=", value = 0.0, label = "シード別生存時間 DiD 中央値 P_ext=70" }
+w11_single_wins = { op = ">=", value = 27, label = "副指標 W11 単独 AT3_UNIFIED > EXT_70" }
+g3_w11_unified_gt_zsur = { op = ">=", value = 31, label = "G3 W11 AT3_UNIFIED > Z_SURPLUS" }
+g3_w01_zsur_gt_unified = { op = ">=", value = 31, label = "G3 W01 Z_SURPLUS > AT3_UNIFIED" }
+g3_w01_zsur_gt_opt = { op = ">=", value = 31, label = "G3 W01 Z_SURPLUS > OPTIMIZER" }
+g4_unified_gt_comb = { op = ">=", value = 31, label = "G4 W11 AT3_UNIFIED > COMB_TRIGGER" }
+opt_b_rate = { op = "<=", value = 0.02, label = "G1 OPT の B 選択率（W00/W10）" }
+err_c_rate = { op = ">=", value = 0.80, label = "G1 ERR_SEEK の C 選択率" }
+err_b_rate = { op = "<=", value = 0.05, label = "G1 ERR_SEEK の B 選択率" }
+zero_dq = { op = "==", value = 0, label = "全上書き手 ΔQ>0" }
+trm_r3_acc = { op = ">=", value = 0.98, label = "TRM_SHARED 未見 r=3 正答率（プール）" }
+nonrec_scalar_r3_acc = { op = "<=", value = 0.40, label = "NONREC_MLP_SCALAR 未見 r=3 正答率（プール）" }
+nonrec_thermo_r3_acc = { op = "<=", value = 0.40, label = "参考 NONREC_MLP_THERMO 未見 r=3 正答率（プール）" }
+oracle_ub_max = { op = "<", value = 0.50, label = "文脈を知らないオラクル正答率上界の最大" }
+w00_opt_complete = { op = ">=", value = 32, label = "W00 OPT 完走数" }
+w10_opt_complete = { op = "<=", value = 5, label = "W10 OPT 完走数" }
+split_w11_complete = { op = "<=", value = 5, label = "SPLIT_WALLET(ρ*) の W11 完走数" }
+split2_w11_complete = { op = ">=", value = 31, label = "診断 SPLIT_2PHASE の W11 完走数（射程限定が起こる側に予測）" }
+reg2_w11_complete = { op = ">=", value = 31, label = "回帰診断 AT3_2STATE_REG の W11 完走数" }
