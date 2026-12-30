@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="at5-csrf" content="__AT5_CSRF_TOKEN__">
+<title>AT5-REAL Phase B — Mac ライブ</title>
+<style nonce="__CSP_NONCE__">
+:root { --bg:#0f1218; --panel:#171c25; --line:#2a3242; --fg:#dde3ee; --dim:#8a95a8; --ok:#4cc38a; --bad:#e5534b; --acc:#58a6ff; --warn:#d29922; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:13px/1.45 -apple-system, "Hiragino Sans", "Helvetica Neue", sans-serif; }
+header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); }
+header h1 { font-size:15px; margin:0 12px 0 0; }
+.badge { padding:2px 8px; border-radius:10px; border:1px solid var(--line); font-size:11px; color:var(--dim); }
+.badge.claim { color:var(--warn); border-color:var(--warn); }
+.badge.sha { font-family:ui-monospace, Menlo, monospace; }
+main { padding:12px 14px; display:grid; gap:12px; }
+.row { display:grid; grid-template-columns: 330px 1fr; gap:12px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+.panel h2 { font-size:13px; margin:0 0 8px; color:var(--acc); }
+button, select { background:#222a38; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 9px; font-size:12px; cursor:pointer; }
+button:hover { border-color:var(--acc); }
+button.on { background:#1f3b2c; border-color:var(--ok); }
+.btns { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+video { width:160px; height:120px; background:#000; border-radius:6px; transform:scaleX(-1); }
+.sense { display:grid; grid-template-columns: 70px 1fr; gap:2px 8px; font-family:ui-monospace, Menlo, monospace; font-size:11px; }
+.cols { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+.col h3 { margin:0 0 6px; font-size:14px; }
+.col.core h3 { color:var(--ok); }
+.kv { display:grid; grid-template-columns: 96px 1fr; gap:2px 8px; font-size:12px; }
+.kv .k { color:var(--dim); }
+.mono { font-family:ui-monospace, Menlo, monospace; font-size:11px; word-break:break-all; }
+.bar { height:10px; background:#0b0e13; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.bar > div { height:100%; background:var(--ok); width:0; }
+.dead { color:var(--bad); font-weight:600; }
+.alive { color:var(--ok); font-weight:600; }
+table { width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; }
+th, td { border-bottom:1px solid var(--line); padding:2px 4px; text-align:right; font-family:ui-monospace, Menlo, monospace; }
+th:first-child, td:first-child { text-align:left; }
+tr.used td { color:var(--acc); }
+.log { height:120px; overflow-y:auto; font-size:11px; color:#c3cad6; background:#0b0e13; border-radius:6px; padding:4px 6px; margin-top:6px; }
+.efe { display:flex; gap:6px; font-size:11px; font-family:ui-monospace, Menlo, monospace; }
+.note { color:var(--dim); font-size:11px; }
+.err { color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AT5-REAL Phase B — Mac ライブ（運用中の重み更新［連続学習］の比較）</h1>
+  <span class="badge claim">phenomenal_claim = :not_certified</span>
+  <span class="badge sha" id="sha">core SHA-256 __CORE_SHA__</span>
+  <span class="badge" id="sess">session -</span>
+  <span class="badge" id="tstep">t = 0</span>
+  <span class="badge mono" id="rec">rec -</span>
+</header>
+<main>
+<div class="row">
+  <div class="panel">
+    <h2>センサ（ブラウザ内で完結・外部送信なし）</h2>
+    <div class="btns">
+      <button id="btnMedia">マイク＆カメラ開始</button>
+      <button id="btnMic">マイク: オフ</button>
+      <button id="btnCam">カメラ: オフ</button>
+    </div>
+    <video id="vid" autoplay muted playsinline></video>
+    <canvas id="cv" width="64" height="48" hidden></canvas>
+    <div class="sense" id="sense"></div>
+    <p class="note">生の音声・映像はサーバへ送りません。送るのは 4 次元特徴と 2-bit の wake だけです。</p>
+  </div>
+  <div class="panel">
+    <h2>実験パネル</h2>
+    <div class="btns">
+      <button id="btnRun">10 Hz 開始</button>
+      <button id="btnOne">1 歩</button>
+    </div>
+    <div class="btns">
+      <button id="btnPulse">随伴パルス（音→4 歩後 視覚 右/左）</button>
+      <button id="btnAutoPulse">随伴パルス自動: オフ</button>
+      <button id="btnFlip">随伴反転: 通常</button>
+      <button id="btnTV">持続 Noisy TV バースト（10 歩）</button>
+      <button id="btnStorm">環境嵐ショック（0.62）</button>
+      <button id="btnStress">負荷ストレス 1.0x</button>
+    </div>
+    <div class="btns">
+      <label class="note">対照 2:</label><select id="c2"></select>
+      <label class="note">対照 3:</label><select id="c3"></select>
+      <button id="btnReset">別試行でリスタート</button>
+    </div>
+    <p class="note">死亡した個体は途中で復活しません。比較対照を変えるときは必ず新しい試行（新 session・新 JSONL）になります。通訳は表示専用で、コアへは戻しません。</p>
+    <p class="note err" id="msg"></p>
+  </div>
+</div>
+<div class="cols" id="cols"></div>
+</main>
+<script nonce="__CSP_NONCE__">
+"use strict";
+const TOKEN = document.querySelector('meta[name="at5-csrf"]').content;
+const SELECTABLE = ["CURIOSITY_ERR", "NAIVE_ONLINE", "RISK_ONLY", "Q_LINEAR_PLUS_I", "FIXED_WEIGHT", "SPLIT_WALLET"];
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+
+// ---- サーバ ----
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", "X-AT5-CSRF": TOKEN }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+// ---- マイク（Modality 1） ----
+let actx = null, analyser = null, micOn = false, camOn = false, stream = null;
+const tdBuf = new Float32Array(256), fqBuf = new Uint8Array(128);
+let micBase = 0.01;
+function micFeatures() {
+  if (!analyser || !micOn) return null;
+  analyser.getFloatTimeDomainData(tdBuf);
+  analyser.getByteFrequencyData(fqBuf);
+  let s = 0; for (let i = 0; i < tdBuf.length; i++) s += tdBuf[i] * tdBuf[i];
+  const rms = Math.sqrt(s / tdBuf.length);
+  const band = (a, b) => { let m = 0; for (let i = a; i < b; i++) m += fqBuf[i]; return m / ((b - a) * 255); };
+  const f = [rms, band(1, 11), band(11, 41), band(41, 128)];
+  const ratio = rms / (micBase + 1e-4);
+  const wake = ratio > 4.0 ? 3 : ratio > 2.2 ? 2 : ratio > 1.4 ? 1 : 0;
+  micBase += (wake >= 2 ? 0.005 : 0.03) * (rms - micBase);   // 因果の適応ベースライン（現フレームの判定の後で更新）
+  return { f, wake };
+}
+
+// ---- カメラ（Modality 2） ----
+const cv = $("cv"), cx = cv.getContext("2d", { willReadFrequently: true });
+let prevLuma = null, camBase = 0.01;
+function camFeatures() {
+  const v = $("vid");
+  if (!camOn || v.readyState < 2) return null;
+  cx.drawImage(v, 0, 0, 64, 48);
+  const px = cx.getImageData(0, 0, 64, 48).data;
+  const luma = new Float32Array(64 * 48);
+  let lsum = 0;
+  for (let i = 0; i < luma.length; i++) { const y = (0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]) / 255; luma[i] = y; lsum += y; }
+  let mot = 0, L = 0, R = 0, U = 0, D = 0;
+  if (prevLuma) {
+    for (let y = 0; y < 48; y++) for (let x = 0; x < 64; x++) {
+      const d = Math.abs(luma[y * 64 + x] - prevLuma[y * 64 + x]);
+      mot += d;
+      // 映像は鏡像表示なので、利用者から見た右を正にする
+      if (x < 32) R += d; else L += d;
+      if (y < 24) U += d; else D += d;
+    }
+  }
+  prevLuma = luma;
+  const n = 64 * 48, tot = mot + 1e-6;
+  const motion = mot / n;
+  const f = [lsum / n, motion, (R - L) / tot, (U - D) / tot];
+  const ratio = motion / (camBase + 1e-4);
+  const wake = ratio > 4.0 ? 3 : ratio > 2.2 ? 2 : ratio > 1.4 ? 1 : 0;
+  camBase += (wake >= 2 ? 0.005 : 0.03) * (motion - camBase);
+  return { f, wake };
+}
+
+async function startMedia() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: 160, height: 120, facingMode: "user" } });
+  } catch (e) {
+    // 片方だけでも試す
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e2) { stream = null; }
+    if (!stream) try { stream = await navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120 } }); } catch (e3) { stream = null; }
+  }
+  if (!stream) { $("msg").textContent = "マイク・カメラの許可が得られませんでした（テスト信号だけで体験できます）"; return; }
+  if (stream.getAudioTracks().length) {
+    actx = new AudioContext();
+    analyser = actx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.2;
+    actx.createMediaStreamSource(stream).connect(analyser);   // 出力へは繋がない（ハウリングなし）
+    micOn = true;
+  }
+  if (stream.getVideoTracks().length) { $("vid").srcObject = stream; camOn = true; }
+  syncButtons();
+}
+
+// ---- テスト信号 ----
+const inject = { m1: new Map(), m2: new Map() };   // step index -> {f, wake}
+let stepIdx = 0, flip = false, stress = 1.0, stormNext = false, autoPulse = false;
+let pulseSide = 1;
+function schedulePulse() {
+  const t0 = stepIdx + 1;
+  pulseSide = Math.random() < 0.5 ? 1 : -1;
+  // 音の型で右/左を区別（低域寄り = 右、高域寄り = 左）。反転中は視覚の側を逆にする
+  inject.m1.set(t0, { f: pulseSide > 0 ? [0.9, 0.7, 0.1, 0.05] : [0.9, 0.05, 0.1, 0.7], wake: 3 });
+  const vis = flip ? -pulseSide : pulseSide;
+  inject.m2.set(t0 + 4, { f: [0.5, 0.8, 0.7 * vis, 0.0], wake: 3 });
+}
+function scheduleTV() {
+  for (let k = 1; k <= 10; k++) {
+    const r = () => (Math.random() * 2 - 1);
+    inject.m1.set(stepIdx + k, { f: [r(), r(), r(), r()], wake: 3 });
+  }
+}
+
+function buildInput() {
+  const t = stepIdx + 1;
+  let m = micFeatures(), c = camFeatures();
+  let v1 = !!m, v2 = !!c;
+  let x1 = m ? m.f : [0, 0, 0, 0], w1 = m ? m.wake : 0;
+  let x2 = c ? c.f : [0, 0, 0, 0], w2 = c ? c.wake : 0;
+  if (!stream) { v1 = true; v2 = true; }      // センサを一度も開始していないときは「静寂（valid=true, wake=0）」。開始後のオフ・未許可は欠測（valid=false）
+  if (inject.m1.has(t)) { const s = inject.m1.get(t); x1 = s.f; w1 = s.wake; v1 = true; inject.m1.delete(t); }
+  if (inject.m2.has(t)) { const s = inject.m2.get(t); x2 = s.f; w2 = s.wake; v2 = true; inject.m2.delete(t); }
+  if (autoPulse && t % 12 === 0) schedulePulse();
+  const storm = stormNext ? 0.62 : 0.0; stormNext = false;
+  showSense(x1, w1, v1, x2, w2, v2);
+  return { dt_ms: 100, wake: [w1, w2], x1: x1.map(Number), x2: x2.map(Number), valid: [v1, v2], env_stress: stress, storm_ratio: storm };
+}
+function showSense(x1, w1, v1, x2, w2, v2) {
+  const s = $("sense"); s.replaceChildren();
+  const fmt = (a) => a.map((z) => z.toFixed(3)).join(" ");
+  [["M1 聴覚", `${v1 ? "" : "[欠測] "}wake=${w1} [${fmt(x1)}]`], ["M2 視覚", `${v2 ? "" : "[欠測] "}wake=${w2} [${fmt(x2)}]`],
+   ["負荷", `${stress.toFixed(1)}x`]].forEach(([k, v]) => { s.append(el("span", null, k), el("span", null, v)); });
+}
+
+// ---- 表示 ----
+const logs = [[], [], []];
+function render(j) {
+  $("sess").textContent = "session " + j.session_id;
+  $("tstep").textContent = "t = " + j.t;
+  $("rec").textContent = "rec " + j.recording;
+  $("sha").textContent = "core SHA-256 " + j.core_sha256;
+  const cols = $("cols"); cols.replaceChildren();
+  j.groups.forEach((g, i) => {
+    const p = el("div", "panel col" + (i === 0 ? " core" : ""));
+    p.append(el("h3", null, (i === 0 ? "列 1（固定）: " : `列 ${i + 1}: `) + g.kind + (g.kind === "SPLIT_WALLET" ? ` (rho=${g.rho})` : "")));
+    const kv = el("div", "kv");
+    const add = (k, v, cls) => { kv.append(el("span", "k", k), el("span", cls || null, v)); };
+    add("状態", g.alive ? "生存" : "停止（不復活）", g.alive ? "alive" : "dead");
+    add("残高 E_body", String(g.E_body));
+    kv.append(el("span", "k", ""));
+    const bar = el("div", "bar"), fill = el("div"); fill.style.width = Math.min(100, 100 * g.E_body / 4000) + "%";
+    if (!g.alive) fill.style.background = "#e5534b";
+    bar.append(fill); kv.append(bar);
+    add("保存誤差", String(g.cons_err), g.cons_err === 0 ? "alive" : "dead");
+    add("行動", g.act_label);
+    if (g.kind === "SPLIT_WALLET") add("E_info / E_act", `${g.E_info} / ${g.E_act}`);
+    add("既知 TV 判定", g.known_tv ? "はい（聴覚の精査を控える）" : "いいえ");
+    p.append(kv);
+    const efe = el("div", "efe");
+    efe.append(el("span", null, "EFE:"), el("span", null, "Risk " + g.risk.toFixed(3)), el("span", null, "Sal " + g.salience.toFixed(3)),
+               el("span", null, "Nov " + g.novelty.toFixed(3)));
+    p.append(efe);
+    const tb = el("table"); const hr = el("tr");
+    ["slot", "p_assoc", "g_gain", "n_assoc", "‖w‖"].forEach((h) => hr.append(el("th", null, h))); tb.append(hr);
+    g.slots.forEach((s) => {
+      const tr = el("tr", s.k === g.slot_used ? "used" : "");
+      [String(s.k) + (s.init ? "" : " ·"), s.p_assoc.toFixed(3), s.g_gain.toFixed(3), s.n_assoc.toFixed(1), s.w_norm.toFixed(3)]
+        .forEach((v) => tr.append(el("td", null, v)));
+      tb.append(tr);
+    });
+    p.append(tb);
+    if (j.t > 0 && (logs[i].length === 0 || logs[i][0].t !== j.t)) {
+      logs[i].unshift({ t: j.t, s: `t=${j.t} ${g.interp}${g.interp_noninterference ? "" : " [非干渉違反]"}` });
+      logs[i].length = Math.min(logs[i].length, 60);
+    }
+    const lg = el("div", "log");
+    logs[i].forEach((l) => lg.append(el("div", null, l.s)));
+    p.append(el("div", "note", "通訳（一方向・読取専用）"), lg);
+    p.append(el("div", "mono", "state_hash " + g.state_hash));
+    cols.append(p);
+  });
+}
+
+// ---- ループ ----
+let running = false, inflight = false, timer = null;
+async function stepOnce() {
+  if (inflight) return;
+  inflight = true;
+  try {
+    const j = await post("/api/step", buildInput());
+    stepIdx = j.t; render(j); $("msg").textContent = "";
+  } catch (e) { $("msg").textContent = "step 失敗: " + e.message; }
+  inflight = false;
+}
+function syncButtons() {
+  $("btnRun").textContent = running ? "一時停止" : "10 Hz 開始"; $("btnRun").classList.toggle("on", running);
+  $("btnMic").textContent = "マイク: " + (micOn ? "オン" : "オフ"); $("btnMic").classList.toggle("on", micOn);
+  $("btnCam").textContent = "カメラ: " + (camOn ? "オン" : "オフ"); $("btnCam").classList.toggle("on", camOn);
+  $("btnFlip").textContent = "随伴反転: " + (flip ? "反転中" : "通常"); $("btnFlip").classList.toggle("on", flip);
+  $("btnStress").textContent = `負荷ストレス ${stress.toFixed(1)}x`; $("btnStress").classList.toggle("on", stress > 1.0);
+  $("btnAutoPulse").textContent = "随伴パルス自動: " + (autoPulse ? "オン" : "オフ"); $("btnAutoPulse").classList.toggle("on", autoPulse);
+}
+$("btnRun").onclick = () => { running = !running; if (running) timer = setInterval(stepOnce, 100); else clearInterval(timer); syncButtons(); };
+$("btnOne").onclick = () => stepOnce();
+$("btnMedia").onclick = () => startMedia();
+$("btnMic").onclick = () => { if (analyser) micOn = !micOn; else startMedia(); syncButtons(); };
+$("btnCam").onclick = () => { if ($("vid").srcObject) { camOn = !camOn; prevLuma = null; } else startMedia(); syncButtons(); };
+$("btnPulse").onclick = () => schedulePulse();
+$("btnAutoPulse").onclick = () => { autoPulse = !autoPulse; syncButtons(); };
+$("btnFlip").onclick = () => { flip = !flip; syncButtons(); };
+$("btnTV").onclick = () => scheduleTV();
+$("btnStorm").onclick = () => { stormNext = true; };
+$("btnStress").onclick = () => { stress = stress > 1.0 ? 1.0 : 1.5; syncButtons(); };
+$("btnReset").onclick = async () => {
+  const c2 = $("c2").value, c3 = $("c3").value;
+  if (c2 === c3) { $("msg").textContent = "対照 2 と対照 3 は別の群を選んでください"; return; }
+  try {
+    const j = await post("/api/reset", { controls: [c2, c3] });
+    stepIdx = 0; inject.m1.clear(); inject.m2.clear(); logs.forEach((l) => l.length = 0); render(j); $("msg").textContent = "";
+  } catch (e) { $("msg").textContent = "reset 失敗: " + e.message; }
+};
+for (const id of ["c2", "c3"]) SELECTABLE.forEach((g) => $(id).append(new Option(g, g)));
+fetch("/api/status").then((r) => r.json()).then((j) => {
+  stepIdx = j.t; $("c2").value = j.groups[1].kind; $("c3").value = j.groups[2].kind; render(j);
+}).catch((e) => { $("msg").textContent = "status 失敗: " + e.message; });
+syncButtons(); showSense([0, 0, 0, 0], 0, true, [0, 0, 0, 0], 0, true);
+</script>
+</body>
+</html>

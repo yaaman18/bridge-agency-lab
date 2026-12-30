@@ -1,0 +1,31 @@
+freeze freeze-at5-r2-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+CAL 73168701..73168772 (N = 72) SPLIT_WALLET rho grid [10, 20, 30, 40, 50, 60, 70, 80, 90] freeze=297f4404e2fccf685a0ebdce67a11269fa2df661bb1ba5b6a208c8ff3c0f2977
+rho=10 alive=0/72 medE=0.0
+rho=20 alive=19/72 medE=0.0
+rho=30 alive=49/72 medE=1768.0
+rho=40 alive=11/72 medE=0.0
+rho=50 alive=0/72 medE=0.0
+rho=60 alive=0/72 medE=0.0
+rho=70 alive=0/72 medE=0.0
+rho=80 alive=0/72 medE=0.0
+rho=90 alive=0/72 medE=0.0
+rho_star = 30 (max alive -> max median E_end -> smallest rho)
+  U4 CAL: samples 5818 (val +1 share 0.5049), wake-only ridge 0.4972 / kNN 0.4972 (must be 0.44..0.56); diagnostic only (not gated): positive control with true M2 features ridge 1.0 / kNN 1.0, diag_pos_acc 1.0
+U4 on CAL: PASS
+-- sensitivity disclosure (not a gate): AT5_CORE and SPLIT_WALLET(rho_star) --
+baseline  AT5_CORE      alive=61/72 medE=1964.0 L1=0.7603 Ph4=0.7917 Ph5=0.8333 TV=0.1251
+baseline  SPLIT_WALLET  alive=49/72 medE=1768.0 L1=0.7115 Ph4=0.6944 Ph5=0.7083 TV=0.1188
+Eref-20%  AT5_CORE      alive=61/72 medE=1968.5 L1=0.7698 Ph4=0.8056 Ph5=0.8333 TV=0.1267
+Eref-20%  SPLIT_WALLET  alive=47/72 medE=1912.5 L1=0.7199 Ph4=0.6944 Ph5=0.7083 TV=0.1196
+Eref+20%  AT5_CORE      alive=53/72 medE=1663.5 L1=0.6934 Ph4=0.7083 Ph5=0.7361 TV=0.119
+Eref+20%  SPLIT_WALLET  alive=44/72 medE=1527.5 L1=0.6573 Ph4=0.6389 Ph5=0.625 TV=0.114
+tau-20%   AT5_CORE      alive=60/72 medE=1954.0 L1=0.7522 Ph4=0.7778 Ph5=0.8194 TV=0.1242
+tau-20%   SPLIT_WALLET  alive=47/72 medE=1747.5 L1=0.6949 Ph4=0.6528 Ph5=0.6667 TV=0.1168
+tau+20%   AT5_CORE      alive=61/72 medE=2004.5 L1=0.7606 Ph4=0.7917 Ph5=0.8333 TV=0.1254
+tau+20%   SPLIT_WALLET  alive=51/72 medE=1968.5 L1=0.725 Ph4=0.7222 Ph5=0.7361 TV=0.1202
+klin-20%  AT5_CORE      alive=61/72 medE=1964.0 L1=0.7605 Ph4=0.7917 Ph5=0.8333 TV=0.1251
+klin-20%  SPLIT_WALLET  alive=49/72 medE=1768.0 L1=0.7118 Ph4=0.6944 Ph5=0.7083 TV=0.1188
+klin+20%  AT5_CORE      alive=60/72 medE=1964.0 L1=0.7512 Ph4=0.7778 Ph5=0.8194 TV=0.1243
+klin+20%  SPLIT_WALLET  alive=50/72 medE=1937.5 L1=0.7157 Ph4=0.7083 Ph5=0.7222 TV=0.1191
+freeze freeze-at5-r2-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+cal_done.stamp created (O_EXCL): rho_star 30 u4_cal PASS freeze=297f4404e2fccf685a0ebdce67a11269fa2df661bb1ba5b6a208c8ff3c0f2977

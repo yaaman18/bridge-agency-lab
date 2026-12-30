@@ -1,0 +1,5 @@
+DEV_PASS
+at5_real_core.jl e2ea05cd987388a734795c7c4a99ad62516fdaeb02e127b1594998256c9c4a22
+run_at5_r2_real.jl d821f12faa23c64abd0e019e50fedcc1326f0e0b3f3719e677c0b2286c0ecabf
+freeze-at5-r2-real-core.txt 297f4404e2fccf685a0ebdce67a11269fa2df661bb1ba5b6a208c8ff3c0f2977
+rho_star 30

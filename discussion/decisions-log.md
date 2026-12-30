@@ -1614,3 +1614,116 @@ bridge-protocol の理論そのものに触れるものはここではなく `bp
 - ユーザー: 承認済み（2026-12-21、「じゃあ案Aで進めていって」）。
 
 
+## #156 Stage AT3 統合本番（`at3_single_wallet`：多段再帰 `TRM_SHARED` × 単一厳密保存財布 × 3 状態非最適化順序論理、方式 X・完全未使用新帯 `73162xxx`）着工承認（2026-12-21）
+- 種別: ユーザー承認（「やっていいよ」2026-12-21）および実ニューラル分離実測・仮帯 `600001..600500` 500 回 MC 検算・3 系統並列 D-round 2 往復（Codex・Claude Code 双方の全 Must-Fix を仕様書 `S-AT3-SINGLE-WALLET.md` 確定版 r1.0 へ反映）に基づく、`Stage AT3` 単体統合本番の着工承認。
+- 仕様の核（`discussion/specs/S-AT3-SINGLE-WALLET.md` 確定版 r1.0）:
+  1. **段階分離**: 単体統合（`AT1`［多段 TRM × 単一保存財布］＋ `AT3`［計画器外の 3 状態非最適化順序論理］、方式 X：凍結重み・潜在文脈発見型）を `experiments/at3_single_wallet/` で検証する。オンライン再学習（方式 Y）は `Stage AT3b`、2 体記号創発（`AT2-r2`）との全面統合は `Stage AT4` へ分離。
+  2. **第 1 期（$M = 6$ 個の 6-cycle・`r ∈ {1, 2}` 訓練 → 未見 `r = 3` ゼロショット・財布消費なし＆重み凍結）**: 外部チャネルは答え $y_t$ ではなく潜在文脈 $m_t \in \{1..6\}$ のみ観測（文脈なしオラクル上界平均 `0.4218`）。`TRM_SHARED`（最大 `108 MAC`、未見 `r=3` 仮帯実測 `1.0000`） vs `NONREC_MLP_SCALAR`（`114 MAC > 108 MAC`, スカラー `r/3.0`, 未見 `r=3` `0.1674`；参考 `NONREC_MLP_THERMO` `105 MAC`）vs `FIXED_K1`（総合 `1/3`）。事前展開・表引きキャッシュ・世界生成器参照は `U2` 静的監査で全面禁止。
+  3. **第 2 期（厳密 `Int64` 3 プール単一保存財布 × 4 世界 2×2 × 3 チャネル × 3 状態 *Stentor* 順序論理）**: `T = 500`, `T_init = 18`（通常徴収＋正確な経験平均→`t > 18` `α_p = 0.14`）、`E_env = 10_000_000, E_init = 2_000, E_diss = 0, TOTAL = 10_002_000`、`Y = 120, D = 40, c_obs_A = 30 (p_A=0.92), c_obs_BC = 4 (p_B=0.99 / C 一様), c_think = 10, c_low = 48, c_high = 79`。3 状態 `NORMAL / ALT_PROBE / RECOVER`（単独首位採用のみで `RECOVER`、回復後の通常赤字 `z_rec >= 420` で再武装、`ALT_PROBE` 中は時間減衰のみ・`dE` 遮断、低体力緊急 `E_body <= 700 && prev_normal_loss && z_def >= 360`）。
+  4. **3 要素個別反証対照＆診断対照・5 関門 G1〜G5**: 本体 `AT3_UNIFIED` vs TRM 対照 3 群（`NONREC_MLP_SCALAR / FIXED_K1 / B_MASKED`）＋単一財布対照 `SPLIT_WALLET(ρ*)`（4 プール厳密保存＋死亡時残余 `E_obs -> E_diss` 移管、`CAL` 選定固定）＋診断 `SPLIT_2PHASE`＋順序論理対照 5 群（`OPTIMIZER / COMB_TRIGGER / EXT_PERIODIC (主 70＋全 4 周期 {40,70,100,140}) / Z_SURPLUS / ERR_SEEK / COST_DRAIN`）＋回帰診断 `AT3_2STATE_REG`。G1（保存 0・漏洩 0・TRM 未見 `r=3 >= 0.98` vs `NONREC <= 0.40`・`zero_dq === 0`）、G2（W11 3 要素全 8 対照各 `>= 31/36`＋`EXT` 全 4 周期 DiD `> +300`, `EXT_70 >= 27/36`）、G3（2×2 二重解離各 `>= 31/36`）、G4（対 `COMB_TRIGGER >= 31/36`）、G5（1 シード全 3 要素同時成功 `k_fail <= 2/36`）。
+  5. **未凍結設計探索履歴の透明開示（独立検証非算入）**: 仮帯 `600001..600500`（外部重複 0 件確認済み）で計 7 候補の 500 回 MC を実施し `v7` を確定。6×6 層別再抽出（`B=2,000, N=36`）検出力：`G2 = 98.0%`, `G3 = 100.0%`, `G5 = 91.2%`, 全関門同時 PASS `89.6%`。
+  6. **隔離フォルダ・新規凍結・新完全未使用帯・役割分離**: `experiments/at3_single_wallet/`・`experiments/freeze-at3-single-wallet.txt`（4 ファイル）・`CAL 73162901..36 / DEV 73162101..36 / EVAL 73162201..36`（厳密 8 桁重複 0 件確認済み）。既存全 28 正規凍結マニフェスト（149/149 OK）・`~/bridge-protocol/` は完全非変更（`U5` で機械検証）。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。改訂上限は凍結後最大 1 回（`r2` まで、`r3` 禁止）。
+- 反証条件: `DEV 73162101..36` で G1〜G5 のいずれかが未達なら、`EVAL 73162201..36` は 1 バイトも開封せず保護停止する。診断対照 `SPLIT_2PHASE` が W11 完走 `>= 31/36` なら単一財布の主張射程を固定比率分割に対する優位へ限定する。
+- 元に戻す方法: `discussion/specs/S-AT3-SINGLE-WALLET.md`・`experiments/at3_single_wallet/`・`experiments/freeze-at3-single-wallet.txt`・本項を戻す（既存全 28 凍結 149/149 OK・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-21、「やっていいよ」）。
+
+
+## #157 Stage AT3b（`at3b_continual_trace`：運用中の重み更新［連続学習］× 痕跡の前順序［`R-AUE-OPEN-1/2`, `R-AUE-TRACE-1 r6`］× 単一厳密保存財布、完全未使用新帯 `73163xxx`）着工承認（2026-12-22）
+- 種別: ユーザー承認（「1,3,2 の順番に直していけ」→「案１でやってくれ」2026-12-22）および仮帯 `700001..700200`（`N=200`）実ニューラル＋厳密保存財布検算・3 系統並列 D-round 2 往復（Round 1〜2、`claude-lab` / `codex-lab` 双方 **`APPROVE_TO_SPEC`**、全 Must-Fix を仕様書 `S-AT3B-CONTINUAL-TRACE.md` 確定版 r1.0 へ反映）に基づく、AUE 詰まり 1 解消のための `Stage AT3b` 着工承認。
+- 仕様の核（`discussion/specs/S-AT3B-CONTINUAL-TRACE.md` 確定版 r1.0）:
+  1. **方式 Y（運用中の重み更新・連続学習）への転換**: 状態ゼロ純粋 SGD（隠しオプティマイザ状態完全ゼロ、`lr_trm = 3.5 / lr_mlp = 0.6`, `grad_steps = 14`, `wd = 0.0003`, `clip = 5.0`）＋ 共有条件付き 1 歩遷移 TRM（`H=6`, 非直交対称単位文脈内積 `+0.5`, 276 params, 最大 342 MAC）vs 非再帰 MLP（`H=24`, 414 params, 384 MAC > 342 MAC）＋ 全群同一の純粋 `D1` FIFO 有償書庫（容量 `C = 28`, dedup なし, 推論時表引き禁止）。外生時刻・入力・乱数を条件として内部状態は $(\theta, M, E_{\text{body}})$ のみ。
+  2. **単一厳密保存財布＆10 フェーズ構成（`T = 1,210`）**: 厳密 `Int64` 3/4 プール保存（`E_init = 23_000, Y = 400, D = 110, c_think = 24*k_eff, c_learn = 1_350, c_mem = 1*|M|, c_base_lo = 220 [P1..P2], c_base_hi = 312 [P3..P10]`、支払順序固定、吸収死・復活なし）。`r ∈ {1, 2}` のみ訓練可能、`r = 3` は直接教師利用ゼロ（主張範囲は再帰構造の帰納的バイアスに限定）。
+  3. **全 13 群（本体 1 + 主 10 対照 + 補助 2 対照）と 5 関門 G1〜G5**:
+     - 主 10 対照：`FROZEN_TRM / NAIVE_ONLINE / RESET_ON_SWITCH / RANDOM_MEM_FIFO (p=1.0) / PERIODIC_REPLAY (15) / ALWAYS_REPLAY / NONREC_MLP_L2L / FIXED_K1_L2L / PLASTICITY_DECAY / SPLIT_WALLET(ρ*)`（`CAL` 辞書式選定・同点最小 $\rho$）。
+     - 補助 2 対照：`RANDOM_MEM_P03 (p=0.03)`（G2 内の独立必須関門：`>= 27/36` ∧ `medE` 差 `>= +15,000` ∧ `A@B` 差 `>= +0.15`；実書込数・占有積算・更新数併記）・`M_LOOKUP`（`U2` 表引き禁止確認、`r=3 <= 0.25` ∧ 完走 `0/36`）。
+     - G3（`R-AUE-OPEN-1`）：未達・死亡を 180 歩右打切りした全 36 平均差 `<= +12.0` 歩＋`PLASTICITY_DECAY` 非自明性＋奇数/偶数割付別併記。
+     - G4（`R-AUE-OPEN-2` & `R-AUE-TRACE-1 r6`）：$D = 80 > 47$・財布等価化（差額 `E_diss` 散逸）＋ $H = 120$・恒等式 `I1〜I5` 機械監査＋主側予期外先頭最大 3 件最大値（先頭 1 件・双子のみ予期外も併記）。
+     - G5（1 シード同時成功・キメラ排除）：主 10 対照全勝＋未見 `r=3`・`A@B >= 5/6` の失敗数 `k_fail <= 2/36`。
+  4. **未凍結設計探索履歴の透明開示（独立検証非算入）**: 仮帯 `700001..700200`（8 桁重複 0 確認済み）上の `v1〜v26` 検算（`v26`: 本体完走 `199/200`, `SPLIT` 9 点全 `0/200`, `NAIVE` `P1=1.000 -> A@B=0.183`, 主 10 対照同時勝利 `198/200`, 2,000 回 `N=36` ブートストラップ `G5 <= 2` `99.6%`, `OPEN-2 36/36`, `TRACE-1 35/36 [1点]`）に基づき定数・関門を設定。
+  5. **隔離フォルダ・新規凍結・新完全未使用帯・役割分離**: `experiments/at3b_continual_trace/`・`experiments/freeze-at3b-continual-trace.txt`（4 ファイル）・`CAL 73163901..36 / DEV 73163101..36 / EVAL 73163201..36`（8 桁重複 0 件確認済み）。既存全 29 正規凍結（`153/153 OK`）・`~/bridge-protocol/` は完全非変更。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。改訂上限は **`r2` まで（`r3` 禁止）**。
+- 反証・停止条件: `DEV 73163101..36` で 1 関門でも未達なら `dev_pass.stamp` を発行せず **未開封 `EVAL 73163201..36` を絶対開封しない**。`RANDOM_MEM_P03` 独立必須関門未達時は「等オーダー頻度での `R1` 選択優位」を不成立とし主張を「無差別 FIFO に対する優位」へ格下げする。
+- 元に戻す方法: `discussion/specs/S-AT3B-CONTINUAL-TRACE.md`・`discussion/notes/D-AT3B-CONTINUAL-TRACE.md`・`experiments/at3b_continual_trace/`・`experiments/freeze-at3b-continual-trace.txt`・本項を戻す（既存全 29 凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-22、「案１でやってくれ」）。
+
+
+## #158 Stage AT3b-r2（`at3b_r2_continual_trace`：最終最小改訂・`A@B` を `r=3` 6 入力統一＋`N=108`、`r3` 禁止・完全未使用新帯 `73164xxx`）着工承認（2026-12-22）
+- 種別: ユーザー承認（「案１で進めて」2026-12-22、r1.0 `DEV` 不合格後の改訂であり初回確認と同格に扱わない）および 3 系統並列 D-round（`claude-lab` / `codex-lab` の全 Must-Fix を仕様書 `S-AT3B-R2-CONTINUAL-TRACE.md` 確定版 r2.0 へ反映）・非重複の別仮帯 `700201..700400` 独立検出力確認に基づく、`Stage AT3b` の最終改訂承認（`r3` 禁止）。
+- 経緯（r1.0 `DEV 73163101..36` `AT3B_DEV_FAIL`）:
+  - r1.0（`freeze-at3b-continual-trace.txt` 4/4 OK、`EVAL 73163201..36` 完全未開封保護）は 17 関門中 16 関門 PASS（G1・G2.1/2.2/2.4・G3・G4-a/b・G5 `k_fail=1/36`、主 10 対照すべて `35/36` 全勝、予測 `26/28` 的中）の一方、G2.3（`RANDOM_MEM_P03`）の `A@B_diff` のみ `0.1358 < 0.15`（`wins=30/36`, `medE_diff=+23,071.5`, 生存者実測差 `+0.1785`）で未達。仮帯 2 本の標本推定で、r1.0 の `r=1..3` 18 入力版 `nan0/nan1` 差は `0.1489 / 0.1494`（`N=36` 通過率推定 `42.6%`）だった。
+- 変更内容（全環境・物理・学習定数・モデル・13 群・`nan0/nan1` 保守代入・全関門の割合および差/中央値閾値は r1.0 から厳密 0 差分据え置き、`U9` で r1.0 とのビット一致および旧凍結不変を機械検証）:
+  1. **`A@B` 評価対象の `r = 3`（6 入力）統一**: `A@B(x) = snaps[2][1, 3] / 6`、G5 条件 `snaps[2][1, 3] >= 5`（影響関門 G2.3/G2.4/G5・予測 P10/P15/P17/P19/P27/P28 を再定義；結論は「B 後の第 3 回 `r=3` における A 保持」に厳密限定し、旧 18 入力版 `A@B_all18` の優位は主張せず判定外診断として併記）。
+  2. **帯サイズ `N = 36 -> 108`（厳密 3 倍・割合不変）**: 全整数閾値・予測を厳密 3 倍（`k_fail <= 6/108`, 片側 95% CP 上界 `0.107`）。非重複の別仮帯 `700201..700400`（`N=200`, `B=3,000` ブートストラップ、厳格 `nan0/nan1`）での独立検出力推定：`A@B_diff >= 0.15` `90.3%`, `G2.3` `89.2%`, `G2.4` `99.5%`, `G3` `100.0%`, `G4` `100.0%`, `G5` `99.9%`, 1 帯全関門同時 `88.6%`, `DEV × EVAL` 独立積 `78.4%`。
+  3. **完全隔離・新帯 `73164xxx`（8 桁重複 0 確認済み）・役割分離**: `experiments/at3b_r2_continual_trace/`・`experiments/freeze-at3b-r2-continual-trace.txt`（4 ファイル）・`CAL 73164701..73164808`（$\rho^*$ 選定専用・閾値再推定禁止）/`DEV 73164101..73164208`/`EVAL 73164401..73164508`。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。
+- 反証・停止条件（`r3` 禁止）: 新 `DEV` 未達時は新旧 `EVAL` とも未開封のまま封印停止、新 `EVAL` 未達時も本設計での `R1` 等オーダー頻度優位を公式撤回して閉鎖する（事後救済なし）。
+- 元に戻す方法: `discussion/specs/S-AT3B-R2-CONTINUAL-TRACE.md`・`experiments/at3b_r2_continual_trace/`・`experiments/freeze-at3b-r2-continual-trace.txt`・本項を戻す（既存全 30 正規凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-22、「案１で進めて」）。
+
+
+## #159 Stage AT4（`at4_efe_continual`：期待自由エネルギー $G(\pi)$ 統一動機づけ × 運用中の重み更新［連続学習］× 単一厳密保存財布 × 多段 TRM、完全未使用新帯 `73165xxx`）着工承認（2026-12-29）
+- 種別: ユーザー承認（「1,3,2 の順番に直していけ」→「案１でどうぞ」2026-12-29）および設計探索用仮帯 `700501..700700`（`N=50` + 独立帯 `N=100`）実ニューラル＋厳密保存財布検算・3 系統並列 D-round（Round 1 / Round 2 / Round 2b、`claude-lab`・`codex-lab` 双方 **`APPROVE_TO_SPEC`**、全指摘を仕様書 `S-AT4-EFE-CONTINUAL.md` 確定版 r1.0 へ反映）に基づく、AUE 詰まり 3 解消のための `Stage AT4` 着工承認。
+- 仕様の核（`discussion/specs/S-AT4-EFE-CONTINUAL.md` 確定版 r1.0）:
+  1. **単一 3 項期待自由エネルギー $G(\pi)$（手動緊急切替 if-else ゼロ、`nat` 建て）**:
+     $G(\pi) = \mathbb{E}_{q(o,E'|\pi)}[-\ln \tilde{p}(E')] - I_q(Z; O \mid \pi) - \text{Novelty}_{\text{det}}(\Theta_{\hat{z}}; O \mid \hat{z}, \pi)$。
+     非飽和統一対数選好 $\ln \tilde{p}(E') = k_{\text{lin}} E' - w_{\text{surv}} \ln(1 + \exp(-(E' - E_{\text{ref}})/\tau_{\text{surv}}))$（$E_{\text{ref}} = c_{\text{base,hi}} = 460.0$、$\tau_{\text{surv}} = 175.0$［仮帯選定来歴明記］、$w_{\text{surv}} = 12.0$、$k_{\text{lin}} = 0.00075$）、ベイズ経験精度 $\gamma_z = n_{\text{ok}}[z]/(n_{\text{ok}}[z] + 1.5)$ による共有観測尤度 $L(y \mid z)$、既約雑音控除型 Novelty $\max(0, H(L(\cdot \mid \hat{z})) - H_{\text{noise}}(\eta_{\text{obs}}))$（$H_{\text{noise}}(0.008) \approx 0.0508\ \text{nat}$）。計画器＝実行器 単一核共有・1 歩 1 回ベイズ更新・相番号非漏洩により Stage U1 の 5 構造限界を再発防止。
+  2. **単一厳密保存財布・外生エネルギー嵐・運用中の重み更新（連続学習）**:
+     3 相異なる 6-cycle 置換、`PH_LEN = (160, 250, 100, 100, 180, 100, 100, 100)`（$T = 1,090$）、`PH_CID = (1, 2, 1, 2, 3, 2, 3, 1)`、潜在文脈 `cid_true` 非公開。4 行動 `{ACT, PROBE_CTX, PROBE_NOISY, SAFE_ACT}`、2 段階負荷 $c_{\text{base,lo}} = 160 < Y_{\text{safe}} = 320 < c_{\text{base,hi}} = 460$、Phase 2 開始 `t = 161` の外生嵐 `storm_cap = 1,100`（単一・分割財布とも総残高厳密同等上限化、超過分は `E_diss` 散逸）。毎歩厳密 `Int64` 保存則 $E_{\text{init}} + E_{\text{in}} = E_{\text{agent}} + E_{\text{diss}}$（誤差 0）。状態ゼロ純粋 SGD・共有条件付き TRM（`H=6`, max 342 MAC）vs `NonRecMLP`（`H=24`, 384 MAC）・純粋 `D1` FIFO 有償書庫（$C = 36$）。`r = 3` は直接教師利用 0・オンライン観測利用・凍結コピーオフラインゼロショット評価の 3 区分固定。
+  3. **主 16 群＋開示用補助診断 2 群と 5 関門 G1〜G5**:
+     - 主 16 群：`AT4_EFE` vs 14 固定対照（`NO_SALIENCE`, `NO_NOVELTY`, `Q_LINEAR_PLUS_I`, `Q_LOGUTIL_2STEP`, `Q_LINEAR_2STEP`, `PRAG_ONLY`, `EPI_ONLY`, `CURIOSITY_ERR`, `Q_1STEP`, `UCB1_MF`, `FROZEN_TRM`, `NAIVE_ONLINE`, `NONREC_MLP_EFE`, `FIXED_K1_EFE`）＋ `SPLIT_WALLET(ρ*)`（`CAL` 辞書式選定・同点最小 $\rho$）。
+     - 開示用補助診断 2 群（関門外）：`DIAG_A_KNOWN_LOGUTIL_2STEP`・`DIAG_OPT_PRIOR_2STEP`。
+     - G1（保存 0・単一核＆相番号非漏洩・`r=3` 直接教師 0・Codex P1 直接対照＆Claude 8 比 `< 0.50`）、G2（完走 `>= 58/72`・全 15 対照ペア勝率 `>= 54/72`［正確二項 `p=1.28e-5 < 2e-5`］＋両者生存比較開示・忘却分離最保守下限 `>= 0.50`・未見 `r=3` `>= 0.85`）、G3（EFE 3 大行動署名：切替 vs 平時プローブ差・Noisy TV 免疫 `<= 0.01` vs `CURIOSITY_ERR >= 0.30`・低残高ホメオスタシス差 `>= 0.50`）、G4（スロット誤帰属率 `<= 0.08`・`n_ok` 誤帰属上昇率 `nMis <= 0.05`）、G5（1 シード同時成功 `>= 51/72`）。
+  4. **未凍結設計探索履歴の透明開示（独立検証非算入）**: 仮帯 `700501..700700` 上の `v1〜v17` 検算（`v17`: 独立仮帯 `700601..700700` `N=100` で `AT4_EFE` 完走 `87/100`, 14 固定対照＆診断 2 群すべて `0/100`, `SPLIT(10%)` 勝率 `86/100`［両者生存差 `+12,634`］, `G5 80/100`; 第 1 仮帯 `N=50` で `49/50`・感度 9 点すべて `41..49/50`・`Q_LIN+I 0/50`）。
+  5. **隔離フォルダ・新規凍結・新完全未使用帯・役割分離**: `experiments/at4_efe_continual/`・`experiments/freeze-at4-efe-continual.txt`（4 ファイル）・`CAL 73165701..72 / DEV 73165101..72 / EVAL 73165401..72`（8 桁重複 0 確認済み）。既存全 31 正規凍結マニフェスト・`~/bridge-protocol/` は完全非変更。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。改訂上限は **`r2` まで（`r3` 禁止）**。
+- 反証・停止条件: `DEV 73165101..72` で G1〜G5 のいずれか 1 本でも未達なら `dev_pass.stamp` を発行せず **未開封 `EVAL 73165401..72` を絶対開封しない**。診断 2 群のいずれかが完走率 `>= 0.50` なら「Novelty 必須」の主張を事前分布条件へ限定・格下げする。
+- 元に戻す方法: `discussion/specs/S-AT4-EFE-CONTINUAL.md`・`discussion/notes/D-AT4-*`・`experiments/at4_efe_continual/`・`experiments/freeze-at4-efe-continual.txt`・本項を戻す（既存全 31 凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-29、「案１でどうぞ」）。
+
+
+## #160 Stage AT4-r2（`at4_r2_efe_continual`：最終 1 点改訂 `tau_surv: 175.0 -> 140.0`、`r3` 禁止・完全未使用新帯 `73166xxx`）着工承認（2026-12-29）
+- 種別: ユーザー承認（「案１で進めて」2026-12-29、r1.0 `DEV` 不合格後の最終改訂であり初回確認と同格に扱わない）および 3 系統並列 D-round（`claude-lab`・`codex-lab` 双方 **`APPROVE_TO_SPEC`**）に基づく、`Stage AT4` の最終 1 点改訂承認（`r3` 禁止）。
+- 経緯（r1.0 `DEV 73165101..72` `AT4_DEV_FAIL`）:
+  - r1.0（`freeze-at4-efe-continual.txt` 4/4 OK、旧 `EVAL 73165401..72` 未開封永久退役）は 14 関門中 13 関門 PASS（G1〜G5・14 固定対照全 `0/72`・`SPLIT(10)` `54/72`・診断 2 群とも `0/72`・予測 `21/24` 的中）の一方、唯一 G2.4 `C(0) = 0.8472 < 0.85`（`0.0028`＝1 シード分不足、生存 61/61 は `1.0000`）で未達。11 死中 7 死が Phase 2 嵐直後（`t=161..162`）に集中（原因仮説：単一核厳密化 R3 後の `t=162` 安全崖勾配）。
+  - 選定来歴（Claude C3 明記、独立検証非算入）：`tau_surv = 140.0` は r1.0 `CAL` 感度開示（`71/72 = 98.6%, C(0)=0.9722`）および仮帯 `700501..700650` 150 シード台地掃引（`tau ∈ {95,110,120,130,140}` 中最良：`136/150 = 90.7%, C(0)=0.9289, SP10 wins=126/150 = 84.0%, baMed=+13,608, Codex P1 20/20`）と `±20%` 台地（`700601..700672` `N=72`: `112: 67/72, 140: 61/72, 168: 62/72`）から選定。
+- 変更内容（`discussion/specs/S-AT4-R2-EFE-CONTINUAL.md` 確定版 r2.0）:
+  1. **`tau_surv` のみ `175.0 -> 140.0` へ 1 点改訂**。その他全環境・物理・学習定数・単一核・16 群＋診断 2 群・全 14 関門 G1〜G5・全閾値・事前予測 P1〜P24 は r1.0 から厳密 0 差分据え置き（新設 `U9` で `tau = 175.0` 実行時の r1.0 `at4_core.jl` 全 18 群 `RunRes`・`state_hash` ビット完全一致を機械監査）。
+  2. **完全隔離・新帯 `73166xxx`（8 桁重複 0 確認済み）・既存 32 凍結不変**: `experiments/at4_r2_efe_continual/`・`experiments/freeze-at4-r2-efe-continual.txt`（4 ファイル）・`CAL 73166701..72 / DEV 73166101..72 / EVAL 73166401..72`（旧 `EVAL 73165401..72` は未開封永久退役）。`U8` で既存 32 件（r1.0 含む 165 項目＋32 マニフェスト本体 SHA-256）を照合。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。
+- 反証・停止条件（`r3` 禁止）: `DEV 73166101..72` で 14 関門中 1 本でも未達なら `EVAL 73166401..72` を開封せず公式閉鎖、`EVAL` 未達時も `r3` 禁止により本設計を公式閉鎖する（事後救済なし）。
+- 元に戻す方法: `discussion/specs/S-AT4-R2-EFE-CONTINUAL.md`・`discussion/notes/D-AT4-R2-*`・`experiments/at4_r2_efe_continual/`・`experiments/freeze-at4-r2-efe-continual.txt`・本項を戻す（既存全 32 凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-29、「案１で進めて」）。
+
+
+
+
+
+
+
+
+## #161 Stage AT5-REAL（`at5_real_core`＋`at5_mac_live`：次元非依存・未知ダイナミクス対応の実時間 AUE コア → Mac マイク・カメラ実時間接続／Raspberry Pi 共通契約、新帯 `73167xxx`）着工承認（2026-12-29）
+- 種別: ユーザー承認（「案１で実装して。そして現実世界に投入する最初の一歩はまずはmacのマイクとカメラ。次にラズパイ環境で色々センサーをつける感じ」2026-12-29）および 3 系統並列 D-round 全会一致 **`APPROVE_TO_SPEC`**（`claude-lab` `.claude-turns/20261229-202236-low.json`、`codex-lab` `.codex-turns/20261229-202533-low.jsonl`）に基づく着工承認。
+- 経緯・転換判断:
+  - 仮想 2D トーラス波動空間（既知距離・速度・慣性定数のハードコード）の作り込みは現実世界投入時に構造的なズレを生むため中止し、2D 座標や既知物理式を一切持たないハードウェア非依存の連続センサ契約 `CoreInput` 上で、`AT4-r2`（単一 3 項 EFE）× `AT3b-r2`（運用中の重み更新［連続学習］）を統合する実時間コアへ転換。
+  - 仮帯プローブ（`701801..32`, `N=32`, 探索結果・独立検証非算入）で、未選択モダリティ反事実ビット一致 PASS・1 歩最大 `0.0024 ms`・`AT5_CORE 28/32 (medE 1,830, L1 68.7%, 純 Ph4 再訪初回 84.4%, Ph5 反転適応 87.5%, TV 注目 13.0%)` に対し全 11 対照すべて `medE = 0`（`RISK_ONLY / NAIVE_ONLINE / FIXED_WEIGHT / ALWAYS_ALL / ALWAYS_REST / WAKE_BANDIT / YOKED` 全 `0/32`、`Q_LINEAR_PLUS_I 7/32`、`CURIOSITY_ERR TV注目 63.6%`）を確認。
+- 実施内容（`discussion/specs/S-AT5-REAL-EMBODIED-CORE.md` 確定版 r1.0）:
+  1. **Phase A（凍結認証コア：`experiments/at5_real_core/`、`experiments/freeze-at5-real-core.txt` 4 ファイル）**:
+     - `at5_real_core.jl`（固定順自前ループ BLAS 非依存・`CoreInput`・`project_to_core_input` 任意 $(M, d_m)$ ラズパイ契約・厳密 `Int64` 3 プール保存・負残高/二重決済ゼロ・状態ゼロ純粋 SGD＋スロット別有償 FIFO・単一 3 項 EFE）、`run_at5_real.jl`（`--mode unit / cal / dev / eval`、`O_EXCL` 排他、既存 33 正規凍結 `33/33`・`169/169 OK` 照合 `U7`）、`predictions.md`（事前予測一式）。
+     - 完全未使用新帯 **`73167xxx`**（`CAL 73167701..72 / DEV 73167101..72 / EVAL 73167401..72`、`N=72`/帯、8 桁重複 0 確認済み）。改訂上限 `r2` まで・`r3` 禁止。
+  2. **Phase B（Mac マイク・カメラ実時間接続＆ラズパイ共通アダプタ：`experiments/at5_mac_live/`）**:
+     - Phase A 凍結済み `at5_real_core.jl` を **1 バイトも改変せず**（起動時 SHA-256 照合）ローカル限定 HTTP/JSON サーバ（`127.0.0.1:8768`、CSRF/Host/Origin/16KB 上限・読取専用一方向通訳・JSONL 録画＆`--mode replay` 逐歩ビット一致検証）＋ ブラウザ Web Audio / WebRTC `getUserMedia` UI ＋ `rpi_sensor_bridge_template.py` を接続。
+  3. **規律・役割分離**: 既存全 33 正規凍結マニフェスト・`~/bridge-protocol/` 完全非変更。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。
+- 反証・停止条件: `DEV 73167101..72` で G1〜G4 のいずれか 1 関門でも未達なら `dev_pass.stamp` を発行せず **`EVAL 73167401..72` を絶対開封しない**。Phase B は実演・リプレイ検証とし、異機種ビット一致や運動効果器の外界作用は実機検証まで未検証と明記する。
+- 元に戻す方法: `discussion/specs/S-AT5-REAL-EMBODIED-CORE.md`・`discussion/notes/D-AT5-*`・`experiments/at5_real_core/`・`experiments/at5_mac_live/`・`experiments/freeze-at5-real-core.txt`・本項を戻す（既存全 33 凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-29、「案１で実装して。そして現実世界に投入する最初の一歩はまずはmacのマイクとカメラ。次にラズパイ環境で色々センサーをつける感じ」）。
+
+
+## #162 Stage AT5-REAL r2（`at5_r2_real_core`：最終改訂・コア 0 差分＋`Ph3` 期間 240→200 歩 1 点調整、`r3` 禁止・完全未使用新帯 `73168xxx`）着工承認（2026-12-30）
+- 種別: ユーザー承認（「案１でやってみて」2026-12-29、r1.1 `DEV` 不合格後の最終改訂であり初回確認と同格に扱わない）および 3 系統並列 D-round（Round 1 / Round 2、`claude-lab` `.claude-turns/20261230-075716-low.json`・`codex-lab` `.codex-turns/20261230-075716-low.jsonl` 双方 **`APPROVE_TO_SPEC`**）に基づく、`Stage AT5-REAL` Phase A の最終改訂承認（`r3` 禁止）。
+- 経緯（r1.1 `DEV 73167101..72` `AT5_DEV_FAIL`）:
+  - r1.1（`freeze-at5-real-core.txt` 4/4 OK、旧 `EVAL 73167401..72` 未開封永久保護）は 10 関門中 7 関門 PASS（`G1.1/1.2`, **`G2.2` 全 11 対照全勝**, `G3.1/3.2/3.4/3.5`, 予測 `13/18` 的中）の一方、完走 `50/72 (69.4%)` に連動する 3 関門（`G2.1: 50 < 54`, `G3.3: Ph5 0.6667 < 0.70 [生存内 48/50=96%]`, `G4: 50 < 51 [生存内 50/50=100%]`）が未達。
+  - 消費済み帯診断：r1.1 凍結前延長で `Ph3` が 240 歩（`stress=1.5`, REST 基礎負担 `1,440`）となった一方 `storm_ratio=0.62` 据え置きのため、`Ph2` 末残高 `2,500..3,765` の優秀個体（DEV 22 死中 12 件）が誤答 0 回・C3 全回避のまま枯渇。固定初期残高 `E_ph2=3,000` 未来予知オラクルでも `ph3_end=640` で `13/360` 算術死（`ph3_end=600` で `1/360`）。副因（低残高時の Ph2 探索停止：DEV 5 件・CAL 4 件）はコア 0 差分保持のため残存限界として記録。
+- 変更内容（`discussion/specs/S-AT5-R2-REAL-EMBODIED-CORE.md` 確定版 r2.0）:
+  1. **コア `at5_real_core.jl` は r1.1 と厳密 0 差分（SHA-256 `e2ea05cd...` 完全一致）**。新設 `U8` で旧凍結マニフェスト記載 SHA・実行時単一読込 `CORE_BOOT_BYTES`・ディスク実ファイルの三者一致を機械検証。
+  2. **環境 `Ph3` 長のみ `240 歩 (401..640) -> 200 歩 (401..600)` へ調整（総歩数 `T=1,000`、`Ph4=601..760`・`Ph5=761..1000`・採点窓 `606..760` / `t>=765`、`U2` 切断点 `{100, 405, 710}` 固定）**。閾値不変だが REST 基礎負担 `240` 軽減による環境難度調整であることを明記。全 12 群・全 10 関門・全閾値・全環境確率・嵐 `0.62`・`stress=1.5` は 0 差分据え置き。
+  3. **探索資料の透明開示と機械的予測区間算出**: 仮帯 5 帯（`701801..72`〜`705801..72`、同一 360 シード、設計選択済み探索資料・独立検証非算入）の全 12 群 640 vs 600 比較を開示し、各指標固有の `p_hat = sum5/360` からの `σ` 算出規則・環境緩和過多の反証条件（r1.1 DEV 比 `+15pt` 以上完走増かつ対 CORE 差縮小）を事前凍結。
+  4. **完全隔離・新帯 `73168xxx`（8 桁重複 0）・既存全 34 凍結不変**: `experiments/at5_r2_real_core/`・`experiments/freeze-at5-r2-real-core.txt`（4 ファイル）・`CAL 73168701..72 / DEV 73168101..72 / EVAL 73168401..72`。`U7` で既存全 34 正規凍結（`34/34`・`173/173`）を検証。実装＝`claude-lab`、読取専用独立 I-R＝`codex-lab`。`phenomenal_claim = :not_certified` 固定。
+- 反証・停止条件（`r3` 禁止）: `DEV 73168101..72` で 1 関門でも未達なら `EVAL 73168401..72` を永久封印し認証済み Phase B 接続へ進まず閉鎖、`EVAL` 未達時も `r3` 禁止により閉鎖。Phase B 認証接続は `EVAL` 全 10 関門 PASS と `U8` 同一 SHA を必要条件とする。
+- 元に戻す方法: `discussion/specs/S-AT5-R2-REAL-EMBODIED-CORE.md`・`discussion/notes/D-AT5-R2-*`・`experiments/at5_r2_real_core/`・`experiments/freeze-at5-r2-real-core.txt`・本項を戻す（既存全 34 凍結・`~/bridge-protocol/` へ影響なし）。
+- ユーザー: 承認済み（2026-12-29、「案１でやってみて」）。

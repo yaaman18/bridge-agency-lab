@@ -1,0 +1,193 @@
+freeze freeze-at5-r2-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+AT5-REAL r2 unit checks (spec r2.0). phenomenal_claim = not_certified
+  ok   phenomenal_claim fixed to :not_certified
+  ok   12 groups / 11 controls
+  ok   CoreInput carries exactly the 8 contract fields (no scoring tags)
+  ok   EvalFrame = (core, target_active, target_sign, is_tv_step, regime_id), outside the core module
+  ok   core source (comments stripped) never names a scoring tag
+  ok   core uses no BLAS / LinearAlgebra
+U1: Int64 3-pool conservation, non-negativity, no revival, SPLIT_WALLET pools (seeds 701801..701808 x 12 groups; SPLIT rho 10/50/90) + edge cases
+  ok   all steps: E_env + E_body + E_diss == TOTAL_E, all >= 0, no revival, SPLIT E_info/E_act exact (112 runs, 99 deaths)
+  ok   E_body 100, cost 29, wrong-answer penalty 340 -> E_body 0 (clamped 71), dead, conserved
+  ok   after death: ACT_REST returned, state hash unchanged (no revival)
+  ok   SPLIT_WALLET grid (576 cases: E_body 1..999 incl. 100, E_info share 0..1, storm_ratio 0..1.5, due wrong answer; penalty hit in 63): pools exact
+  ok   storm 0.72 at E_body 101 / E_info 51 / E_act 50 (sd 73, di 37, da 36 -> 14 / 14; only REST affordable, cost 4 from E_act): pools exact
+  ok   no borrowing: E_info 490 / E_act 3, act cost 4 from E_act only -> E_act 0, dead, E_info 490 kept, conserved
+  ok   no borrowing: E_act 10 < A2 cost 15 -> ACT_A2 never chosen (chose 3), E_info untouched unless attending M1
+  ok   no borrowing: wrong-answer penalty 340 taken from E_act 100 only (act 2, pen 340) -> E_act 0, dead, E_info kept
+  ok   storm_ratio 1.0 dissipates the whole body -> dead, conserved
+U2: prefix truncation (future leak 0): frames t > t0 replaced by random extremes, t0 in {100, 405, 710}
+  ok   acts and state_hash identical on 1..t0 for all 288 (seed, group, t0) cases
+  ok   negative control: altering frame t0 itself changes state_hash at t0 (22/22 alive AT5_CORE cases)
+U3: counterfactual non-leakage: unselected modality x1 / x2 replaced by extremes and NaN -> state_hash identical every step
+  ok   unselected-modality replacement (extreme and NaN): state_hash and acts bit-identical in 192/192 runs
+  ok   negative control: scaling the selected modality changes state_hash in 80/80 runs (16 runs never attend, e.g. ALWAYS_REST)
+U4: coarse wake-up loophole probe on provisional band 701901..701972 (first 36 train / last 36 validate)
+  U4 provisional: samples 5788 (val +1 share 0.5064), wake-only ridge 0.4936 / kNN 0.4936 (must be 0.44..0.56); diagnostic only (not gated): positive control with true M2 features ridge 1.0 / kNN 1.0, diag_pos_acc 1.0
+  ok   wake-only probes within 0.44..0.56 (positive control is diagnostic only)
+U5: missing vs silent, zero-input guard, exclusive settlement, scale invariance
+  ok   missing M2 (valid=false): pending popped, n_assoc / p_assoc untouched
+  ok   silent M2 (valid=true, wake=0): n_assoc + 1, p_assoc * 0.40
+  ok   missing M1 with wake 2: no normaliser update, no slot, no pending, burst reset
+  ok   zero input (en <= 1e-12): returns zeros, only n increments, rms stays 0, no NaN
+  ok   due settlement (wrong): settled once (n_law = 1, E_diss + cost + 340, not + 680)
+  ok   due settlement (right): settled once (n_law = 1, E_diss + cost only, bonus 158)
+  ok   negative control: without a due pending the elseif branch fires (pen 340, no SGD settlement)
+  ok   normalised features: 128 * x bit-identical, 100.0 * x within 4 eps (max |diff| = 2.220446049250313e-16)
+  ok   whole runs, x scaled by 100.0: acts / wallet / p_assoc bit-identical in 96/96, final weights within 1e-12 (max |dw| = 2.55351295663786e-15; bit-identical in 36/96)
+  ok   whole runs, x scaled by 128 (power of two): acts / wallet / p_assoc / weights bit-identical in 96/96
+U6: per-step latency on this Mac (worst step after warm-up <= 2.0 ms) and Raspberry Pi (M = 3, d_m = 3) contract
+  ok   worst alive step 0.0029 ms over 4455 alive steps (AT5_CORE / CURIOSITY_ERR / SPLIT_WALLET / ALWAYS_ALL = 1000 / 1000 / 1377 / 1078, each >= 1000) <= 2.0 ms
+  ok   M=3, d_m=3: first two modalities copied bit-exactly with zero padding, wake / valid / stress kept
+  ok   deterministic (two calls ===), inputs not mutated, third modality never leaks
+  ok   d_m = 6 aggregated to (v1, v2, v3, sqrt(v4^2+v5^2+v6^2)) preserving the L2 norm; d_m = 2 padded; wake clamped to 0..3
+  ok   contract rejects M = 1, d_m = 1 and ragged wake / valid
+  ok   end-to-end through project_to_core_input (1000 steps): replay bit-identical, third modality changes nothing
+U7: existing 34 freeze manifests intact (34 bodies, 173 entries), AT5-REAL r2 not yet frozen, band lock, stamps, freeze verifier, one-shot guards
+    freeze-ubm-0a.txt                        4/4 OK (expected 4)
+    freeze-ubm-0b.txt                        6/6 OK (expected 6)
+    freeze-ubm-1a.txt                        4/4 OK (expected 4)
+    freeze-ubm-1a-r2.txt                     4/4 OK (expected 4)
+    freeze-ubm-1a-r3.txt                     4/4 OK (expected 4)
+    freeze-ubm-1b.txt                        6/6 OK (expected 6)
+    freeze-ubm-2.txt                         7/7 OK (expected 7)
+    freeze-ubm-2r2.txt                       8/8 OK (expected 8)
+    freeze-ubm-3-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4-dev.txt                     9/9 OK (expected 9)
+    freeze-ubm-4r2-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-dev.txt                   9/9 OK (expected 9)
+    freeze-ubm-4r3-eval.txt                  10/10 OK (expected 10)
+    freeze-aue-u1.txt                        4/4 OK (expected 4)
+    freeze-aue-u1r2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v2.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3.txt                      4/4 OK (expected 4)
+    freeze-aue-u1v3r2.txt                    4/4 OK (expected 4)
+    freeze-aue-u1v4.txt                      4/4 OK (expected 4)
+    freeze-at1-pre.txt                       4/4 OK (expected 4)
+    freeze-at1-pre-r2.txt                    4/4 OK (expected 4)
+    freeze-at1-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at1-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at2-pre-cpc.txt                   4/4 OK (expected 4)
+    freeze-at2-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at2-r2-single-wallet.txt          4/4 OK (expected 4)
+    freeze-at3-pre-nonopt.txt                4/4 OK (expected 4)
+    freeze-at3-pre-r2-nonopt.txt             4/4 OK (expected 4)
+    freeze-at3-single-wallet.txt             4/4 OK (expected 4)
+    freeze-at3b-continual-trace.txt          4/4 OK (expected 4)
+    freeze-at3b-r2-continual-trace.txt       4/4 OK (expected 4)
+    freeze-at4-efe-continual.txt             4/4 OK (expected 4)
+    freeze-at4-r2-efe-continual.txt          4/4 OK (expected 4)
+    freeze-at5-real-core.txt                 4/4 OK (expected 4)
+  ok   SHA-256 (Julia) of the entries of 34 legacy manifests: 173/173 OK
+  ok   legacy manifests themselves match the reference SHA-256: 34/34
+  ok   band lock: CAL / DEV / EVAL seeds rejected while locked, other 7316xxxx (incl. consumed 73167xxx) always rejected
+  ok   bands: CAL 73168701..72, DEV 73168101..72, EVAL 73168401..72 (N = 72 each, disjoint); unit bands outside 7316xxxx
+  ok   CAL rho* selection: max alive -> max median E -> smallest rho
+  ok   predictions.md lists P1..P18
+  ok   stamps are O_EXCL
+  ok   freeze verifier accepts a correct 4-file manifest
+  ok   freeze verifier rejects a tampered digest
+  ok   freeze verifier rejects an incomplete manifest
+freeze freeze-at5-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+  ok   verify_freeze on the temp manifest: 4/4 OK, returns SHA-256 of the bytes read
+  ok   verify_freeze refuses a direct launch (empty RUNNER_BOOT_SHA)
+  ok   verify_freeze rejects a manifest whose core / runner differ from the running (boot) bytes
+  ok   boot SHA-256 of core equals disk; runner boot SHA is empty (direct) or equals disk (single-read boot)
+  ok   verify_freeze rejects a consistent frozen B on disk while running A (boot SHA = A)
+  ok   DEV guard passes on an empty out/ and refuses when out/dev.log exists
+  ok   DEV refused without cal_done.stamp (even with cal_rho_star.txt)
+  ok   DEV reads rho_star 70 and u4_cal PASS from a matching cal_done.stamp
+  ok   DEV refused when cal_rho_star.txt disagrees with cal_done.stamp
+  ok   DEV refused when cal_done.stamp carries another freeze SHA-256
+  ok   DEV refused when rho_star is off the grid
+  ok   EVAL refused without dev_pass.stamp
+  ok   EVAL accepted with a matching dev_pass.stamp (rho_star 70 = cal_done)
+  ok   EVAL refused when rho_star in cal_done.stamp is rewritten after DEV (20 != 70)
+  ok   EVAL refused when rho_star in dev_pass.stamp is rewritten (20 != 70)
+  ok   EVAL refused when run_at5_r2_real.jl no longer matches dev_pass.stamp
+  ok   EVAL refused when out/eval.log exists
+  ok   freeze verifier rejects a modified file
+  ok   issue_cal_done! / issue_dev_pass! issue when nothing changed
+  ok   swapped (consistent) freeze after start: verifier passes but differs from start
+  ok   issue_cal_done! refuses after a mid-run consistent swap (no cal_done.stamp)
+  ok   issue_dev_pass! refuses after a mid-run consistent swap (no dev_pass.stamp)
+freeze freeze-at5-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+freeze freeze-at5-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+  ok   verify_freeze returns the digest of the bytes it checked (A), not the swapped-in B
+freeze freeze-at5-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+freeze freeze-at5-real-core.txt: 4/4 OK on disk, running core / runner bytes match
+  ok   issue_cal_done! / issue_dev_pass! refuse B after an in-verify swap (no stamps)
+U8: core is byte-identical to the r1.1 frozen core (freeze-at5-real-core.txt entry = CORE_BOOT_BYTES = disk CORE_PATH)
+  ok   r1.1 freeze lists experiments/at5_real_core/at5_real_core.jl once with SHA-256 e2ea05cd987388a734795c7c4a99ad62516fdaeb02e127b1594998256c9c4a22
+  ok   three-way match: manifest e2ea05cd9873... = CORE_BOOT_SHA e2ea05cd9873... = disk e2ea05cd9873...
+  ok   r1.1 core on disk is still the frozen bytes
+  ok   counterexample: a 1-byte-modified temp copy breaks the match (disk and boot sides)
+  ok   counterexample: a manifest listing another core SHA is rejected
+  ok   counterexample: a manifest listing the core twice is refused
+  ok   mode_cal guard assert_r11_core_match! passes on the frozen core, refuses a 1-byte-modified core and another SHA
+UNIT: PASS (77/77)
+eval_started.stamp created (O_EXCL). EVAL 73168401..73168472 rho_star=30 freeze=297f4404e2fccf685a0ebdce67a11269fa2df661bb1ba5b6a208c8ff3c0f2977
+-- per group (N = 72, rho_star = 30) --
+  AT5_CORE         alive 56/72  medE   1824.5  L1(ITT) 0.7204  L1(settled) 0.8313  hit_obs agree 1.0000  Ph4 0.7778  Ph5 0.7778  TV 0.1221  act (60136, 7712, 4152, 0)
+  RISK_ONLY        alive  0/72  medE      0.0  L1(ITT) 0.0000  L1(settled) NaN  hit_obs agree NaN  Ph4 0.0000  Ph5 0.0000  TV 0.0000  act (72000, 0, 0, 0)
+  Q_LINEAR_PLUS_I  alive 23/72  medE      0.0  L1(ITT) 0.5458  L1(settled) 0.8522  hit_obs agree 1.0000  Ph4 0.3194  Ph5 0.3194  TV 0.0998  act (62512, 5894, 3594, 0)
+  NO_KLIN          alive 18/72  medE      0.0  L1(ITT) 0.4593  L1(settled) 0.7848  hit_obs agree 1.0000  Ph4 0.2500  Ph5 0.2500  TV 0.0960  act (56150, 13472, 2378, 0)
+  CURIOSITY_ERR    alive 15/72  medE      0.0  L1(ITT) 0.5171  L1(settled) 0.8408  hit_obs agree 1.0000  Ph4 0.3611  Ph5 0.2361  TV 0.5612  act (53651, 15370, 2979, 0)
+  NAIVE_ONLINE     alive  0/72  medE      0.0  L1(ITT) 0.0248  L1(settled) 0.7350  hit_obs agree 1.0000  Ph4 0.0000  Ph5 0.0000  TV 0.0634  act (68317, 3486, 197, 0)
+  FIXED_WEIGHT     alive  0/72  medE      0.0  L1(ITT) 0.0987  L1(settled) 0.4966  hit_obs agree 1.0000  Ph4 0.0000  Ph5 0.0000  TV 0.0444  act (69608, 2148, 244, 0)
+  ALWAYS_ALL       alive  0/72  medE      0.0  L1(ITT) 0.0680  L1(settled) 0.7776  hit_obs agree 1.0000  Ph4 0.0000  Ph5 0.0000  TV 0.0951  act (65455, 0, 0, 6545)
+  ALWAYS_REST      alive  0/72  medE      0.0  L1(ITT) 0.0000  L1(settled) NaN  hit_obs agree NaN  Ph4 0.0000  Ph5 0.0000  TV 0.0000  act (72000, 0, 0, 0)
+  WAKE_BANDIT      alive  0/72  medE      0.0  L1(ITT) 0.0654  L1(settled) 0.4807  hit_obs agree 1.0000  Ph4 0.0000  Ph5 0.0000  TV 0.0000  act (71192, 0, 808, 0)
+  SPLIT_WALLET     alive 43/72  medE   1423.0  L1(ITT) 0.6570  L1(settled) 0.8323  hit_obs agree 1.0000  Ph4 0.6667  Ph5 0.5972  TV 0.1156  act (61091, 7105, 3803, 1)
+  YOKED            alive  0/72  medE      0.0  L1(ITT) 0.1097  L1(settled) 0.4928  hit_obs agree 1.0000  Ph4 0.0000  Ph5 0.0000  TV 0.0464  act (68900, 2327, 773, 0)
+-- G2.2 paired terminal E_body (AT5_CORE vs control): wins / losses / ties, one-sided exact binomial p --
+  RISK_ONLY        56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  Q_LINEAR_PLUS_I  47 / 10 / 15  p = 3.757e-07  PASS  Bonferroni(0.01/11) yes
+  NO_KLIN          55 /  2 / 15  p = 1.148e-14  PASS  Bonferroni(0.01/11) yes
+  CURIOSITY_ERR    54 /  2 / 16  p = 2.216e-14  PASS  Bonferroni(0.01/11) yes
+  NAIVE_ONLINE     56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  FIXED_WEIGHT     56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  ALWAYS_ALL       56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  ALWAYS_REST      56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  WAKE_BANDIT      56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+  SPLIT_WALLET     13 /  0 / 59  p = 1.221e-04  PASS  Bonferroni(0.01/11) yes
+  YOKED            56 /  0 / 16  p = 1.388e-17  PASS  Bonferroni(0.01/11) yes
+G4 seeds: 56/72  YOKED settled-only L1 = 0.4928 (audit 0.45..0.55)
+G2.2 Bonferroni (p < 0.01/11) reference only, not a gate and not part of P6: 11/11
+-- over-relaxation audit (outside the gates; r1.1 DEV reference N = 72, AT5_CORE 50/72) --
+  SPLIT_WALLET     alive 43/72 (59.7%) vs r1.1 DEV 45/72 (62.5%): -2.8 pt; CORE-gap +13/72 (+18.1 pt) vs r1.1 +5/72 (+6.9 pt); rise>=15pt false, gap shrunk false
+  Q_LINEAR_PLUS_I  alive 23/72 (31.9%) vs r1.1 DEV 16/72 (22.2%): +9.7 pt; CORE-gap +33/72 (+45.8 pt) vs r1.1 +34/72 (+47.2 pt); rise>=15pt false, gap shrunk true
+  NO_KLIN          alive 18/72 (25.0%) vs r1.1 DEV 18/72 (25.0%): +0.0 pt; CORE-gap +38/72 (+52.8 pt) vs r1.1 +32/72 (+44.4 pt); rise>=15pt false, gap shrunk false
+  CURIOSITY_ERR    alive 15/72 (20.8%) vs r1.1 DEV 17/72 (23.6%): -2.8 pt; CORE-gap +41/72 (+56.9 pt) vs r1.1 +33/72 (+45.8 pt); rise>=15pt false, gap shrunk false
+over_relaxation_flag = false
+G1.1  PASS
+G1.2  PASS
+G2.1  PASS
+G2.2  PASS
+G3.1  PASS
+G3.2  PASS
+G3.3  PASS
+G3.4  PASS
+G3.5  PASS
+G4    PASS
+P1   hit
+P2   hit
+P3   hit
+P4   hit
+P5   hit
+P6   hit
+P7   MISS
+P8   hit
+P9   hit
+P10  hit
+P11  hit
+P12  MISS
+P13  hit
+P14  hit
+P15  hit
+P16  hit
+P17  hit
+gates 10/10 PASS; predictions P1..P17 15/17 hit
+VERDICT: AT5_R2_EVAL_PASS
+P18  hit
+predictions 16/18 hit
