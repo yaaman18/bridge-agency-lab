@@ -1,0 +1,152 @@
+# e4a_config.toml — Stage AT7 E4a 確定仕様 r1.4（財布駆動の STM つき自律状態分裂）の単一の定数源
+# 正本仕様: discussion/notes/S-AT7-E4A-WALLET-STATE-SPLITTING.md（SHA-256 b26dd991face2194f5fb5e2b100cc9e15814dc6ed20769baf92ef5edc53df0a8）
+# 読み手: run_e4a.jl / dp_audit_e4a.jl（Julia 標準 TOML）。数値は仕様の写しで、ここで変えない。
+# phenomenal_claim = :not_certified 固定。用語は「運用中の重み更新（連続学習）」。
+# 凍結（experiments/freeze-at7-e4a.txt）は Codex I-R の ACCEPT 後にオーケストレーターが作る。CAL / TEST は凍結前に走らせない。
+
+[meta]
+stage = "AT7-E4a"
+spec_version = "r1.4"
+spec = "discussion/notes/S-AT7-E4A-WALLET-STATE-SPLITTING.md"
+spec_sha256 = "b26dd991face2194f5fb5e2b100cc9e15814dc6ed20769baf92ef5edc53df0a8"
+phenomenal_claim = "not_certified"
+rng = "MersenneTwister(seed)"   # seed ごとの外生ストリーム（全 10 腕・2 タイミングで共有）
+
+[seeds]
+cal_first = 711001
+cal_last = 711032
+test_first = 711101
+test_last = 711132
+unit_first = 990001      # --mode unit 専用の使い捨て帯
+unit_last = 990010
+
+[wallet]                 # 仕様 §2.1
+T = 2000
+E_INIT = 1300
+E_SRC_INIT = 10000000
+TOTAL_E = 10001300
+C_SPLIT = 620
+c_state = 1
+
+[env]                    # 仕様 §2.2
+q = 0.50
+eta_lo = 0.05
+eta_hi = 0.15
+eta_safe = 0.0
+G_safe = 16
+L_safe = 24
+G_hub = 36
+L_hub = 54
+O_small = 4              # ALIAS / MIXED / COIN / SHUFFLE
+O_separated = 6          # SEPARATED
+q_appendix = [0.35, 0.425, 0.50, 0.575, 0.65]   # 付録（非ゲート）
+
+[timing]                 # 仕様 §2.3、各行 [t_from, t_to, b_base]
+tight = [[1, 80, 8], [81, 320, 10], [321, 920, 6], [921, 2000, 8]]
+loose = [[1, 600, 6], [601, 840, 10], [841, 2000, 8]]
+sum_b_base = 15280
+
+[predictor]              # 仕様 §3.1
+n_min = 7
+z_act = 2.10
+p_star = 0.60
+
+[split]                  # 仕様 §3.2 / §4
+STM_CAP = 32
+STM_CAP_NO_STM = 4
+H_pay = 320
+RETRY_COOLDOWN = 64
+T_VERIFY = 160
+PRUNE_COOLDOWN = 160
+lambda_bic = 1.0
+S_MAX_ALLOC = 36
+O_MAX = 6
+
+[cal]                    # 仕様 §4 CAL 決定手続き（同点は小さい値）
+tau_ll_grid = [1.5, 2.0, 2.5, 3.0, 3.5]
+e_reserve_step1 = 300
+e_reserve_grid = [180, 260, 340, 420, 500]
+lambda_bic_grid = [1.0, 1.5, 2.0, 2.5, 3.0]
+rho_grid = [10, 15, 20, 30, 40, 50, 60, 70, 80, 90]
+coin_penalty = 3
+# --mode unit の使い捨て値（CAL の結果ではない、ゲートに使わない）
+unit_tau_ll = 2.0
+unit_e_reserve = 300
+unit_lambda_bic = 1.0
+unit_rho = 50
+
+[gates]                  # 仕様 §5（N = 32、AND 結合）
+N = 32
+late_from = 921
+alloc_max_bytes = 0
+max_step_ms = 2.0
+precond_fixed_small_alive = 30
+precond_fixed_smax_alive = 16
+precond_tau_order = 16
+pos_complete = 28
+pos_reach = 26
+sign_wins = 23
+pos_logloss_wins = 26
+mixed_reach = 24
+wallet_timing_i = 24
+wallet_timing_ii = 24
+neg_residual_max = 4
+neg_both_alive = 28
+neg_only_e4_dead_ub = 0.10
+t95_df31 = 1.6955       # 照合用（コードは不完全ベータから計算し |差| < 1e-4 を確かめる）
+
+[dp]                     # 仕様 §3.1 / §4 のシード非参照の厳密値
+safe_open_k = 7
+visits = [400, 500]
+single_hub_pct = 4.2636
+two_hub_pct = 8.3454
+no_stm_pass = 64
+no_stm_total = 256
+free_split_ref_pct = 41.15   # 参考値（非ゲート）、MT(12345) の独立モンテカルロ
+free_split_ref_windows = 200000
+
+[stats]                  # U6 の照合値
+binom_23_32 = 0.01003
+binom_24_32 = 0.003500
+cp_upper_0_32 = 0.08937
+cp_upper_1_32 = 0.1404       # 依頼文（neon-lab I 段指示）の値。正確な片側 95% Clopper-Pearson とは合わない（下の厳密値）、照合に使わず食い違いを表示する
+cp_upper_1_32_exact = 0.1398 # 2026-12-31 claude-lab 追記: P(X <= 1 | 32, p) = 0.05 の BigFloat 二分法の解 0.139849...（両側 95% なら 0.1622、n = 31 なら 0.1441）
+
+# ---------------------------------------------------------------------------
+# 事前予測（claude-lab、2026-12-31、--mode unit を含めて何も走らせる前に記入。結果を見たあと書き換えない）
+# 各ゲートの予測ラベルは "PASS" / "FAIL"、p は主観確率（PASS の確率）。
+# 根拠（推論）:
+#  - G-ENG: 固定長バッファの整数・浮動小数の演算だけで書くので 0 bytes・保存誤差 0 は通る見込み。
+#  - G-CAL-PRECOND: ① FIXED_SMALL_S は安全歩だけで黒字（安全歩収入 ≈ 16000 > 総代謝 15280）なので 30/32 は通る見込み。
+#    ② FIXED_S_MAX は追加維持費 12/歩 × 2000 = 24000 をハブの文脈収入（≈ 27/ハブ歩）でほぼ相殺する境目で、16/32 は五分。
+#    ③ TIGHT でも最初のハブ STM が満ちる t ≈ 130 で E_body ≈ 950〜1000 と見込み、E_reserve が小さいと E4 と NO_LIQ が同じ歩で
+#    実行して τ_exec が並ぶ。E4 > NO_LIQ（厳密）16/32 は届かない側に賭ける。
+#  - G-POS-ALIAS: 分裂後のハブ収入が大きく（≈ 13/歩）、FIXED_SMALL_S・FIXED_S_MAX には勝つ見込み。TIGHT の完走 28/32 と
+#    真分裂到達 26/32（両ハブ・1840 歩までの検証完走）は採算条件の不合格（Δr̂ の n_min 拘束）で遅れる seed があり五分強。
+#  - G-MIXED: コインハブの τ_ll・採算の二重関門で誤分裂は稀、真ハブの到達は G-POS と同程度で五分強。
+#  - G-WALLET: ① NO_LIQ_SPLIT とは残高に余裕のある seed で同じ歩に同じ分裂をして score_E が同点になり、厳密勝ち 23/32 には
+#    届かない見込み（同点は勝ちに数えない）。② TIGHT と LOOSE の時機差も E_reserve 次第で並びやすい。FAIL を予測。
+#  - G-NEG: E4 の不要分裂はまれで、FREE_SPLIT（41%/窓）・NO_STM_SPLIT（25%/窓）は何度も分裂・刈り込みして損をする。
+#    3 環境すべてで勝ち数 23/32 と「E4 のみ死亡 0/32」を満たす見込みだが、SEPARATED の安全歩（文脈 4 値）の候補が多い点で不確か。
+#  - 総合: G-WALLET の FAIL により E4A_FAIL を予測する。
+# 反証条件: いずれかのラベルが実測と違えば「外れ」と報告する。総合 E4A_PASS が出たら G-WALLET の予測（同点で勝てない）は外れ。
+# r1.4 P1 追記（凍結前・CAL/TEST 未実行）: 予測の値と確率は r1.3 のまま。neg_free_split_cum_gt_e4_all3 は非ゲートの量予測として残し、SEPARATED の FREE/NO_STM は透明報告。
+[predictions]
+G_ENG = "PASS"
+G_ENG_p = 0.90
+G_CAL_PRECOND = "FAIL"
+G_CAL_PRECOND_p = 0.25
+G_POS_ALIAS = "PASS"
+G_POS_ALIAS_p = 0.55
+G_MIXED = "PASS"
+G_MIXED_p = 0.55
+G_WALLET = "FAIL"
+G_WALLET_p = 0.15
+G_NEG = "PASS"
+G_NEG_p = 0.55
+OVERALL = "E4A_FAIL"
+OVERALL_p_pass = 0.05
+# 量の予測（ゲートではない、的中/外れだけ報告）
+cal_tau_ll_star_le_2_5 = true          # CAL 選定 τ_ll* <= 2.5
+pos_alias_loose_reach_ge_tight = true  # TEST ALIAS の真分裂到達数 LOOSE >= TIGHT
+neg_free_split_cum_gt_e4_all3 = true   # COIN / SHUFFLE / SEPARATED TIGHT で FREE_SPLIT の累積不要分裂合計 > E4

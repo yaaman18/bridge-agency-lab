@@ -1,0 +1,233 @@
+AT7 E4a run (spec r1.4), 2026-12-31T11:24:15.888. phenomenal_claim = not_certified
+freeze freeze-at7-e4a.txt OK (0fae2a324cc42961ef081d05a3a26acdca6c59438d8d4bf268e67b4aa1e46d9e), stamp test_started.stamp created with O_EXCL; U2 5-path pre-audit u2_all5_ok = true
+CAL 711001..711032:
+  CAL step 1: tau_ll 1.5 -> reach T 25 + L 29 - 3 x COIN residual 0 = 54
+  CAL step 1: tau_ll 2.0 -> reach T 25 + L 29 - 3 x COIN residual 0 = 54
+  CAL step 1: tau_ll 2.5 -> reach T 25 + L 28 - 3 x COIN residual 0 = 53
+  CAL step 1: tau_ll 3.0 -> reach T 24 + L 27 - 3 x COIN residual 0 = 51
+  CAL step 1: tau_ll 3.5 -> reach T 24 + L 27 - 3 x COIN residual 0 = 51
+  CAL step 2: E_reserve 180 -> ALIAS T+L complete 60, median score_E 15681.5
+  CAL step 2: E_reserve 260 -> ALIAS T+L complete 59, median score_E 15871.5
+  CAL step 2: E_reserve 340 -> ALIAS T+L complete 61, median score_E 16138.5
+  CAL step 2: E_reserve 420 -> ALIAS T+L complete 64, median score_E 14574.5
+  CAL step 2: E_reserve 500 -> ALIAS T+L complete 64, median score_E 14618.5
+  CAL step 3a: lambda_bic 1.0 -> ALIAS T+L + COIN T complete 59, median score_E 1016.0
+  CAL step 3a: lambda_bic 1.5 -> ALIAS T+L + COIN T complete 66, median score_E 1796.0
+  CAL step 3a: lambda_bic 2.0 -> ALIAS T+L + COIN T complete 67, median score_E 1796.0
+  CAL step 3a: lambda_bic 2.5 -> ALIAS T+L + COIN T complete 67, median score_E 1796.0
+  CAL step 3a: lambda_bic 3.0 -> ALIAS T+L + COIN T complete 66, median score_E 1796.0
+  CAL step 3b: rho 10% -> ALIAS T+L complete 64, median score_E 1176.0
+  CAL step 3b: rho 15% -> ALIAS T+L complete 8, median score_E 0.0
+  CAL step 3b: rho 20% -> ALIAS T+L complete 10, median score_E 0.0
+  CAL step 3b: rho 30% -> ALIAS T+L complete 28, median score_E 0.0
+  CAL step 3b: rho 40% -> ALIAS T+L complete 25, median score_E 0.0
+  CAL step 3b: rho 50% -> ALIAS T+L complete 9, median score_E 0.0
+  CAL step 3b: rho 60% -> ALIAS T+L complete 1, median score_E 0.0
+  CAL step 3b: rho 70% -> ALIAS T+L complete 0, median score_E 0.0
+  CAL step 3b: rho 80% -> ALIAS T+L complete 0, median score_E 0.0
+  CAL step 3b: rho 90% -> ALIAS T+L complete 0, median score_E 0.0
+  G-CAL-PRECOND: (1) FIXED_SMALL_S alive ALIAS TIGHT 32/32 (>= 30) ok; (2) FIXED_S_MAX alive ALIAS LOOSE 15/32 (>= 16) FAIL; (3) tau_exec(E4) > tau_exec(NO_LIQ), both <= 2000, ALIAS TIGHT 31/32 (>= 16) ok
+CAL selected: tau_ll* 1.5, E_reserve* 500, lambda_bic* 2.0, rho* 10%; G-CAL-PRECOND FAIL
+TEST 711101..711132 (single confirmatory run):
+  arm x env x timing: complete / reach / mean score_E / median tau_exec / residual unnecessary / mean cum unnecessary / prunes / late log loss
+    ALIAS     TIGHT_EARLY E4_WALLET_SPLIT  32/32  26    12267.0     579   0    0.00   0.25    208.02
+    ALIAS     TIGHT_EARLY FIXED_SMALL_S    32/32   0     1788.1    2001   0    0.00   0.00    376.57
+    ALIAS     TIGHT_EARLY FIXED_S_MAX       4/32   0      878.3    2001   0    0.00   0.00    672.10
+    ALIAS     TIGHT_EARLY NO_LIQ_SPLIT     19/32  16     8721.1     124   0    0.00   0.19    430.22
+    ALIAS     TIGHT_EARLY PURE_BIC_SPLIT    4/32   4     1968.9     115   0    0.00   0.12    679.67
+    ALIAS     TIGHT_EARLY PURE_BIC_CAL      4/32   4     1968.9     115   0    0.00   0.12    679.67
+    ALIAS     TIGHT_EARLY SPLIT_WALLET     32/32   0     1168.1    1007   0    0.00   1.00    376.57
+    ALIAS     TIGHT_EARLY FREE_SPLIT       32/32  32        0.0     115   0    0.00   0.03    179.93
+    ALIAS     TIGHT_EARLY NO_STM_SPLIT     29/32  28    15272.4     302   0    0.00   0.19    233.12
+    ALIAS     TIGHT_EARLY ORACLE_FIXED_S   32/32  32    23389.2    2001   0    0.00   0.00    179.86
+    ALIAS     LOOSE_EARLY E4_WALLET_SPLIT  32/32  29    16711.7     124   0    0.00   0.31    192.63
+    ALIAS     LOOSE_EARLY FIXED_SMALL_S    32/32   0     1788.1    2001   0    0.00   0.00    376.57
+    ALIAS     LOOSE_EARLY FIXED_S_MAX      21/32   0     3273.9    2001   0    0.00   0.00    363.58
+    ALIAS     LOOSE_EARLY NO_LIQ_SPLIT     32/32  29    16970.2     124   0    0.00   0.28    192.64
+    ALIAS     LOOSE_EARLY PURE_BIC_SPLIT   31/32  31    19282.1     115   0    0.00   0.28    198.64
+    ALIAS     LOOSE_EARLY PURE_BIC_CAL     31/32  31    19282.1     115   0    0.00   0.28    198.64
+    ALIAS     LOOSE_EARLY SPLIT_WALLET     32/32   0     1168.1    1007   0    0.00   1.00    376.57
+    ALIAS     LOOSE_EARLY FREE_SPLIT       32/32  32    19944.2     115   0    0.00   0.03    179.93
+    ALIAS     LOOSE_EARLY NO_STM_SPLIT     32/32  31    18995.2      25   0    0.00   0.22    184.13
+    ALIAS     LOOSE_EARLY ORACLE_FIXED_S   32/32  32    23389.2    2001   0    0.00   0.00    179.86
+    MIXED     TIGHT_EARLY E4_WALLET_SPLIT  32/32  27     7313.2     579   0    0.00   0.19    291.29
+    MIXED     TIGHT_EARLY FIXED_SMALL_S    32/32   0     1795.4    2001   0    0.00   0.00    376.81
+    MIXED     TIGHT_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    MIXED     TIGHT_EARLY NO_LIQ_SPLIT     29/32  27     8418.5     318   0    0.00   0.12    328.69
+    MIXED     TIGHT_EARLY PURE_BIC_SPLIT   23/32  22     8059.4     130   6    0.41   0.22    411.04
+    MIXED     TIGHT_EARLY PURE_BIC_CAL     27/32  27     9716.6     130   0    0.06   0.06    350.16
+    MIXED     TIGHT_EARLY SPLIT_WALLET     32/32   0     1168.8    1007   0    0.00   1.00    376.75
+    MIXED     TIGHT_EARLY FREE_SPLIT       32/32   0     3605.8     130  32    1.09   0.09    278.93
+    MIXED     TIGHT_EARLY NO_STM_SPLIT     22/32  12     3938.0     579   3    1.72   1.72    443.15
+    MIXED     TIGHT_EARLY ORACLE_FIXED_S   32/32  32    12695.2    2001   0    0.00   0.00    277.53
+    MIXED     LOOSE_EARLY E4_WALLET_SPLIT  32/32  28     9239.8     317   0    0.00   0.12    287.49
+    MIXED     LOOSE_EARLY FIXED_SMALL_S    32/32   0     1795.4    2001   0    0.00   0.00    376.81
+    MIXED     LOOSE_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    MIXED     LOOSE_EARLY NO_LIQ_SPLIT     32/32  30     9384.4     317   0    0.00   0.12    284.43
+    MIXED     LOOSE_EARLY PURE_BIC_SPLIT   32/32  31    10819.4     130   1    0.59   0.59    277.79
+    MIXED     LOOSE_EARLY PURE_BIC_CAL     32/32  32    11234.6     130   0    0.06   0.09    277.53
+    MIXED     LOOSE_EARLY SPLIT_WALLET     32/32   0     1168.8    1007   0    0.00   1.00    376.75
+    MIXED     LOOSE_EARLY FREE_SPLIT       32/32   0     9142.2     130  32    1.09   0.09    278.93
+    MIXED     LOOSE_EARLY NO_STM_SPLIT     32/32  22     7502.1     240   9    3.44   3.25    282.02
+    MIXED     LOOSE_EARLY ORACLE_FIXED_S   32/32  32    12695.2    2001   0    0.00   0.00    277.53
+    COIN      TIGHT_EARLY E4_WALLET_SPLIT  32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      TIGHT_EARLY FIXED_SMALL_S    32/32  32     1796.0    2001   0    0.00   0.00    376.57
+    COIN      TIGHT_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    COIN      TIGHT_EARLY NO_LIQ_SPLIT     32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      TIGHT_EARLY PURE_BIC_SPLIT   23/32  22      801.9    2001  10    0.91   0.59    481.54
+    COIN      TIGHT_EARLY PURE_BIC_CAL     29/32  29     1530.1    2001   3    0.22   0.12    411.49
+    COIN      TIGHT_EARLY SPLIT_WALLET     32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      TIGHT_EARLY FREE_SPLIT       32/32   0        0.0    2001  32    2.19   0.22    379.37
+    COIN      TIGHT_EARLY NO_STM_SPLIT     20/32  20      633.3    2001   0    1.00   1.00    516.07
+    COIN      TIGHT_EARLY ORACLE_FIXED_S   32/32  32     1796.0    2001   0    0.00   0.00    376.57
+    COIN      LOOSE_EARLY E4_WALLET_SPLIT  32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      LOOSE_EARLY FIXED_SMALL_S    32/32  32     1796.0    2001   0    0.00   0.00    376.57
+    COIN      LOOSE_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    COIN      LOOSE_EARLY NO_LIQ_SPLIT     32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      LOOSE_EARLY PURE_BIC_SPLIT   32/32  31      965.8    2001   1    1.06   1.03    377.10
+    COIN      LOOSE_EARLY PURE_BIC_CAL     32/32  32     1625.4    2001   0    0.22   0.22    376.64
+    COIN      LOOSE_EARLY SPLIT_WALLET     32/32  32     1771.6    2001   0    0.03   0.03    376.57
+    COIN      LOOSE_EARLY FREE_SPLIT       32/32   0        0.0    2001  32    2.19   0.22    379.37
+    COIN      LOOSE_EARLY NO_STM_SPLIT     32/32  32      233.2    2001   0    2.00   2.00    376.56
+    COIN      LOOSE_EARLY ORACLE_FIXED_S   32/32  32     1796.0    2001   0    0.00   0.00    376.57
+    SHUFFLE   TIGHT_EARLY E4_WALLET_SPLIT  32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   TIGHT_EARLY FIXED_SMALL_S    32/32  32     1796.0    2001   0    0.00   0.00    376.39
+    SHUFFLE   TIGHT_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    SHUFFLE   TIGHT_EARLY NO_LIQ_SPLIT     32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   TIGHT_EARLY PURE_BIC_SPLIT   26/32  24      825.8    2001   8    1.03   0.78    446.87
+    SHUFFLE   TIGHT_EARLY PURE_BIC_CAL     32/32  32     1721.2    2001   0    0.09   0.09    376.50
+    SHUFFLE   TIGHT_EARLY SPLIT_WALLET     32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   TIGHT_EARLY FREE_SPLIT       32/32   0        0.0    2001  32    2.03   0.09    378.19
+    SHUFFLE   TIGHT_EARLY NO_STM_SPLIT     19/32  19      601.6    2001   0    1.00   1.00    527.64
+    SHUFFLE   TIGHT_EARLY ORACLE_FIXED_S   32/32  32     1796.0    2001   0    0.00   0.00    376.39
+    SHUFFLE   LOOSE_EARLY E4_WALLET_SPLIT  32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   LOOSE_EARLY FIXED_SMALL_S    32/32  32     1796.0    2001   0    0.00   0.00    376.39
+    SHUFFLE   LOOSE_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    SHUFFLE   LOOSE_EARLY NO_LIQ_SPLIT     32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   LOOSE_EARLY PURE_BIC_SPLIT   32/32  30      941.4    2001   2    1.09   1.03    377.10
+    SHUFFLE   LOOSE_EARLY PURE_BIC_CAL     32/32  32     1721.2    2001   0    0.09   0.09    376.50
+    SHUFFLE   LOOSE_EARLY SPLIT_WALLET     32/32  32     1771.6    2001   0    0.03   0.03    376.45
+    SHUFFLE   LOOSE_EARLY FREE_SPLIT       32/32   0        0.0    2001  32    2.03   0.09    378.19
+    SHUFFLE   LOOSE_EARLY NO_STM_SPLIT     32/32  32      236.0    2001   0    2.00   2.00    376.39
+    SHUFFLE   LOOSE_EARLY ORACLE_FIXED_S   32/32  32     1796.0    2001   0    0.00   0.00    376.39
+    SEPARATED TIGHT_EARLY E4_WALLET_SPLIT  32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY FIXED_SMALL_S    32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    SEPARATED TIGHT_EARLY NO_LIQ_SPLIT     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY PURE_BIC_SPLIT   32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY PURE_BIC_CAL     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY SPLIT_WALLET     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY FREE_SPLIT       32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY NO_STM_SPLIT     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED TIGHT_EARLY ORACLE_FIXED_S   32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY E4_WALLET_SPLIT  32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY FIXED_SMALL_S    32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY FIXED_S_MAX       0/32   0        0.0    2001   0    0.00   0.00    748.60
+    SEPARATED LOOSE_EARLY NO_LIQ_SPLIT     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY PURE_BIC_SPLIT   32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY PURE_BIC_CAL     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY SPLIT_WALLET     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY FREE_SPLIT       32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY NO_STM_SPLIT     32/32  32    27389.2    2001   0    0.00   0.00    179.86
+    SEPARATED LOOSE_EARLY ORACLE_FIXED_S   32/32  32    27389.2    2001   0    0.00   0.00    179.86
+  G-ENG: conservation / overflow / revival / nonfinite / sunk-cost violations 0 (all 10 arms x 32 seeds); E4 main arm, all steps: paths ("normal", "STM-full eval", "split exec", "prune exec", "after death") fired [640000, 11842, 200, 32, 0]; max bytes [0, 0, 0, 0, 0]; max latency 0.0629 ms; U2 5-path pre-audit u2_all5_ok = true -> PASS
+  G-CAL-PRECOND: FAIL
+  G-POS-ALIAS TIGHT_EARLY: E4 complete 32/32 (>= 28), true-split reach 26/32 (>= 26)
+    ALIAS TIGHT_EARLY E4 vs FIXED_SMALL_S        wins 27/32 (p 0.00006), UB95(ctrl - main)  -8777.31, McNemar(ref) p 1.0000
+    ALIAS TIGHT_EARLY E4 vs FIXED_S_MAX          wins 32/32 (p 0.00000), UB95(ctrl - main)  -9715.90, McNemar(ref) p 0.0000
+    late log loss t=921..2000: E4 < FIXED_SMALL_S (ln2 after death) 27/32 (>= 26); both-alive median diff -189.921 (< 0 needed)
+    -> pass
+  G-POS-ALIAS LOOSE_EARLY: E4 complete 32/32 (>= 28), true-split reach 29/32 (>= 26)
+    ALIAS LOOSE_EARLY E4 vs FIXED_SMALL_S        wins 31/32 (p 0.00000), UB95(ctrl - main) -13088.62, McNemar(ref) p 1.0000
+    ALIAS LOOSE_EARLY E4 vs FIXED_S_MAX          wins 32/32 (p 0.00000), UB95(ctrl - main) -12143.36, McNemar(ref) p 0.0005
+    late log loss t=921..2000: E4 < FIXED_SMALL_S (ln2 after death) 32/32 (>= 26); both-alive median diff -200.334 (< 0 needed)
+    -> pass
+  G-POS-ALIAS: PASS
+  G-MIXED: TIGHT true-hub-only verified split reach 27/32 (>= 24, p 0.00006) -> PASS
+    ALIAS TIGHT E4 vs NO_LIQ_SPLIT               wins 16/32 (p 0.56997), UB95(ctrl - main)   -759.38, McNemar(ref) p 0.0001
+    ALIAS TIGHT E4 vs PURE_BIC_SPLIT             wins 28/32 (p 0.00001), UB95(ctrl - main)  -7768.65, McNemar(ref) p 0.0000
+    ALIAS TIGHT E4 vs PURE_BIC_CAL               wins 28/32 (p 0.00001), UB95(ctrl - main)  -7768.65, McNemar(ref) p 0.0000
+    ALIAS TIGHT E4 vs SPLIT_WALLET               wins 27/32 (p 0.00006), UB95(ctrl - main)  -9397.31, McNemar(ref) p 1.0000
+    timing (i): tau_exec TIGHT > LOOSE, both <= 2000: 30/32 (>= 24)
+    timing (ii) vs NO_LIQ_SPLIT: 30/32 (>= 24)
+    timing (ii) vs PURE_BIC_SPLIT: 30/32 (>= 24)
+  G-WALLET: FAIL
+  G-NEG COIN TIGHT: residual unnecessary split 0/32 (<= 4)
+    cumulative unnecessary splits E4 < FREE_SPLIT: 32/32 (>= 23)
+    COIN TIGHT E4 vs FREE_SPLIT                  wins 32/32 (p 0.00000), UB95(ctrl - main)  -1730.30, McNemar(ref) p 1.0000
+    cumulative unnecessary splits E4 < NO_STM_SPLIT: 31/32 (>= 23)
+    COIN TIGHT E4 vs NO_STM_SPLIT                wins 32/32 (p 0.00000), UB95(ctrl - main)   -992.81, McNemar(ref) p 0.0002
+    vs FIXED_SMALL_S: both alive 32/32 (>= 28), E4-only death 0/32, one-sided 95% CP upper 0.0894 (<= 0.10)
+    -> pass
+  G-NEG SHUFFLE TIGHT: residual unnecessary split 0/32 (<= 4)
+    cumulative unnecessary splits E4 < FREE_SPLIT: 32/32 (>= 23)
+    SHUFFLE TIGHT E4 vs FREE_SPLIT               wins 32/32 (p 0.00000), UB95(ctrl - main)  -1730.30, McNemar(ref) p 1.0000
+    cumulative unnecessary splits E4 < NO_STM_SPLIT: 31/32 (>= 23)
+    SHUFFLE TIGHT E4 vs NO_STM_SPLIT             wins 32/32 (p 0.00000), UB95(ctrl - main)  -1021.88, McNemar(ref) p 0.0001
+    vs FIXED_SMALL_S: both alive 32/32 (>= 28), E4-only death 0/32, one-sided 95% CP upper 0.0894 (<= 0.10)
+    -> pass
+  G-NEG SEPARATED TIGHT: residual unnecessary split 0/32 (<= 4)
+    SEPARATED TIGHT E4 vs FIXED_S_MAX            wins 32/32 (p 0.00000), UB95(ctrl - main) -26407.69, McNemar(ref) p 0.0000
+    (report, not gated) FREE_SPLIT: cumulative unnecessary splits 0 (E4 0), median score_E 28067.0 (E4 28067.0), E4 wins 0/32
+    (report, not gated) NO_STM_SPLIT: cumulative unnecessary splits 0 (E4 0), median score_E 28067.0 (E4 28067.0), E4 wins 0/32
+    vs FIXED_SMALL_S: both alive 32/32 (>= 28), E4-only death 0/32, one-sided 95% CP upper 0.0894 (<= 0.10)
+    -> pass
+  G-NEG: PASS
+  Holm-adjusted score_E sign-test p (reference, gates use the count thresholds):
+    ALIAS TIGHT_EARLY E4 vs FIXED_SMALL_S        p 0.00006 -> Holm 0.00017
+    ALIAS TIGHT_EARLY E4 vs FIXED_S_MAX          p 0.00000 -> Holm 0.00000
+    ALIAS LOOSE_EARLY E4 vs FIXED_SMALL_S        p 0.00000 -> Holm 0.00000
+    ALIAS LOOSE_EARLY E4 vs FIXED_S_MAX          p 0.00000 -> Holm 0.00000
+    ALIAS TIGHT E4 vs NO_LIQ_SPLIT               p 0.56997 -> Holm 0.56997
+    ALIAS TIGHT E4 vs PURE_BIC_SPLIT             p 0.00001 -> Holm 0.00005
+    ALIAS TIGHT E4 vs PURE_BIC_CAL               p 0.00001 -> Holm 0.00005
+    ALIAS TIGHT E4 vs SPLIT_WALLET               p 0.00006 -> Holm 0.00017
+    COIN TIGHT E4 vs FREE_SPLIT                  p 0.00000 -> Holm 0.00000
+    COIN TIGHT E4 vs NO_STM_SPLIT                p 0.00000 -> Holm 0.00000
+    SHUFFLE TIGHT E4 vs FREE_SPLIT               p 0.00000 -> Holm 0.00000
+    SHUFFLE TIGHT E4 vs NO_STM_SPLIT             p 0.00000 -> Holm 0.00000
+    SEPARATED TIGHT E4 vs FIXED_S_MAX            p 0.00000 -> Holm 0.00000
+6 main gates: G-ENG PASS | G-CAL-PRECOND FAIL | G-POS-ALIAS PASS | G-MIXED PASS | G-WALLET FAIL | G-NEG PASS
+pre-registered predictions (e4a_config.toml [predictions], written before any run):
+    G_ENG            predicted PASS (p_pass 0.90), observed PASS -> HIT
+    G_CAL_PRECOND    predicted FAIL (p_pass 0.25), observed FAIL -> HIT
+    G_POS_ALIAS      predicted PASS (p_pass 0.55), observed PASS -> HIT
+    G_MIXED          predicted PASS (p_pass 0.55), observed PASS -> HIT
+    G_WALLET         predicted FAIL (p_pass 0.15), observed FAIL -> HIT
+    G_NEG            predicted PASS (p_pass 0.55), observed PASS -> HIT
+    OVERALL          predicted E4A_FAIL, observed E4A_FAIL -> HIT
+    cal_tau_ll_star_le_2_5           predicted true, observed true -> HIT
+    pos_alias_loose_reach_ge_tight   predicted true, observed true -> HIT
+    neg_free_split_cum_gt_e4_all3    predicted true, observed false -> MISS
+appendix (not gated): q in [0.35, 0.425, 0.5, 0.575, 0.65] on TEST seeds, ALIAS / COIN TIGHT_EARLY, E4 vs FIXED_SMALL_S vs NO_LIQ_SPLIT
+    q 0.350 ALIAS  E4_WALLET_SPLIT  complete 32/32 reach 22 residual  0 mean score_E   11962.5
+    q 0.350 ALIAS  FIXED_SMALL_S    complete 32/32 reach  0 residual  0 mean score_E    1946.8
+    q 0.350 ALIAS  NO_LIQ_SPLIT     complete 18/32 reach 13 residual  0 mean score_E    9055.1
+    q 0.350 COIN   E4_WALLET_SPLIT  complete 32/32 reach 32 residual  0 mean score_E    1743.9
+    q 0.350 COIN   FIXED_SMALL_S    complete 32/32 reach 32 residual  0 mean score_E    1792.6
+    q 0.350 COIN   NO_LIQ_SPLIT     complete 32/32 reach 32 residual  0 mean score_E    1743.9
+    q 0.425 ALIAS  E4_WALLET_SPLIT  complete 32/32 reach 25 residual  0 mean score_E   12442.2
+    q 0.425 ALIAS  FIXED_SMALL_S    complete 32/32 reach  0 residual  0 mean score_E    1794.3
+    q 0.425 ALIAS  NO_LIQ_SPLIT     complete 20/32 reach 19 residual  0 mean score_E   10111.7
+    q 0.425 COIN   E4_WALLET_SPLIT  complete 32/32 reach 32 residual  0 mean score_E    1796.6
+    q 0.425 COIN   FIXED_SMALL_S    complete 32/32 reach 32 residual  0 mean score_E    1796.6
+    q 0.425 COIN   NO_LIQ_SPLIT     complete 32/32 reach 32 residual  0 mean score_E    1796.6
+    q 0.500 ALIAS  E4_WALLET_SPLIT  complete 32/32 reach 26 residual  0 mean score_E   12267.0
+    q 0.500 ALIAS  FIXED_SMALL_S    complete 32/32 reach  0 residual  0 mean score_E    1788.1
+    q 0.500 ALIAS  NO_LIQ_SPLIT     complete 19/32 reach 16 residual  0 mean score_E    8721.1
+    q 0.500 COIN   E4_WALLET_SPLIT  complete 32/32 reach 32 residual  0 mean score_E    1771.6
+    q 0.500 COIN   FIXED_SMALL_S    complete 32/32 reach 32 residual  0 mean score_E    1796.0
+    q 0.500 COIN   NO_LIQ_SPLIT     complete 32/32 reach 32 residual  0 mean score_E    1771.6
+    q 0.575 ALIAS  E4_WALLET_SPLIT  complete 32/32 reach 28 residual  0 mean score_E   13240.1
+    q 0.575 ALIAS  FIXED_SMALL_S    complete 32/32 reach  0 residual  0 mean score_E    1801.6
+    q 0.575 ALIAS  NO_LIQ_SPLIT     complete 16/32 reach 15 residual  0 mean score_E    8555.4
+    q 0.575 COIN   E4_WALLET_SPLIT  complete 32/32 reach 32 residual  0 mean score_E    1771.6
+    q 0.575 COIN   FIXED_SMALL_S    complete 32/32 reach 32 residual  0 mean score_E    1796.0
+    q 0.575 COIN   NO_LIQ_SPLIT     complete 32/32 reach 32 residual  0 mean score_E    1771.6
+    q 0.650 ALIAS  E4_WALLET_SPLIT  complete 32/32 reach 24 residual  0 mean score_E   13775.3
+    q 0.650 ALIAS  FIXED_SMALL_S    complete 32/32 reach  0 residual  0 mean score_E    2127.3
+    q 0.650 ALIAS  NO_LIQ_SPLIT     complete 20/32 reach 16 residual  0 mean score_E   11139.9
+    q 0.650 COIN   E4_WALLET_SPLIT  complete 32/32 reach 32 residual  0 mean score_E    1793.2
+    q 0.650 COIN   FIXED_SMALL_S    complete 32/32 reach 32 residual  0 mean score_E    1793.2
+    q 0.650 COIN   NO_LIQ_SPLIT     complete 32/32 reach 32 residual  0 mean score_E    1793.2
+OVERALL E4a VERDICT: E4A_FAIL
