@@ -1,0 +1,182 @@
+# e4c_config.toml — Stage AT7 E4c 確定仕様 r1.1（固定再帰則下の状態・共有遷移行列 P 自律拡張 × 単一保存財布 P^2 採餌 × クローン未見 k=3 外挿）の単一の定数源
+# 正本仕様: discussion/notes/S-AT7-E4C-TRM-TRANSITION-SPLITTING.md（r1.1、SHA-256 21589a057231a3a3a83a2d8165a96e2243ca5569ac535a9f6dc8d6684fb7d2f2）
+# 読み手: run_e4c.jl / dp_audit_e4c.jl（Julia 標準 TOML）。数値は仕様の写しで、ここで変えない。
+# phenomenal_claim = :not_certified 固定。用語は「運用中の重み更新（連続学習）」。
+# 実行体制開示: Codex レート制限・Claude Code 別作業中のためユーザー指示によりオーケストレーター単独実装・セルフ I-R 監査で凍結。CAL / TEST は凍結前に走らせない。
+
+[meta]
+stage = "AT7-E4c"
+spec_version = "r1.1"
+spec = "discussion/notes/S-AT7-E4C-TRM-TRANSITION-SPLITTING.md"
+spec_sha256 = "21589a057231a3a3a83a2d8165a96e2243ca5569ac535a9f6dc8d6684fb7d2f2"
+phenomenal_claim = "not_certified"
+rng = "MersenneTwister(seed)"
+
+[seeds]
+cal_first = 711401
+cal_last = 711432
+test_first = 711501
+test_last = 711532
+unit_first = 991101
+unit_last = 991110
+
+[wallet]
+T = 3000
+T_E1 = 4500
+T_PROBE = 900
+PROBE_PAIRS = 299
+E_INIT = 1600
+E_SRC_INIT = 10000000
+TOTAL_E = 10001600
+C_SPLIT = 680
+c_state = 1
+
+[env]
+O = 6
+S_MAX_ALLOC = 18
+FIXED_SMAX_ACTIVE = 12
+eta1_lo = 0.05
+eta1_hi = 0.10
+eta2 = 0.05
+G_safe = 24
+L_safe = 36
+G_hub = 42
+L_hub = 63
+rho_env = [0.00, 0.97]
+sigma_sig = 0.25
+sigma_dist = 1.0
+D_x = 16
+D_sig = 6
+D_dist = 10
+
+[e1]
+T_E1 = 4500
+p_obs = 0.30
+heads = 6
+eta0 = 0.12
+eta_n = 300
+l2 = 2.0e-3
+grad_clip = 10.0
+logit_clip = 8.0
+rms_eps = 1.0e-8
+n_gate = 120
+fifo = 96
+K = 6
+fscl_lr = 0.05
+f_keep = 0.98
+f_gain = 0.02
+dead_window = 150
+recode_last = 600
+
+[timing]
+tight = [[1, 120, 8], [121, 480, 10], [481, 1380, 6], [1381, 3000, 8]]
+loose = [[1, 900, 6], [901, 1260, 10], [1261, 3000, 8]]
+sum_b_base = 22920
+
+[predictor]
+n_min = 7
+z_act = 2.10
+p_star = 0.60
+q_tot_min = 0.50
+
+[split]
+STM_CAP = 32
+STM_CAP_NO_STM = 4
+H_pay = 480
+RETRY_COOLDOWN = 96
+T_VERIFY = 330
+VERIFY_SETTLE_LAG = 2
+PRUNE_COOLDOWN = 330
+kappa0 = 2.0
+lambda_bic = 1.0
+lump_tol = 1.0e-12
+prob_floor = 1.0e-6
+denom_eps = 1.0e-12
+
+[cal]
+tau_ll_grid = [1.5, 2.0, 2.5, 3.0, 3.5]
+e_reserve_step1 = 540
+e_reserve_grid = [300, 420, 540, 660, 780]
+lambda_bic_grid = [1.0, 1.5, 2.0, 2.5, 3.0]
+rho_split_grid = [10, 15, 20, 30, 40, 50, 60, 70, 80, 90]
+neg_penalty = 3
+unit_tau_ll = 2.0
+unit_e_reserve = 540
+unit_lambda_bic = 1.0
+unit_rho_split = 50
+
+[gates]
+N = 32
+alloc_max_bytes = 0
+max_step_ms = 2.0
+precond_fixed_small_alive = 30
+precond_fixed_smax_alive = 16
+precond_tau_order = 16
+pos_complete = 28
+pos_reach = 24
+sign_wins = 23
+k3_wins = 25
+mixed_reach = 23
+wallet_mcnemar_p = 0.05
+wallet_timing_i = 24
+wallet_timing_ii = 24
+neg_residual_max = 4
+neg_both_alive = 28
+neg_only_e4c_dead_max = 0
+neg_only_e4c_dead_ub = 0.10
+t95_df31 = 1.6955
+
+[dp]
+safe_open_k = 7
+visits = [400, 500]
+single_hub_pct = 4.2636
+two_hub_pct = 8.3454
+no_stm_pass = 32
+no_stm_total = 256
+split_probe_t = 1800
+verify_mc_trials = 10000
+verify_mc_seed = 42
+verify_false_prune_max_pct = 10.0
+
+[stats]
+binom_23_32 = 0.01003
+binom_24_32 = 0.003500
+binom_25_32 = 0.001051
+cp_upper_0_32 = 0.08937
+cp_upper_1_32_exact = 0.1398
+
+# ---------------------------------------------------------------------------
+# 事前予測（オーケストレーター単独実装、2026-12-31、CAL / TEST 一切未実行前に記入。結果を見たあと書き換えない）
+# 各ゲートの予測ラベルは "PASS" / "FAIL"、p は主観確率（両 rho_env 個別 AND で通過する確率）。
+# 根拠（推論。使い捨て帯 991101..991110 の事前検算と E4b 結果に基づく）:
+#  - G_ENG: 固定長事前確保配列と純ループ実装により全経路 0 bytes・<= 2.0 ms、集約保存則 < 1e-12 は高確率で通過。
+#  - G_CAL_PRECOND: E_INIT=1600 により FIXED_SMALL TIGHT 最低残高 ~544、FIXED_S_MAX (S=12) は LOOSE 生存十分、NO_LIQ は早期分裂。
+#  - G_POS_ALIAS: E1 誤り率 ~1.2% と E4b より低いが、4 条件 (TIGHT/LOOSE × 両 rho) AND で到達 >=24/32 の境界リスクが残る。
+#  - G_K3_CLONE: 独立 299 対プローブで理論差 0.331 nats/周期あり、分裂到達すれば SHARED_ROW_CLONE に対する優越は極めて堅い。
+#  - G_MIXED: 選択的 1 ハブ分裂（23/32）。コイン側非分裂と真ハブ到達の同時成立で中程度の通過見込み。
+#  - G_WALLET: NO_LIQ・PURE_BIC の TIGHT 破産と時機シフト（>400 歩）は強いが、SPLIT_WALLET・両 rho AND のリスクを見込む。
+#  - G_NEG: USELESS_BRANCH で dr=0 により過分割を抑えつつ、3 陰性 × 両 rho の 6 セルすべてで E4C のみ死亡 0/32 が条件。
+#  - OVERALL: 7 ゲート × 両 rho_env の同時 AND のため保守的に主観確率 0.35（ラベルは E4C_PASS 予測）。
+# 反証条件: いずれかのラベル・量予測が実測と違えば「外れ」と正直に報告する。
+[predictions]
+G_ENG = "PASS"
+G_ENG_p = 0.90
+G_CAL_PRECOND = "PASS"
+G_CAL_PRECOND_p = 0.70
+G_POS_ALIAS = "PASS"
+G_POS_ALIAS_p = 0.65
+G_K3_CLONE = "PASS"
+G_K3_CLONE_p = 0.80
+G_MIXED = "PASS"
+G_MIXED_p = 0.65
+G_WALLET = "PASS"
+G_WALLET_p = 0.65
+G_NEG = "PASS"
+G_NEG_p = 0.70
+OVERALL = "E4C_PASS"
+OVERALL_p_pass = 0.35
+# 量の予測（非ゲート、未見 TEST 実測で照合）
+e1_valid_ge_30_all = true              # 全 5 環境 × 両 rho_env で e1_valid >= 30/32
+token_err_mean_lt_0_05_all = true      # 全 5 環境 × 両 rho_env で運用期トークン誤り率 seed 平均 < 0.05
+k3_ll_e4c_lt_0_55_alias_tight = true   # ALIAS TIGHT 両 rho_env で E4C の独立プローブ k3_ll 中央値 < 0.55
+useless_bic_cum_splits_gt_e4c_all = true # USELESS_BRANCH TIGHT 両 rho_env で PURE_BIC_TRANS 累積誤分裂総数 > E4C

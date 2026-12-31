@@ -1,0 +1,181 @@
+FREEZE VERIFY: PASS (4/4 canonical paths verified, manifest sha256=7d51aa1c9a9a3eae56f5a091bbefc207f621697c2485806c18ec108b0e1e832c)
+=== E4c G-ENG-PRE Unit Audit (disposable band 991101..991110) ===
+E4c DP audit (spec r1.1, seed-free). phenomenal_claim = :not_certified
+  ok   safe state opens at exactly k = 7 (expected 7)
+  ok   fair hub, 400 visits: single 4.2636% (exp 4.2636%), two hubs 8.3454% (exp 8.3454%)
+  ok   fair hub, 500 visits: single 4.2636% (exp 4.2636%), two hubs 8.3454% (exp 8.3454%)
+  ok   NO_STM(2+2) exhaustive 2^8 (Dirichlet 1/6, both val non-empty): 32/256 = 12.5% (expected 32/256)
+  ok   general lumpability (self-loops + already-split precursor): max|P^k M - M P_old^k| = 8.33e-17 (< 1.0e-12)
+  ok   period-3 symmetry pi_b=1: max|mu-1/6|=0.00e+00, P(A|C1)=0.500000, P^2=0.8825 (sh 0.5000), P^3=0.8825 (sh 0.5000), pv*dr=4.94, payback=2373.0 > cost=1160
+  ok   period-3 symmetry pi_b=2: max|mu-1/6|=0.00e+00, P(A|C1)=0.500000, P^2=0.8825 (sh 0.5000), P^3=0.8825 (sh 0.5000), pv*dr=4.94, payback=2373.0 > cost=1160
+  ok   sum(b_base) TIGHT = LOOSE = 22920 (got 22920 / 22920)
+  ok   det FIXED_SMALL_S: final TIGHT=2344 == LOOSE=2344, min 544 < 1348, dead=0, viol=0
+  ok   det split probe t=1800: alive, viol=0, final diff = 1880 (got 1880 / 1880)
+  ok   T_VERIFY=330 MC (10000 trials): false-prune=3.90% <= 10.0%, mean_acts=32.0
+DP AUDIT: PASS (11/11)
+  ok   U1 dp_audit_e4c PASS
+  ok   U2 0-bytes all 5 paths (seen=0x1f == 0x1f): max_b=0, max_ms=0.0220 ms <= 2.0 ms, neg_ctrl=544 B
+  ok   U3 choose_safe == dp_act across 41x41 grid
+  ok   U4 live exec_split! lumpability (self-loops + pre-split precursor): k1=2.78e-17 k2=5.55e-17 k3=5.55e-17 < 1.0e-12
+  ok   U5 tokenize_frozen! bit-exact match with reference (0 mismatches)
+  ok   U6 exact stats (t95_31=1.6955, binom23=0.01003, cp0=0.08937, mcnemar00=1.0)
+  ok   U7 conservation / overflow / revive / nonfinite = 0 across all 12 arms
+  ok   U8 static source audit: zero evaluation-oracle reference in step_agent!
+UNIT AUDIT: PASS (8/8)
+
+=== Building CAL bundles (711401..711432) ===
+  [CAL Step1] tau_ll=1.5 -> reach=126/128, neg_res=1/128, obj=123
+  [CAL Step1] tau_ll=2.0 -> reach=126/128, neg_res=0/128, obj=126
+  [CAL Step1] tau_ll=2.5 -> reach=126/128, neg_res=0/128, obj=126
+  [CAL Step1] tau_ll=3.0 -> reach=126/128, neg_res=0/128, obj=126
+  [CAL Step1] tau_ll=3.5 -> reach=126/128, neg_res=0/128, obj=126
+  [CAL Step2] e_reserve=300 -> alive=93/128, med_score=16996.5
+  [CAL Step2] e_reserve=420 -> alive=103/128, med_score=17029.5
+  [CAL Step2] e_reserve=540 -> alive=128/128, med_score=15621.0
+  [CAL Step2] e_reserve=660 -> alive=128/128, med_score=14870.5
+  [CAL Step2] e_reserve=780 -> alive=128/128, med_score=14232.5
+  [CAL Step3a] lambda_bic=1.0 -> alive=9/256, med_score=0.0
+  [CAL Step3a] lambda_bic=1.5 -> alive=65/256, med_score=0.0
+  [CAL Step3a] lambda_bic=2.0 -> alive=90/256, med_score=0.0
+  [CAL Step3a] lambda_bic=2.5 -> alive=101/256, med_score=0.0
+  [CAL Step3a] lambda_bic=3.0 -> alive=133/256, med_score=967.5
+  [CAL Step3b] rho_split=10% -> alive=6/128, med_score=0.0
+  [CAL Step3b] rho_split=15% -> alive=0/128, med_score=0.0
+  [CAL Step3b] rho_split=20% -> alive=0/128, med_score=0.0
+  [CAL Step3b] rho_split=30% -> alive=46/128, med_score=0.0
+  [CAL Step3b] rho_split=40% -> alive=32/128, med_score=0.0
+  [CAL Step3b] rho_split=50% -> alive=3/128, med_score=0.0
+  [CAL Step3b] rho_split=60% -> alive=0/128, med_score=0.0
+  [CAL Step3b] rho_split=70% -> alive=0/128, med_score=0.0
+  [CAL Step3b] rho_split=80% -> alive=0/128, med_score=0.0
+  [CAL Step3b] rho_split=90% -> alive=0/128, med_score=0.0
+CAL SELECTED: tau_ll*=2.0, E_reserve*=540, lambda_bic*=3.0, rho_split*=30%
+  [G-CAL-PRECOND rho=0.00] FIXED_SMALL TIGHT=32/32 (>=30), FIXED_SMAX LOOSE=31/32 (>=16), tau(E4C)>tau(NO_LIQ)=31/32 (>=16) -> PASS
+  [G-CAL-PRECOND rho=0.97] FIXED_SMALL TIGHT=32/32 (>=30), FIXED_SMAX LOOSE=30/32 (>=16), tau(E4C)>tau(NO_LIQ)=31/32 (>=16) -> PASS
+
+=== Building unseen TEST bundles (711501..711532) ===
+
+=== E1 Grounding Diagnostics (TEST N=32, all 5 envs x 2 rhos) ===
+  [E1 rho=0.00 BRANCH_ALIAS  ] valid=32/32, tok_err mean=1.25% max=1.77%
+  [E1 rho=0.00 BRANCH_MIXED  ] valid=32/32, tok_err mean=1.23% max=1.67%
+  [E1 rho=0.00 USELESS_BRANCH] valid=32/32, tok_err mean=1.21% max=1.67%
+  [E1 rho=0.00 BRANCH_COIN   ] valid=32/32, tok_err mean=1.25% max=1.77%
+  [E1 rho=0.00 BRANCH_SIMPLE ] valid=32/32, tok_err mean=1.27% max=1.57%
+  [E1 rho=0.97 BRANCH_ALIAS  ] valid=32/32, tok_err mean=1.33% max=1.80%
+  [E1 rho=0.97 BRANCH_MIXED  ] valid=32/32, tok_err mean=1.28% max=1.80%
+  [E1 rho=0.97 USELESS_BRANCH] valid=32/32, tok_err mean=1.28% max=1.80%
+  [E1 rho=0.97 BRANCH_COIN   ] valid=32/32, tok_err mean=1.29% max=1.73%
+  [E1 rho=0.97 BRANCH_SIMPLE ] valid=32/32, tok_err mean=1.31% max=1.77%
+
+[G-ENG-RUN] viol=0, E4C audited steps=1152000, max_bytes=0, max_ms=26.0209 ms (<=2.0 ms), seen=0x1f -> FAIL
+
+==================== TEST RESULTS rho_env = 0.00 (N=32) ====================
+  [G-POS ALIAS_TIGHT] E4C alive=31/32 (>=28), reach=31/32 (>=24), meanE=12685.9
+    vs FIXED_SMALL_S   : wins=31/32 (>=23), UB95=  -9756.2 (<0), ctrl_meanE= 1934.1 -> PASS
+    vs FIXED_S_MAX     : wins=28/32 (>=23), UB95=  -3508.3 (<0), ctrl_meanE= 7336.5 -> PASS
+    vs TRUNCATED_1STEP : wins=31/32 (>=23), UB95=  -9796.1 (<0), ctrl_meanE= 1897.4 -> PASS
+    vs SHARED_ROW_LIVE : wins=31/32 (>=23), UB95= -10996.2 (<0), ctrl_meanE=  700.0 -> PASS
+    [diag] ORACLE_TOKEN: alive=31/32, reach= 1/32, meanE=15154.3
+  [G-POS ALIAS_LOOSE] E4C alive=32/32 (>=28), reach=32/32 (>=24), meanE=18806.4
+    vs FIXED_SMALL_S   : wins=32/32 (>=23), UB95= -16070.2 (<0), ctrl_meanE= 1934.1 -> PASS
+    vs FIXED_S_MAX     : wins=32/32 (>=23), UB95=  -7546.2 (<0), ctrl_meanE=10331.8 -> PASS
+    vs TRUNCATED_1STEP : wins=32/32 (>=23), UB95= -16112.2 (<0), ctrl_meanE= 1897.4 -> PASS
+    vs SHARED_ROW_LIVE : wins=32/32 (>=23), UB95= -17976.8 (<0), ctrl_meanE=   20.2 -> PASS
+    [diag] ORACLE_TOKEN: alive=32/32, reach= 1/32, meanE=20997.8
+  [G-K3-CLONE ALIAS_TIGHT] E4C med=0.3736 (noise-resampled med=0.3769 vs sh_clone 0.6928, wins=31/32)
+    vs FIXED_SMALL_S   : wins=32/32 (>=25), both_alive=31, med_diff=-0.3235 (<0) -> PASS
+    vs SHARED_ROW_LIVE : wins=31/32 (>=25), both_alive=29, med_diff=-0.3161 (<0) -> PASS
+    vs SHARED_ROW_CLONE: wins=31/32 (>=25), both_alive=31, med_diff=-0.3234 (<0) -> PASS
+  [G-K3-CLONE ALIAS_LOOSE] E4C med=0.3683 (noise-resampled med=0.3693 vs sh_clone 0.6929, wins=32/32)
+    vs FIXED_SMALL_S   : wins=32/32 (>=25), both_alive=32, med_diff=-0.3237 (<0) -> PASS
+    vs SHARED_ROW_LIVE : wins=32/32 (>=25), both_alive= 9, med_diff=-0.3258 (<0) -> PASS
+    vs SHARED_ROW_CLONE: wins=32/32 (>=25), both_alive=32, med_diff=-0.3239 (<0) -> PASS
+  [G-MIXED] E4C reach=29/32 (>=23), alive=32/32, meanE=7714.7 -> PASS
+  [G-WALLET] vs NO_LIQ: alive 28 vs 0 (McNemar p=0.00000 <=0.05), UB95=-8869.5 (<0), sign=28/32 -> PASS
+    vs PURE_BIC_TRANS  : wins=31/32 (>=23), UB95= -11689.7 (<0) -> PASS
+    vs PURE_BIC_CAL    : wins=28/32 (>=23), UB95=  -8869.5 (<0) -> PASS
+    vs SPLIT_WALLET    : wins=31/32 (>=23), UB95= -11689.7 (<0) -> PASS
+    timing (i) tau_TIGHT > tau_LOOSE: 32/32 (>=24) -> PASS
+    timing (ii) vs NO_LIQ_SPLIT  : 32/32 (>=24) -> PASS
+    timing (ii) vs PURE_BIC_TRANS: 32/32 (>=24) -> PASS
+  [G-NEG USELESS_BRANCH] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=0 -> PASS
+    cum_unnec < PURE_BIC_TRANS: 32/32 (>=23, ctrl_tot=32) -> PASS
+    cum_unnec < PURE_BIC_CAL  : 32/32 (>=23, ctrl_tot=32) -> PASS
+    cum_unnec < FREE_SPLIT    : 32/32 (>=23, ctrl_tot=634) -> PASS
+    cum_unnec < NO_STM_SPLIT  : 32/32 (>=23, ctrl_tot=32) -> PASS
+    score_E >  PURE_BIC_TRANS: 32/32 (>=23), UB95=  -1947.3 (<0) -> PASS
+    score_E >  PURE_BIC_CAL  : 32/32 (>=23), UB95=  -1947.3 (<0) -> PASS
+    score_E >  FREE_SPLIT    : 32/32 (>=23), UB95=  -1947.3 (<0) -> PASS
+    score_E >  NO_STM_SPLIT  : 32/32 (>=23), UB95=  -1805.4 (<0) -> PASS
+  [G-NEG BRANCH_COIN   ] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=3 -> PASS
+    cum_unnec < FREE_SPLIT    : 32/32 (>=23, ctrl_tot=492) -> PASS
+    cum_unnec < NO_STM_SPLIT  : 29/32 (>=23, ctrl_tot=35) -> PASS
+    score_E >  FREE_SPLIT    : 32/32 (>=23), UB95=  -1760.6 (<0) -> PASS
+    score_E >  NO_STM_SPLIT  : 31/32 (>=23), UB95=  -1289.8 (<0) -> PASS
+  [G-NEG BRANCH_SIMPLE ] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=0 -> PASS
+    score_E >  FIXED_S_MAX   : 32/32 (>=23), UB95= -19268.7 (<0) -> PASS
+    score_E >  TRUNCATED_1STEP: 32/32 (>=23), UB95= -27459.6 (<0) -> PASS
+  [Holm diagnostic rho=0.00] 36 directional tests: max_holm_p=0.00002, count(p<=0.05)=36/36
+
+==================== TEST RESULTS rho_env = 0.97 (N=32) ====================
+  [G-POS ALIAS_TIGHT] E4C alive=31/32 (>=28), reach=30/32 (>=24), meanE=12239.4
+    vs FIXED_SMALL_S   : wins=30/32 (>=23), UB95=  -9038.3 (<0), ctrl_meanE= 1915.8 -> PASS
+    vs FIXED_S_MAX     : wins=26/32 (>=23), UB95=  -2239.8 (<0), ctrl_meanE= 8211.2 -> PASS
+    vs TRUNCATED_1STEP : wins=30/32 (>=23), UB95=  -9072.4 (<0), ctrl_meanE= 1883.6 -> PASS
+    vs SHARED_ROW_LIVE : wins=31/32 (>=23), UB95= -10314.8 (<0), ctrl_meanE=  689.8 -> PASS
+    [diag] ORACLE_TOKEN: alive=31/32, reach= 0/32, meanE=15154.3
+  [G-POS ALIAS_LOOSE] E4C alive=32/32 (>=28), reach=32/32 (>=24), meanE=18763.9
+    vs FIXED_SMALL_S   : wins=32/32 (>=23), UB95= -16111.3 (<0), ctrl_meanE= 1915.8 -> PASS
+    vs FIXED_S_MAX     : wins=32/32 (>=23), UB95=  -7470.4 (<0), ctrl_meanE=10735.4 -> PASS
+    vs TRUNCATED_1STEP : wins=32/32 (>=23), UB95= -16137.2 (<0), ctrl_meanE= 1883.6 -> PASS
+    vs SHARED_ROW_LIVE : wins=32/32 (>=23), UB95= -18020.2 (<0), ctrl_meanE=    6.9 -> PASS
+    [diag] ORACLE_TOKEN: alive=32/32, reach= 0/32, meanE=20997.8
+  [G-K3-CLONE ALIAS_TIGHT] E4C med=0.3776 (noise-resampled med=0.3796 vs sh_clone 0.6928, wins=30/32)
+    vs FIXED_SMALL_S   : wins=31/32 (>=25), both_alive=31, med_diff=-0.3174 (<0) -> PASS
+    vs SHARED_ROW_LIVE : wins=31/32 (>=25), both_alive=27, med_diff=-0.3174 (<0) -> PASS
+    vs SHARED_ROW_CLONE: wins=30/32 (>=25), both_alive=31, med_diff=-0.3178 (<0) -> PASS
+  [G-K3-CLONE ALIAS_LOOSE] E4C med=0.3737 (noise-resampled med=0.3702 vs sh_clone 0.6927, wins=32/32)
+    vs FIXED_SMALL_S   : wins=32/32 (>=25), both_alive=32, med_diff=-0.3193 (<0) -> PASS
+    vs SHARED_ROW_LIVE : wins=32/32 (>=25), both_alive= 5, med_diff=-0.3316 (<0) -> PASS
+    vs SHARED_ROW_CLONE: wins=32/32 (>=25), both_alive=32, med_diff=-0.3198 (<0) -> PASS
+  [G-MIXED] E4C reach=29/32 (>=23), alive=32/32, meanE=7762.1 -> PASS
+  [G-WALLET] vs NO_LIQ: alive 28 vs 0 (McNemar p=0.00000 <=0.05), UB95=-8321.1 (<0), sign=28/32 -> PASS
+    vs PURE_BIC_TRANS  : wins=31/32 (>=23), UB95= -10951.5 (<0) -> PASS
+    vs PURE_BIC_CAL    : wins=27/32 (>=23), UB95=  -7553.4 (<0) -> PASS
+    vs SPLIT_WALLET    : wins=31/32 (>=23), UB95= -10951.5 (<0) -> PASS
+    timing (i) tau_TIGHT > tau_LOOSE: 32/32 (>=24) -> PASS
+    timing (ii) vs NO_LIQ_SPLIT  : 32/32 (>=24) -> PASS
+    timing (ii) vs PURE_BIC_TRANS: 32/32 (>=24) -> PASS
+  [G-NEG USELESS_BRANCH] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=0 -> PASS
+    cum_unnec < PURE_BIC_TRANS: 32/32 (>=23, ctrl_tot=32) -> PASS
+    cum_unnec < PURE_BIC_CAL  : 32/32 (>=23, ctrl_tot=32) -> PASS
+    cum_unnec < FREE_SPLIT    : 32/32 (>=23, ctrl_tot=634) -> PASS
+    cum_unnec < NO_STM_SPLIT  : 32/32 (>=23, ctrl_tot=33) -> PASS
+    score_E >  PURE_BIC_TRANS: 32/32 (>=23), UB95=  -1907.0 (<0) -> PASS
+    score_E >  PURE_BIC_CAL  : 32/32 (>=23), UB95=  -1907.0 (<0) -> PASS
+    score_E >  FREE_SPLIT    : 32/32 (>=23), UB95=  -1907.0 (<0) -> PASS
+    score_E >  NO_STM_SPLIT  : 32/32 (>=23), UB95=  -1810.6 (<0) -> PASS
+  [G-NEG BRANCH_COIN   ] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=4 -> PASS
+    cum_unnec < FREE_SPLIT    : 32/32 (>=23, ctrl_tot=504) -> PASS
+    cum_unnec < NO_STM_SPLIT  : 28/32 (>=23, ctrl_tot=37) -> PASS
+    score_E >  FREE_SPLIT    : 32/32 (>=23), UB95=  -1705.3 (<0) -> PASS
+    score_E >  NO_STM_SPLIT  : 31/32 (>=23), UB95=  -1324.9 (<0) -> PASS
+  [G-NEG BRANCH_SIMPLE ] res=0/32 (<=4), both_alive=32/32 (>=28), only_E4C_dead=0/32 (==0, CP UB=0.0894), cum_unnec=0 -> PASS
+    score_E >  FIXED_S_MAX   : 32/32 (>=23), UB95= -18716.1 (<0) -> PASS
+    score_E >  TRUNCATED_1STEP: 32/32 (>=23), UB95= -27353.4 (<0) -> PASS
+  [Holm diagnostic rho=0.97] 36 directional tests: max_holm_p=0.00027, count(p<=0.05)=36/36
+
+==================== OVERALL E4c GATE SUMMARY (両 rho_env 個別 AND) ====================
+  G_ENG          : FAIL (pred=PASS -> MISS)
+  G_CAL_PRECOND  : PASS (pred=PASS -> HIT)
+  G_POS_ALIAS    : PASS (pred=PASS -> HIT)
+  G_K3_CLONE     : PASS (pred=PASS -> HIT)
+  G_MIXED        : PASS (pred=PASS -> HIT)
+  G_WALLET       : PASS (pred=PASS -> HIT)
+  G_NEG          : PASS (pred=PASS -> HIT)
+OVERALL E4c VERDICT: E4C_FAIL (pred=E4C_PASS -> MISS)
+QUANTITATIVE PREDICTIONS:
+  e1_valid_ge_30_all                 : true (pred=true -> HIT)
+  token_err_mean_lt_0_05_all         : true (pred=true -> HIT)
+  k3_ll_e4c_lt_0_55_alias_tight      : true (pred=true -> HIT)
+  useless_bic_cum_splits_gt_e4c_all  : true (pred=true -> HIT)

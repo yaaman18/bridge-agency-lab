@@ -1,0 +1,8 @@
+FREEZE VERIFY: PASS (4/4 canonical paths verified, manifest sha256=7d51aa1c9a9a3eae56f5a091bbefc207f621697c2485806c18ec108b0e1e832c)
+=== E4c Isolated GC-Enabled Latency Audit (unmodified frozen run_e4c.jl, disposable band 991101..991110) ===
+  audited_steps : 1086000 (>= 1,000,000)
+  paths_seen    : 0x1f (expected 0x1f)
+  max_bytes     : 0 (neg_ctrl=544 B)
+  violations    : 0
+  ep_max_ms     : median=0.0061 ms, p95=0.0387 ms, p99=0.0535 ms, max=0.2095 ms (<= 2.0 ms)
+LATENCY AUDIT VERDICT: PASS
