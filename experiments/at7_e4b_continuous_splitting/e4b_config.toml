@@ -1,0 +1,185 @@
+# e4b_config.toml — Stage AT7 E4b 確定仕様 r1.3（連続高分散ノイズ E1 × 財布駆動の STM つき自律状態分裂、方式 1）の単一の定数源
+# 正本仕様: discussion/notes/S-AT7-E4B-CONTINUOUS-STATE-SPLITTING.md（SHA-256 d6c737f8d60b789c1f287b5c3dad693a7eec30fea6f69f89f39a61cceb61ec4d）
+# 読み手: run_e4b.jl / dp_audit_e4b.jl（Julia 標準 TOML）。数値は仕様の写しで、ここで変えない。
+# phenomenal_claim = :not_certified 固定。用語は「運用中の重み更新（連続学習）」。
+# 凍結（experiments/freeze-at7-e4b.txt）は Codex I-R の ACCEPT 後にオーケストレーターが作る。CAL / TEST は凍結前に走らせない。
+#
+# Round 18 注記（仕様 r1.2 の確定点の写し）:
+#  - CAL 帯は 711201..711232、未見 TEST 帯は 711301..711332、UNIT 帯 991001..991010（いずれも未使用の新規帯）。
+#  - 時機差 (i)(ii): τ_exec の同値、片側・両側の 2001（未実行または実行前死亡）はすべて不成立（分母 32 固定）。
+#  - G-POS-ALIAS の後半対数損失: 両腕生存 seed 集合が空（0 件）なら中央差の条件は不成立。
+#  - CAL 選定の全 4 段（τ_ll* / E_reserve* / λ_bic* / rho_split*）とも、最終同点は候補値の最小を採る。
+#  - 配分率の記号は rho_split（外来ノイズの時間相関 rho_env と区別する）。
+
+[meta]
+stage = "AT7-E4b"
+spec_version = "r1.3"
+spec = "discussion/notes/S-AT7-E4B-CONTINUOUS-STATE-SPLITTING.md"
+spec_sha256 = "d6c737f8d60b789c1f287b5c3dad693a7eec30fea6f69f89f39a61cceb61ec4d"
+phenomenal_claim = "not_certified"
+rng = "MersenneTwister(seed)"   # seed ごとの外生ストリーム（Q, U_sig, η, π, MIXED 真ハブ、運用期と探索期の系列）。全 11 腕・2 タイミング・両 rho_env で共有
+
+[seeds]
+cal_first = 711201
+cal_last = 711232
+test_first = 711301
+test_last = 711332
+unit_first = 991001      # --mode unit 専用の使い捨て帯（CAL / TEST と非重複）
+unit_last = 991010
+
+[wallet]                 # 仕様 §2.1
+T = 2000
+T_E1 = 3000
+E_INIT = 1400
+E_SRC_INIT = 10000000
+TOTAL_E = 10001400
+C_SPLIT = 680
+c_state = 1
+
+[env]                    # 仕様 §2.2
+q = 0.50
+eta_lo = 0.05
+eta_hi = 0.15
+eta_safe = 0.0
+G_safe = 16
+L_safe = 24
+G_hub = 36
+L_hub = 54
+O = 4                    # 全 5 環境（ALIAS / MIXED / COIN / SHUFFLE / SIMPLE_NONALIAS）
+rho_env = [0.00, 0.97]
+sigma_sig = 0.25
+sigma_dist = 1.0
+D_x = 16
+D_sig = 6
+D_dist = 10
+
+[e1]                     # 仕様 §2.3（E1-FINAL PSR_VQ_A_POLYAK の写し、3 ヘッド版）
+T_E1 = 3000
+p_obs = 0.30
+heads = 3
+eta0 = 0.08
+eta_n = 300              # η_h = eta0 / sqrt(1 + n_h / eta_n)
+l2 = 2.0e-3
+grad_clip = 10.0         # 重み勾配の各成分を [-10, 10] に（実装解釈 J3）
+logit_clip = 8.0         # ロジットを [-8, 8] に（実装解釈 J3）
+rms_eps = 1.0e-8
+n_gate = 120             # 有効観測門 min_h n_h >= 120
+fifo = 64
+K = 4                    # 符号語数（O = 4）
+fscl_lr = 0.05
+f_keep = 0.98
+f_gain = 0.02
+dead_window = 100
+recode_last = 500
+
+[timing]                 # 仕様 §2.1、各行 [t_from, t_to, b_base]
+tight = [[1, 80, 8], [81, 320, 10], [321, 920, 6], [921, 2000, 8]]
+loose = [[1, 600, 6], [601, 840, 10], [841, 2000, 8]]
+sum_b_base = 15280
+
+[predictor]              # E4a r1.4 §3.1 と同一
+n_min = 7
+z_act = 2.10
+p_star = 0.60
+
+[split]                  # 仕様 §3（E4a r1.4 §3.2 と同一の値）
+STM_CAP = 32
+STM_CAP_NO_STM = 4
+H_pay = 320
+RETRY_COOLDOWN = 64
+T_VERIFY = 160
+PRUNE_COOLDOWN = 160
+lambda_bic = 1.0
+S_MAX_ALLOC = 16         # max(O + 2 O, O^2) = 16
+O_MAX = 4
+
+[cal]                    # 仕様 §3 CAL 決定手続き（全 4 段とも最終同点は最小候補値）
+tau_ll_grid = [1.5, 2.0, 2.5, 3.0, 3.5]
+e_reserve_step1 = 380
+e_reserve_grid = [220, 300, 380, 460, 540]
+lambda_bic_grid = [1.0, 1.5, 2.0, 2.5, 3.0]
+rho_split_grid = [10, 15, 20, 30, 40, 50, 60, 70, 80, 90]
+coin_penalty = 3
+# --mode unit の使い捨て値（CAL の結果ではない、ゲートに使わない）
+unit_tau_ll = 2.0
+unit_e_reserve = 380
+unit_lambda_bic = 1.0
+unit_rho_split = 50
+
+[gates]                  # 仕様 §4（N = 32、両 rho_env で個別成立の AND 結合）
+N = 32
+late_from = 921
+alloc_max_bytes = 0
+max_step_ms = 2.0
+precond_fixed_small_alive = 30
+precond_fixed_smax_alive = 16
+precond_tau_order = 16
+pos_complete = 28
+pos_reach = 24
+sign_wins = 23
+pos_logloss_wins = 25
+mixed_reach = 23
+wallet_mcnemar_p = 0.05
+wallet_timing_i = 24
+wallet_timing_ii = 24
+neg_residual_max = 4
+neg_both_alive = 28
+neg_only_e4b_dead_max = 0
+neg_only_e4b_dead_ub = 0.10
+t95_df31 = 1.6955       # 照合用（コードは不完全ベータから計算し |差| < 1e-4 を確かめる）
+
+[dp]                     # シード非参照の厳密値（E4a r1.4 と同じ行動規則）
+safe_open_k = 7
+visits = [400, 500]
+single_hub_pct = 4.2636
+two_hub_pct = 8.3454
+no_stm_pass = 64
+no_stm_total = 256
+free_split_ref_pct = 41.15   # 参考値（非ゲート）、MT(12345) の独立モンテカルロ
+free_split_ref_windows = 200000
+split_probe_t = 1500         # 収支軌道の検算で C_SPLIT を 1 回払う歩（検算用の固定値、仕様の数値ではない。ハブ収入なしでも生存する歩を選び、生存を必須にして空の合格を避ける）
+
+[stats]                  # U6 の照合値
+binom_23_32 = 0.01003
+binom_24_32 = 0.003500
+binom_25_32 = 0.001051
+cp_upper_0_32 = 0.08937
+cp_upper_1_32_exact = 0.1398
+
+# ---------------------------------------------------------------------------
+# 事前予測（claude-lab、2026-12-31、--mode unit を含めて何も走らせる前に記入。結果を見たあと書き換えない）
+# 各ゲートの予測ラベルは "PASS" / "FAIL"、p は主観確率（PASS の確率）。両 rho_env の AND で読む。
+# 根拠（推論。E4a TEST の実測 G-ENG/POS/MIXED/NEG PASS・G-CAL-PRECOND ②15/32 FAIL・G-WALLET 対 NO_LIQ 符号 16/32 FAIL を下敷きにする）:
+#  - G-ENG: tokenize_frozen! も固定長バッファの浮動小数演算だけなので 0 bytes・<= 2.0 ms は通る見込み。
+#  - E1 接地: 3 ビット事後フィードバックは 4 型を直接分ける（A=(1,1,0), B=(0,1,0), C1=(·,0,1), C2=(·,0,0)）ので、
+#    E1-FINAL の遅延 1 ビット報酬より易しい。σ_sig = 0.25 で信号は分離が大きく、運用期のトークン誤り率は平均 10% 未満と見込む。
+#  - G-CAL-PRECOND: ② FIXED_S_MAX は E4a で 15/32 と境目。E_INIT +100 は効くが、トークン誤りで (直前, 現在) の 16 状態の
+#    文脈収入が薄まり、両 rho_env の両方で 16/32 は届かない側に賭ける。① ③ は通る見込み。
+#  - G-POS-ALIAS: E4a で余裕のある PASS。C_SPLIT 680 の増額と接地誤りで真分裂到達が数件落ちるが、閾値 24/32・25/32 に下げてあり五分弱。
+#  - G-MIXED: E4a 27/32 に対し閾値 23/32。接地誤りでコインハブ側の誤分裂と真ハブの遅れが出るが、通る側に僅かに寄る。
+#  - G-WALLET(a): E4a では NO_LIQ との McNemar p 0.0001・UB95 -759 で、(a) の基準なら通っていた。BIC 2 種・SPLIT_WALLET にも
+#    27〜28/32、時機差 30/32。両 rho_env の AND と接地誤りの分だけ割り引いて通る側に僅かに寄る。
+#  - G-NEG: E4a で残存 0/32・勝ち 32/32。接地誤りは陰性環境で文脈情報を作らないので過分割は増えないと見るが、
+#    「E4B のみ死亡 0/32」を 3 環境 × 両 rho_env の 6 組で要るため五分強。
+#  - 総合: G-CAL-PRECOND の FAIL により E4B_FAIL を予測する。
+# 反証条件: いずれかのラベルが実測と違えば「外れ」と報告する。総合 E4B_PASS が出たら G-CAL-PRECOND ②の予測は外れ。
+[predictions]
+G_ENG = "PASS"
+G_ENG_p = 0.85
+G_CAL_PRECOND = "FAIL"
+G_CAL_PRECOND_p = 0.30
+G_POS_ALIAS = "FAIL"
+G_POS_ALIAS_p = 0.45
+G_MIXED = "PASS"
+G_MIXED_p = 0.55
+G_WALLET = "PASS"
+G_WALLET_p = 0.55
+G_NEG = "PASS"
+G_NEG_p = 0.55
+OVERALL = "E4B_FAIL"
+OVERALL_p_pass = 0.06
+# 量の予測（ゲートではない、的中/外れだけ報告。TEST の値で照合）
+e1_valid_ge_30_all = true             # 全 5 環境 × 両 rho_env で e1_valid >= 30/32
+token_err_mean_lt_0_10_all = true     # 全 5 環境 × 両 rho_env で運用期トークン誤り率の seed 平均 < 0.10
+oracle_reach_ge_e4b_alias_tight = true  # ALIAS TIGHT で ORACLE_TOKEN の真分裂到達数 >= E4B（両 rho_env）
+cal_tau_ll_star_le_2_5 = true         # CAL 選定 τ_ll* <= 2.5
